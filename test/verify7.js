@@ -14,7 +14,7 @@ async function main() {
   const errors = [];
   page.on('pageerror', err => errors.push(String(err)));
   page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // Save a Leader card and a Sidekick card so the roster has something to add
@@ -36,7 +36,7 @@ async function main() {
   await page.waitForTimeout(200);
 
   // go to League Roster tab
-  await page.click('.tab-btn[data-tab="roster"]');
+  await page.$eval('.tab-btn[data-tab=\"roster\"]', b => b.click());
   await page.waitForTimeout(300);
   await page.fill('#roster-name', 'The Shadow Tong');
 
@@ -90,7 +90,7 @@ async function main() {
   await page.waitForTimeout(300);
   await page.reload();
   await page.waitForTimeout(400);
-  await page.click('.tab-btn[data-tab="roster"]');
+  await page.$eval('.tab-btn[data-tab=\"roster\"]', b => b.click());
   await page.waitForTimeout(300);
   const pickerOptions = await page.locator('#roster-picker option').allTextContents();
   console.log('saved rosters in picker:', pickerOptions);

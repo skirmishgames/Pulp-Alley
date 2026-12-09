@@ -14,12 +14,13 @@ async function main() {
   const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
   const errors = [];
   page.on('pageerror', err => errors.push(String(err)));
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   await page.fill('#f-name', 'Dr. Fang');
   await page.selectOption('#f-cardType', 'Villain');
   await page.selectOption('#f-level', '4');
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'classical');
   await page.click('#add-ability');
   const nameInputs = await page.$$('.ability-item input[data-field="name"]');
@@ -34,6 +35,7 @@ async function main() {
   fs.writeFileSync(path.join(__dirname, 'card-classical.png'), Buffer.from(dataUrl.split(',')[1], 'base64'));
 
   // now check font size options
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-abilityFontSize', '42');
   await page.waitForTimeout(200);
   const dataUrl2 = await page.evaluate(() => document.getElementById('card-canvas').toDataURL('image/png'));

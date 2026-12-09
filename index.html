@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pulp Alley Card Maker</title>
+<title>Pulp Alley Workshop</title>
+<meta name="description" content="Free fan-made workshop for Pulp Alley 2nd Edition: character and Adventure cards, league rosters, a quick reference and a rules index.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
@@ -24,31 +25,43 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">
+  <a class="brand" href="#" id="brand-home" title="Home">
     <img class="brand-mark" src="assets/favicon.svg" alt="" width="34" height="34">
-    <span>Pulp Alley <strong>Card Maker</strong></span>
-  </div>
-  <nav class="tabs">
-    <button type="button" id="btn-theme-toggle" class="btn-secondary btn-icon" title="Switch to Dark mode" aria-label="Switch to Dark mode">☾</button>
-    <button class="tab-btn active" data-tab="designer">Character Cards</button>
-    <button class="tab-btn" data-tab="adventure">Adventure Cards</button>
-    <button class="tab-btn" data-tab="gallery">My Cards</button>
-    <button class="tab-btn" data-tab="roster">League Roster</button>
-    <button class="tab-btn" data-tab="print">Print Sheet (A4)</button>
-    <button class="tab-btn" data-tab="quickref">Quick Reference</button>
-    <button class="tab-btn" data-tab="rules-index">Rules Index</button>
-    <button class="tab-btn" data-tab="about">About</button>
+    <span class="brand-name">Pulp Alley <strong>Workshop</strong></span>
+  </a>
+  <nav class="tabs" aria-label="Main">
+    <div class="menu" data-menu="cards">
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-cards">Cards</button>
+      <div class="menu-panel" id="menu-cards" hidden>
+        <button class="tab-btn" data-tab="designer">Character Cards</button>
+        <button class="tab-btn" data-tab="adventure">Adventure Cards</button>
+        <button class="tab-btn" data-tab="gallery">My Cards</button>
+        <button class="tab-btn" data-tab="print">Print</button>
+      </div>
+    </div>
+    <button class="tab-btn top-tab" data-tab="roster">League Roster</button>
+    <div class="menu" data-menu="scenarios">
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-scenarios">Scenarios</button>
+      <div class="menu-panel" id="menu-scenarios" hidden>
+        <button class="tab-btn" data-tab="scenarios">Fan scenarios</button>
+        <button class="tab-btn" data-tab="scenario-design">Scenario Design</button>
+        <button class="tab-btn" data-tab="scenario-guide">Design guide</button>
+        <button class="tab-btn" data-tab="submit">Submit yours</button>
+      </div>
+    </div>
+    <div class="menu" data-menu="rules">
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-rules">Rules</button>
+      <div class="menu-panel" id="menu-rules" hidden>
+        <button class="tab-btn" data-tab="quickref">Quick Reference</button>
+        <button class="tab-btn" data-tab="rules-index">Rules Index</button>
+      </div>
+    </div>
+    <button class="tab-btn top-tab" data-tab="about">About</button>
   </nav>
-  <div class="backup-actions">
-    <select id="backup-theme-filter" class="theme-filter-select backup-theme-filter" title="Limit Export Backup to one Theme — leave as All Themes to export everything, including rosters">
-      <option value="">All Themes</option>
-    </select>
-    <button type="button" id="btn-export-backup" class="btn-secondary" title="Download saved cards (and, for a full export, rosters too) as one file">⬇ Export Backup</button>
-    <button type="button" id="btn-import-backup" class="btn-secondary" title="Restore cards and rosters from a backup file">⬆ Import Backup</button>
-    <input type="file" id="import-backup-file" accept="application/json,.json" style="display:none">
-    <button type="button" id="btn-recently-deleted" class="btn-secondary" title="Restore a card or roster deleted in the last 30 days">🗑 Recently Deleted<span id="trash-count-badge"></span></button>
-  </div>
+  <button type="button" id="btn-theme-toggle" class="btn-icon theme-toggle" title="Switch to Dark mode" aria-label="Switch to Dark mode">☾</button>
 </header>
+
+<button type="button" id="btn-view-card" class="btn-primary view-card-fab" hidden>View card</button>
 
 <div id="backup-reminder-banner" class="backup-reminder-banner hidden">
   <span id="backup-reminder-text"></span>
@@ -58,8 +71,77 @@
 
 <main>
 
+<!-- ===================== HOME ===================== -->
+<section id="tab-home" class="tab-panel active">
+  <div class="home-hero">
+    <div class="home-hero-text">
+      <p class="home-kicker">Free and fan-made for Pulp Alley 2nd Edition</p>
+      <h1 class="home-title">Pulp Alley Workshop</h1>
+      <p class="home-lead">Make character cards and Adventure cards, build your league, write and share scenarios, and look up the rules. Everything prints at home, and everything you make stays in your own browser.</p>
+      <div class="home-cta">
+        <a class="btn-primary home-btn" href="#designer">Make a character card</a>
+        <a class="btn-secondary home-btn" href="#scenarios">Browse fan scenarios</a>
+      </div>
+    </div>
+    <ol class="home-steps" aria-label="How it works">
+      <li><strong>Make your cast.</strong> Leaders, Sidekicks, Allies, Followers, Gangs and villains, with stats and abilities filled in from the Core Rules.</li>
+      <li><strong>Build your league.</strong> Pick colleagues and perks, and the roster checks the slots for you.</li>
+      <li><strong>Pick a scenario.</strong> Play one shared by other fans, or write your own with a map, plot points and twists.</li>
+      <li><strong>Print and play.</strong> Cards print at real size, 9 to an A4 page with crop marks.</li>
+    </ol>
+  </div>
+
+  <div class="home-groups">
+    <section class="panel home-group">
+      <h2>Cards</h2>
+      <div class="home-tiles">
+        <a class="home-tile" href="#designer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="1.5"/><circle cx="12" cy="9" r="2.6"/><path d="M7.5 17c.8-2.6 2.5-3.8 4.5-3.8s3.7 1.2 4.5 3.8"/></svg><span class="home-tile-title">Character Cards</span><span class="home-tile-text">Design a character, villain, gang or asset card.</span></a>
+        <a class="home-tile" href="#adventure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="1.5"/><path d="M5 7h14"/><path d="M12 10.5v5"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg><span class="home-tile-title">Adventure Cards</span><span class="home-tile-text">Your own Challenge, Peril, Reward and Spoiler cards.</span></a>
+        <a class="home-tile" href="#gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="5.5" width="12" height="16" rx="1.5"/><path d="M5 18.5V4a1.5 1.5 0 0 1 1.5-1.5H16"/></svg><span class="home-tile-title">My Cards</span><span class="home-tile-text">Everything you have saved, plus backups.</span></a>
+        <a class="home-tile" href="#print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="1.5"/><rect x="7" y="13" width="10" height="8"/></svg><span class="home-tile-title">Print</span><span class="home-tile-text">Lay saved cards out 9 to an A4 page.</span></a>
+      </div>
+    </section>
+    <section class="panel home-group">
+      <h2>League</h2>
+      <div class="home-tiles">
+        <a class="home-tile" href="#roster"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17.5" rx="1.5"/><path d="M9 4V2.5h6V4"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4.5"/></svg><span class="home-tile-title">League Roster</span><span class="home-tile-text">Build a league from your cards and check the 10 roster slots.</span></a>
+      </div>
+    </section>
+    <section class="panel home-group">
+      <h2>Scenarios</h2>
+      <div class="home-tiles">
+        <a class="home-tile" href="#scenarios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2.5 6 2.5 6-2.5v14.5L15 20.5 9 18 3 20.5z"/><path d="M9 3.5V18M15 6v14.5"/></svg><span class="home-tile-title">Fan scenarios</span><span class="home-tile-text">Read, print and play scenarios shared by other fans.</span></a>
+        <a class="home-tile" href="#scenario-design"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><span class="home-tile-title">Scenario Design</span><span class="home-tile-text">Write your own scenario with a map, and print it.</span></a>
+        <a class="home-tile" href="#scenario-guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1.3 6-1.3 9 .5 3-1.8 6-1.8 9-.5v13c-3-1.3-6-1.3-9 .5-3-1.8-6-1.8-9-.5z"/><path d="M12 6v13"/></svg><span class="home-tile-title">Design guide</span><span class="home-tile-text">How official scenarios are built, plus a spark generator.</span></a>
+        <a class="home-tile" href="#submit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg><span class="home-tile-title">Submit yours</span><span class="home-tile-text">Send your scenario in to share it with everyone.</span></a>
+      </div>
+    </section>
+    <section class="panel home-group">
+      <h2>Rules</h2>
+      <div class="home-tiles">
+        <a class="home-tile" href="#quickref"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="1.5"/><path d="M8.5 7.5h7M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg><span class="home-tile-title">Quick Reference</span><span class="home-tile-text">A two-page cheat sheet for the table.</span></a>
+        <a class="home-tile" href="#rules-index"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg><span class="home-tile-title">Rules Index</span><span class="home-tile-text">Find any keyword and the page it is on.</span></a>
+      </div>
+    </section>
+  </div>
+
+  <div class="home-bottom">
+    <section class="panel home-latest">
+      <h2>Latest fan scenarios</h2>
+      <div id="home-latest-list" class="home-latest-list"><p class="hint">Loading…</p></div>
+      <a class="home-more" href="#scenarios">See all fan scenarios →</a>
+    </section>
+    <section class="panel home-yours">
+      <h2>Your workshop</h2>
+      <p id="home-counts">Nothing saved yet.</p>
+      <p class="hint">Your cards, rosters and scenarios are saved in this browser only, with no account. Use Export Backup in <a href="#gallery">My Cards</a> to keep a copy or move to another device.</p>
+      <p class="hint">Pulp Alley Workshop is an unofficial fan project, made with permission from David Phipps. You need the Pulp Alley Core Rules to play: <a href="https://www.pulpalley.com/" target="_blank" rel="noopener">pulpalley.com</a>. Questions or ideas: <a href="mailto:skirmishgames.app@gmail.com">skirmishgames.app@gmail.com</a>.</p>
+    </section>
+  </div>
+</section>
+
 <!-- ===================== DESIGNER ===================== -->
-<section id="tab-designer" class="tab-panel active">
+<section id="tab-designer" class="tab-panel">
   <div class="designer-grid">
 
     <form id="card-form">
@@ -69,7 +151,7 @@
           <div class="card-type-caption">
             <label for="f-cardType">Card Type</label>
             <label class="checkbox-label" id="type-tag-toggle" title="Print the Card Type (e.g. LEADER) as a tag in the top-right corner of the card. Off by default.">
-              <input type="checkbox" id="f-showCardType"> (include)
+              <input type="checkbox" id="f-showCardType"> Print type on card
             </label>
           </div>
           <select id="f-cardType">
@@ -90,85 +172,113 @@
             <option>Gifts</option>
           </select>
         </div>
+        <label class="narrow" id="level-field-wrap" for="f-level"><span class="label-line">Level <button type="button" class="tip-btn" aria-expanded="false" aria-controls="tip-level" aria-label="About Level" title="Picking a Card Type sets Level and Health from the Core Rules table (pp. 8-9). You can still change them after. Level 4 is the rulebook maximum.">?</button></span>
+          <select id="f-level">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4" selected>4</option>
+          </select>
+        </label>
       </div>
+      <p class="hint tip-text" id="tip-level" hidden>Picking a Card Type sets Level and Health from the Core Rules table (pp. 8-9). You can still change them after. Level 4 is the rulebook maximum.</p>
 
       <div class="field-row">
         <label class="grow">Character Name
           <input type="text" id="f-name" placeholder="The Raven" maxlength="40">
         </label>
       </div>
-      <p class="hint" id="npc-hint" style="display:none">Non-Player Characters (advanced rules): NPCs are Passive (resting, patrolling, or wandering — limited movement, can't attack) until an enemy comes within 12" or a nearby character attacks or is attacked, then they become Alert (Brawler, Shooter, or Scout) for the rest of the scenario. NPCs don't normally perform actions, except via an ability that includes one (e.g. Occult), while driving a vehicle, or when a scenario allows it. The Ability Library's "NPC only" abilities (Crush, Evasive, Occult, Torment, Toxin, Vicious) are built for this role.</p>
+      <p class="hint" id="npc-hint" style="display:none">Non-Player Characters (advanced rules): NPCs are Passive (resting, patrolling or wandering, with limited movement and no attacks) until an enemy comes within 12" or a nearby character attacks or is attacked, then they become Alert (Brawler, Shooter, or Scout) for the rest of the scenario. NPCs don't normally perform actions, except via an ability that includes one (e.g. Occult), while driving a vehicle, or when a scenario allows it. The Ability Library's "NPC only" abilities (Crush, Evasive, Occult, Torment, Toxin, Vicious) are built for this role.</p>
       <div class="field-row" id="backup-option-row" style="display:none">
         <label class="grow">Backup Type
           <select id="f-backupOption"></select>
         </label>
       </div>
       <p class="hint" id="backup-hint" style="display:none"></p>
-      <p class="hint" id="associate-hint" style="display:none">Associates (p. 27-28) are non-character support cast — a helpful butler, bartender, mentor, and so on — with no Level, Stats, or Health. They render as a horizontal card and are added to a League Roster from My Cards, not typed in directly on the roster.</p>
-      <p class="hint" id="asset-hint" style="display:none">Contacts, Gear, Minions, Cult, and Gifts (p. 93-100) are one-scenario resources, not characters — no Level, Stats, Health, or Abilities. Character Name is the asset's own name; set its Cost and Description below, or Browse the Asset Library for the official options. They aren't added to a League Roster.</p>
+      <p class="hint" id="associate-hint" style="display:none">Associates (p. 27-28) are non-character support cast (a helpful butler, bartender, mentor and so on) with no Level, Stats, or Health. They render as a horizontal card and are added to a League Roster from My Cards, not typed in directly on the roster.</p>
+      <p class="hint" id="asset-hint" style="display:none">Contacts, Gear, Minions, Cult, and Gifts (p. 93-100) are one-scenario resources, not characters, with no Level, Stats, Health or Abilities. Character Name is the asset's own name; set its Cost and Description below, or Browse the Asset Library for the official options. They aren't added to a League Roster.</p>
 
       <div class="field-row" id="non-unique-row">
-        <label class="checkbox-label" title="Check this for a character who represents a type rather than a single named individual (e.g. Rebel Commando, Scout Trooper) — it can then be added more than once to a League Roster, like a Gang.">
+        <label class="checkbox-label" title="Check this for a character who represents a type rather than a single named individual (e.g. Rebel Commando, Scout Trooper). It can then be added more than once to a League Roster, like a Gang.">
           <input type="checkbox" id="f-non-unique"> Non-Unique (can add more than one to a Roster)
         </label>
       </div>
 
       <div class="field-row">
-        <label class="grow">Theme
-          <input type="text" id="f-collection" list="collection-options" placeholder="Type a new one or pick an existing Theme" maxlength="40">
+        <label for="f-collection"><span class="label-line">Theme <button type="button" class="tip-btn" aria-expanded="false" aria-controls="tip-theme" aria-label="About Theme" title="Optional. Group cards under a Theme so they are easy to filter in My Cards and League Roster. Leave blank for no Theme.">?</button></span>
+          <input type="text" id="f-collection" list="collection-options" placeholder="New or existing" maxlength="40">
           <datalist id="collection-options"></datalist>
         </label>
-      </div>
-      <p class="hint">Optional. Group cards under a Theme so they're easy to filter later in My Cards and League Roster. Leave blank for no Theme.</p>
-
-      <div class="field-row">
-        <label class="grow">Affiliation
-          <input type="text" id="f-affiliation" list="affiliation-options" placeholder="Type a new one or pick an existing Affiliation" maxlength="40">
+        <label for="f-affiliation"><span class="label-line">Affiliation <button type="button" class="tip-btn" aria-expanded="false" aria-controls="tip-affiliation" aria-label="About Affiliation" title="Optional. A sub-group within a Theme (e.g. Rebel, Empire or Mercenary in &quot;Star Wars&quot;). Used for filtering only and never printed on the card. Suggestions follow the Theme field.">?</button></span>
+          <input type="text" id="f-affiliation" list="affiliation-options" placeholder="New or existing" maxlength="40">
           <datalist id="affiliation-options"></datalist>
         </label>
       </div>
-      <p class="hint">Optional. A sub-group within a Theme (e.g. Rebel/Empire/Mercenary in "Star Wars"), for filtering only — never printed on the card. Suggestions are scoped to the Theme field above.</p>
+      <p class="hint tip-text" id="tip-theme" hidden>Optional. Group cards under a Theme so they are easy to filter in My Cards and League Roster. Leave blank for no Theme.</p>
+      <p class="hint tip-text" id="tip-affiliation" hidden>Optional. A sub-group within a Theme (e.g. Rebel, Empire or Mercenary in "Star Wars"). Used for filtering only and never printed on the card. Suggestions follow the Theme field.</p>
 
-      <fieldset id="other-settings-fieldset">
-        <legend>Other Settings</legend>
-        <div class="field-row">
-          <label class="grow">Card Background
-            <select id="f-theme">
-              <option value="classicalNoSkull" selected>Modern</option>
-              <option value="classical">Classic</option>
-              <option value="stone">Stone</option>
-              <option value="ivory">Ivory — warm, light on ink</option>
-              <option value="light">Light — pure white, lightest on ink</option>
-              <option value="sciFiBlue">Blue</option>
-              <option value="sciFiRed">Red</option>
-              <option value="sciFiGreen">Green</option>
-            </select>
-          </label>
+      <fieldset id="health-fieldset">
+        <legend>Health</legend>
+        <div id="standard-health-fields">
+          <div class="field-row">
+            <label>Starting Health Die
+              <select id="f-healthStart">
+                <option value="d12">d12</option>
+                <option value="d10" selected>d10</option>
+                <option value="d8">d8</option>
+                <option value="d6">d6</option>
+              </select>
+            </label>
+            <label class="checkbox-label"><input type="checkbox" id="f-healthAsterisk"> Asterisk (removed on any fail)</label>
+          </div>
         </div>
-        <div class="field-row">
-          <label>Accent Color
-            <input type="color" id="f-accentColor" value="#000000">
-          </label>
-          <label>Ability Text Size
-            <select id="f-abilityFontSize">
-              <option value="29">Small</option>
-              <option value="33" selected>Medium</option>
-              <option value="37">Large</option>
-              <option value="42">Extra Large</option>
-            </select>
-          </label>
-          <label class="narrow" id="level-field-wrap">Level
-            <select id="f-level">
-              <option value="0">0</option>
-              <option value="1">1</option>
-              <option value="2">2</option>
-              <option value="3">3</option>
-              <option value="4" selected>4</option>
-            </select>
-          </label>
+        <div id="gang-health-fields" style="display:none">
+          <p class="hint">Gangs never roll Health checks. Casualties are removed one model at a time; the gang is knocked out at 2 models or fewer (p. 21). Set Models in the Gang section.</p>
+          <p class="hint">Errata (Gangs &amp; Horror): Gangs roll 1d6 for Horror checks, and may roll 1d6 to Recover from Horror cards/effects.</p>
         </div>
-        <p class="hint">Leader/Sidekick/Ally/Follower/Gang auto-set Level (and Health, below) from the Core Rules p. 8-9 table when you pick Card Type — you can still change it after. Level 4 is the rulebook maximum.</p>
+        <p class="hint" id="health-preview">Track: d10 → d8 → d6 → Down → Out</p>
       </fieldset>
+
+      <fieldset id="flavor-fieldset">
+        <legend>Flavour (optional)</legend>
+        <label>Quote
+          <input type="text" id="f-quote" placeholder="Mark my words. I will have my revenge!" maxlength="120">
+        </label>
+      </fieldset>
+
+      <details id="card-style-details" class="fold">
+        <summary>Card style</summary>
+        <div class="fold-body">
+          <div class="field-row">
+            <label class="grow">Card Background
+              <select id="f-theme">
+                <option value="classicalNoSkull" selected>Modern</option>
+                <option value="classical">Classic</option>
+                <option value="stone">Stone</option>
+                <option value="ivory">Ivory (warm, light on ink)</option>
+                <option value="light">Light (pure white, lightest on ink)</option>
+                <option value="sciFiBlue">Blue</option>
+                <option value="sciFiRed">Red</option>
+                <option value="sciFiGreen">Green</option>
+              </select>
+            </label>
+          </div>
+          <div class="field-row">
+            <label>Accent colour
+              <input type="color" id="f-accentColor" value="#000000">
+            </label>
+            <label>Ability text size
+              <select id="f-abilityFontSize">
+                <option value="29">Small</option>
+                <option value="33" selected>Medium</option>
+                <option value="37">Large</option>
+                <option value="42">Extra Large</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </details>
      </div>
 
      <div class="panel form-panel designer-col-right">
@@ -202,12 +312,12 @@
               <option value="Fireteam">Fireteam</option>
             </select>
           </label>
-          <label class="narrow">Current Models
+          <label class="narrow" for="f-gangModels"><span class="label-line">Models <button type="button" class="tip-btn" aria-expanded="false" aria-controls="tip-gang" aria-label="About Gang stats" title="Brawl, Shoot and Might fill in automatically in Stats: 1d6 per 2 models, rounded up. Dodge, Cunning and Finesse are fixed at 1d6. You can still edit any stat after.">?</button></span>
             <input type="number" id="f-gangModels" value="5" min="3" max="12">
           </label>
         </div>
         <p class="hint" id="gang-style-hint" style="display:none">A Fireteam follows all the Gang rules. Only the name on the card, roster and lists changes.</p>
-        <p class="hint">Brawl/Shoot/Might auto-fill in the Stats section below — 1d6 per 2 models (rounded up). Dodge/Cunning/Finesse are fixed at 1d6. You can still hand-edit any stat after auto-fill.</p>
+        <p class="hint tip-text" id="tip-gang" hidden>Brawl, Shoot and Might fill in automatically in Stats: 1d6 per 2 models, rounded up. Dodge, Cunning and Finesse are fixed at 1d6. You can still edit any stat after.</p>
       </fieldset>
 
       <fieldset class="stat-grid" id="stats-fieldset">
@@ -227,39 +337,15 @@
         <div class="stat-row" data-stat="finesse"><span>Finesse</span><select class="stat-n"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select><span class="d">d</span><select class="stat-d"><option>0</option><option>6</option><option>8</option><option selected>10</option><option>12</option></select></div>
         <div class="stat-row" data-stat="dodge"><span>Dodge</span><select class="stat-n"><option>0</option><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select><span class="d">d</span><select class="stat-d"><option>0</option><option>6</option><option>8</option><option selected>10</option><option>12</option></select></div>
         <div class="stat-row" data-stat="cunning"><span>Cunning</span><select class="stat-n"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select><span class="d">d</span><select class="stat-d"><option>0</option><option>6</option><option>8</option><option selected>10</option><option>12</option></select></div>
-        <div class="stat-grid-actions">
+        <div class="stat-grid-actions fieldset-tools">
           <button type="button" id="reset-stats" class="btn-ghost stat-reset-btn">↺ Reset</button>
         </div>
       </fieldset>
 
-      <fieldset id="health-fieldset">
-        <legend>Health</legend>
-        <div id="standard-health-fields">
-          <div class="field-row">
-            <label>Starting Health Die
-              <select id="f-healthStart">
-                <option value="d12">d12</option>
-                <option value="d10" selected>d10</option>
-                <option value="d8">d8</option>
-                <option value="d6">d6</option>
-              </select>
-            </label>
-            <label class="checkbox-label"><input type="checkbox" id="f-healthAsterisk"> Asterisk (removed on any fail)</label>
-          </div>
-        </div>
-        <div id="gang-health-fields" style="display:none">
-          <p class="hint">Gangs never roll Health checks. Casualties are removed one model at a time; the gang is knocked out at 2 models or fewer (p. 21). Set "Current Models" above.</p>
-          <p class="hint">Errata — Gangs &amp; Horror: Gangs roll 1d6 for Horror checks, and may roll 1d6 to Recover from Horror cards/effects.</p>
-        </div>
-        <p class="hint" id="health-preview">Track: d10 → d8 → d6 → Down → Out</p>
-      </fieldset>
-
       <fieldset id="abilities-fieldset">
         <legend>Abilities</legend>
-        <p class="hint">Start typing to autocomplete abilities.</p>
-        <p class="hint">Gang cards see only the 6 Gang-only abilities plus what Gangs are allowed to take.</p>
-        <p class="hint">Associate cards see the 15 official Associate Abilities (p. 28) — custom names and descriptions work too.</p>
-        <p class="hint">Picking one from the library just fills in a starting point — renaming or editing it doesn't lock it.</p>
+        <div class="fieldset-tools"><button type="button" class="tip-btn" aria-expanded="false" aria-controls="tip-abilities" aria-label="About Abilities" title="Start typing to autocomplete from the Ability Library. Gang cards see only the Gang abilities, and Associate cards see the 15 official Associate Abilities (p. 28). A library pick is only a starting point: rename or edit it freely, or write your own.">?</button></div>
+        <p class="hint tip-text" id="tip-abilities" hidden>Start typing to autocomplete from the Ability Library. Gang cards see only the Gang abilities, and Associate cards see the 15 official Associate Abilities (p. 28). A library pick is only a starting point: rename or edit it freely, or write your own.</p>
         <div id="ability-warnings" class="roster-warnings"></div>
         <div id="abilities-list"></div>
         <div class="field-row">
@@ -268,27 +354,22 @@
         </div>
       </fieldset>
 
-      <fieldset id="flavor-fieldset">
-        <legend>Flavor (optional)</legend>
-        <label>Quote
-          <input type="text" id="f-quote" placeholder="Mark my words. I will have my revenge!" maxlength="120">
-        </label>
-      </fieldset>
      </div>
     </form>
 
     <div class="panel preview-panel" id="preview-panel">
+      <button type="button" class="btn-secondary sheet-close" aria-label="Close card view">✕ Close</button>
       <div class="card-stage">
         <canvas id="card-canvas" width="750" height="1050"></canvas>
       </div>
       <div class="portrait-upload">
-        <div class="field-row">
-          <label class="grow">Portrait Image
-            <input type="file" id="f-portrait" accept="image/*">
-          </label>
+        <div class="portrait-row">
+          <input type="file" id="f-portrait" class="visually-hidden" accept="image/*">
+          <label for="f-portrait" class="btn-secondary file-btn">🖼 Portrait</label>
           <label class="checkbox-label" title="Off gives the portrait the full box and lets a transparent-background PNG blend into the card. On adds a bordered frame around it, tinted behind any transparent areas.">
-            <input type="checkbox" id="f-portrait-frame"> Image Frame
+            <input type="checkbox" id="f-portrait-frame"> Frame
           </label>
+          <button type="button" class="tip-btn" aria-expanded="false" aria-controls="tip-portrait" aria-label="About the portrait" title="Drop an image on the card or use Portrait to pick one. Drag on the card to move it, and use Zoom to shrink or crop it. Frame adds a border around the picture.">?</button>
         </div>
         <div class="field-row" id="portrait-controls" style="display:none">
           <label class="grow">Zoom
@@ -296,10 +377,10 @@
           </label>
           <button type="button" id="reset-portrait" class="btn-secondary">Reset</button>
         </div>
-        <p class="hint">Drop an image or use Choose File to set the portrait. Drag on the card to reposition it, and use Zoom to shrink or crop it.</p>
+        <p class="hint tip-text" id="tip-portrait" hidden>Drop an image on the card or use Portrait to pick one. Drag on the card to move it, and use Zoom to shrink or crop it. Frame adds a border around the picture.</p>
       </div>
       <div class="preview-actions">
-        <button id="btn-save-card" class="btn-primary">💾 Save to My Cards</button>
+        <button id="btn-save-card" class="btn-primary">💾 Save card</button>
         <button id="btn-download-png" class="btn-secondary">⬇ Download PNG</button>
         <button id="btn-new-card" class="btn-secondary">＋ New Card</button>
         <button id="btn-duplicate-card" class="btn-ghost" title="Copy this card, including its art, into a new unsaved card you can edit and save separately">⧉ Duplicate</button>
@@ -344,15 +425,25 @@
         </select>
         <button id="btn-rename-theme" class="btn-secondary" type="button" disabled title="Pick a Theme above first">✎ Rename Theme</button>
         <span id="theme-rename-status" class="hint" style="margin:0"></span>
-        <select id="gallery-affiliation-filter" class="theme-filter-select" title="Scoped to the Theme filter above — pick a Theme first to narrow this to its Affiliations">
+        <select id="gallery-affiliation-filter" class="theme-filter-select" title="Follows the Theme filter. Pick a Theme first to narrow this to its Affiliations">
           <option value="">All Affiliations</option>
         </select>
         <button id="btn-rename-affiliation" class="btn-secondary" type="button" disabled title="Pick an Affiliation above first">✎ Rename Affiliation</button>
         <span id="affiliation-rename-status" class="hint" style="margin:0"></span>
         <span id="selected-count">0 selected</span>
         <button id="select-all-btn" class="btn-secondary">Select All</button>
-        <button id="go-print" class="btn-primary">Go to Print Sheet →</button>
+        <button id="go-print" class="btn-primary">Print selected →</button>
       </div>
+    </div>
+    <div class="backup-actions" role="group" aria-label="Backup">
+      <span class="backup-label">Backup</span>
+      <select id="backup-theme-filter" class="theme-filter-select backup-theme-filter" title="Limit Export Backup to one Theme. Leave as All Themes to export everything, including rosters.">
+        <option value="">All Themes</option>
+      </select>
+      <button type="button" id="btn-export-backup" class="btn-secondary" title="Download saved cards (and, for a full export, rosters too) as one file">⬇ Export Backup</button>
+      <button type="button" id="btn-import-backup" class="btn-secondary" title="Restore cards and rosters from a backup file">⬆ Import Backup</button>
+      <input type="file" id="import-backup-file" accept="application/json,.json" style="display:none">
+      <button type="button" id="btn-recently-deleted" class="btn-secondary" title="Restore a card or roster deleted in the last 30 days">🗑 Recently Deleted<span id="trash-count-badge"></span></button>
     </div>
     <div id="gallery-grid" class="gallery-grid"></div>
     <p id="gallery-empty" class="hint">No saved cards yet. Build one in the Character Cards tab and hit “Save to My Cards.”</p>
@@ -405,7 +496,7 @@
           <button type="button" id="open-perk-library" class="btn-secondary">📖 Browse Perk Library</button>
         </div>
         <div id="roster-perks" class="roster-list"></div>
-        <p id="roster-perks-empty" class="hint">No perks selected. Perks are optional — see the Perk Library to browse all <span id="perk-count-hint"></span>.</p>
+        <p id="roster-perks-empty" class="hint">No perks selected. Perks are optional. See the Perk Library to browse all <span id="perk-count-hint"></span>.</p>
       </div>
 
       <div class="roster-column">
@@ -413,7 +504,7 @@
           <h3>Associates</h3>
           <button type="button" id="open-associate-picker" class="btn-secondary">+ Add from My Cards</button>
         </div>
-        <p class="hint">Non-character support cast (p. 27) — a helpful butler, bartender, mentor, and so on. Build one as an Associate card in the Character Cards tab, then add it here. Each costs 1 roster slot. A league normally starts with at most 2.</p>
+        <p class="hint">Non-character support cast (p. 27): a helpful butler, bartender, mentor and so on. Build one as an Associate card in the Character Cards tab, then add it here. Each costs 1 roster slot. A league normally starts with at most 2.</p>
         <div id="associate-warnings" class="roster-warnings"></div>
         <div id="roster-associates" class="associates-list"></div>
         <p id="roster-associates-empty" class="hint">No Associates yet. Save some Associate cards in the Character Cards tab first, then add them here.</p>
@@ -426,7 +517,7 @@
 <section id="tab-print" class="tab-panel">
   <div class="panel">
     <div class="gallery-toolbar">
-      <h2 id="print-sheet-heading">Print Sheet — A4</h2>
+      <h2 id="print-sheet-heading">Print sheet (A4)</h2>
       <div class="gallery-meta">
         <button id="print-download-png" class="btn-secondary">⬇ Download PNG</button>
         <button id="print-download-pdf" class="btn-secondary">⬇ Download PDF</button>
@@ -434,7 +525,7 @@
         <a id="print-dividers" class="btn-secondary about-link" href="assets/print/Pulp-Alley-Binder-Dividers.pdf" download title="Ten binder divider cards, one per character type">⬇ Binder dividers (PDF)</a>
       </div>
     </div>
-    <p class="hint">Cards render at true Standard Playing Card size (2.5″ × 3.5″) on A4 pages with crop marks, 9 per page — select more than 9 in My Cards and they spill onto additional pages automatically. Print at 100% scale / “Actual size” — do not use “Fit to page.”</p>
+    <p class="hint">Cards render at true Standard Playing Card size (2.5″ × 3.5″) on A4 pages with crop marks, 9 per page. Select more than 9 in My Cards and they spill onto more pages. Print at 100% scale (“Actual size”), not “Fit to page”.</p>
     <p class="hint">Binder dividers (PDF): one card for each character type (Leader, Sidekick, Ally, Follower, Villain, Creature, Gang, Fireteam, Custom and Associate) to separate your cards in a binder. Same size and printing as above.</p>
     <div class="sheet-stage" id="sheet-stage"></div>
   </div>
@@ -461,7 +552,7 @@
               <option value="Spoiler">Spoiler</option>
             </select>
           </label>
-          <label class="grow">Card back
+          <label class="grow" for="ac-style"><span class="label-line">Card back <button type="button" class="tip-btn" aria-expanded="false" aria-controls="tip-ac-back" aria-label="About card backs" title="Use one card back for a whole deck so the backs match.">?</button></span>
             <select id="ac-style">
               <option value="yellow">Pulp yellow</option>
               <option value="parchment">Art Deco</option>
@@ -469,7 +560,7 @@
           </label>
         </div>
         <p class="hint" id="ac-kind-hint"></p>
-        <p class="hint">Use one card back for a whole deck so the backs match.</p>
+        <p class="hint tip-text" id="tip-ac-back" hidden>Use one card back for a whole deck so the backs match.</p>
 
         <div class="field-row" id="ac-preset-row" style="display:none">
           <label class="grow">Spoiler title
@@ -484,8 +575,9 @@
 
         <fieldset id="ac-roll-fieldset">
           <legend>Challenge</legend>
+          <div class="fieldset-tools"><button type="button" class="tip-btn" aria-expanded="false" aria-controls="tip-ac-skills" aria-label="About skills" title="Tick every skill that can be used. Two or more print as &quot;Finesse or Cunning&quot;.">?</button></div>
+          <p class="hint tip-text" id="tip-ac-skills" hidden>Tick every skill that can be used. Two or more print as &ldquo;Finesse or Cunning&rdquo;.</p>
           <div class="ac-skills" id="ac-skills"></div>
-          <p class="hint">Tick every skill that can be used. Two or more print as &ldquo;Finesse or Cunning&rdquo;.</p>
           <div class="field-row">
             <label class="narrow">Successes
               <select id="ac-successes"><option>1</option><option>2</option><option>3</option><option>4</option></select>
@@ -550,7 +642,8 @@
       </form>
     </div>
 
-    <div class="panel ac-preview-panel">
+    <div class="panel ac-preview-panel" id="ac-preview-panel">
+      <button type="button" class="btn-secondary sheet-close" aria-label="Close card view">✕ Close</button>
       <div class="ac-side-toggle">
         <button type="button" class="btn-secondary active" id="ac-show-front">Front</button>
         <button type="button" class="btn-secondary" id="ac-show-back">Back</button>
@@ -584,6 +677,12 @@
   </div>
 </section>
 
+<!-- ===================== SCENARIOS ===================== -->
+<section id="tab-scenarios" class="tab-panel"><div id="sc-fan"></div></section>
+<section id="tab-scenario-design" class="tab-panel"><div id="sc-design"></div></section>
+<section id="tab-scenario-guide" class="tab-panel"><div id="sc-guide"></div></section>
+<section id="tab-submit" class="tab-panel"><div id="sc-submit"></div></section>
+
 <!-- ===================== QUICK REFERENCE ===================== -->
 <section id="tab-quickref" class="tab-panel">
   <div class="panel">
@@ -593,7 +692,7 @@
         <button id="btn-qr-save-pdf" class="btn-primary">⬇ Save as PDF</button>
       </div>
     </div>
-    <p class="hint">A two-page cheat sheet distilled from the Core Rules, Terms &amp; Flow, and the official Action Sequence reference — everything you need at the table without opening the rulebook. Save as PDF and print on two sheets of A4.</p>
+    <p class="hint">A two-page cheat sheet distilled from the Core Rules, Terms &amp; Flow, and the official Action Sequence reference: everything you need at the table without opening the rulebook. Save as PDF and print on two sheets of A4.</p>
 
     <div class="qr-sheet qr-sheet-page">
       <div class="qr-banner">
@@ -692,7 +791,7 @@
 
         <div class="qr-col">
           <div class="qr-box qr-box-maroon">
-            <h4>Fight Sequence — Brawl &amp; Shootout</h4>
+            <h4>Fight Sequence: Brawl &amp; Shootout</h4>
             <p class="qr-intro">Both kinds of fight use the same five steps.</p>
             <ol>
               <li><strong>Skills.</strong> Attacker declares first, then the defender. In a brawl: Brawl or Dodge. In a shootout: Shoot or Dodge. If you cannot attack, you must Dodge.</li>
@@ -939,9 +1038,10 @@
 <section id="tab-about" class="tab-panel">
   <div class="panel about-panel">
     <div class="about-block">
-      <h2>About Pulp Alley Card Maker</h2>
-      <p>Pulp Alley Card Maker is a free, unofficial tool for designing character cards and building leagues for <strong>Pulp Alley 2nd Edition</strong>, the pulp adventure skirmish game by David Phipps. Make Leaders, Sidekicks, Allies, Followers and Gangs, plus Associates and Villain or Creature NPCs. Picking a Card Type fills in Level, Health and starting dice under the Core Rules (pp. 8-9), and the Ability Library holds 153 abilities and 41 Background Perks to build from.</p>
-      <p>League Roster checks your league against the Core Rules roster slots (p. 8), Print Sheet lays saved cards out for cutting, Adventure Cards lets you design your own Challenge, Peril, Reward and Spoiler cards for scenarios, and Quick Reference gives you a two-page cheat sheet for the table.</p>
+      <h2>About Pulp Alley Workshop</h2>
+      <p>Pulp Alley Workshop is a free, unofficial toolkit for <strong>Pulp Alley 2nd Edition</strong>, the pulp adventure skirmish game by David Phipps. Make Leaders, Sidekicks, Allies, Followers and Gangs, plus Associates and Villain or Creature NPCs. Picking a Card Type fills in Level, Health and starting dice under the Core Rules (pp. 8-9), and the Ability Library holds 153 abilities and 41 Background Perks to build from.</p>
+      <p>League Roster checks your league against the Core Rules roster slots (p. 8), Print lays saved cards out for cutting, Adventure Cards lets you design your own Challenge, Peril, Reward and Spoiler cards for scenarios, and Quick Reference gives you a two-page cheat sheet for the table.</p>
+      <p>Scenarios lets you write your own scenarios in the shape of the official ones, with a map, plot points, special rules and attached NPC and Reward cards, then print them as an A4 PDF. Fan scenarios holds scenarios shared by other players, and Submit explains how to send yours in.</p>
     </div>
 
     <div class="about-block">
@@ -956,7 +1056,7 @@
       <h2>Feedback and bug reports</h2>
       <p>Found a wrong die type, a roster count that doesn't add up, a layout glitch, or have an idea for a feature? Email Ivan at <a href="mailto:skirmishgames.app@gmail.com">skirmishgames.app@gmail.com</a>. Include the character or league name and a screenshot if something looks off on a card.</p>
       <div class="about-actions">
-        <a class="btn-primary about-link" href="mailto:skirmishgames.app@gmail.com?subject=Pulp%20Alley%20Card%20Maker%20feedback">Send feedback</a>
+        <a class="btn-primary about-link" href="mailto:skirmishgames.app@gmail.com?subject=Pulp%20Alley%20Workshop%20feedback">Send feedback</a>
       </div>
     </div>
 
@@ -977,8 +1077,8 @@
 </main>
 
 <footer class="site-footer">
-  <p><a href="https://github.com/justadude-g/Pulp-Alley/issues" target="_blank" rel="noopener">Feedback</a> · Version 2026-11-17</p>
-  <p>Community tool for the Pulp Alley, made with permission from David Phipps. <a href="https://www.pulpalley.com" target="_blank" rel="noopener">Pulp Alley</a></p>
+  <p><a href="mailto:skirmishgames.app@gmail.com">Feedback</a> · Version 2026-12-08</p>
+  <p>A fan-made workshop for Pulp Alley, made with permission from David Phipps. <a href="https://www.pulpalley.com" target="_blank" rel="noopener">Pulp Alley</a></p>
 </footer>
 
 <!-- ===================== LEAGUE ROSTER — PRINT SHEET =====================
@@ -1080,7 +1180,7 @@
         <select id="colleague-theme-filter" class="theme-filter-select">
           <option value="">All Themes</option>
         </select>
-        <select id="colleague-affiliation-filter" class="theme-filter-select" title="Scoped to the Theme filter to its left — pick a Theme first to narrow this to its Affiliations">
+        <select id="colleague-affiliation-filter" class="theme-filter-select" title="Follows the Theme filter to its left. Pick a Theme first to narrow this to its Affiliations">
           <option value="">All Affiliations</option>
         </select>
         <select id="colleague-type-filter" class="theme-filter-select">
@@ -1113,7 +1213,7 @@
         <select id="associate-theme-filter" class="theme-filter-select">
           <option value="">All Themes</option>
         </select>
-        <select id="associate-affiliation-filter" class="theme-filter-select" title="Scoped to the Theme filter to its left — pick a Theme first to narrow this to its Affiliations">
+        <select id="associate-affiliation-filter" class="theme-filter-select" title="Follows the Theme filter to its left. Pick a Theme first to narrow this to its Affiliations">
           <option value="">All Affiliations</option>
         </select>
         <input type="text" id="associate-search" placeholder="🔍 Search by name…">
@@ -1149,5 +1249,8 @@
 <script src="js/app.js"></script>
 <script src="js/adventureRenderer.js"></script>
 <script src="js/adventure.js"></script>
+<script src="js/scenarioData.js"></script>
+<script src="js/scenarios.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>

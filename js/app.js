@@ -28,9 +28,14 @@ function isTouchScreen() {
   return !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 }
 
-function activateTab(tab) {
+const TAB_IDS = new Set(['home', ...[...document.querySelectorAll('.tab-btn')].map(b => b.dataset.tab)]);
+function activateTab(tab, opts = {}) {
+  if (!TAB_IDS.has(tab)) tab = 'home';
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tab}`));
+  // A menu button lights up when one of the pages inside it is open.
+  document.querySelectorAll('.menu').forEach(m => m.classList.toggle('active', !!m.querySelector(`.tab-btn[data-tab="${tab}"]`)));
+  closeMenus();
   if (tab === 'gallery') refreshGallery();
   if (tab === 'roster') refreshRosterTab();
   if (tab === 'print') refreshPrintSheet();
@@ -38,12 +43,73 @@ function activateTab(tab) {
   // On touch screens focusing the search box would pop up the keyboard
   // every time the tab opens, so only do it with a mouse or trackpad.
   if (tab === 'rules-index' && !isTouchScreen()) { const ri = document.getElementById('ri-search'); if (ri) ri.focus(); }
-  // On phones the tab menu is a swipeable row: keep the active tab in view.
+  // On phones the tab menu is a swipeable row: keep the active item in view.
   const btn = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
-  if (btn && btn.scrollIntoView && btn.parentElement.scrollWidth > btn.parentElement.clientWidth) {
-    btn.scrollIntoView({ block: 'nearest', inline: 'center' });
+  const top = btn && (btn.closest('.menu') || btn);
+  if (top && top.scrollIntoView && top.parentElement.scrollWidth > top.parentElement.clientWidth) {
+    top.scrollIntoView({ block: 'nearest', inline: 'center' });
   }
+  // Every page has its own address, so a reload or a shared link opens it.
+  if (!opts.keepHash) {
+    const want = tab === 'home' ? '' : '#' + tab;
+    if (location.hash !== want && history.replaceState) history.replaceState(null, '', want || location.pathname + location.search);
+  }
+  document.dispatchEvent(new CustomEvent('tabchange', { detail: tab }));
 }
+
+// ---------------- Header menus (Cards, Scenarios, Rules) ----------------
+function closeMenus(except) {
+  document.querySelectorAll('.menu').forEach(m => {
+    if (m === except) return;
+    const b = m.querySelector('.menu-btn'), p = m.querySelector('.menu-panel');
+    b.setAttribute('aria-expanded', 'false'); p.hidden = true;
+  });
+}
+document.querySelectorAll('.menu').forEach(m => {
+  const b = m.querySelector('.menu-btn'), p = m.querySelector('.menu-panel');
+  b.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = p.hidden;
+    closeMenus(m);
+    p.hidden = !open;
+    b.setAttribute('aria-expanded', String(open));
+    if (open) {
+      // Fixed position, so a swipeable (overflow) tab row on phones never clips it.
+      const r = b.getBoundingClientRect();
+      const hdr = document.querySelector('header.topbar').getBoundingClientRect();
+      p.style.top = Math.round(Math.max(r.bottom + 4, hdr.bottom - 2)) + 'px';
+      const w = p.offsetWidth;
+      p.style.left = Math.round(Math.max(8, Math.min(r.left, window.innerWidth - w - 8))) + 'px';
+      const first = p.querySelector('.tab-btn'); if (first && e.detail === 0) first.focus();
+    }
+  });
+  m.addEventListener('keydown', (e) => {
+    const items = [...p.querySelectorAll('.tab-btn')];
+    const i = items.indexOf(document.activeElement);
+    if (e.key === 'Escape') { closeMenus(); b.focus(); }
+    else if (e.key === 'ArrowDown' && !p.hidden) { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    else if (e.key === 'ArrowUp' && !p.hidden) { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  });
+});
+document.addEventListener('click', (e) => { if (!e.target.closest('.menu')) closeMenus(); });
+window.addEventListener('resize', () => closeMenus());
+window.addEventListener('scroll', () => closeMenus(), { passive: true });
+
+// Open the page named in the address (#about, #scenarios/<id> and so on).
+function routeFromHash() {
+  const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+  if (!h) { activateTab('home', { keepHash: true }); return; }
+  const [tab, sub] = h.split('/');
+  if (tab === 'scenarios' && sub) { activateTab('scenarios', { keepHash: true }); if (typeof scOpenFan === 'function') scOpenFan(sub); return; }
+  if (TAB_IDS.has(tab)) activateTab(tab, { keepHash: true });
+}
+window.addEventListener('hashchange', () => { routeFromHash(); window.scrollTo(0, 0); });
+// The logo always goes back to the home page.
+document.getElementById('brand-home').addEventListener('click', (e) => {
+  e.preventDefault();
+  activateTab('home');
+  window.scrollTo(0, 0);
+});
 document.getElementById('go-print').addEventListener('click', () => activateTab('print'));
 
 // ---------------- UI theme (Light/Dark) ----------------
@@ -79,6 +145,85 @@ themeToggleBtn.addEventListener('click', () => {
   applyUiTheme(next);
   try { localStorage.setItem(THEME_KEY, next); } catch { /* private browsing etc. — just won't persist */ }
 });
+
+// ---------------- Help tips ----------------
+// Each "?" button shows or hides the help note named in its aria-controls.
+// Its title shows the same text on hover with a mouse.
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.tip-btn');
+  if (!btn) return;
+  e.preventDefault();
+  const note = document.getElementById(btn.getAttribute('aria-controls'));
+  if (!note) return;
+  const show = note.hidden;
+  note.hidden = !show;
+  btn.setAttribute('aria-expanded', String(show));
+});
+
+// ---------------- Card style section ----------------
+// Closed by default. Remember whether the player left it open.
+const CARD_STYLE_OPEN_KEY = 'pulp-alley-card-style-open';
+const cardStyleDetails = document.getElementById('card-style-details');
+try { if (localStorage.getItem(CARD_STYLE_OPEN_KEY) === '1') cardStyleDetails.open = true; } catch { /* storage blocked */ }
+cardStyleDetails.addEventListener('toggle', () => {
+  try { localStorage.setItem(CARD_STYLE_OPEN_KEY, cardStyleDetails.open ? '1' : '0'); } catch { /* storage blocked */ }
+});
+
+// ---------------- Phones: View card ----------------
+// On a phone the card preview sits below part of the form. Once it scrolls
+// out of view, a floating "View card" button opens it over the form, with
+// all its controls (portrait, Save, Download) still working.
+const phoneQuery = window.matchMedia('(max-width: 760px)');
+const viewCardBtn = document.getElementById('btn-view-card');
+const SHEET_PANELS = { designer: document.getElementById('preview-panel'), adventure: document.getElementById('ac-preview-panel') };
+const sheetPanelOnScreen = { designer: true, adventure: true };
+let activeTabName = (document.querySelector('.tab-panel.active') || { id: 'tab-home' }).id.replace('tab-', '');
+let openSheet = null;
+let sheetScrollY = 0;
+function updateViewCardBtn() {
+  const panel = SHEET_PANELS[activeTabName];
+  viewCardBtn.hidden = !(phoneQuery.matches && panel && !openSheet && !sheetPanelOnScreen[activeTabName]);
+}
+function closeCardSheet() {
+  if (!openSheet) return;
+  openSheet.classList.remove('is-sheet');
+  document.body.classList.remove('sheet-open');
+  openSheet = null;
+  // The panel left the page flow while open, which can pull the page up.
+  window.scrollTo(0, sheetScrollY);
+  updateViewCardBtn();
+}
+function openCardSheet() {
+  const panel = SHEET_PANELS[activeTabName];
+  if (!panel) return;
+  openSheet = panel;
+  sheetScrollY = window.scrollY;
+  panel.classList.add('is-sheet');
+  document.body.classList.add('sheet-open');
+  panel.scrollTop = 0;
+  updateViewCardBtn();
+  const close = panel.querySelector('.sheet-close');
+  if (close) close.focus();
+}
+viewCardBtn.addEventListener('click', openCardSheet);
+document.querySelectorAll('.sheet-close').forEach(b => b.addEventListener('click', () => {
+  closeCardSheet();
+  if (!viewCardBtn.hidden) viewCardBtn.focus();
+}));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openSheet) closeCardSheet(); });
+document.addEventListener('tabchange', (e) => { closeCardSheet(); activeTabName = e.detail; updateViewCardBtn(); });
+if (phoneQuery.addEventListener) phoneQuery.addEventListener('change', () => { if (!phoneQuery.matches) closeCardSheet(); updateViewCardBtn(); });
+if ('IntersectionObserver' in window) {
+  const watch = (key, el) => {
+    if (!el) return;
+    new IntersectionObserver((entries) => {
+      sheetPanelOnScreen[key] = entries[0].isIntersecting;
+      updateViewCardBtn();
+    }).observe(el);
+  };
+  watch('designer', document.getElementById('card-canvas'));
+  watch('adventure', document.getElementById('ac-canvas'));
+}
 
 // ---------------- Ability rows ----------------
 const abilitiesList = document.getElementById('abilities-list');
@@ -388,7 +533,7 @@ function renderLibraryList() {
   libraryList.innerHTML = anyResults ? html : (isGang
     ? '<div class="library-empty">No matching abilities. Gangs can only take the 6 Gang-only abilities plus a specific subset of Level 1–2 abilities (p. 22).</div>'
     : isAssociate
-      ? '<div class="library-empty">No matching Associate Abilities. You can still type a custom ability name and description on the card — some official Associate cards do.</div>'
+      ? '<div class="library-empty">No matching Associate Abilities. You can still type a custom ability name and description on the card. Some official Associate cards do.</div>'
       : '<div class="library-empty">No abilities match your search.</div>');
 
   libraryList.querySelectorAll('.library-add-btn').forEach(btn => {
@@ -486,7 +631,7 @@ function computeAbilityWarnings(cardType, abilities) {
 
   if (preset && preset.maxAbilities !== undefined && named.length > preset.maxAbilities) {
     const pageRef = cardType === 'Associate' ? 'p. 27' : 'p. 9';
-    warnings.push(`${cardType}s normally have at most ${preset.maxAbilities} abilit${preset.maxAbilities === 1 ? 'y' : 'ies'} (${pageRef}) — this card has ${named.length}.`);
+    warnings.push(`${cardType}s normally have at most ${preset.maxAbilities} abilit${preset.maxAbilities === 1 ? 'y' : 'ies'} (${pageRef}). This card has ${named.length}.`);
   }
 
   // Duplicates are keyed by baseName (falling back to the visible name) so
@@ -510,7 +655,7 @@ function computeAbilityWarnings(cardType, abilities) {
       const rank = abilityLevelRank(found.level);
       if (rank > preset.maxAbilityLevel) {
         const levelLabel = found.level === 'Epic' ? 'an Epic' : `a Level ${found.level}`;
-        warnings.push(`“${a.name}” is ${levelLabel} ability — above the Level ${preset.maxAbilityLevel} cap for a ${cardType} (p. 9, Level Restriction).`);
+        warnings.push(`“${a.name}” is ${levelLabel} ability, above the Level ${preset.maxAbilityLevel} cap for a ${cardType} (p. 9, Level Restriction).`);
       }
     }
 
@@ -527,18 +672,18 @@ function computeAbilityWarnings(cardType, abilities) {
 
   seen.forEach(entry => {
     if (entry.count > 1) {
-      warnings.push(`“${entry.display}” appears more than once — a character can't take the same ability twice (p. 9, No Duplicates).`);
+      warnings.push(`“${entry.display}” appears more than once. A character can't take the same ability twice (p. 9, No Duplicates).`);
     }
   });
 
   noDiceMap.forEach((names, skill) => {
     if (names.length > 1) {
-      warnings.push(`${names.join(' + ')} both reduce ${skill} to no-dice — only one ability may do that to the same skill (p. 9, No-Dice).`);
+      warnings.push(`${names.join(' + ')} both reduce ${skill} to no-dice. Only one ability may do that to the same skill (p. 9, No-Dice).`);
     }
   });
 
   if (preventsActionsNames.length > 1) {
-    warnings.push(`${preventsActionsNames.join(' + ')} each prevent taking actions — only one such ability is allowed (p. 9, No-Action).`);
+    warnings.push(`${preventsActionsNames.join(' + ')} each prevent taking actions. Only one such ability is allowed (p. 9, No-Action).`);
   }
 
   return warnings;
@@ -943,7 +1088,7 @@ function updateHealthPreview() {
   const asterisk = document.getElementById('f-healthAsterisk').checked;
   const seqDisplay = asterisk ? [seq[0] + '*', ...seq.slice(1)] : seq;
   document.getElementById('health-preview').textContent = asterisk
-    ? 'Track: ' + seqDisplay.join(' → ') + ' → Out (knocked out on a failed Health check — no Down state)'
+    ? 'Track: ' + seqDisplay.join(' → ') + ' → Out (knocked out on a failed Health check, with no Down state)'
     : 'Track: ' + seqDisplay.join(' → ') + ' → Down → Out';
 }
 updateHealthPreview();
@@ -1174,7 +1319,7 @@ document.getElementById('btn-save-card').addEventListener('click', async () => {
   // in My Cards. Now it's a confirm, not a hard block, since a genuinely
   // nameless character (a mook, a placeholder) is still a valid thing to
   // save on purpose.
-  if (!data.name.trim() && !confirm('This card has no Name — save it anyway as "Unnamed Character"?')) {
+  if (!data.name.trim() && !confirm('This card has no Name. Save it anyway as "Unnamed Character"?')) {
     return;
   }
   data.portraitImg = state.portraitImg;
@@ -1293,7 +1438,7 @@ document.getElementById('btn-duplicate-card').addEventListener('click', () => {
   state.createdAt = null;
   nameField.value = currentName ? `${currentName} (copy)` : '(copy)';
   updatePreview();
-  saveStatus.textContent = `Duplicated “${currentName || 'Unnamed Character'}” — edit the copy, then Save to keep both.`;
+  saveStatus.textContent = `Duplicated “${currentName || 'Unnamed Character'}”. Edit the copy, then Save to keep both.`;
   setTimeout(() => { saveStatus.textContent = ''; }, 4000);
 });
 
@@ -1791,9 +1936,9 @@ async function refreshPrintSheet() {
   });
 
   printSheetHeading.textContent = (pages.length > 1
-    ? `Print Sheet — A4 (${images.length} cards, ${pages.length} pages)`
-    : 'Print Sheet — A4') + (skippedAssociates
-      ? ` — ${skippedAssociates} Associate card${skippedAssociates === 1 ? '' : 's'} not shown (landscape print sheet support is a planned follow-up)`
+    ? `Print sheet (A4): ${images.length} cards, ${pages.length} pages`
+    : 'Print sheet (A4)') + (skippedAssociates
+      ? `. ${skippedAssociates} Associate card${skippedAssociates === 1 ? '' : 's'} not shown (landscape print sheet support is a planned follow-up)`
       : '');
 
   // A PNG can't hold multiple pages the way a PDF can, and firing off
@@ -1803,7 +1948,7 @@ async function refreshPrintSheet() {
   // PNG export is single-page-only. Use Download PDF for more than one page.
   printDownloadPngBtn.disabled = pages.length > 1;
   printDownloadPngBtn.title = pages.length > 1
-    ? 'PNG export is single-page only — use Download PDF for more than one page'
+    ? 'PNG export is single-page only. Use Download PDF for more than one page.'
     : '';
 }
 
@@ -2040,7 +2185,7 @@ function renderRosterWorkspace() {
   slotMeterFill.style.width = pct + '%';
   slotMeterFill.classList.toggle('over', remaining < 0);
   slotMeterLabel.textContent = remaining < 0
-    ? `${used} / ${BASE_ROSTER_SLOTS} slots used — over by ${-remaining}`
+    ? `${used} / ${BASE_ROSTER_SLOTS} slots used, over by ${-remaining}`
     : `${used} / ${BASE_ROSTER_SLOTS} slots used (${remaining} remaining)`;
 
   // Warnings (soft — informational, not blocking)
@@ -2057,16 +2202,16 @@ function renderRosterWorkspace() {
     ? rosterState.perks.filter(p => DOMINION_INCOMPATIBLE_PERKS.includes(p.name)).map(p => p.name)
     : [];
   if (conflictingDominionPerks.length) {
-    warnings.push(`Dominion is incompatible with ${conflictingDominionPerks.join(', ')} (errata) — remove one or the other.`);
+    warnings.push(`Dominion is incompatible with ${conflictingDominionPerks.join(', ')} (errata). Remove one or the other.`);
   }
   if (leaderCount > 1 && !hasLeagueOfLegends) {
-    warnings.push('More than 1 Leader on this roster — a league normally includes only one (p. 8).');
+    warnings.push('More than 1 Leader on this roster. A league normally includes only one (p. 8).');
   }
   if (leaderCount === 0 && !hasMastermind && !hasLeagueOfLegends) {
-    warnings.push('No Leader on this roster — every league needs one (p. 8), unless using Mastermind or League of Legends.');
+    warnings.push('No Leader on this roster. Every league needs one (p. 8), unless using Mastermind or League of Legends.');
   }
   if (sidekickCount > 1 && !hasCompanyOfHeroes && !hasLeagueOfLegends) {
-    warnings.push('More than 1 Sidekick on this roster — normally only 1 is allowed unless you’ve added the Company of Heroes perk.');
+    warnings.push('More than 1 Sidekick on this roster. Normally only 1 is allowed unless you’ve added the Company of Heroes perk.');
   }
   if (remaining < 0) {
     warnings.push(`This roster is over its slot budget by ${-remaining} slot${-remaining === 1 ? '' : 's'}.`);
@@ -2102,7 +2247,7 @@ function renderAssociates() {
           <div class="associate-ability-name">${escapeHtml(ab.name)}</div>
           ${ab.text ? `<p class="associate-ability-text">${escapeHtml(ab.text)}</p>` : ''}
         </div>
-      `).join('') : '<p class="hint" style="margin:0">No abilities on this card yet — edit it in the Character Cards tab.</p>'}
+      `).join('') : '<p class="hint" style="margin:0">No abilities on this card yet. Edit it in the Character Cards tab.</p>'}
     `;
     rosterAssociatesEl.appendChild(item);
   });
@@ -2122,7 +2267,7 @@ function renderAssociates() {
   // per league" rule checked across every Associate on the roster.
   const warnings = [];
   if (rosterState.associates.length > ASSOCIATE_LEAGUE_CAP) {
-    warnings.push(`A league normally starts with at most ${ASSOCIATE_LEAGUE_CAP} Associates (p. 27) — this roster has ${rosterState.associates.length}. You can earn more as your Reputation grows.`);
+    warnings.push(`A league normally starts with at most ${ASSOCIATE_LEAGUE_CAP} Associates (p. 27). This roster has ${rosterState.associates.length}. You can earn more as your Reputation grows.`);
   }
   const abilityUsage = new Map(); // ability name -> count across the whole roster
   rosterState.associates.forEach((assoc, i) => {
@@ -2133,14 +2278,14 @@ function renderAssociates() {
     seenOnThis.forEach((count, key) => {
       if (count > 1) {
         const original = names.find(n => n.toLowerCase() === key);
-        warnings.push(`“${label}” has “${original}” more than once — Associates need different abilities (p. 27).`);
+        warnings.push(`“${label}” has “${original}” more than once. Associates need different abilities (p. 27).`);
       }
     });
     names.forEach(n => abilityUsage.set(n, (abilityUsage.get(n) || 0) + 1));
   });
   abilityUsage.forEach((count, name) => {
     if (count > 1) {
-      warnings.push(`“${name}” is used by more than one Associate — you can't take the same Associate Ability more than once per league (p. 27).`);
+      warnings.push(`“${name}” is used by more than one Associate. You can't take the same Associate Ability more than once per league (p. 27).`);
     }
   });
   associateWarningsEl.innerHTML = warnings.map(w => `<div class="roster-warning">⚠ ${escapeHtml(w)}</div>`).join('');
@@ -2175,7 +2320,7 @@ function buildRosterPrintData() {
 
 function rosterSlotSummaryText(data) {
   return `${data.used} / ${data.total} roster slots used` +
-    (data.remaining < 0 ? ` — over by ${-data.remaining}` : ` (${data.remaining} remaining)`) +
+    (data.remaining < 0 ? `, over by ${-data.remaining}` : ` (${data.remaining} remaining)`) +
     ` · Colleagues: ${data.memberSlots} · Perks: ${data.perkSlots} · Associates: ${data.associateSlots}`;
 }
 
@@ -2197,7 +2342,7 @@ function renderRosterPrintSheet() {
   const perksEl = document.getElementById('rps-perks');
   perksEl.innerHTML = data.perks.map(p => `
     <div class="rps-block">
-      <div class="rps-block-name">${escapeHtml(p.name)} <span class="rps-block-meta">— ${p.slots} slot${p.slots === 1 ? '' : 's'}</span></div>
+      <div class="rps-block-name">${escapeHtml(p.name)} <span class="rps-block-meta">· ${p.slots} slot${p.slots === 1 ? '' : 's'}</span></div>
       ${p.text ? `<p class="rps-block-text">${escapeHtml(p.text)}</p>` : ''}
     </div>
   `).join('');
@@ -2245,7 +2390,7 @@ function buildRosterPlainText(data) {
   if (!data.members.length) {
     lines.push('No colleagues on this roster.');
   } else {
-    data.members.forEach(m => lines.push(`${m.name} (${m.cardType}) — ${m.slots} slot${m.slots === 1 ? '' : 's'}`));
+    data.members.forEach(m => lines.push(`${m.name} (${m.cardType}): ${m.slots} slot${m.slots === 1 ? '' : 's'}`));
   }
   lines.push('');
 
@@ -2254,7 +2399,7 @@ function buildRosterPlainText(data) {
     lines.push('No perks on this roster.');
   } else {
     data.perks.forEach(p => {
-      lines.push(`${p.name} — ${p.slots} slot${p.slots === 1 ? '' : 's'}`);
+      lines.push(`${p.name}: ${p.slots} slot${p.slots === 1 ? '' : 's'}`);
       if (p.text) lines.push(p.text);
       lines.push('');
     });
@@ -2403,7 +2548,7 @@ function downloadRosterPDF(data) {
     paragraph('No perks on this roster.', 10, { gap: 4 });
   } else {
     data.perks.forEach(p => {
-      paragraph(`${p.name} — ${p.slots} slot${p.slots === 1 ? '' : 's'}`, 11, { bold: true, gap: 1 });
+      paragraph(`${p.name}: ${p.slots} slot${p.slots === 1 ? '' : 's'}`, 11, { bold: true, gap: 1 });
       if (p.text) paragraph(p.text, 10, { gap: 4 });
       else y += 4;
     });
@@ -2604,7 +2749,7 @@ async function renderAssociatePicker() {
       ? '<div class="library-empty">Every saved Associate card is already on this roster.</div>'
       : associateCards.length
         ? '<div class="library-empty">No Associate cards match your search/Theme/Affiliation filter.</div>'
-        : '<div class="library-empty">No Associate cards saved yet — build one in the Character Cards tab first (Card Type: Associate).</div>';
+        : '<div class="library-empty">No Associate cards saved yet. Build one in the Character Cards tab first (Card Type: Associate).</div>';
     return;
   }
   associatePickerList.innerHTML = available.map(c => {
@@ -2756,12 +2901,12 @@ function setLastBackupAt(ts) {
 async function refreshBackupBanner() {
   if (backupBannerDismissed) { backupBanner.classList.add('hidden'); return; }
   const lastBackupAt = getLastBackupAt();
-  const [cards, rosters, adv] = await Promise.all([getAllCards(), getAllRosters(), getAllAdventure()]);
-  const changedCount = [...cards, ...rosters, ...adv].filter(r => (r.updatedAt || 0) > lastBackupAt).length;
+  const [cards, rosters, adv, scen] = await Promise.all([getAllCards(), getAllRosters(), getAllAdventure(), getAllScenarios()]);
+  const changedCount = [...cards, ...rosters, ...adv, ...scen].filter(r => (r.updatedAt || 0) > lastBackupAt).length;
   if (changedCount < BACKUP_NAG_THRESHOLD) { backupBanner.classList.add('hidden'); return; }
   backupBannerText.textContent = lastBackupAt
-    ? `${changedCount} cards/rosters changed since your last backup — everything only lives in this browser.`
-    : `${changedCount} cards/rosters saved and no backup taken yet — everything only lives in this browser.`;
+    ? `${changedCount} cards/rosters changed since your last backup. Everything lives only in this browser.`
+    : `${changedCount} cards/rosters saved and no backup taken yet. Everything lives only in this browser.`;
   backupBanner.classList.remove('hidden');
 }
 
@@ -2776,10 +2921,10 @@ document.getElementById('backup-reminder-dismiss').addEventListener('click', () 
 document.getElementById('btn-export-backup').addEventListener('click', async () => {
   const themeFilter = backupThemeFilterSelect.value;
   const data = await exportAllData(themeFilter || undefined);
-  if (!data.cards.length && !data.rosters.length && !data.adventureCards.length) {
+  if (!data.cards.length && !data.rosters.length && !data.adventureCards.length && !(data.scenarios || []).length) {
     alert(themeFilter
       ? `No cards found in the “${themeFilter}” Theme yet.`
-      : 'Nothing saved yet — build and save a card or roster first.');
+      : 'Nothing saved yet. Build and save a card or roster first.');
     return;
   }
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -2812,18 +2957,19 @@ importBackupFile.addEventListener('change', async (e) => {
   try {
     data = JSON.parse(await file.text());
   } catch {
-    alert('Could not read that file — it doesn’t look like valid JSON.');
+    alert('Could not read that file. It doesn’t look like valid JSON.');
     return;
   }
   const cardCount = Array.isArray(data?.cards) ? data.cards.length : 0;
   const rosterCount = Array.isArray(data?.rosters) ? data.rosters.length : 0;
   const adventureCount = Array.isArray(data?.adventureCards) ? data.adventureCards.length : 0;
-  if (!cardCount && !rosterCount && !adventureCount) {
-    alert('This file doesn’t look like a Pulp Alley Card Maker backup.');
+  const scenarioCount = Array.isArray(data?.scenarios) ? data.scenarios.length : 0;
+  if (!cardCount && !rosterCount && !adventureCount && !scenarioCount) {
+    alert('This file doesn’t look like a Pulp Alley Workshop backup.');
     return;
   }
   const proceed = confirm(
-    `Import ${cardCount} card(s), ${rosterCount} roster(s) and ${adventureCount} Adventure card(s) from this backup?\n\n` +
+    `Import ${cardCount} card(s), ${rosterCount} roster(s), ${adventureCount} Adventure card(s) and ${scenarioCount} scenario(s) from this backup?\n\n` +
     `Anything already saved here with a matching ID will be overwritten by the backup’s version. Nothing else is deleted.`
   );
   if (!proceed) return;
@@ -2833,8 +2979,9 @@ importBackupFile.addEventListener('change', async (e) => {
     await refreshGallery();
     await refreshRosterTab();
     if (typeof refreshAdventure === 'function') await refreshAdventure();
+    if (typeof scRefreshMine === 'function') await scRefreshMine();
     refreshBackupBanner();
-    saveStatus.textContent = `Imported ${result.cardsImported} card(s), ${result.rostersImported} roster(s) and ${result.adventureImported} Adventure card(s).`;
+    saveStatus.textContent = `Imported ${result.cardsImported} card(s), ${result.rostersImported} roster(s), ${result.adventureImported} Adventure card(s) and ${result.scenariosImported} scenario(s).`;
     setTimeout(() => { saveStatus.textContent = ''; }, 4000);
   } catch (err) {
     alert('Import failed: ' + err.message);
@@ -2873,18 +3020,19 @@ async function refreshTrashModal() {
   }
   trashListEl.innerHTML = trash.map(entry => {
     const isAdv = entry.kind === 'adventure';
+    const isScen = entry.kind === 'scenario';
     const isCard = entry.kind === 'card' || isAdv;
-    const name = isAdv ? (entry.record.formData?.title || 'Untitled') : isCard ? (entry.record.formData?.name || 'Unnamed') : (entry.record.name || 'Untitled Roster');
+    const name = isScen ? (entry.record.title || 'Untitled scenario') : isAdv ? (entry.record.formData?.title || 'Untitled') : isCard ? (entry.record.formData?.name || 'Unnamed') : (entry.record.name || 'Untitled Roster');
     const daysLeft = Math.max(0, TRASH_RETENTION_DAYS - Math.floor((Date.now() - entry.deletedAt) / 86400000));
     const thumb = isCard
       ? `<img class="library-item-thumb" src="${entry.record.pngDataURL}" alt="">`
-      : `<div class="library-item-thumb trash-roster-icon">🗂️</div>`;
+      : `<div class="library-item-thumb trash-roster-icon">${isScen ? '🗺️' : '🗂️'}</div>`;
     return `
       <div class="library-item" data-trash-id="${escapeAttr(entry.id)}">
         ${thumb}
         <div class="library-item-body">
-          <span class="library-item-name">${escapeHtml(name)}</span><span class="library-item-level">${isAdv ? 'Adventure card' : isCard ? 'Card' : 'Roster'}</span>
-          <div class="library-item-text">Deleted ${formatDaysAgo(entry.deletedAt)} — ${daysLeft > 0 ? `auto-removes in ${daysLeft} day${daysLeft === 1 ? '' : 's'}` : 'auto-removing soon'}</div>
+          <span class="library-item-name">${escapeHtml(name)}</span><span class="library-item-level">${isScen ? 'Scenario' : isAdv ? 'Adventure card' : isCard ? 'Card' : 'Roster'}</span>
+          <div class="library-item-text">Deleted ${formatDaysAgo(entry.deletedAt)}, ${daysLeft > 0 ? `auto-removes in ${daysLeft} day${daysLeft === 1 ? '' : 's'}` : 'auto-removing soon'}</div>
         </div>
         <div class="library-item-actions">
           <button type="button" class="btn-secondary" data-trash-act="restore">Restore</button>
@@ -2913,6 +3061,7 @@ trashListEl.addEventListener('click', async (e) => {
     if (kind === 'card') { await refreshGallery(); getAllCards().then(refreshThemeOptions); }
     else if (kind === 'adventure') { if (typeof refreshAdventure === 'function') await refreshAdventure(); }
     else if (kind === 'roster') { await refreshRosterTab(); }
+    else if (kind === 'scenario') { if (typeof scRefreshMine === 'function') await scRefreshMine(); }
     await refreshTrashModal();
     refreshBackupBanner();
   } else if (btn.dataset.trashAct === 'delete-forever') {
@@ -2967,7 +3116,7 @@ function downloadQuickReferencePDF() {
     doc.setTextColor(0, 0, 0);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(13);
-    doc.text('PULP ALLEY — QUICK REFERENCE', marginX, marginTop - 6);
+    doc.text('PULP ALLEY: QUICK REFERENCE', marginX, marginTop - 6);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9);
     doc.setTextColor(90, 90, 90);
@@ -3056,27 +3205,27 @@ function downloadQuickReferencePDF() {
     doc.setTextColor(0, 0, 0);
   }
 
-  pageHeader('Page 1 of 2 — Turns, Health & Combat Basics');
+  pageHeader('Page 1 of 2: Turns, Health & Combat Basics');
 
   // ---- Column A: your turn — activation, movement, staying alive ----
   callout(0, 'Success is a 4+ on any die.');
   heading(0, 'Director');
   list(0, [
     'Decides which player Activates next.',
-    'Changes if a player wins a combat — inflicts an Injury while suffering none — or collects a Plot Point.',
+    'Changes if a player wins a combat (inflicts an Injury while suffering none) or collects a Plot Point.',
   ]);
   heading(0, 'Key Terms');
   list(0, [
-    'Ready — a figure that hasn’t Activated yet.',
-    'Activation — a Ready figure is selected to act.',
-    'Active Player — whoever’s figure is currently Activated.',
-    'Actions — Shoot, Brawl, or a Special Action (an Action ability, or a Challenge). Movement is NOT an Action.',
+    'Ready: a figure that hasn’t Activated yet.',
+    'Activation: a Ready figure is selected to act.',
+    'Active Player: whoever’s figure is currently Activated.',
+    'Actions: Shoot, Brawl, or a Special Action (an Action ability, or a Challenge). Movement is NOT an Action.',
   ]);
-  heading(0, 'Action Sequence — Direct & Act');
+  heading(0, 'Action Sequence: Direct & Act');
   list(0, [
-    'Direct. The Director picks any player with a Ready figure — including themselves — to Activate one.',
+    'Direct. The Director picks any player with a Ready figure (including themselves) to Activate one.',
     'Fortune Effects. Give other players a chance to play Fortune cards.',
-    'Automatic Effects. Resolve anything that triggers on Activation — perilous areas, horror, and so on.',
+    'Automatic Effects. Resolve anything that triggers on Activation: perilous areas, horror and so on.',
     'Fight On. Already in contact with an enemy? You must fight immediately.',
     { text: 'Move. Up to 12".', sub: [
       'Move more than 6" and you forfeit any Special Action this Activation.',
@@ -3085,19 +3234,19 @@ function downloadQuickReferencePDF() {
     'Attack or Action. Moved into contact with an enemy? You must fight. Otherwise, if unengaged, you may Shoot or perform an Action.',
     'End of Activation. After a fight or an Action resolves, the Activation is over.',
   ], true);
-  note(0, 'Repeat Direct & Act until no Ready figures remain — that ends the Turn.');
+  note(0, 'Repeat Direct & Act until no Ready figures remain. That ends the Turn.');
 
   heading(0, 'Health & Recovery');
   list(0, [
     'Health Status ladder: d10 -> d8 -> d6 -> Down -> Out.',
-    'Any failed Health roll (however many) means Injured — drop one step on the ladder.',
+    'Any failed Health roll (however many) means Injured: drop one step on the ladder.',
     'In Cover: one failed Health roll may be rerolled.',
-    'Down — can’t be targeted, ignored for movement.',
-    'Recovery (end of Turn): each figure with Injuries rolls 1d6 — a 4+ improves Health one step (Down -> d6 -> d8 -> d10). Failed while Down = the figure is Out. Recovered from Down: may move 1" to Disengage.',
+    'Down: can’t be targeted, ignored for movement.',
+    'Recovery (end of Turn): each figure with Injuries rolls 1d6. A 4+ improves Health one step (Down -> d6 -> d8 -> d10). Failed while Down = the figure is Out. Recovered from Down: may move 1" to Disengage.',
   ]);
   heading(0, 'Engagement & Dodge');
   list(0, [
-    'Figures stay Engaged after a Brawl — across Turns — until one Disengages or either is Down.',
+    'Figures stay Engaged after a Brawl, across Turns, until one Disengages or either is Down.',
     'Disengage: choose Dodge and take no Hits this round -> move 1" away (from just that figure, if Engaged by several).',
     'Dodge is unaffected by multiple fights, but is affected by Fortune Cards or Injuries.',
   ]);
@@ -3117,7 +3266,7 @@ function downloadQuickReferencePDF() {
   heading(1, 'Shooting Sequence');
   list(1, [
     'Must shoot the Nearest Unengaged Target (if only enemies are Engaged, you may shoot one of them).',
-    { text: 'Determine Shoot Dice/Type — or choose Dodge instead.', sub: [
+    { text: 'Determine Shoot Dice/Type, or choose Dodge instead.', sub: [
       '-1 die if you moved more than 6".',
       '+1 die if within 6".',
       '-1 die per fight already resolved this Turn (excluding Veterans).',
@@ -3134,18 +3283,18 @@ function downloadQuickReferencePDF() {
   list(1, [
     'Rush toward the Nearest Target (Engaged targets may be ignored).',
     'Rushed more than 3"? Target may use Shoot dice; otherwise only Brawl or Dodge.',
-    'Determine Brawl Dice/Type — -1 die per fight already this Turn (excluding Moxie).',
-    'Target chooses Shoot, Brawl, or Dodge — same -1 die per fight this Turn (excluding Moxie).',
+    'Determine Brawl Dice/Type: -1 die per fight already this Turn (excluding Moxie).',
+    'Target chooses Shoot, Brawl, or Dodge, with the same -1 die per fight this Turn (excluding Moxie).',
     'Block Hits one-for-one (see Blocking Hits, above).',
     'Chose Dodge and took no Hits this round? May Disengage 1".',
     'Roll a Health check for every unblocked Hit.',
     'Figures remain Engaged after the fight until Disengage or Down.',
   ], true);
 
-  heading(1, 'Fortune Cards — Peril & Challenge');
+  heading(1, 'Fortune Cards: Peril & Challenge');
   list(1, [
     'Peril: pass the card’s listed tests with the stated attribute, or use Dodge. Passed: no effect (Dodge still ends the Activation). Failed: take Hits equal to the card’s X value; Activation ends.',
-    'Challenge: pass the listed tests with the stated attribute. Passed: complete. Failed: incomplete — remaining points carry over to next Turn.',
+    'Challenge: pass the listed tests with the stated attribute. Passed: complete. Failed: incomplete, and remaining points carry over to next Turn.',
   ]);
   heading(1, 'Competitive Rolls');
   list(1, [
@@ -3159,19 +3308,19 @@ function downloadQuickReferencePDF() {
   // pages, same as the existing multi-page Print Sheet/Roster PDFs.
   doc.addPage();
   y = [marginTop, marginTop];
-  pageHeader('Page 2 of 2 — Dodging, Modifiers, Splitting Dice, Cover, Bursts & Stealth');
+  pageHeader('Page 2 of 2: Dodging, Modifiers, Splitting Dice, Cover, Bursts & Stealth');
 
   // ---- Column A: Dodging, Disengage, Modifiers, Defensive Fire, Splitting Dice ----
   heading(0, 'Dodging');
   list(0, [
     'Dodge can be used instead of Brawl or Shoot in any fight.',
     'Dodging a Peril: roll Dodge instead of the peril’s normal attribute. Pass: no Hits, Activation ends. Fail: take Hits equal to the challenge number, Activation ends.',
-    'The attacker can Dodge too — a harrying attack or suppressive fire.',
+    'The attacker can Dodge too: a harrying attack or suppressive fire.',
   ]);
 
   heading(0, 'Disengage');
   list(0, [
-    'Choosing Dodge and taking no Hits lets you move 1" away (Disengage) — also available when you Recover from Down.',
+    'Choosing Dodge and taking no Hits lets you move 1" away (Disengage). Also available when you Recover from Down.',
     'You must end at least 1" from every enemy. If that’s not possible, you can’t Disengage.',
     'Can’t move through another figure or a barrier while disengaging.',
     'Moving into a perilous or difficult area while disengaging doesn’t trigger a peril.',
@@ -3180,7 +3329,7 @@ function downloadQuickReferencePDF() {
 
   heading(0, 'Basic Modifiers');
   list(0, [
-    'Close Range (target within 6"): +1 Shoot — always applies to Defensive Fire too.',
+    'Close Range (target within 6"): +1 Shoot. Always applies to Defensive Fire too.',
     'Long Range (target over 24" away): -1 Shoot.',
     'Multiple Fights: -1 Brawl and -1 Shoot per fight this character already resolved this Turn, regardless of which skill was used (Veterans/Moxie ignore this for Shoot/Brawl respectively).',
     'Moving Fast: -1 Shoot if you moved over 6" and shoot in the same Activation.',
@@ -3193,54 +3342,54 @@ function downloadQuickReferencePDF() {
     'Not available if you’re already Engaged with another enemy.',
   ]);
 
-  heading(0, 'Splitting Dice — Multiple Enemies');
+  heading(0, 'Splitting Dice: Multiple Enemies');
   list(0, [
     'Rushing into, or activating already in contact with, more than one enemy: split your Brawl dice, at least 1 die per enemy, and resolve each fight in the order you choose.',
-    'Shooting more than one target: split your Shoot dice the same way, starting with the nearest enemy — only that first target gets the Close Range bonus.',
+    'Shooting more than one target: split your Shoot dice the same way, starting with the nearest enemy. Only that first target gets the Close Range bonus.',
     'Splitting your dice counts as ONE fight for the Multiple Fights penalty, however many targets you split against.',
-    'Injured partway through resolving the split fights? The injury applies immediately and may drop your dice-type — or knock you down — before the rest resolve. Dodging and avoiding all Hits in a split fight lets you Disengage, cancelling any fights left.',
+    'Injured partway through resolving the split fights? The injury applies immediately and may drop your dice-type (or knock you down) before the rest resolve. Dodging and avoiding all Hits in a split fight lets you Disengage, cancelling any fights left.',
   ]);
 
   // ---- Column B: Cover, Shooting Engaged Characters, Bursts, Stealth ----
   heading(1, 'Cover Save');
   list(1, [
-    'You’re in Cover if you’re in contact with terrain between you and the shooter — or on higher ground at least 3" above them.',
+    'You’re in Cover if you’re in contact with terrain between you and the shooter, or on higher ground at least 3" above them.',
     'In Cover, you may re-roll 1 (only 1) failed Health die per Shootout.',
-    'An obscuring area (smoke, foliage) also puts you in Cover if it fully crosses the line-of-sight to you — even without being in contact with it.',
+    'An obscuring area (smoke, foliage) also puts you in Cover if it fully crosses the line-of-sight to you, even without being in contact with it.',
   ]);
 
   heading(1, 'Shooting Engaged Characters');
   list(1, [
-    'No unengaged enemy to target? You may shoot into a group of engaged characters — but never a group that includes a friendly.',
+    'No unengaged enemy to target? You may shoot into a group of engaged characters, but never a group that includes a friendly.',
     'Resolved as an unopposed attack: apply your modifiers, roll, and assign each success as a Hit to a random character in the group. The target doesn’t roll.',
   ]);
 
   heading(1, 'Bursts');
   list(1, [
-    'Placing a burst is an action and a special attack (not a fight) — needs an ability such as Burst Fire or Long Burst.',
+    'Placing a burst is an action and a special attack (not a fight). It needs an ability such as Burst Fire or Long Burst.',
     'Can’t place a burst’s edge within 1" of a friendly, or of an enemy Engaged with a friendly, or through a wall/barrier.',
     'Resolving: anyone in contact with the template draws one peril challenge immediately, then the burst is removed.',
-    'Hold Fire: if nobody’s in contact when it’s placed, the burst stays in play as a trap — the first figure (friend or foe) to touch it triggers the peril, then it’s removed. It doesn’t block line-of-sight and isn’t otherwise perilous ground.',
+    'Hold Fire: if nobody’s in contact when it’s placed, the burst stays in play as a trap. The first figure (friend or foe) to touch it triggers the peril, then it’s removed. It doesn’t block line-of-sight and isn’t otherwise perilous ground.',
     'A burst is also removed the instant its owner is injured or enters a fight; otherwise all bursts clear at the end of the Turn.',
   ]);
 
-  heading(1, 'Stealth — Hide & Sneak');
+  heading(1, 'Stealth: Hide & Sneak');
   list(1, [
-    'Hide (an action) only works while you’re out of every enemy’s line-of-sight — you become Hidden.',
+    'Hide (an action) only works while you’re out of every enemy’s line-of-sight. You become Hidden.',
     'Hidden figures don’t block line-of-sight or movement, and can’t be rushed, attacked, or targeted.',
     'Sneak: move up to 3" this Activation and stay Hidden. Move farther, take any action, or get spotted, and Hidden ends.',
   ]);
 
   heading(1, 'Spotting');
   list(1, [
-    'Automatic opposed check whenever an enemy activates or moves within 12" of a Hidden figure who’d otherwise be in their line-of-sight — the searcher rolls Cunning, the Hidden figure rolls Finesse to stay hidden.',
+    'Automatic opposed check whenever an enemy activates or moves within 12" of a Hidden figure who’d otherwise be in their line-of-sight. The searcher rolls Cunning, the Hidden figure rolls Finesse to stay hidden.',
     'Can’t re-roll a spotting check against the same figure more than once per Activation.',
   ]);
 
   heading(1, 'Ambush');
   list(1, [
     'A Hidden figure attacking (Shoot or Brawl) rolls a spotting check against the target first.',
-    'Win it: the attack is unopposed. Knock the target Down/Out and you remain Hidden — otherwise you’re spotted.',
+    'Win it: the attack is unopposed. Knock the target Down/Out and you remain Hidden. Otherwise you’re spotted.',
     'Lose it: you’re spotted immediately, and the attack resolves as a normal fight.',
   ]);
 
@@ -3253,6 +3402,13 @@ document.getElementById('btn-qr-save-pdf').addEventListener('click', downloadQui
 
 // ---------------- Init ----------------
 document.fonts.ready.then(updatePreview);
+// The site text no longer uses Inter or Rajdhani, so the browser would not
+// fetch them until a card asks for them. Load the card fonts up front and
+// redraw once they arrive, so the first preview never shows a fallback font.
+if (document.fonts && document.fonts.load) {
+  Promise.all(['600 40px Rajdhani', '700 40px Rajdhani', '400 24px Inter', '500 24px Inter', '600 24px Inter', '700 24px Inter', '800 24px Inter']
+    .map(f => document.fonts.load(f).catch(() => null))).then(updatePreview);
+}
 updatePreview();
 // Populate the Designer's Theme and Affiliation autocomplete (and both
 // filter dropdowns for each) from whatever's already saved, so they're

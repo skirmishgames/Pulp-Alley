@@ -27,7 +27,7 @@ function ok(label) { console.log('OK  ', label); }
   const page = await browser.newPage();
   const errors = [];
   page.on('pageerror', err => errors.push(String(err)));
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // Measures how much of the Abilities box (between the portrait/stats row
@@ -69,6 +69,7 @@ function ok(label) { console.log('OK  ', label); }
   // doesn't fit outright (auto-shrink engages), but short enough that the
   // old whole-pixel-only search left real headroom on the table. ----
   await page.selectOption('#f-cardType', 'Leader');
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'ivory');
   await page.fill('#f-name', 'Director Orson Krennic');
   const abilities = [
@@ -133,6 +134,7 @@ function ok(label) { console.log('OK  ', label); }
   const widthOnShrunkCard = await statLabelInkWidth();
   await page.click('#btn-new-card');
   await page.selectOption('#f-cardType', 'Leader');
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'ivory');
   await page.waitForTimeout(150);
   const widthWithNoAbilities = await statLabelInkWidth();
@@ -146,6 +148,7 @@ function ok(label) { console.log('OK  ', label); }
   // contract as before this change (see verify31.js test 1a). ----
   await page.click('#btn-new-card');
   await page.selectOption('#f-cardType', 'Leader');
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'ivory');
   await page.click('#add-ability');
   nameInputs = await page.$$('.ability-item input[data-field="name"]');
@@ -155,9 +158,11 @@ function ok(label) { console.log('OK  ', label); }
   await page.waitForTimeout(200);
 
   // Reuses the statLabelInkWidth() helper defined above (test 1b).
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-abilityFontSize', '29'); // Small
   await page.waitForTimeout(150);
   const widthSmall = await statLabelInkWidth();
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-abilityFontSize', '42'); // Extra Large
   await page.waitForTimeout(150);
   const widthXL = await statLabelInkWidth();

@@ -13,7 +13,7 @@ async function main() {
   const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
   const errors = [];
   page.on('pageerror', err => errors.push(String(err)));
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   const nameInput = page.locator('.ability-item input[data-field="name"]').first();

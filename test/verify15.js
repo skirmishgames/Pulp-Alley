@@ -19,13 +19,14 @@ function ok(label) { console.log('OK  ', label); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- 1. Light theme: no corner accent lines ----
   // Sample along the diagonal the old code drew (from (CARD_W-10,0) to
   // (CARD_W,10), etc.) — with cornerAccentAlpha:0 these pixels should just
   // be the plain white/near-white card background, not an accent-tinted line.
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'light');
   await page.waitForTimeout(150);
   // Scan the sliver of card above the top-right "LEADER" type-tag pill
@@ -59,10 +60,12 @@ function ok(label) { console.log('OK  ', label); }
   assert(themeOptions.includes('classicalNoSkull'), 'expected a "classicalNoSkull" theme option');
   ok('Card Background dropdown offers both Classical variants');
 
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'classical');
   await page.waitForTimeout(150);
   const withSkullUrl = await page.evaluate(() => document.getElementById('card-canvas').toDataURL('image/png'));
 
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'classicalNoSkull');
   await page.waitForTimeout(150);
   const noSkullUrl = await page.evaluate(() => document.getElementById('card-canvas').toDataURL('image/png'));
@@ -78,6 +81,7 @@ function ok(label) { console.log('OK  ', label); }
     const ctx = c.getContext('2d');
     return ctx.getImageData(60, 250, 1, 1).data;
   });
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'classical');
   await page.waitForTimeout(150);
   const statPixelWithSkull = await page.evaluate(() => {
@@ -94,6 +98,7 @@ function ok(label) { console.log('OK  ', label); }
   // Frame defaults OFF and off blends into the card's own background
   // instead. Turn it on here to keep exercising the original behavior.
   await page.selectOption('#f-cardType', 'Leader');
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'light');
   await page.check('#f-portrait-frame');
   await page.waitForTimeout(150);

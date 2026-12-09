@@ -21,7 +21,7 @@ function ok(label) { console.log('OK  ', label); }
   const navigations = [];
   page.on('framenavigated', f => navigations.push(f.url()));
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- 1. Portrait Image now lives in the preview panel, not the form ----

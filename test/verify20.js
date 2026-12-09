@@ -19,7 +19,7 @@ function ok(label) { console.log('OK  ', label); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- 1. Ivory is still selectable, but Classical (no skull) is now the
@@ -34,6 +34,7 @@ function ok(label) { console.log('OK  ', label); }
   // Sample a background pixel away from any UI element (name bar, portrait,
   // stats, health bar) — top-right sliver below the border, left of the
   // rounded corner, same spot used in verify15's corner-lines check.
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'ivory');
   await page.waitForTimeout(150);
   const ivoryPixel = await page.evaluate(() => {
@@ -49,6 +50,7 @@ function ok(label) { console.log('OK  ', label); }
   ok('Ivory renders a warm off-white background, not pure white');
 
   // Switching to Light still gives pure white in that same spot.
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'light');
   await page.waitForTimeout(150);
   const lightPixel = await page.evaluate(() => {
@@ -64,6 +66,7 @@ function ok(label) { console.log('OK  ', label); }
   ok('Light (pure white) is unchanged and still selectable');
 
   // ---- 3. Ivory keeps the same clean-corners fix as Light (no accent lines) ----
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'ivory');
   await page.waitForTimeout(150);
   const rows = await page.evaluate(() => {
@@ -91,6 +94,7 @@ function ok(label) { console.log('OK  ', label); }
   // Fresh reload to get a truly untouched default state.
   await page.reload();
   await page.waitForTimeout(400);
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'ivory');
   await page.waitForTimeout(150);
   await page.fill('#f-name', 'Ivory Default Test');
@@ -98,7 +102,7 @@ function ok(label) { console.log('OK  ', label); }
   await page.waitForTimeout(300);
   await page.click('#btn-new-card');
   await page.waitForTimeout(150);
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(300);
   await page.click('.gallery-card:has-text("Ivory Default Test") [data-act="edit"]');
   await page.waitForTimeout(300);

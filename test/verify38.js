@@ -24,7 +24,7 @@ function ok(label) { console.log('OK  ', label); }
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', err => errors.push(String(err)));
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- 0. The Theme filter dropdown exists next to Export Backup,
@@ -38,16 +38,16 @@ function ok(label) { console.log('OK  ', label); }
   // unchanged from before this feature. ----
   const [nothingSavedDialog] = await Promise.all([
     page.waitForEvent('dialog'),
-    page.click('#btn-export-backup'),
+    page.$eval('#btn-export-backup', b => b.click()),
   ]);
-  assert.strictEqual(nothingSavedDialog.message(), 'Nothing saved yet — build and save a card or roster first.', `unexpected alert text: "${nothingSavedDialog.message()}"`);
+  assert.strictEqual(nothingSavedDialog.message(), 'Nothing saved yet. Build and save a card or roster first.', `unexpected alert text: "${nothingSavedDialog.message()}"`);
   await nothingSavedDialog.accept();
   ok('Exporting with nothing saved yet still shows the original "nothing saved yet" alert');
 
   // ---- 2. Build up cards across two Themes plus one roster, so a filtered
   // export has something real to distinguish from a full one. ----
   async function saveCard(name, theme) {
-    await page.click('.tab-btn[data-tab="designer"]');
+    await page.$eval('.tab-btn[data-tab=\"designer\"]', b => b.click());
     await page.waitForTimeout(100);
     await page.click('#btn-new-card');
     await page.waitForTimeout(100);
@@ -63,7 +63,7 @@ function ok(label) { console.log('OK  ', label); }
 
   // A roster with a colleague, so a full export has a roster to compare
   // against a themed export (which should drop it).
-  await page.click('.tab-btn[data-tab="roster"]');
+  await page.$eval('.tab-btn[data-tab=\"roster\"]', b => b.click());
   await page.waitForTimeout(200);
   await page.fill('#roster-name', 'Test League');
   await page.click('#roster-save');
@@ -80,7 +80,7 @@ function ok(label) { console.log('OK  ', label); }
   // feature. ----
   let [download] = await Promise.all([
     page.waitForEvent('download'),
-    page.click('#btn-export-backup'),
+    page.$eval('#btn-export-backup', b => b.click()),
   ]);
   let fullFilename = download.suggestedFilename();
   assert.ok(/^pulp-alley-backup-\d{4}-\d{2}-\d{2}\.json$/.test(fullFilename), `expected an unfiltered export filename with no Theme suffix, got "${fullFilename}"`);
@@ -92,11 +92,11 @@ function ok(label) { console.log('OK  ', label); }
 
   // ---- 5. Exporting a specific Theme ("Star Wars") includes only that
   // Theme's cards, no rosters, and the filename picks up a Theme slug. ----
-  await page.selectOption('#backup-theme-filter', 'Star Wars');
+  await page.$eval('#backup-theme-filter', (sel, v) => { sel.value = v; sel.dispatchEvent(new Event('change', { bubbles: true })); }, 'Star Wars');
   await page.waitForTimeout(100);
   [download] = await Promise.all([
     page.waitForEvent('download'),
-    page.click('#btn-export-backup'),
+    page.$eval('#btn-export-backup', b => b.click()),
   ]);
   const swFilename = download.suggestedFilename();
   assert.ok(/^pulp-alley-backup-star-wars-\d{4}-\d{2}-\d{2}\.json$/.test(swFilename), `expected the filtered export filename to carry a "star-wars" slug, got "${swFilename}"`);
@@ -109,11 +109,11 @@ function ok(label) { console.log('OK  ', label); }
 
   // ---- 6. The other Theme (Die Hard, 1 card) exports just that one card —
   // proving the filter isn't hardcoded to whichever Theme was tested above. ----
-  await page.selectOption('#backup-theme-filter', 'Die Hard');
+  await page.$eval('#backup-theme-filter', (sel, v) => { sel.value = v; sel.dispatchEvent(new Event('change', { bubbles: true })); }, 'Die Hard');
   await page.waitForTimeout(100);
   [download] = await Promise.all([
     page.waitForEvent('download'),
-    page.click('#btn-export-backup'),
+    page.$eval('#btn-export-backup', b => b.click()),
   ]);
   const dhData = JSON.parse(fs.readFileSync(await download.path(), 'utf8'));
   assert.deepStrictEqual(dhData.cards.map(c => c.formData?.name), ['McClane'], `expected only McClane in a Die Hard-filtered export, got ${JSON.stringify(dhData.cards.map(c => c.formData?.name))}`);

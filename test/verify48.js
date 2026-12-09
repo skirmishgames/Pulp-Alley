@@ -19,13 +19,13 @@ function ok(label) { console.log('OK  ', label); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   const actualPerkCount = await page.evaluate(() => PERKS.length);
   assert.ok(actualPerkCount > 0, 'expected PERKS to be a non-empty array');
 
-  await page.click('.tab-btn[data-tab="roster"]');
+  await page.$eval('.tab-btn[data-tab=\"roster\"]', b => b.click());
   await page.waitForTimeout(200);
 
   const hintText = await page.$eval('#roster-perks-empty', el => el.textContent);

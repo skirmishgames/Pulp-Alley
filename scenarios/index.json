@@ -1,0 +1,416 @@
+{
+  "updated": "2026-12-09",
+  "entries": [
+    {
+      "id": "ghost-in-the-vault",
+      "title": "Ghost in the Vault",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Sci-Fi",
+        "Heist",
+        "Espionage"
+      ],
+      "summary": "The codes are scattered. The vault is sealed. And you are not the only one who wants what is inside.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Scattered",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-09",
+      "updated": "2026-12-08",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Is the Rebel exit too far from the vault, or not far enough?",
+        "Does the Grid Reset on turn 3 feel fair to both sides?",
+        "Does the mouse droid get claimed, or is it ignored?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "ghost-in-the-vault/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "scattered",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 8
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 8
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 28
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 24
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 18,
+            "y": 18,
+            "w": 6,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 10,
+            "y": 18,
+            "w": 3,
+            "h": 9
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 26,
+            "y": 18,
+            "w": 3,
+            "h": 9
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 8,
+            "w": 7,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 8,
+            "y": 8,
+            "w": 5,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 12,
+            "y": 27,
+            "w": 5,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 28,
+            "w": 7,
+            "h": 2.5
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 25,
+            "y": 10,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 5,
+            "y": 26,
+            "w": 4,
+            "h": 7
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 23,
+            "y": 14,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "x": 34.5,
+            "y": 18,
+            "w": 3,
+            "h": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "prisoner-zero",
+      "title": "Prisoner Zero",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Sci-Fi",
+        "Espionage"
+      ],
+      "summary": "She knows everything. And right now, she is somewhere on this ship.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "7 turns",
+      "deployment": "Sides: 6\"",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-09",
+      "updated": "2026-12-08",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does Security sit on the keycard, and is that too strong?",
+        "Is the Lockdown on turn 4 a fair surprise with one turn of warning?",
+        "Are the corridors too punishing from turn 3?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "prisoner-zero/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "sides",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 29,
+            "y": 25
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 12
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 28
+          },
+          {
+            "kind": "minor",
+            "x": 12,
+            "y": 19.5
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 9
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 18,
+            "y": 3,
+            "w": 20,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 18,
+            "y": 33,
+            "w": 20,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 12,
+            "w": 3,
+            "h": 9
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 19.5,
+            "w": 36,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 22,
+            "y": 26,
+            "w": 8,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 9,
+            "y": 12,
+            "w": 8,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 27,
+            "y": 11,
+            "w": 7,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 29,
+            "y": 25,
+            "w": 6,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 10,
+            "y": 27,
+            "w": 7,
+            "h": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-last-cut",
+      "title": "The Last Cut",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Crime",
+        "Heist"
+      ],
+      "summary": "Ortega skipped. The money did not. Tonight that gets settled.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Sides: 6\"",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-09",
+      "updated": "2026-12-08",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does anyone go for the side rooms, or does everyone rush the Cantina?",
+        "Is No Easy Money too harsh on the first attempt?",
+        "Do the Scavengers on turn 3 change either crew's plan?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "the-last-cut/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "sides",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 27
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 9
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "x": 18,
+            "y": 3,
+            "w": 24,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 33,
+            "w": 24,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 18,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 8,
+            "y": 18,
+            "w": 7,
+            "h": 7
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 28,
+            "y": 18,
+            "w": 7,
+            "h": 7
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 26.5,
+            "w": 4,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 10.5,
+            "w": 4,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 23,
+            "y": 8,
+            "w": 6,
+            "h": 2.5
+          }
+        ]
+      }
+    }
+  ]
+}

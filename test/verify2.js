@@ -16,7 +16,7 @@ async function main() {
   const errors = [];
   page.on('pageerror', err => errors.push(String(err)));
 
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(500);
 
   // Stress test: long name, max level, many long abilities, no portrait, no
@@ -48,7 +48,7 @@ async function main() {
     await page.click('#btn-save-card');
     await page.waitForTimeout(150);
   }
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(400);
   const total = await page.$$eval('.gallery-card', els => els.length);
   for (let i = 0; i < Math.min(9, total); i++) {
@@ -56,7 +56,7 @@ async function main() {
     await c.click();
     await page.waitForTimeout(80);
   }
-  await page.click('.tab-btn[data-tab="print"]');
+  await page.$eval('.tab-btn[data-tab=\"print\"]', b => b.click());
   await page.waitForTimeout(500);
   await page.screenshot({ path: path.join(__dirname, 'shot-print-full.png'), fullPage: true });
 

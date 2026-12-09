@@ -46,7 +46,7 @@ function hue(r, g, b) {
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- 1. Stats dice-pool value renders in Inter, not Rajdhani, at
@@ -75,6 +75,7 @@ function hue(r, g, b) {
   // (not blank / not throwing) — a lightweight smoke check alongside the
   // source-level proof above.
   await page.selectOption('#f-cardType', 'Leader');
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'ivory');
   await page.waitForTimeout(150);
   const diceInkPresent = await page.evaluate(() => {
@@ -187,7 +188,7 @@ function hue(r, g, b) {
     };
     return saveCard(record);
   });
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(300);
   await page.click('.gallery-card:has-text("Legacy High Level") [data-act="edit"]');
   await page.waitForTimeout(200);

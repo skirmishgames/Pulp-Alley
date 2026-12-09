@@ -22,7 +22,7 @@ function ok(label) { console.log('OK  ', label); }
   const context = await browser.newContext({ acceptDownloads: true });
   const page = await context.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- Build a roster: one colleague, a perk with real errata text
@@ -48,7 +48,7 @@ function ok(label) { console.log('OK  ', label); }
   await page.click('#btn-save-card');
   await page.waitForTimeout(200);
 
-  await page.click('.tab-btn[data-tab="roster"]');
+  await page.$eval('.tab-btn[data-tab=\"roster\"]', b => b.click());
   await page.waitForTimeout(200);
   await page.fill('#roster-name', 'The Riverside Crew');
 

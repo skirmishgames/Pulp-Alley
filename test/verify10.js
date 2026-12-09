@@ -14,7 +14,7 @@ async function main() {
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(300);
 
   async function readLevelHealth() {
@@ -70,7 +70,7 @@ async function main() {
   await page.selectOption('#f-level', '0');
   await page.click('#btn-save-card');
   await page.waitForTimeout(200);
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(200);
   await page.click('.gallery-card [data-act="edit"]');
   await page.waitForTimeout(200);

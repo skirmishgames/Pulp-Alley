@@ -20,7 +20,7 @@ function ok(label) { console.log('OK  ', label); }
   const page = await browser.newPage();
   const errors = [];
   page.on('pageerror', err => errors.push(String(err)));
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   await page.selectOption('#f-cardType', 'Associate');
@@ -134,7 +134,7 @@ function ok(label) { console.log('OK  ', label); }
   await page.click('#btn-save-card');
   await page.waitForTimeout(200);
 
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(200);
   // Only the 2 cards saved by this test exist, so Select All picks exactly
   // "The Concierge" (Associate) and "A Normal Leader Card" (Leader).

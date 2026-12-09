@@ -32,7 +32,7 @@ function ok(label) { console.log('OK  ', label); }
   // date, the same kind of gap (just in the opposite direction) that
   // produced the reported bug for a user west of UTC late in their evening.
   await page.clock.install({ time: new Date('2026-08-29T20:00:00Z') });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- 1. Sanity-check the fixture: confirm this moment really does have
@@ -51,7 +51,7 @@ function ok(label) { console.log('OK  ', label); }
 
   const [download] = await Promise.all([
     page.waitForEvent('download'),
-    page.click('#btn-export-backup'),
+    page.$eval('#btn-export-backup', b => b.click()),
   ]);
   const filename = download.suggestedFilename();
   assert.strictEqual(filename, 'pulp-alley-backup-2026-08-30.json', `expected the export filename to use the local date (2026-08-30), got "${filename}"`);

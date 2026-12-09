@@ -22,11 +22,11 @@ async function main() {
   const dialogsA = [];
   pageA.on('dialog', async (d) => { dialogsA.push(d.message()); await d.accept(); });
 
-  await pageA.goto(`http://localhost:${PORT}/index.html`);
+  await pageA.goto(`http://localhost:${PORT}/index.html#designer`);
   await pageA.waitForTimeout(300);
 
   // exporting with nothing saved yet -> "nothing saved" alert, no download
-  await pageA.click('#btn-export-backup');
+  await pageA.$eval('#btn-export-backup', b => b.click());
   await pageA.waitForTimeout(200);
   console.log('alert on empty export:', dialogsA);
   dialogsA.length = 0;
@@ -46,7 +46,7 @@ async function main() {
   await pageA.waitForTimeout(200);
 
   // build + save a roster
-  await pageA.click('.tab-btn[data-tab="roster"]');
+  await pageA.$eval('.tab-btn[data-tab=\"roster\"]', b => b.click());
   await pageA.waitForTimeout(200);
   await pageA.fill('#roster-name', 'The Riverside Crew');
   await pageA.click('#open-colleague-picker');
@@ -60,7 +60,7 @@ async function main() {
   // export
   const [download] = await Promise.all([
     pageA.waitForEvent('download'),
-    pageA.click('#btn-export-backup'),
+    pageA.$eval('#btn-export-backup', b => b.click()),
   ]);
   const backupPath = path.join(__dirname, 'backup-download.json');
   await download.saveAs(backupPath);
@@ -83,11 +83,11 @@ async function main() {
   const dialogsB = [];
   pageB.on('dialog', async (d) => { dialogsB.push(d.message()); await d.accept(); });
 
-  await pageB.goto(`http://localhost:${PORT}/index.html`);
+  await pageB.goto(`http://localhost:${PORT}/index.html#designer`);
   await pageB.waitForTimeout(300);
 
   // confirm fresh context truly starts empty
-  await pageB.click('.tab-btn[data-tab="gallery"]');
+  await pageB.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await pageB.waitForTimeout(200);
   const emptyBefore = await pageB.locator('#gallery-empty').isVisible();
   console.log('fresh context gallery empty before import:', emptyBefore);
@@ -103,12 +103,12 @@ async function main() {
   const statusMsg = await pageB.locator('#save-status').textContent();
   console.log('import status message:', statusMsg);
 
-  await pageB.click('.tab-btn[data-tab="gallery"]');
+  await pageB.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await pageB.waitForTimeout(200);
   const cardNames = await pageB.locator('.gc-name').allTextContents();
   console.log('cards visible in fresh context after import:', cardNames);
 
-  await pageB.click('.tab-btn[data-tab="roster"]');
+  await pageB.$eval('.tab-btn[data-tab=\"roster\"]', b => b.click());
   await pageB.waitForTimeout(200);
   const rosterOptions = await pageB.locator('#roster-picker option').allTextContents();
   console.log('rosters visible in fresh context after import:', rosterOptions);
@@ -116,7 +116,7 @@ async function main() {
   // re-importing the same file should be a safe no-op merge (overwrite by id, not duplicate)
   await pageB.setInputFiles('#import-backup-file', backupPath);
   await pageB.waitForTimeout(300);
-  await pageB.click('.tab-btn[data-tab="gallery"]');
+  await pageB.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await pageB.waitForTimeout(200);
   const cardNamesAfterReimport = await pageB.locator('.gc-name').allTextContents();
   console.log('cards after re-importing same backup (expect same 2, no dupes):', cardNamesAfterReimport);

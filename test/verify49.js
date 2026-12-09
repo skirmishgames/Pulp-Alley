@@ -21,7 +21,7 @@ function ok(label) { console.log('OK  ', label); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- 1. Seed 20 cards (2 full pages of 9 + a 3rd page of 2), select
@@ -32,7 +32,7 @@ function ok(label) { console.log('OK  ', label); }
       await saveCard({ id: `sheet-card-${i}`, formData: { name: `Card ${i}`, cardType: 'Leader' }, pngDataURL: pngData, createdAt: Date.now() + i, updatedAt: Date.now() + i });
     }
   }, png);
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(300);
   await page.click('#select-all-btn');
   await page.waitForTimeout(150);
@@ -40,7 +40,7 @@ function ok(label) { console.log('OK  ', label); }
   assert.strictEqual(selectedCount, '20 selected', `expected all 20 cards to be selectable with no 9-card cap, got "${selectedCount}"`);
   ok('20 cards can all be selected at once — no 9-card cap');
 
-  await page.click('.tab-btn[data-tab="print"]');
+  await page.$eval('.tab-btn[data-tab=\"print\"]', b => b.click());
   await page.waitForTimeout(500);
 
   // ---- 2. The Print Sheet renders 3 pages (ceil(20/9)) — 2 full 3x3
@@ -94,7 +94,7 @@ print(len(r.pages))
 
   // ---- 5. Back down to 9 or fewer selected: back to the single-page
   // behavior (no page label, plain heading, single unnumbered PNG). ----
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(300);
   await page.click('#select-all-btn'); // deselect all
   await page.waitForTimeout(150);
@@ -105,14 +105,14 @@ print(len(r.pages))
   const smallSelectedCount = await page.$eval('#selected-count', el => el.textContent);
   assert.strictEqual(smallSelectedCount, '5 selected', `expected exactly 5 selected, got "${smallSelectedCount}"`);
 
-  await page.click('.tab-btn[data-tab="print"]');
+  await page.$eval('.tab-btn[data-tab=\"print\"]', b => b.click());
   await page.waitForTimeout(500);
   const singlePageCanvasCount = await page.$$eval('.sheet-page-canvas', els => els.length);
   assert.strictEqual(singlePageCanvasCount, 1, `expected exactly 1 page canvas for 5 selected cards, got ${singlePageCanvasCount}`);
   const singlePageLabels = await page.$$eval('.sheet-page-label', els => els.length);
   assert.strictEqual(singlePageLabels, 0, 'expected no "Page N of M" label when there\'s only a single page');
   const singleHeading = await page.$eval('#print-sheet-heading', el => el.textContent);
-  assert.strictEqual(singleHeading.trim(), 'Print Sheet — A4', `expected the plain heading (no card/page count) for a single page, got "${singleHeading}"`);
+  assert.strictEqual(singleHeading.trim(), 'Print sheet (A4)', `expected the plain heading (no card/page count) for a single page, got "${singleHeading}"`);
   ok('With 9 or fewer selected, the Print Sheet is back to a single unlabeled page with a plain heading');
 
   const pngReenabled = await page.$eval('#print-download-png', el => el.disabled);

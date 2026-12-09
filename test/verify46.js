@@ -21,7 +21,7 @@ function ok(label) { console.log('OK  ', label); }
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
   page.on('dialog', async (d) => { await d.accept(); }); // accept every delete/restore confirm
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- 1. Save and delete a card. It disappears from My Cards but isn't
@@ -29,7 +29,7 @@ function ok(label) { console.log('OK  ', label); }
   await page.fill('#f-name', 'Test Hero');
   await page.click('#btn-save-card');
   await page.waitForTimeout(250);
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(300);
   await page.click('.gallery-card:has-text("Test Hero") [data-act="delete"]');
   await page.waitForTimeout(250);
@@ -42,7 +42,7 @@ function ok(label) { console.log('OK  ', label); }
   assert.strictEqual(badgeAfterDelete, '(1)', `expected the Recently Deleted badge to read "(1)", got "${badgeAfterDelete}"`);
   ok('The Recently Deleted badge shows a count right after deleting');
 
-  await page.click('#btn-recently-deleted');
+  await page.$eval('#btn-recently-deleted', b => b.click());
   await page.waitForTimeout(200);
   const trashNamesAfterCardDelete = await page.$$eval('#trash-list .library-item-name', els => els.map(e => e.textContent));
   assert.deepStrictEqual(trashNamesAfterCardDelete, ['Test Hero'], `expected "Test Hero" to appear in Recently Deleted, got ${JSON.stringify(trashNamesAfterCardDelete)}`);
@@ -57,7 +57,7 @@ function ok(label) { console.log('OK  ', label); }
   assert.ok(/nothing in recently deleted/i.test(trashEmptyMsg), `expected Recently Deleted to be empty after restoring, got "${trashEmptyMsg}"`);
   await page.click('#close-trash-modal');
   await page.waitForTimeout(150);
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(300);
   galleryNames = await page.$$eval('.gc-name', els => els.map(e => e.textContent));
   assert.ok(galleryNames.includes('Test Hero'), 'expected "Test Hero" to reappear in My Cards after Restore');
@@ -67,7 +67,7 @@ function ok(label) { console.log('OK  ', label); }
   // This time it's gone for good — not in My Cards, not in the trash. ----
   await page.click('.gallery-card:has-text("Test Hero") [data-act="delete"]');
   await page.waitForTimeout(250);
-  await page.click('#btn-recently-deleted');
+  await page.$eval('#btn-recently-deleted', b => b.click());
   await page.waitForTimeout(200);
   await page.click('[data-trash-act="delete-forever"]');
   await page.waitForTimeout(250);
@@ -79,7 +79,7 @@ function ok(label) { console.log('OK  ', label); }
   ok('"Delete Forever" removes a trashed card for good — not restorable, not in My Cards');
 
   // ---- 4. Same undo-able delete for rosters. ----
-  await page.click('.tab-btn[data-tab="roster"]');
+  await page.$eval('.tab-btn[data-tab=\"roster\"]', b => b.click());
   await page.waitForTimeout(200);
   await page.fill('#roster-name', 'Test League');
   await page.click('#roster-save');
@@ -90,7 +90,7 @@ function ok(label) { console.log('OK  ', label); }
   const rosterOptionsAfterDelete = await page.$$eval('#roster-picker option', els => els.map(e => e.textContent));
   assert.ok(!rosterOptionsAfterDelete.includes('Test League'), 'expected the deleted roster to disappear from the roster picker');
 
-  await page.click('#btn-recently-deleted');
+  await page.$eval('#btn-recently-deleted', b => b.click());
   await page.waitForTimeout(200);
   const trashNamesAfterRosterDelete = await page.$$eval('#trash-list .library-item-name', els => els.map(e => e.textContent));
   assert.deepStrictEqual(trashNamesAfterRosterDelete, ['Test League'], `expected "Test League" in Recently Deleted, got ${JSON.stringify(trashNamesAfterRosterDelete)}`);
@@ -101,7 +101,7 @@ function ok(label) { console.log('OK  ', label); }
   await page.click('[data-trash-act="restore"]');
   await page.waitForTimeout(250);
   await page.click('#close-trash-modal');
-  await page.click('.tab-btn[data-tab="roster"]');
+  await page.$eval('.tab-btn[data-tab=\"roster\"]', b => b.click());
   await page.waitForTimeout(200);
   const rosterOptionsAfterRestore = await page.$$eval('#roster-picker option', els => els.map(e => e.textContent));
   assert.ok(rosterOptionsAfterRestore.includes('Test League'), 'expected "Test League" to reappear in the roster picker after Restore');

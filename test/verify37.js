@@ -19,7 +19,7 @@ function ok(label) { console.log('OK  ', label); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- 0. The Card Type filter dropdown exists with the 15 fixed types
@@ -36,7 +36,7 @@ function ok(label) { console.log('OK  ', label); }
 
   // ---- 1. Save four cards spanning two Themes and multiple Card Types. ----
   async function saveCard(cardType, name, theme) {
-    await page.click('.tab-btn[data-tab="designer"]');
+    await page.$eval('.tab-btn[data-tab=\"designer\"]', b => b.click());
     await page.waitForTimeout(100);
     await page.click('#btn-new-card');
     await page.waitForTimeout(100);
@@ -52,7 +52,7 @@ function ok(label) { console.log('OK  ', label); }
   await saveCard('Leader', 'McClane', 'Die Hard');
   await saveCard('Villain', 'Gruber', 'Die Hard');
 
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(300);
 
   const allNames = await page.$$eval('.gc-name', els => els.map(e => e.textContent).sort());

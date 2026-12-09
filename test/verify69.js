@@ -14,7 +14,7 @@ function ok(label) { console.log('OK  ', label); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage({ viewport: { width: 1300, height: 900 } });
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // Data integrity
@@ -45,7 +45,7 @@ function ok(label) { console.log('OK  ', label); }
   ok('anchor pages match the printed books');
 
   // Tab
-  await page.click('.tab-btn[data-tab="rules-index"]');
+  await page.$eval('.tab-btn[data-tab=\"rules-index\"]', b => b.click());
   assert(await page.isVisible('#tab-rules-index'), 'Rules Index panel visible');
   assert.strictEqual(await page.evaluate(() => document.activeElement.id), 'ri-search', 'search box is focused');
   const total = await page.$$eval('#ri-body tr', t => t.length);

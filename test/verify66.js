@@ -22,7 +22,7 @@ function norm(hex) { return String(hex).toLowerCase(); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // Raw pixels of the card's top-right corner, where the tag sits.
@@ -46,8 +46,8 @@ function norm(hex) { return String(hex).toLowerCase(); }
   assert.strictEqual(await page.isChecked('#f-showCardType'), false, 'include must default to unticked');
   assert.strictEqual(await page.isVisible('#type-tag-toggle'), true);
   const caption = await page.$eval('.card-type-caption', e => e.textContent.replace(/\s+/g, ' ').trim());
-  assert(/Card Type\s*\(include\)/.test(caption), `expected "Card Type (include)" caption, got "${caption}"`);
-  ok('"(include)" sits beside Card Type, unticked by default');
+  assert(/Card Type\s*Print type on card/.test(caption), `expected "Card Type Print type on card" caption, got "${caption}"`);
+  ok('"Print type on card" sits beside Card Type, unticked by default');
 
   // ---- 3. Ticking draws the tag; unticking removes it. ----
   const off = await tagRegion();
@@ -105,12 +105,12 @@ function norm(hex) { return String(hex).toLowerCase(); }
   await page.waitForTimeout(100);
   await page.click('#btn-save-card');
   await page.waitForTimeout(250);
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(300);
   await page.click('.gallery-card:has-text("Tagged Ally") [data-act="edit"]');
   await page.waitForTimeout(200);
   assert.strictEqual(await page.isChecked('#f-showCardType'), true, 'saved include=true should reload ticked');
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(200);
   await page.click('.gallery-card:has-text("Plain Ally") [data-act="edit"]');
   await page.waitForTimeout(200);
@@ -118,9 +118,10 @@ function norm(hex) { return String(hex).toLowerCase(); }
   ok('include persists per card through Save -> My Cards -> Edit; New Card resets it');
 
   // ---- 7. Cost is a 1-4 dropdown on the resource (asset) types. ----
-  await page.click('.tab-btn[data-tab="designer"]');
+  await page.$eval('.tab-btn[data-tab=\"designer\"]', b => b.click());
   await page.click('#btn-new-card');
   await page.waitForTimeout(100);
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'ivory');
   await page.selectOption('#f-cardType', 'Gear');
   await page.waitForTimeout(100);
@@ -215,7 +216,7 @@ function norm(hex) { return String(hex).toLowerCase(); }
   await page.fill('#f-name', 'Hired Gun');
   await page.click('#btn-save-card');
   await page.waitForTimeout(250);
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(300);
   await page.click('.gallery-card:has-text("Hired Gun") [data-act="edit"]');
   await page.waitForTimeout(200);
@@ -225,7 +226,7 @@ function norm(hex) { return String(hex).toLowerCase(); }
   assert.deepStrictEqual(await readStats(), expected['3:Shooter'].st);
   ok('Backup card saves and reloads with its type, Level and Stats');
 
-  await page.click('.tab-btn[data-tab="roster"]');
+  await page.$eval('.tab-btn[data-tab=\"roster\"]', b => b.click());
   await page.waitForTimeout(200);
   await page.click('#open-colleague-picker');
   await page.waitForTimeout(250);

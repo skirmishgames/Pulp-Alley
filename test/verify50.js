@@ -24,11 +24,11 @@ function ok(label) { console.log('OK  ', label); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   async function saveCard(name, theme, affiliation) {
-    await page.click('.tab-btn[data-tab="designer"]');
+    await page.$eval('.tab-btn[data-tab=\"designer\"]', b => b.click());
     await page.waitForTimeout(100);
     await page.click('#btn-new-card');
     await page.waitForTimeout(100);
@@ -53,7 +53,7 @@ function ok(label) { console.log('OK  ', label); }
   // ---- 2. Editing a saved card loads its Affiliation back into the form. ----
   const gridCards = await page.evaluate(() => getAllCards());
   const twinAId = gridCards.find(c => c.formData?.affiliation === 'Rebel').id;
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(200);
   await page.evaluate(async (id) => {
     const card = await getCard(id);
@@ -94,7 +94,7 @@ function ok(label) { console.log('OK  ', label); }
   assert.deepStrictEqual(designerAffiliationOptions, ['Empire', 'Rebel'], `expected a blank Theme to fall back to every Affiliation in use (nothing to scope by yet), got ${JSON.stringify(designerAffiliationOptions)}`);
   ok('A blank Theme field falls back to every Affiliation in use, since there\'s no Theme yet to scope by');
 
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(300);
 
   // ---- 4. The Affiliation filter lists "All Affiliations", "No
@@ -188,7 +188,7 @@ function ok(label) { console.log('OK  ', label); }
   // ---- 9. The League Roster "Add from My Cards" picker also gets an
   // Affiliation filter (no "No Affiliation" option there, matching Theme's
   // own asymmetry), and it narrows the picker list. ----
-  await page.click('.tab-btn[data-tab="roster"]');
+  await page.$eval('.tab-btn[data-tab=\"roster\"]', b => b.click());
   await page.waitForTimeout(200);
   await page.click('#open-colleague-picker');
   await page.waitForTimeout(200);

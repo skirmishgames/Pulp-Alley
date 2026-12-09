@@ -21,7 +21,7 @@ function colorDist(a, b) { return Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) 
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- 1. The Zoom slider's floor is now well below 1x. ----
@@ -33,6 +33,7 @@ function colorDist(a, b) { return Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) 
   // zoom (unchanged "cover" behavior), it fills the portrait box edge to
   // edge — sampling near all four sides should be pure image color. ----
   await page.selectOption('#f-cardType', 'Leader');
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'light');
   const fixture = path.join(__dirname, 'fixture-opaque-square.png');
   await page.setInputFiles('#f-portrait', fixture);

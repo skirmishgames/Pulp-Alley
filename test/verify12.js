@@ -23,7 +23,7 @@ function ok(label) { console.log('OK  ', label); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- Helper: build + save an Associate card with up to 2 abilities ----
@@ -74,7 +74,7 @@ function ok(label) { console.log('OK  ', label); }
   ok('Stats, Health, Flavor (Quote), and Level are hidden in the Designer for Associate cards');
 
   // ---- 2. Gallery: Associate is filterable and appears alongside other types ----
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(200);
   await page.selectOption('#gallery-type-filter', 'Associate');
   await page.waitForTimeout(200);
@@ -84,7 +84,7 @@ function ok(label) { console.log('OK  ', label); }
   await page.selectOption('#gallery-type-filter', '');
 
   // ---- 3. League Roster: empty state, then the Colleague picker excludes Associate cards ----
-  await page.click('.tab-btn[data-tab="roster"]');
+  await page.$eval('.tab-btn[data-tab=\"roster\"]', b => b.click());
   await page.waitForTimeout(200);
   let emptyVisible = await page.isVisible('#roster-associates-empty');
   assert.strictEqual(emptyVisible, true, 'expected empty-state hint before any Associate is added');
@@ -168,7 +168,7 @@ function ok(label) { console.log('OK  ', label); }
 
   await page.reload();
   await page.waitForTimeout(400);
-  await page.click('.tab-btn[data-tab="roster"]');
+  await page.$eval('.tab-btn[data-tab=\"roster\"]', b => b.click());
   await page.waitForTimeout(200);
   await page.selectOption('#roster-picker', { label: 'The Fixers Guild' });
   await page.waitForTimeout(300);
@@ -199,7 +199,7 @@ function ok(label) { console.log('OK  ', label); }
   });
   await page.reload();
   await page.waitForTimeout(400);
-  await page.click('.tab-btn[data-tab="roster"]');
+  await page.$eval('.tab-btn[data-tab=\"roster\"]', b => b.click());
   await page.waitForTimeout(200);
   await page.selectOption('#roster-picker', { label: 'Old Format League' });
   await page.waitForTimeout(300);

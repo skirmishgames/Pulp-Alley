@@ -23,7 +23,7 @@ function ok(label) { console.log('OK  ', label); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- 1. All three options exist in the Card Background dropdown. ----
@@ -39,18 +39,21 @@ function ok(label) { console.log('OK  ', label); }
   await page.selectOption('#f-cardType', 'Leader');
   await page.waitForTimeout(100);
 
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'sciFiBlue');
   await page.waitForTimeout(100);
   let accent = await page.inputValue('#f-accentColor');
   assert.strictEqual(accent.toLowerCase(), '#1f5fa6', `expected SciFi Blue to force Accent Color to #1f5fa6 on a Leader, got ${accent}`);
   ok('SciFi Blue forces a Leader\'s Accent Color to #1f5fa6');
 
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'sciFiRed');
   await page.waitForTimeout(100);
   accent = await page.inputValue('#f-accentColor');
   assert.strictEqual(accent.toLowerCase(), '#b3262b', `expected SciFi Red to force Accent Color to #b3262b on a Leader, got ${accent}`);
   ok('SciFi Red forces a Leader\'s Accent Color to #b3262b');
 
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'sciFiGreen');
   await page.waitForTimeout(100);
   accent = await page.inputValue('#f-accentColor');
@@ -91,10 +94,12 @@ function ok(label) { console.log('OK  ', label); }
   }
   await page.selectOption('#f-cardType', 'Leader');
   await page.waitForTimeout(100);
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'light');
   await page.waitForTimeout(100);
   const lightBg = await sampleBg();
   for (const theme of ['sciFiBlue', 'sciFiRed', 'sciFiGreen']) {
+    await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
     await page.selectOption('#f-theme', theme);
     await page.waitForTimeout(100);
     const bg = await sampleBg();

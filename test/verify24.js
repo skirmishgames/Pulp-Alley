@@ -19,7 +19,7 @@ function ok(label) { console.log('OK  ', label); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- 1. Off by default on a fresh page load ----
@@ -28,6 +28,7 @@ function ok(label) { console.log('OK  ', label); }
   ok('Image Frame is off by default on a fresh page load');
 
   await page.selectOption('#f-cardType', 'Leader');
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'light');
   await page.waitForTimeout(150);
 
@@ -135,7 +136,7 @@ function ok(label) { console.log('OK  ', label); }
   assert.strictEqual(afterNewCard, false, 'expected New Card to reset Image Frame back to off (the default)');
   ok('New Card resets Image Frame back to off');
 
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(200);
   await page.click('.gallery-card:has-text("Framed Character") [data-act="edit"]');
   await page.waitForTimeout(200);

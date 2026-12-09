@@ -28,7 +28,7 @@ function near(actual, expectedHex, tol = 2) {
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- 1. Stone is offered in the Card Background dropdown. ----
@@ -39,6 +39,7 @@ function near(actual, expectedHex, tol = 2) {
   // ---- 2. Stone pins every character Card Type's Accent Color to
   // charcoal, the same way Classical pins them to black. ----
   await page.selectOption('#f-cardType', 'Leader'); // otherwise Orange
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'stone');
   await page.waitForTimeout(120);
   let accent = await page.inputValue('#f-accentColor');
@@ -61,6 +62,7 @@ function near(actual, expectedHex, tol = 2) {
   // ---- 4. Leaving Stone restores the Card Type's normal default, so the
   // pinning is a default-fill and not a lock. ----
   await page.selectOption('#f-cardType', 'Leader');
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'ivory');
   await page.waitForTimeout(120);
   accent = await page.inputValue('#f-accentColor');
@@ -84,6 +86,7 @@ function near(actual, expectedHex, tol = 2) {
     });
   }
 
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'stone');
   await page.waitForTimeout(150);
   const stone = await bands();
@@ -91,6 +94,7 @@ function near(actual, expectedHex, tol = 2) {
   assert(near(stone.attributes, '#ece8e2'), `expected Stone's Attributes band to render its warm grey #ece8e2, got rgb(${stone.attributes})`);
   ok('Stone renders its own Combat (clay) and Attributes (warm grey) bands');
 
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'classicalNoSkull');
   await page.waitForTimeout(150);
   const classical = await bands();

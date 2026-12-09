@@ -44,10 +44,11 @@ function closeTo(rgb, hex, tol = 12) {
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   await page.selectOption('#f-cardType', 'Leader');
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'ivory');
   await page.waitForTimeout(150);
 
@@ -122,6 +123,7 @@ function closeTo(rgb, hex, tol = 12) {
 
   // ---- 2. Classical's badge band is still its own warm bronze tone, not
   // the (now white) inner circle. ----
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'classical');
   await page.waitForTimeout(150);
   const badgeFillPixel = await page.evaluate(() => {

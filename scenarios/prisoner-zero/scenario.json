@@ -1,0 +1,203 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Prisoner Zero",
+    "author": "Ivan and Claude",
+    "tagline": "She knows everything. And right now, she is somewhere on this ship.",
+    "setting": "",
+    "version": "1.0",
+    "background": "The Vengeance runs a clean manifest: corporate freight, standard maintenance staff, and one high-priority container marked Bio Research Material, Restricted. Nobody outside three board members and the ship's captain knows that container is a reinforced cell, or that it holds Dr. Yara Solis, the senior research director who walked out of Helix Industries six weeks ago with a head full of other people's crimes and nowhere to put them. She was caught. Her testimony was sealed. The Vengeance was supposed to deliver her somewhere she would quietly stop being a problem.\n\nSomeone found out. Wren's Irregulars, a small professional crew who ask no questions and finish the job, cut through the maintenance airlock from a disguised salvage freighter running dark alongside. They have floor plans, a countdown, and a contact name: Chief Mechanic Dawes, a ship's hand who wants off the Vengeance more than he wants anything else. On the Bridge, Corporate Security Chief Harkov took the hull-breach alarm thirty seconds ago and already has his people moving.\n\nBoth teams are heading for the same place. The Brig sits off the main corridor spine past several bulkhead junctions, and the cell door needs a physical keycard last seen in the Captain's Cabin. The corridors are about to get very crowded. The ship's AI has already begun its lockdown sequence, and it does not care which side anybody is on.",
+    "hooks": [
+      "You are Wren's Irregulars, hired to get Dr. Yara Solis off the ship alive.",
+      "You are Corporate Security, and the prisoner must still be aboard when the clock runs out."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "sides",
+      "note": "Extraction (Wren's Irregulars) from the Engine Room edge. Security (Corporate Detail) from the Bridge edge."
+    },
+    "turnLimit": "7",
+    "turnNote": "",
+    "rewards": "5 Reward cards and 1 Red Herring (see Set-up)",
+    "table": "3x3",
+    "setup": {
+      "terrain": "The starship Vengeance, built with Tenfold Dungeon: Starship Vengeance on a 3' x 3' mat. The Bridge and Engine Room sit at opposite edges with corridors forming a spine between them. The Brig is reached only through a side corridor. The Maintenance Corridor must touch both side edges: after turn 4 it is the only way off the ship.",
+      "plotPoints": "Place the plot points as shown on the map: the Brig Access Codes in the Captain's Cabin, Dawes in the Engine Room, the Arms Locker in the Maintenance Corridor, the Console on the Bridge, and Dr. Solis in the Brig.",
+      "rewards": "Shuffle the Red Herring spoiler into the five Reward cards. If you draw the Red Herring, the plot point is not passed: the manifest lied. Move that plot point 1d8\" in a random direction, then shuffle the Red Herring back into the Reward cards."
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "Dr. Yara Solis",
+        "text": "The prisoner herself, locked inside the Brig tile. She cannot be claimed until a character holding the Brig Access Codes attempts her, or until Chief Mechanic Dawes cuts the door from Turn 4. The cell is physically sealed and nothing else opens it.",
+        "tags": [],
+        "reward": "",
+        "x": 29,
+        "y": 25
+      },
+      {
+        "kind": "minor",
+        "name": "Brig Access Codes",
+        "text": "A physical keycard in the Captain's Cabin. Standard issue, no copies, and the fast way into Dr. Solis's cell. A character must hold this to attempt her at all before Turn 4.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 12
+      },
+      {
+        "kind": "minor",
+        "name": "Chief Mechanic Dawes",
+        "text": "An unaligned ship's technician hiding in the Engine Room, not picking sides, just desperate to get off the Vengeance. He is the slow way into the cell: a character holding Dawes may attempt Dr. Solis without the keycard, but not before Turn 4. Cutting a cell door takes time and makes noise.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 28
+      },
+      {
+        "kind": "minor",
+        "name": "Emergency Arms Locker",
+        "text": "A break-seal weapons cache in the Maintenance Corridor, personal defence weapons behind a foamed-in blast panel. The character who claims it draws two Reward cards, keeps one and returns the other to the stack.",
+        "tags": [],
+        "reward": "",
+        "x": 12,
+        "y": 19.5
+      },
+      {
+        "kind": "minor",
+        "name": "Bridge Override Console",
+        "text": "The ship's security management terminal, sitting on the Bridge in plain sight. The league holding it is pushing back against the AI and keeps the corridors passable for its own figures. See Alert Escalation.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 9
+      }
+    ],
+    "rules": [
+      {
+        "name": "Cell Block Protocol",
+        "text": "No character may attempt Dr. Yara Solis unless they are holding the Brig Access Codes. The cell door is physically sealed and neither brute force nor clever talk will open it. The one exception is Chief Mechanic Dawes, who can cut the door from Turn 4 onward for whichever league is holding him. Two routes in, one fast and one slow, and both leagues can use either."
+      },
+      {
+        "name": "Get Her Off The Ship",
+        "text": "The two leagues win differently. Wren's Irregulars win by claiming Dr. Solis and moving the character holding her off the table through their own deployment edge. Corporate Security wins if Dr. Solis is still aboard when the turn limit expires, whether that is because Security is holding her or because nobody managed to get her out. Security does not have to win the firefight. They only have to win the clock."
+      },
+      {
+        "name": "Alert Escalation",
+        "text": "The ship's AI is hunting. All four corridor tiles count as Difficult terrain during Turns 1 and 2. From Turn 3 onward every corridor tile becomes Perilous for every figure on the table. Exception: the league holding the Bridge Override Console keeps the corridors at Difficult for its own figures only, for as long as it holds the console."
+      },
+      {
+        "name": "Twist: Lockdown Complete",
+        "text": "End of Turn 4. The AI finishes its sequence and seals the maintenance airlock the Irregulars cut open. The Engine Room edge is closed for the rest of the game and no figure may leave the table that way. Wren's crew must now carry Dr. Solis out through either end of the Maintenance Corridor at the table's side edge instead. Security learns this at the same moment and is free to redeploy onto the new exit. The route Extraction has been counting on for four turns is simply gone."
+      }
+    ],
+    "victory": "See Get Her Off The Ship. The two leagues win in different ways.",
+    "award": "",
+    "notes": "Security has the shorter walk to the Captain's Cabin and can sit on the keycard early, but doing that pulls figures off the Bridge Override Console and hands Extraction two cheap turns in the corridors. Both players feel that pull from the first activation and it is the best decision in the scenario. Announce the Alert Escalation upgrade at the end of Turn 2 so nobody is ambushed by it. Lockdown Complete is the one to telegraph in character: a klaxon on the PA, a status board going red, one turn of warning, then seal the edge at the end of Turn 4. Extraction will have spent four turns treating the Engine Room as home, so watch the player's face when it stops being an exit. The Red Herring in the deck is there for flavour as much as anything, since a corporate manifest that lists a person as research material is already lying to somebody.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Does Security sit on the keycard, and is that too strong?",
+        "Is the Lockdown on turn 4 a fair surprise with one turn of warning?",
+        "Are the corridors too punishing from turn 3?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Bridge",
+          "w": 20,
+          "h": 6,
+          "x": 18,
+          "y": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Engine Room",
+          "w": 20,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Corridor",
+          "w": 3,
+          "h": 9,
+          "x": 18,
+          "y": 12
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Maintenance corridor",
+          "w": 36,
+          "h": 3,
+          "x": 18,
+          "y": 19.5
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Corridor",
+          "w": 8,
+          "h": 3,
+          "x": 22,
+          "y": 26
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Captain's Cabin",
+          "w": 8,
+          "h": 6,
+          "x": 9,
+          "y": 12
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Observation",
+          "w": 7,
+          "h": 5,
+          "x": 27,
+          "y": 11
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Brig",
+          "w": 6,
+          "h": 6,
+          "x": 29,
+          "y": 25
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Science Lab",
+          "w": 7,
+          "h": 5,
+          "x": 10,
+          "y": 27
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "prisoner-zero",
+    "genres": [
+      "Sci-Fi",
+      "Espionage"
+    ]
+  }
+}

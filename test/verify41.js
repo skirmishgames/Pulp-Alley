@@ -19,7 +19,7 @@ function ok(label) { console.log('OK  ', label); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- 0. The Sort dropdown exists and defaults to "Name". ----
@@ -34,7 +34,7 @@ function ok(label) { console.log('OK  ', label); }
   // prove), and confirm the timestamps actually differ before relying on
   // them. ----
   async function saveCard(name) {
-    await page.click('.tab-btn[data-tab="designer"]');
+    await page.$eval('.tab-btn[data-tab=\"designer\"]', b => b.click());
     await page.waitForTimeout(100);
     await page.click('#btn-new-card');
     await page.waitForTimeout(100);
@@ -47,7 +47,7 @@ function ok(label) { console.log('OK  ', label); }
   await saveCard('Alpha');
   await saveCard('Mike');
 
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(300);
 
   // ---- 2. Default "Sort: Name" shows the 3 cards A-Z, regardless of the
@@ -70,7 +70,7 @@ function ok(label) { console.log('OK  ', label); }
   await page.waitForTimeout(200);
   await page.click('#btn-save-card');
   await page.waitForTimeout(250);
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(300);
   names = await page.$$eval('.gc-name', els => els.map(e => e.textContent));
   assert.deepStrictEqual(names, ['Zeta', 'Mike', 'Alpha'], `expected re-saving Zeta to bump it to the top under Latest sort, got ${JSON.stringify(names)}`);

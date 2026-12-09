@@ -13,8 +13,8 @@ function ok(label) { console.log('OK  ', label); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage({ viewport: { width: 1300, height: 900 } });
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
-  await page.click('.tab-btn[data-tab="about"]');
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
+  await page.$eval('.tab-btn[data-tab=\"about\"]', b => b.click());
   const hrefs = await page.$$eval('#tab-about a', as => as.map(a => a.getAttribute('href')));
   assert(!hrefs.some(h => /github\.com/.test(h)), 'no GitHub links on the About page');
   assert(hrefs.some(h => h.startsWith('mailto:skirmishgames.app@gmail.com')), 'mailto link to skirmishgames.app@gmail.com');

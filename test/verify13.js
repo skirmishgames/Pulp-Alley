@@ -19,17 +19,19 @@ function ok(label) { console.log('OK  ', label); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
-  // ---- 1. Hint text is split into separate short paragraphs ----
+  // ---- 1. The Abilities help sits behind one "?" tip, hidden until tapped ----
   const hints = await page.$$eval('fieldset:has(#abilities-list) > p.hint', els => els.map(e => e.textContent.trim()));
-  assert.strictEqual(hints.length, 4, `expected 4 separate hint paragraphs, got ${hints.length}: ${JSON.stringify(hints)}`);
-  assert(hints[0].includes('autocomplete abilities'), `unexpected hint[0]: ${hints[0]}`);
-  assert(hints[1].includes('Gang-only abilities'), `unexpected hint[1]: ${hints[1]}`);
-  assert(hints[2].includes('Associate Abilities'), `unexpected hint[2]: ${hints[2]}`);
-  assert(hints[3].includes("doesn't lock it"), `unexpected hint[3]: ${hints[3]}`);
-  ok('Abilities intro hint is split into 4 short paragraphs');
+  assert.strictEqual(hints.length, 1, `expected one help note, got ${hints.length}: ${JSON.stringify(hints)}`);
+  assert(/autocomplete/.test(hints[0]) && /Gang abilities/.test(hints[0]) && /Associate Abilities/.test(hints[0]) && /rename or edit/.test(hints[0]), `unexpected help text: ${hints[0]}`);
+  assert(!(await page.isVisible('#tip-abilities')), 'expected the Abilities help hidden until asked');
+  await page.click('#abilities-fieldset .tip-btn');
+  assert(await page.isVisible('#tip-abilities'), 'expected the ? button to show the Abilities help');
+  await page.click('#abilities-fieldset .tip-btn');
+  assert(!(await page.isVisible('#tip-abilities')), 'expected a second tap to hide it again');
+  ok('Abilities help is one note behind a ? tip');
 
   // ---- 2. Picking an official ability fills in its text, but leaves it
   // fully editable (no readonly attribute, no "locked" note). ----

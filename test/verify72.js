@@ -18,9 +18,9 @@ function ok(label) { console.log('OK  ', label); }
   const page = await ctx.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
   page.on('dialog', d => d.accept());
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
-  await page.click('.tab-btn[data-tab="adventure"]');
+  await page.$eval('.tab-btn[data-tab=\"adventure\"]', b => b.click());
   assert(await page.isVisible('#tab-adventure'));
   ok('Adventure Cards tab opens');
 
@@ -118,11 +118,11 @@ function ok(label) { console.log('OK  ', label); }
 
   // The character gallery must not see it.
   assert.strictEqual(await page.evaluate(async () => (await getAllCards()).length), 0, 'not in the character cards store');
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(300);
   assert(!/Strong-Arm/.test(await page.textContent('#tab-gallery')), 'My Cards does not list Adventure cards');
   ok('Adventure cards stay out of My Cards');
-  await page.click('.tab-btn[data-tab="adventure"]');
+  await page.$eval('.tab-btn[data-tab=\"adventure\"]', b => b.click());
 
   // New Card starts with a blank number; make a Spoiler + Reward + Peril with no number or deck.
   await page.click('#ac-new');
@@ -177,7 +177,7 @@ function ok(label) { console.log('OK  ', label); }
   await page.click('.ac-item:has-text("Hidden Cache copy") [data-act="delete"]');
   await page.waitForTimeout(300);
   assert.strictEqual(await page.$$eval('#ac-list .ac-item', n => n.length), 4);
-  await page.click('#btn-recently-deleted');
+  await page.$eval('#btn-recently-deleted', b => b.click());
   await page.waitForTimeout(300);
   const trashText = await page.textContent('#trash-list');
   assert(/Hidden Cache copy/.test(trashText) && /Adventure card/.test(trashText), 'trash lists the Adventure card');
@@ -202,7 +202,7 @@ function ok(label) { console.log('OK  ', label); }
 
   // Downloads.
   await page.reload(); await page.waitForTimeout(400);
-  await page.click('.tab-btn[data-tab="adventure"]'); await page.waitForTimeout(400);
+  await page.$eval('.tab-btn[data-tab=\"adventure\"]', b => b.click()); await page.waitForTimeout(400);
   assert.strictEqual(await page.$$eval('#ac-list .ac-item', n => n.length), 5, 'deck survives a reload');
   let dl = page.waitForEvent('download');
   await page.click('#ac-png');

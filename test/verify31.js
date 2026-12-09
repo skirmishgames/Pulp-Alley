@@ -30,10 +30,11 @@ function ok(label) { console.log('OK  ', label); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   await page.selectOption('#f-cardType', 'Leader');
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'ivory');
   await page.click('#add-ability');
   const nameInputs = await page.$$('.ability-item input[data-field="name"]');
@@ -66,9 +67,11 @@ function ok(label) { console.log('OK  ', label); }
   }
 
   // ---- 1a. Changing Ability Text Size changes the Stats label size too. ----
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-abilityFontSize', '29'); // Small
   await page.waitForTimeout(150);
   const widthSmall = await statLabelInkWidth();
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-abilityFontSize', '42'); // Extra Large
   await page.waitForTimeout(150);
   const widthXL = await statLabelInkWidth();
@@ -79,6 +82,7 @@ function ok(label) { console.log('OK  ', label); }
   // Stats stays put at the picked size (Extra Large) — Stats' row height
   // is generous enough that it never needs to shrink, and per design it no
   // longer tracks the Abilities auto-fit the way it used to. ----
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-abilityFontSize', '42');
   await page.waitForTimeout(100);
   const widthBeforeLongText = await statLabelInkWidth();
@@ -102,6 +106,7 @@ function ok(label) { console.log('OK  ', label); }
   // ---- 2. Stats row background reaches the card's right edge. ----
   await page.click('#btn-new-card');
   await page.selectOption('#f-cardType', 'Leader');
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'ivory');
   await page.waitForTimeout(150);
   const nearRightEdgePixel = await page.evaluate(() => {

@@ -24,7 +24,7 @@ const TINY_PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1
   const dialogs = [];
   page.on('dialog', async (d) => { dialogs.push(d.message()); await d.accept(); });
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- Seed 3 cards directly via the DB layer (fast, and this test is
@@ -41,7 +41,7 @@ const TINY_PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1
     }
   }, TINY_PNG);
 
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(200);
 
   // ---- 1. Starting state: nothing selected, button reads "Select All". ----
@@ -103,8 +103,8 @@ const TINY_PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1
       });
     }
   }, TINY_PNG);
-  await page.click('.tab-btn[data-tab="designer"]');
-  await page.click('.tab-btn[data-tab="gallery"]'); // force a refresh with the new cards
+  await page.$eval('.tab-btn[data-tab=\"designer\"]', b => b.click());
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click()); // force a refresh with the new cards
   await page.waitForTimeout(200);
 
   dialogs.length = 0;

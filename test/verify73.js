@@ -14,8 +14,8 @@ const ok = (m) => console.log('OK   ' + m);
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   try {
     const page = await (await browser.newContext({ acceptDownloads: true })).newPage();
-    await page.goto(`http://localhost:${PORT}/index.html`);
-    await page.click('.tab-btn[data-tab="print"]');
+    await page.goto(`http://localhost:${PORT}/index.html#designer`);
+    await page.$eval('.tab-btn[data-tab=\"print\"]', b => b.click());
     assert(await page.isVisible('#print-dividers'), 'dividers link visible on Print Sheet');
     const href = await page.getAttribute('#print-dividers', 'href');
     const file = path.join(ROOT, href);

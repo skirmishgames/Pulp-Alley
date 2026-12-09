@@ -19,7 +19,7 @@ function ok(label) { console.log('OK  ', label); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- 1. Every stat's dice-type dropdown now offers "0" as an option,
@@ -52,7 +52,7 @@ function ok(label) { console.log('OK  ', label); }
   await page.waitForTimeout(200);
   await page.click('#btn-new-card');
   await page.waitForTimeout(100);
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(300);
   await page.click('.gallery-card:has-text("No-Brawl Character") [data-act="edit"]');
   await page.waitForTimeout(200);
@@ -68,7 +68,9 @@ function ok(label) { console.log('OK  ', label); }
   // used, and comparing pixel-for-pixel against the live card (a baseline
   // comparison, not a guessed pixel width — single-scanline ink-width
   // fingerprinting has proven unreliable for this project before). ----
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'ivory');
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.fill('#f-accentColor', '#ff0000');
   await page.waitForTimeout(150);
 

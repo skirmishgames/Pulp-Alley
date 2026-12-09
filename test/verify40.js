@@ -23,12 +23,12 @@ function ok(label) { console.log('OK  ', label); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- 1. Save a Gang card and a Leader card. ----
   async function saveCard(cardType, name) {
-    await page.click('.tab-btn[data-tab="designer"]');
+    await page.$eval('.tab-btn[data-tab=\"designer\"]', b => b.click());
     await page.waitForTimeout(100);
     await page.click('#btn-new-card');
     await page.waitForTimeout(100);
@@ -42,7 +42,7 @@ function ok(label) { console.log('OK  ', label); }
   await saveCard('Leader', 'Solo');
 
   // ---- 2. Open the roster tab and the colleague picker. ----
-  await page.click('.tab-btn[data-tab="roster"]');
+  await page.$eval('.tab-btn[data-tab=\"roster\"]', b => b.click());
   await page.waitForTimeout(200);
   await page.click('#open-colleague-picker');
   await page.waitForTimeout(200);

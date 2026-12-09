@@ -20,12 +20,12 @@ function ok(label) { console.log('OK  ', label); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- 1. Save 3 cards: two with no Theme, one with a Theme set. ----
   async function saveCard(name, theme) {
-    await page.click('.tab-btn[data-tab="designer"]');
+    await page.$eval('.tab-btn[data-tab=\"designer\"]', b => b.click());
     await page.waitForTimeout(100);
     await page.click('#btn-new-card');
     await page.waitForTimeout(100);
@@ -39,7 +39,7 @@ function ok(label) { console.log('OK  ', label); }
   await saveCard('Themed Hero', 'Wild West');
   await saveCard('Orphan Two', null);
 
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(300);
 
   // ---- 2. The "No Theme" option exists in the gallery's Theme filter,
@@ -84,7 +84,7 @@ function ok(label) { console.log('OK  ', label); }
 
   // ---- 6. The League Roster "Add from My Cards" picker's Theme filter
   // does NOT get a "No Theme" option — only the gallery does. ----
-  await page.click('.tab-btn[data-tab="roster"]');
+  await page.$eval('.tab-btn[data-tab=\"roster\"]', b => b.click());
   await page.waitForTimeout(200);
   await page.click('#open-colleague-picker');
   await page.waitForTimeout(200);

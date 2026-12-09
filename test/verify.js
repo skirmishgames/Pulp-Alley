@@ -18,7 +18,7 @@ async function main() {
   page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
   page.on('pageerror', err => errors.push(String(err)));
 
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(800);
 
   // fill form
@@ -76,7 +76,7 @@ async function main() {
   await page.waitForTimeout(300);
 
   // go to gallery
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(400);
   const galleryCount = await page.$$eval('.gallery-card', els => els.length);
   console.log('gallery cards:', galleryCount);
@@ -91,7 +91,7 @@ async function main() {
   }
 
   // go to print sheet
-  await page.click('.tab-btn[data-tab="print"]');
+  await page.$eval('.tab-btn[data-tab=\"print\"]', b => b.click());
   await page.waitForTimeout(500);
   const sheetSize = await page.evaluate(() => {
     const c = document.querySelector('.sheet-page-canvas');

@@ -1,0 +1,218 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Ghost in the Vault",
+    "author": "Ivan and Claude",
+    "tagline": "The codes are scattered. The vault is sealed. And you are not the only one who wants what is inside.",
+    "setting": "",
+    "version": "1.0",
+    "background": "Deep inside a remote Imperial relay station, a Rebel intelligence operative has done the unthinkable. Before she was taken, Agent Kira Senn burned the vault's master authorisation and left the lock running on its fallback registry: four separate credentials, each still recognised by the door, each sitting somewhere else in the station. The central archive holds months of classified fleet movement orders. It sealed itself the moment she did it. Any one of those four credentials will open it, and right now nobody holds any of them.\n\nTwo teams hit the facility within minutes of each other. A Rebel squad came in on Kira's last transmission to pull her out and get the data off the station before the Empire resets the security grid. An Imperial rapid-response unit, dispatched the second the alarm sounded, has orders to wipe the archive and leave nothing behind worth recovering. Both sides have the same floor plan. Both can see exactly what is lying around the station. That is precisely the problem.\n\nThe two sides do not want the same outcome, and that is what makes this ugly. The Empire only has to reach the terminal and trigger the purge. Thirty seconds at the console and the problem stops existing. The Rebels have to open the vault, take what is inside, and carry it off the station alive. One of those jobs is far harder than the other, and the grid is already rebooting.",
+    "hooks": [
+      "You are the Rebel squad sent in on Agent Kira Senn's last transmission to get her, and the data, off the station.",
+      "You are the Imperial rapid-response unit ordered to purge the archive and leave nothing worth recovering."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "scattered",
+      "note": "Alternate one character at a time, each over 6\" from every plot point and enemy."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A remote Imperial relay station, built with Tenfold Dungeon: Starship Vengeance on a 3' x 3' mat. Server towers either side of the centre and the comm pillar block line of sight. The checkpoint desk, maintenance alcove, crates and guard post are difficult. The sparking conduit near the centre is perilous. The smashed door section on one side edge is the Rebel exit.",
+      "plotPoints": "Place the vault terminal on a low platform in the centre (perilous to climb) and the four minor plot points as shown on the map. Keep the smashed door well away from the vault: that distance is the Rebel player's whole problem.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Data Vault Terminal",
+        "text": "The station's central archive, sealed behind a credential lock. No character may attempt it empty-handed. The Rebels need what is inside; the Empire needs it gone. Same door, opposite reasons.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "Duty Officer's Datapad",
+        "text": "Dropped in the rush to answer the alarm and still logged into the security net, showing the vault's lock state in real time. A character holding it gains a +1 bonus on the plot point challenge for the Data Vault Terminal.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 8
+      },
+      {
+        "kind": "minor",
+        "name": "Agent Kira Senn",
+        "text": "The wounded spy who caused all of this, hiding in a maintenance alcove with a bypass code she never wrote down. She goes with whoever reaches her. She counts as two credentials for Clearance Protocol: the Empire wants her silent, the Rebellion wants her testimony.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 8
+      },
+      {
+        "kind": "minor",
+        "name": "Imperial Security Keycard",
+        "text": "Lifted off an abandoned guard post. The easiest credential on the table to pick up and good for exactly one authorisation. Discard it immediately after it is used to attempt the Data Vault Terminal, whether that attempt succeeded or not.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 28
+      },
+      {
+        "kind": "minor",
+        "name": "MSE-6 Maintenance Droid",
+        "text": "A mouse droid with hardcoded access to the secondary lock, running its scheduled rounds through a firefight it does not understand. While unclaimed, move it 3\" directly toward the Data Vault Terminal at the end of every turn. It stops when it reaches the vault platform. It is heading there anyway.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 24
+      }
+    ],
+    "rules": [
+      {
+        "name": "Clearance Protocol",
+        "text": "A character may not attempt the Data Vault Terminal unless that character is holding at least one Minor Plot Point. The lock will not start its unlock sequence without a credential presented to it. This applies to both leagues. There is no forcing the vault door."
+      },
+      {
+        "name": "Purge or Extract",
+        "text": "The two leagues win differently. The Empire wins if an Imperial character holds the Data Vault Terminal at the end of any turn: the purge has run, and the archive is gone. The Rebels must claim the Terminal and then move that character off the table through the smashed door section before the turn limit. A Rebel who claims it and is still holding it when the game ends has achieved nothing, because the grid reset wipes the archive and the Empire wins. If neither league claims the Terminal at all, the league holding the most plot points wins."
+      },
+      {
+        "name": "Twist: Security Grid Reset",
+        "text": "End of Turn 3. The station's grid finishes rebooting and the vault lock tightens. From Turn 4 onward a character must hold two credentials to attempt the Data Vault Terminal instead of one (Agent Kira Senn counts as two). Anyone walking up with a single credential just spent three turns on nothing. Both leagues are hit equally, and both were told the grid was coming back."
+      }
+    ],
+    "victory": "See Purge or Extract. The two leagues win in different ways.",
+    "award": "",
+    "notes": "Read Purge or Extract aloud before deployment. The asymmetry is the whole scenario and it changes how both players move, because the Empire can win at the terminal while the Rebels can only win at the door. Expect the Imperial player to drift toward blocking the smashed door section once they work that out. That is correct play, and it is exactly the squeeze the Rebels should feel. The Grid Reset is your pacing lever, so announce it at the end of Turn 2 and give both sides one turn to react before it bites. The mouse droid is what makes this table fun to play twice: it walks toward the vault on its own, so a patient player lets it come to them while an impatient one chases it into the open and gets shot. Two leagues of similar size work best, roughly one Leader and three Allies each, with the Rebels given the faster models since they are the ones who have to leave.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Is the Rebel exit too far from the vault, or not far enough?",
+        "Does the Grid Reset on turn 3 feel fair to both sides?",
+        "Does the mouse droid get claimed, or is it ignored?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Vault platform",
+          "w": 6,
+          "h": 6,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Server towers",
+          "w": 3,
+          "h": 9,
+          "x": 10,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Server towers",
+          "w": 3,
+          "h": 9,
+          "x": 26,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Checkpoint",
+          "w": 7,
+          "h": 3,
+          "x": 18,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Alcove",
+          "w": 5,
+          "h": 5,
+          "x": 8,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Crates",
+          "w": 5,
+          "h": 3,
+          "x": 12,
+          "y": 27
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Guard post",
+          "w": 7,
+          "h": 2.5,
+          "x": 18,
+          "y": 28
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 3,
+          "h": 3,
+          "x": 25,
+          "y": 10
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Speeder",
+          "w": 4,
+          "h": 7,
+          "x": 5,
+          "y": 26
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Conduit",
+          "w": 3,
+          "h": 3,
+          "x": 23,
+          "y": 14
+        },
+        {
+          "shape": "rect",
+          "kind": "exit",
+          "label": "Smashed door",
+          "w": 3,
+          "h": 6,
+          "x": 34.5,
+          "y": 18
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "ghost-in-the-vault",
+    "genres": [
+      "Sci-Fi",
+      "Heist",
+      "Espionage"
+    ]
+  }
+}

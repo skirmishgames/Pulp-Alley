@@ -18,7 +18,7 @@ function ok(label) { console.log('OK  ', label); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- 1. Build and save an original card with art, a Theme, non-default
@@ -49,7 +49,7 @@ function ok(label) { console.log('OK  ', label); }
   // ---- 2. Load it back from My Cards (as if returning to make a
   // variation of a saved character, the described real-world use case),
   // then click Duplicate. ----
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(300);
   await page.click('.gallery-card:has-text("Original Hero") [data-act="edit"]');
   await page.waitForTimeout(200);
@@ -93,7 +93,7 @@ function ok(label) { console.log('OK  ', label); }
   // original is untouched. ----
   await page.click('#btn-save-card');
   await page.waitForTimeout(250);
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(300);
   const galleryNames = await page.$$eval('.gc-name', els => els.map(e => e.textContent).sort());
   assert.deepStrictEqual(galleryNames, ['Original Hero', 'Original Hero (copy)'], `expected both the original and the duplicate to exist as separate cards, got ${JSON.stringify(galleryNames)}`);
@@ -111,7 +111,7 @@ function ok(label) { console.log('OK  ', label); }
 
   // ---- 4. Duplicating a card with no name yields just "(copy)", not a
   // leading space or an error. ----
-  await page.click('.tab-btn[data-tab="designer"]');
+  await page.$eval('.tab-btn[data-tab=\"designer\"]', b => b.click());
   await page.waitForTimeout(150);
   await page.click('#btn-new-card');
   await page.waitForTimeout(100);

@@ -24,10 +24,11 @@ function ok(label) { console.log('OK  ', label); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   await page.selectOption('#f-cardType', 'Sidekick'); // d6 health, has a Down state
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'classical');
   await page.waitForTimeout(200);
 
@@ -78,6 +79,7 @@ function ok(label) { console.log('OK  ', label); }
   ok('The Down/Out pill fill is clearly distinct from the olive health-bar background (legible, not blended in)');
 
   // classicalNoSkull behaves identically (shares CLASSICAL_BASE).
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'classicalNoSkull');
   await page.waitForTimeout(200);
   const samplesNoSkull = await page.evaluate((y) => {
@@ -94,6 +96,7 @@ function ok(label) { console.log('OK  ', label); }
   // Other themes (ivory) are untouched by this change — their Down/Out
   // pills still use their existing low-alpha overlay approach, which is
   // fine there since their health bar backgrounds are near-transparent.
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'ivory');
   await page.waitForTimeout(200);
   const ivoryDownOutFill = await page.evaluate(() => {

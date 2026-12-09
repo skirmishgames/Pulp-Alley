@@ -14,7 +14,7 @@ async function main() {
   const errors = [];
   page.on('pageerror', err => errors.push(String(err)));
   page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // Switch to Gang card type
@@ -82,7 +82,7 @@ async function main() {
   await page.waitForTimeout(250);
 
   // Roster: add it as a colleague, check slot cost = 2
-  await page.click('.tab-btn[data-tab="roster"]');
+  await page.$eval('.tab-btn[data-tab=\"roster\"]', b => b.click());
   await page.waitForTimeout(200);
   await page.click('#open-colleague-picker');
   await page.waitForTimeout(150);
@@ -95,7 +95,7 @@ async function main() {
   console.log('gang member roster row slot label:', memberSlots);
 
   // Reload, load the gang card back into the designer, verify state restores
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(200);
   await page.click('.gallery-card [data-act="edit"]');
   await page.waitForTimeout(250);

@@ -27,7 +27,7 @@ function ok(label) { console.log('OK  ', label); }
   const page = await browser.newPage({ viewport: { width: 1400, height: 1200 } });
   const errors = [];
   page.on('pageerror', err => errors.push(String(err)));
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- 1. Save three cards: two Themed, one Theme-less. ----
@@ -54,7 +54,7 @@ function ok(label) { console.log('OK  ', label); }
   ok('Designer\'s Theme field autocompletes from Themes typed on previously saved cards');
 
   // ---- 3. A saved card's Theme round-trips through edit/reload. ----
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(300);
   await page.click('.gallery-card:has-text("Han Solo") [data-act="edit"]');
   await page.waitForTimeout(200);
@@ -64,7 +64,7 @@ function ok(label) { console.log('OK  ', label); }
 
   // ---- 4. My Cards: the Theme filter dropdown lists every distinct Theme
   // (plus "All Themes"), and filtering narrows the grid. ----
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(300);
   const galleryThemeOptions = await page.$$eval('#gallery-theme-filter option', els => els.map(e => e.value));
   // "__none__" (the "No Theme" option, see verify42.js) always sits right
@@ -120,7 +120,7 @@ function ok(label) { console.log('OK  ', label); }
 
   // ---- 8. League Roster's "Add from My Cards" picker offers the same
   // Theme filter and a name search, scoped to that modal. ----
-  await page.click('.tab-btn[data-tab="roster"]');
+  await page.$eval('.tab-btn[data-tab=\"roster\"]', b => b.click());
   await page.waitForTimeout(200);
   await page.click('#open-colleague-picker');
   await page.waitForTimeout(200);

@@ -23,7 +23,7 @@ function ok(label) { console.log('OK  ', label); }
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const page = await context.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- Build the same kind of roster as verify22: a colleague, Dominion
@@ -47,7 +47,7 @@ function ok(label) { console.log('OK  ', label); }
   await page.click('#btn-save-card');
   await page.waitForTimeout(200);
 
-  await page.click('.tab-btn[data-tab="roster"]');
+  await page.$eval('.tab-btn[data-tab=\"roster\"]', b => b.click());
   await page.waitForTimeout(200);
   await page.fill('#roster-name', 'The Riverside Crew');
 

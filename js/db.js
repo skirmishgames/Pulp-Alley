@@ -1,10 +1,11 @@
 // db.js — tiny IndexedDB wrapper for saved cards + league rosters
 const DB_NAME = 'pulp-alley-cards';
-const DB_VERSION = 4;
+const DB_VERSION = 5;
 const STORE = 'cards';
 const ADV_STORE = 'adventure';
 const ROSTER_STORE = 'rosters';
 const TRASH_STORE = 'trash';
+const SCEN_STORE = 'scenarios';
 const TRASH_RETENTION_DAYS = 30;
 
 function openDB() {
@@ -30,6 +31,11 @@ function openDB() {
       if (!db.objectStoreNames.contains(ADV_STORE)) {
         const advStore = db.createObjectStore(ADV_STORE, { keyPath: 'id' });
         advStore.createIndex('updatedAt', 'updatedAt');
+      }
+      // Scenarios written in Scenario Design (version 5).
+      if (!db.objectStoreNames.contains(SCEN_STORE)) {
+        const scenStore = db.createObjectStore(SCEN_STORE, { keyPath: 'id' });
+        scenStore.createIndex('updatedAt', 'updatedAt');
       }
       if (!db.objectStoreNames.contains(TRASH_STORE)) {
         const trashStore = db.createObjectStore(TRASH_STORE, { keyPath: 'id' });
@@ -131,6 +137,31 @@ async function getAdventure(id) {
 }
 
 // ---------------- Rosters ----------------
+// ---------------- Scenarios ----------------
+function scenTx(mode, fn) {
+  return openDB().then(db => new Promise((resolve, reject) => {
+    const tx = db.transaction(SCEN_STORE, mode);
+    const out = fn(tx.objectStore(SCEN_STORE));
+    tx.oncomplete = () => resolve(out && 'result' in out ? out.result : out);
+    tx.onerror = () => reject(tx.error);
+  }));
+}
+function saveScenario(record) { return scenTx('readwrite', st => { st.put(record); return record; }); }
+function deleteScenario(id) { return scenTx('readwrite', st => { st.delete(id); }); }
+function getScenario(id) { return scenTx('readonly', st => st.get(id)).then(r => r || null); }
+async function getAllScenarios() {
+  const items = (await scenTx('readonly', st => st.getAll())) || [];
+  items.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  return items;
+}
+async function trashScenario(id) {
+  const record = await getScenario(id);
+  if (!record) return false;
+  await moveToTrash('scenario', record);
+  await deleteScenario(id);
+  return true;
+}
+
 async function saveRoster(record) {
   const db = await openDB();
   return new Promise((resolve, reject) => {
@@ -263,6 +294,7 @@ async function restoreFromTrash(trashId) {
   if (!entry) return null;
   if (entry.kind === 'card') await saveCard(entry.record);
   else if (entry.kind === 'adventure') await saveAdventure(entry.record);
+  else if (entry.kind === 'scenario') await saveScenario(entry.record);
   else await saveRoster(entry.record);
   await removeFromTrash(trashId);
   return entry.kind;
@@ -298,13 +330,14 @@ const BACKUP_SCHEMA_VERSION = 1;
 // (keeping a themed export small and self-contained). Leaving themeFilter
 // unset exports everything, unchanged from before this option existed.
 async function exportAllData(themeFilter) {
-  const [allCards, allRosters, allAdventure] = await Promise.all([getAllCards(), getAllRosters(), getAllAdventure()]);
+  const [allCards, allRosters, allAdventure, allScenarios] = await Promise.all([getAllCards(), getAllRosters(), getAllAdventure(), getAllScenarios()]);
   const cards = themeFilter
     ? allCards.filter(c => (c.formData?.collection || '') === themeFilter)
     : allCards;
   const rosters = themeFilter ? [] : allRosters;
   // Adventure cards have no Theme, so a Theme-filtered export leaves them out, like rosters.
   const adventureCards = themeFilter ? [] : allAdventure;
+  const scenarios = themeFilter ? [] : allScenarios;
   return {
     app: BACKUP_APP_ID,
     schemaVersion: BACKUP_SCHEMA_VERSION,
@@ -313,6 +346,7 @@ async function exportAllData(themeFilter) {
     cards,
     rosters,
     adventureCards,
+    scenarios,
   };
 }
 
@@ -322,7 +356,7 @@ async function exportAllData(themeFilter) {
 // this is a merge, not a wipe-and-replace.
 async function importAllData(data) {
   if (!data || typeof data !== 'object' || !Array.isArray(data.cards) || !Array.isArray(data.rosters)) {
-    throw new Error('This file doesn’t look like a Pulp Alley Card Maker backup.');
+    throw new Error('This file doesn’t look like a Pulp Alley Workshop backup.');
   }
   let cardsImported = 0;
   let rostersImported = 0;
@@ -343,5 +377,11 @@ async function importAllData(data) {
     await saveAdventure(card);
     adventureImported++;
   }
-  return { cardsImported, rostersImported, adventureImported };
+  let scenariosImported = 0;
+  for (const sc of (Array.isArray(data.scenarios) ? data.scenarios : [])) {
+    if (!sc || !sc.id) continue;
+    await saveScenario(sc);
+    scenariosImported++;
+  }
+  return { cardsImported, rostersImported, adventureImported, scenariosImported };
 }

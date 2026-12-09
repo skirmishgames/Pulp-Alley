@@ -14,7 +14,7 @@ function ok(label) { console.log('OK  ', label); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage({ viewport: { width: 1300, height: 900 } });
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   const stats = () => page.evaluate(() => JSON.stringify(collectFormData().stats));
@@ -75,7 +75,7 @@ function ok(label) { console.log('OK  ', label); }
   await page.waitForTimeout(200);
   assert.strictEqual(await page.inputValue('#f-gangStyle'), 'Gang', 'New Card resets to Gang');
   assert.strictEqual(await page.textContent('#gang-legend'), 'Gang');
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(300);
   await page.click('.gallery-card:has-text("Stormtrooper Squad") [data-act="edit"]');
   await page.waitForTimeout(250);
@@ -91,7 +91,7 @@ function ok(label) { console.log('OK  ', label); }
   assert.strictEqual(await page.inputValue('#f-gangStyle'), 'Gang', 'cards saved before this change are Gang');
   ok('cards saved before the option existed load as Gang');
 
-  await page.click('.tab-btn[data-tab="roster"]');
+  await page.$eval('.tab-btn[data-tab=\"roster\"]', b => b.click());
   await page.waitForTimeout(200);
   await page.click('#open-colleague-picker');
   await page.waitForTimeout(250);

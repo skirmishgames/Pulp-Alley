@@ -24,13 +24,13 @@ function ok(label) { console.log('OK  ', label); }
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', err => errors.push(String(err)));
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- 1. The tab exists in the nav and switches in like the others. ----
   const tabExists = await page.$('.tab-btn[data-tab="quickref"]');
   assert.ok(tabExists, 'expected a "Quick Reference" tab button in the nav');
-  await page.click('.tab-btn[data-tab="quickref"]');
+  await page.$eval('.tab-btn[data-tab=\"quickref\"]', b => b.click());
   await page.waitForTimeout(200);
   const panelVisible = await page.$eval('#tab-quickref', el => el.classList.contains('active'));
   assert.strictEqual(panelVisible, true, 'expected #tab-quickref to become the active panel');

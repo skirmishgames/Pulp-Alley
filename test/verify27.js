@@ -34,11 +34,12 @@ const EXPECTED = {
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   // ---- 1. Every Card Type defaults to its Gamegenic-corresponding color
   // under a non-Classical theme (Ivory). ----
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'ivory');
   for (const [cardType, expected] of Object.entries(EXPECTED)) {
     await page.selectOption('#f-cardType', cardType);
@@ -52,6 +53,7 @@ const EXPECTED = {
   // accent to black, for every Card Type — not just whichever one was
   // selected first. ----
   await page.selectOption('#f-cardType', 'Villain'); // otherwise Red
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'classical');
   await page.waitForTimeout(100);
   let value = await page.$eval('#f-accentColor', el => el.value);
@@ -81,6 +83,7 @@ const EXPECTED = {
 
   // classicalNoSkull behaves the same way as classical.
   await page.selectOption('#f-cardType', 'Leader');
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'classicalNoSkull');
   await page.waitForTimeout(100);
   value = await page.$eval('#f-accentColor', el => el.value);
@@ -89,6 +92,7 @@ const EXPECTED = {
 
   // ---- 3. Leaving Classical restores the current Card Type's normal
   // Gamegenic-color default (Leader = Orange here). ----
+  await page.evaluate(() => { document.getElementById('card-style-details').open = true; });
   await page.selectOption('#f-theme', 'ivory');
   await page.waitForTimeout(100);
   value = await page.$eval('#f-accentColor', el => el.value);

@@ -1,11 +1,15 @@
-# Pulp Alley Card Maker
+# Pulp Alley Workshop
 
-A free, static web app for designing custom **Pulp Alley 2nd Edition** character
-cards and printing them as a ready-to-cut A4 roster sheet. No installs, no
-accounts, no build step — open `index.html` (or host it on GitHub Pages) and go.
+A free, fan-made workshop for **Pulp Alley 2nd Edition**: character cards,
+Adventure cards, league rosters, a quick reference and a rules index, with
+A4 print sheets ready to cut. Static site, no installs, no accounts and no
+build step. Live at https://pulpalley.skirmishgames.app/.
+
+Contact: skirmishgames.app@gmail.com
 
 ## Features
 
+- **Home**: the landing page, with what the site is for, a tile for every page (Cards, League, Scenarios, Rules), the latest fan scenarios and a count of what is saved in this browser. The logo in the top bar always comes back here.
 - **Character Cards** (the designer) — enter Name, Level, the six stats (Brawl, Shoot, Dodge,
   Might, Finesse, Cunning as dice pools), any number of Abilities, an optional
   flavor quote, and a starting Health die. The Portrait Image control sits
@@ -399,6 +403,27 @@ accounts, no build step — open `index.html` (or host it on GitHub Pages) and g
   no third-party CDN calls at runtime.
 - **About** - what the tool is, where to buy the official game, how to send
   feedback through GitHub Issues, and notes on storage and printing.
+
+## Scenarios
+
+- **Scenario Design** writes a scenario in the shape of the official ones: title and pulp quote, background, why your league is here, at a glance (players, type, table, deployment, turn limit, rewards), set-up, plot points, special rules, wrap-up and designer's notes. A map editor places plot points, terrain, areas and markers on a 2' to 4' table and warns when plot points are under 6" from a side or from each other. NPC cards from My Cards and Reward or Spoiler cards from the Adventure Deck can be attached. It saves as you type, prints as an A4 PDF (cards 9 to a page with crop marks, Adventure backs mirrored), and exports or imports a `.pulp-scenario.json` file to share with friends.
+- **Fan scenarios** lists shared scenarios from `scenarios/index.json`, with search and filters. Each one opens as a page (`#scenarios/<id>`), prints as a PDF, copies into Scenario Design, and has a Send playtest feedback email. A scenario counts as Playtested after 3 reports.
+- **Design guide** covers the parts of a scenario, plot points, deployment, twists, NPCs, common special rules (with book pages) and playtesting, plus a spark generator.
+- **Submit** packs a scenario into a submission file and opens a pre-filled email to skirmishgames.app@gmail.com.
+
+### Publishing a fan scenario
+
+Submissions arrive by email as a `.pulp-scenario.json` file. To publish one:
+
+```
+node tools/add-submission.js submission-the-title.pulp-scenario.json [--playtested] [--summary "One line for the list"]
+```
+
+The script strips anything that looks like HTML, keeps only the fields the site uses, saves card pictures as PNG files in `scenarios/<id>/cards/`, writes `scenarios/<id>/scenario.json` and adds the entry to `scenarios/index.json`. Commit and push to put it live.
+
+- `node tools/add-submission.js --list` shows the entries.
+- `node tools/add-submission.js --feedback <id> <count>` records playtest reports; 3 or more marks it Playtested.
+- `node tools/add-submission.js --remove <id>` takes one off the list.
 
 ## Using it locally
 

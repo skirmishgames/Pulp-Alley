@@ -23,11 +23,11 @@ function ok(label) { console.log('OK  ', label); }
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
-  await page.goto(`http://localhost:${PORT}/index.html`);
+  await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   async function saveCard(name, cardType, nonUnique) {
-    await page.click('.tab-btn[data-tab="designer"]');
+    await page.$eval('.tab-btn[data-tab=\"designer\"]', b => b.click());
     await page.waitForTimeout(100);
     await page.click('#btn-new-card');
     await page.waitForTimeout(100);
@@ -74,7 +74,7 @@ function ok(label) { console.log('OK  ', label); }
 
   // ---- 3. Editing a saved card reloads the checkbox's state correctly,
   // both directions. ----
-  await page.click('.tab-btn[data-tab="gallery"]');
+  await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(200);
   await page.evaluate(async (id) => { loadCardIntoForm(await getCard(id)); }, nonUniqueCard.id);
   await page.waitForTimeout(100);
@@ -89,7 +89,7 @@ function ok(label) { console.log('OK  ', label); }
 
   // ---- 4. A brand new card (New Card) always starts unchecked, even
   // right after editing a Non-Unique-flagged card. ----
-  await page.click('.tab-btn[data-tab="designer"]');
+  await page.$eval('.tab-btn[data-tab=\"designer\"]', b => b.click());
   await page.waitForTimeout(100);
   await page.evaluate(async (id) => { loadCardIntoForm(await getCard(id)); }, nonUniqueCard.id);
   await page.waitForTimeout(100);
@@ -106,7 +106,7 @@ function ok(label) { console.log('OK  ', label); }
   // ---- 6. The League Roster "Add from My Cards" picker lets the
   // Non-Unique card be added more than once (like a Gang), while the
   // ordinary Ally drops off the list after one add. ----
-  await page.click('.tab-btn[data-tab="roster"]');
+  await page.$eval('.tab-btn[data-tab=\"roster\"]', b => b.click());
   await page.waitForTimeout(200);
   await page.click('#open-colleague-picker');
   await page.waitForTimeout(200);

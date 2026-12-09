@@ -1,0 +1,311 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Frozen Asset",
+    "author": "Ivan and Claude",
+    "tagline": "He weighs a ton and he is waking up. Bring a friend.",
+    "setting": "",
+    "genres": [
+      "Sci-Fi",
+      "Crime",
+      "Action"
+    ],
+    "version": "1.0",
+    "background": "Hollow Reach is a Tibanna gas refinery hung on repulsors above a storm that never ends. Its carbon-freeze chamber is meant for cargo, but last night the platform's Baron used it on a man. Dax Orrin, the slicer who emptied three Imperial payroll accounts and hid the credits where only he can find them, now stands in a slab of carbonite on the chamber floor, waiting for the morning freighter.\n\nTwo teams want him before that freighter docks. Each team is two crews who would rather not have needed each other: smugglers and a rebel cell, say, or Hutt bounty hunters and a Mandalorian clan. Any factions will do. Each team has a ship on its own landing pad and one plan. Get the slab aboard, then thaw Dax somewhere quiet and make him talk. Nobody gets a carbonite slab across a refinery alone.\n\nThe Baron has bolted. His Ugnaught foreman is still at the cargo lifts, his ledger is in the records vault, his bribe case is in his office and the thaw controls are blinking in the booth. The slab is losing temperature fast. Hibernation sickness or not, in a few hours Dax Orrin will be on his feet and running for whoever looks least likely to shoot him. Both teams land at once.",
+    "hooks": [
+      "You are owed money by the Baron, and Dax's hidden credits would settle the debt twice over.",
+      "Dax robbed people you answer to, and they want their credits back before anyone else finds them."
+    ],
+    "players": "4",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Teams of two, roll off for the north or south edge. Each player deploys within 12\" of one corner of their team's edge."
+    },
+    "turnLimit": "7",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A gas-mining refinery platform. The carbon-freeze chamber sits dead centre with its freeze pit (difficult) and a lift pad beside it. Venting gas stacks (perilous, 3\" across) stand north and south of the chamber. The records vault and the Baron's office block line of sight; the lift workshop is difficult and the control booth is obscuring. Two narrow gantries (difficult) lead off the chamber. Crate stacks block line of sight near each deployment corner, and railings along the east and west edges are obscuring. A cargo lift pad sits at the centre of each team's edge.",
+      "plotPoints": "Place Dax in the freeze pit and the minor plot points as shown on the map. The table is the same for both teams turned half round: each team starts nearer two of the minors.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "Dax Orrin, in Carbonite",
+        "text": "A man frozen mid-shout in a slab of carbonite, standing in the freeze pit at the centre of the platform. He is too heavy to run with until he thaws: see Dead Weight. Worth 3 victory points, or 5 on your team's landing pad.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Baron's Freeze Ledger",
+        "text": "A datapad listing who paid to have Dax frozen, and how much. Blackmail material for whoever goes home without him. Worth 2 victory points to a team that does not hold Dax at the end, 1 to a team that does.",
+        "tags": [],
+        "reward": "",
+        "x": 5,
+        "y": 14
+      },
+      {
+        "kind": "minor",
+        "name": "Foreman Grubb, the Ugnaught",
+        "text": "The lift foreman, who knows every gantry on Hollow Reach and will run the cargo lifts for whoever looks most dangerous. While held, his team may use the cargo lifts: see Two Crews, One Contract. Worth 1 victory point.",
+        "tags": [],
+        "reward": "",
+        "x": 11,
+        "y": 23
+      },
+      {
+        "kind": "minor",
+        "name": "The Baron's Bribe Case",
+        "text": "Hard credits and promissory chits, packed for a quick getaway. When a character takes it, each player on the other team discards one Fortune card of their choice. Worth 1 victory point.",
+        "tags": [],
+        "reward": "",
+        "x": 31,
+        "y": 22
+      },
+      {
+        "kind": "minor",
+        "name": "The Thaw Controls",
+        "text": "The chamber's control booth, with the heating cycle half run. The team holding the Thaw Controls at the end of Turn 3 decides when the thaw comes: see the twist. Worth 1 victory point.",
+        "tags": [],
+        "reward": "",
+        "x": 25,
+        "y": 13
+      }
+    ],
+    "rules": [
+      {
+        "name": "Two Crews, One Contract",
+        "text": "Teammates' characters are friendly to each other. They are never enemies, so they cannot be attacked or rushed, and you may not shoot into a group that holds one. A plot point may be transferred to a teammate's character as if they were a colleague. Cargo lifts: while your team holds Foreman Grubb, a character of your team that starts its activation on a lift pad may be placed on any other lift pad as its whole move."
+      },
+      {
+        "name": "Dead Weight",
+        "text": "Until the thaw, a character holding Dax moves at most 4\" and may not Shoot. Carry together: when the holder activates, one friendly character in contact with it may help, from either league on the team, if it is ready, not engaged and its player agrees. Move the pair up to 8\" along the same path, ending in contact. The helper counts as having activated this turn. A holder that goes down drops Dax as usual. Dax may ride a cargo lift."
+      },
+      {
+        "name": "Payday",
+        "text": "At the end of Turn 7, each team adds up its victory points: 3 for Dax, or 5 if his holder is on the team's landing pad (within 6\" of its own edge), the Freeze Ledger's 2 or 1, and 1 for each other minor plot point held. The team with the most victory points wins. If the teams tie, the team holding Dax wins. If nobody holds him, the game is a draw and the freighter takes him."
+      },
+      {
+        "name": "Twist: He's Thawing",
+        "text": "End of Turn 4. The carbonite cracks and Dax staggers free. The team holding the Thaw Controls at the end of Turn 3 may bring this forward to the end of Turn 3 or push it back to the end of Turn 5: announce the choice then. From the thaw, Dead Weight no longer applies and Dax moves with his holder as normal. But he is half blind with hibernation sickness and struggles: whenever his holder takes one or more hits, they drop Dax in contact, even if the Health check is passed."
+      }
+    ],
+    "victory": "See Payday: team victory points, with Dax worth 5 on your own landing pad.",
+    "award": "",
+    "notes": "Teams sit on the same side of the table and talk openly. Read Dead Weight aloud before deployment, because it decides the game: one character alone crawls with the slab, but a holder and a teammate's helper move it 8\" a turn. So the two leagues on a team have to plan every move together. Foreman Grubb is the other way home, since the lifts can jump Dax from the pit to your landing pad in one move. The Thaw Controls let a team time the twist: thaw early if you are hauling, late if you are guarding. After the thaw, Dax is fast but slippery, so any hit on his holder puts him back in play. Leagues of four or five characters each, at similar levels, keep the table manageable.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Does Carry together make teams move as one, or does one league do all the work?",
+        "Is the Foreman Grubb lift route too fast a way to bank Dax?",
+        "Does any team choose to delay the thaw, or is early always better?",
+        "Is 7 turns right for four leagues on a 3x3 table?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "North team",
+          "w": 12,
+          "h": 6,
+          "x": 6,
+          "y": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "North team",
+          "w": 12,
+          "h": 6,
+          "x": 30,
+          "y": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "South team",
+          "w": 12,
+          "h": 6,
+          "x": 6,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "South team",
+          "w": 12,
+          "h": 6,
+          "x": 30,
+          "y": 33
+        },
+        {
+          "shape": "circle",
+          "kind": "difficult",
+          "label": "Freeze pit",
+          "w": 5,
+          "h": 5,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Gas stack",
+          "w": 4,
+          "h": 4,
+          "x": 18,
+          "y": 11
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Gas stack",
+          "w": 4,
+          "h": 4,
+          "x": 18,
+          "y": 25
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Records vault",
+          "w": 6,
+          "h": 5,
+          "x": 5,
+          "y": 14
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Baron's office",
+          "w": 6,
+          "h": 5,
+          "x": 31,
+          "y": 22
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Lift workshop",
+          "w": 5.5,
+          "h": 4,
+          "x": 11,
+          "y": 23
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Control booth",
+          "w": 4,
+          "h": 3.5,
+          "x": 25,
+          "y": 13
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "",
+          "w": 3,
+          "h": 1.4,
+          "x": 13.5,
+          "y": 20.5
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "",
+          "w": 3,
+          "h": 1.4,
+          "x": 22.5,
+          "y": 15.5
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Crates",
+          "w": 3,
+          "h": 3,
+          "x": 10,
+          "y": 9
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Crates",
+          "w": 3,
+          "h": 3,
+          "x": 26,
+          "y": 27
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Crates",
+          "w": 3,
+          "h": 3,
+          "x": 27,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Crates",
+          "w": 3,
+          "h": 3,
+          "x": 9,
+          "y": 28
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "",
+          "w": 1,
+          "h": 10,
+          "x": 0.6,
+          "y": 22
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "",
+          "w": 1,
+          "h": 10,
+          "x": 35.4,
+          "y": 14
+        }
+      ],
+      "extras": [
+        {
+          "label": "Lift",
+          "x": 13.5,
+          "y": 16.5
+        },
+        {
+          "label": "Lift",
+          "x": 18,
+          "y": 3
+        },
+        {
+          "label": "Lift",
+          "x": 18,
+          "y": 33
+        }
+      ]
+    },
+    "cards": [],
+    "id": "frozen-asset"
+  }
+}

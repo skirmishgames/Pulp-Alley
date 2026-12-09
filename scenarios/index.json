@@ -595,6 +595,222 @@
           }
         ]
       }
+    },
+    {
+      "id": "frozen-asset",
+      "title": "Frozen Asset",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Sci-Fi",
+        "Crime",
+        "Action"
+      ],
+      "summary": "He weighs a ton and he is waking up. Bring a friend.",
+      "players": "4",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "7 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-09",
+      "updated": "2026-12-09",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does Carry together make teams move as one, or does one league do all the work?",
+        "Is the Foreman Grubb lift route too fast a way to bank Dax?",
+        "Does any team choose to delay the thaw, or is early always better?",
+        "Is 7 turns right for four leagues on a 3x3 table?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "frozen-asset/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 5,
+            "y": 14
+          },
+          {
+            "kind": "minor",
+            "x": 11,
+            "y": 23
+          },
+          {
+            "kind": "minor",
+            "x": 31,
+            "y": 22
+          },
+          {
+            "kind": "minor",
+            "x": 25,
+            "y": 13
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 6,
+            "y": 3,
+            "w": 12,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 30,
+            "y": 3,
+            "w": 12,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 6,
+            "y": 33,
+            "w": 12,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 30,
+            "y": 33,
+            "w": 12,
+            "h": 6
+          },
+          {
+            "shape": "circle",
+            "kind": "difficult",
+            "x": 18,
+            "y": 18,
+            "w": 5,
+            "h": 5
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 18,
+            "y": 11,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 18,
+            "y": 25,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 5,
+            "y": 14,
+            "w": 6,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 31,
+            "y": 22,
+            "w": 6,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 11,
+            "y": 23,
+            "w": 5.5,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 25,
+            "y": 13,
+            "w": 4,
+            "h": 3.5
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 13.5,
+            "y": 20.5,
+            "w": 3,
+            "h": 1.4
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 22.5,
+            "y": 15.5,
+            "w": 3,
+            "h": 1.4
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 10,
+            "y": 9,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 26,
+            "y": 27,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 27,
+            "y": 8,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 9,
+            "y": 28,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 0.6,
+            "y": 22,
+            "w": 1,
+            "h": 10
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 35.4,
+            "y": 14,
+            "w": 1,
+            "h": 10
+          }
+        ]
+      }
     }
   ]
 }

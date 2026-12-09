@@ -52,21 +52,21 @@ const pdfPages = (file) => (fs.readFileSync(file, 'latin1').match(/\/Type\s*\/Pa
 
     // ---- Fan scenarios list ----
     await page.waitForSelector('.sc-fan-item');
-    assert.strictEqual(await page.locator('.sc-fan-item').count(), 4);
-    assert.strictEqual(await page.locator('.sc-fan-thumb svg').count(), 4, 'each entry has a map thumbnail');
+    assert.strictEqual(await page.locator('.sc-fan-item').count(), 5);
+    assert.strictEqual(await page.locator('.sc-fan-thumb svg').count(), 5, 'each entry has a map thumbnail');
     await page.fill('#sc-fan input[type="search"]', 'crime');
-    assert.strictEqual(await page.locator('.sc-fan-item').count(), 2);
+    assert.strictEqual(await page.locator('.sc-fan-item').count(), 3);
     await page.fill('#sc-fan input[type="search"]', '');
     await page.selectOption('#sc-fan select[aria-label="Type"]', 'Solo');
     assert.strictEqual(await page.locator('.sc-fan-item').count(), 0);
     assert(await page.isVisible('#sc-fan .library-empty'));
     await page.selectOption('#sc-fan select[aria-label="Type"]', '');
     await page.selectOption('#sc-fan select[aria-label="Genre"]', 'Sci-Fi');
-    assert.strictEqual(await page.locator('.sc-fan-item').count(), 3, 'three Sci-Fi scenarios');
+    assert.strictEqual(await page.locator('.sc-fan-item').count(), 4, 'four Sci-Fi scenarios');
     await page.selectOption('#sc-fan select[aria-label="Genre"]', 'Heist');
     assert.deepStrictEqual(await page.$$eval('.sc-fan-item h3', hs => hs.map(h => h.textContent)), ['Ghost in the Vault', 'The Last Cut', 'The Wreck of the Velvet Tusk']);
     await page.selectOption('#sc-fan select[aria-label="Genre"]', '');
-    ok('Fan scenarios list shows 4 scenarios with maps, search, genre and type filters');
+    ok('Fan scenarios list shows 5 scenarios with maps, search, genre and type filters');
 
     // ---- Address opens a fan scenario directly ----
     await page.goto(URL + '#scenarios/the-last-cut');

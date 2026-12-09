@@ -919,48 +919,41 @@ body.copying-roster-sheet #roster-print-sheet {
 }
 
 /* ---- Quick Reference tab ----
-   Modeled directly on a printed-card-style reference sheet the user
-   supplied (two letter-size pages, a cream "REMEMBER" callout, a
-   Turn&Activation/Fighting/Moving&Evading/Dice,Modifiers&Saves/
-   Actions,Perils&Scenario category legend). Every qr-box-* section header
-   is colored by which of those five categories it belongs to — navy,
-   maroon, teal, green or purple — matching the swatches in that legend
-   row (.qr-categories). Gold is reserved for the "Where do I look?" lookup
-   table, and qr-box-brown is currently unused (kept defined in case a
-   future revision of the source sheet brings a box back to it).
-   This is a fixed, print-style palette of its own, independent of the
-   app's own Light/Dark UI toggle (same reasoning as card art already not
-   following the UI theme — see .card-stage) so it always matches the
-   reference sheet's look on screen.
+   Two print-style sheets that match the "Save as PDF" file: section titles
+   on a torn brush stroke in the category colour, a faint rail of the same
+   colour beside each section's text, and no boxes around the text. The
+   five category colours come from QR_CATS in js/quickRef.js, passed in as
+   --qr-cat. The palette is fixed (it does not follow Light/Dark), like the
+   card art, so the sheet always looks like the printout.
    Content and icons live in js/quickRef.js (QR_PAGES, QR_ICONS), which
-   builds both these sheets and the two-page PDF from "Save as PDF". */
+   builds both these sheets and the two-page PDF. */
 .qr-sheet {
   --qr-navy: #14213d;
-  --qr-teal: #1f5f6b;
   --qr-maroon: #9b1c1c;
-  --qr-purple: #5b2a86;
-  --qr-gold: #c49a1a;
-  --qr-brown: #7a4a12;
   --qr-green: #2f6b2f;
+  --qr-gold: #c49a1a;
+  --qr-gold-ink: #966e0e;
   --qr-cream: #fbf6e4;
-  --qr-box-border: #cfc9b8;
-  --qr-ink: #1a1a1a;
-  --qr-ink-dim: #444444;
+  --qr-ink: #1c1a18;
+  --qr-ink-dim: #55524e;
+  /* Brush stroke behind section titles: wavy top and bottom, dry ragged
+     tail on the right. Stretched to fit each title. */
+  --qr-brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 30' preserveAspectRatio='none'%3E%3Cpath d='M3 4C40 1 90 4 140 2S184 1 191 3L197 8 190 12 199 17 189 21 195 26 187 28C140 29 92 26 42 29S9 28 4 28L1 22 4 16 0 9Z'/%3E%3C/svg%3E");
   background: #ffffff;
   color: var(--qr-ink);
   border-radius: var(--radius);
-  padding: 0 0 22px;
+  padding: 14px 18px 16px;
   margin-top: 18px;
-  overflow: hidden;
   box-shadow: 0 1px 3px rgba(0,0,0,0.15);
 }
 
 .qr-banner {
   background: var(--qr-navy);
   color: #ffffff;
-  padding: 16px 22px 14px;
+  border-radius: 10px;
+  padding: 12px 18px 11px;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
@@ -973,185 +966,127 @@ body.copying-roster-sheet #roster-print-sheet {
   margin: 0;
   text-transform: uppercase;
 }
-.qr-banner-sub { font-size: 12.5px; color: rgba(255,255,255,0.75); margin-top: 2px; }
+.qr-banner-sub { font-size: 12.5px; color: rgba(255,255,255,0.75); margin: 1px 0 0; }
 .qr-banner-right { text-align: right; flex-shrink: 0; }
-.qr-page-label { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: var(--qr-gold); }
-.qr-success { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: 0.01em; }
-.qr-success-sub { font-size: 11px; color: rgba(255,255,255,0.7); }
-.qr-banner-accent { height: 4px; background: var(--qr-gold); }
+.qr-success { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: 0.01em; }
+.qr-success-die { width: 22px; height: 22px; }
+.qr-success-sub { font-size: 11px; color: var(--qr-gold); }
 
-/* A row of five colored swatches naming the sheet's five topic categories
-   (Turn & Activation, Fighting, Moving & Evading, Dice/Modifiers & Saves,
-   Actions/Perils & Scenario) — those same five colors are what every
-   qr-box-* header below is now drawn from, so this row doubles as a legend
-   for the section colors on the rest of the sheet. */
-.qr-categories {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 22px;
-  background: #f2f0e8;
-  border: 1px solid var(--qr-box-border);
-  border-top: none;
-  margin: 0 22px;
-  padding: 9px 16px;
-}
-.qr-cat {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--qr-ink);
-}
-.qr-cat-swatch { display: inline-block; width: 8px; height: 18px; border-radius: 1px; }
-.qr-cat-navy { background: var(--qr-navy); }
-.qr-cat-maroon { background: var(--qr-maroon); }
-.qr-cat-teal { background: var(--qr-teal); }
-.qr-cat-green { background: var(--qr-green); }
-.qr-cat-purple { background: var(--qr-purple); }
-
+/* Remember: a rounded cream bar, label on a gold brush stroke. */
 .qr-remember {
   display: flex;
-  align-items: stretch;
-  gap: 16px;
+  align-items: center;
+  gap: 18px;
   background: var(--qr-cream);
-  border: 2px solid var(--qr-gold);
-  margin: 14px 22px 0;
-  padding: 10px 16px;
-  font-size: 12.5px;
-  color: var(--qr-ink);
+  border-radius: 999px;
+  margin-top: 12px;
+  padding: 8px 22px 8px 10px;
+  font-size: 13px;
+  line-height: 1.35;
 }
 .qr-remember-label {
-  color: var(--qr-gold);
+  flex-shrink: 0;
+  background: var(--qr-gold-ink);
+  -webkit-mask: var(--qr-brush) 0 0 / 100% 100% no-repeat;
+  mask: var(--qr-brush) 0 0 / 100% 100% no-repeat;
+  color: #fff;
   font-weight: 700;
   font-size: 12px;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
+  padding: 6px 20px 6px 12px;
 }
-.qr-remember-tip {
-  flex: 1;
-  min-width: 120px;
-  padding-left: 16px;
-  border-left: 1px solid var(--qr-gold);
-  display: flex;
-  align-items: center;
-}
+.qr-remember-tip { flex: 1; min-width: 120px; display: flex; align-items: center; gap: 9px; }
+.qr-ico-tip { width: 20px; height: 20px; flex-shrink: 0; color: #7a5a0a; }
 
-.qr-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 18px 22px 0; }
-.qr-col { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.qr-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; padding-top: 16px; }
+.qr-col { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
 
-.qr-box {
-  border: 1px solid var(--qr-box-border);
-  border-radius: 3px;
-  overflow: hidden;
+/* One section: brush-stroke title, then text beside a faint rail. */
+.qr-box { position: relative; padding-left: 14px; font-size: 13px; line-height: 1.42; }
+.qr-box::before {
+  content: "";
+  position: absolute;
+  left: 2px; top: 38px; bottom: 2px;
+  width: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--qr-cat) 28%, #fff);
 }
 .qr-box h4 {
-  margin: 0;
-  padding: 7px 14px;
-  font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px -14px;
+  padding: 6px 26px 6px 11px;
+  background: var(--qr-cat);
+  -webkit-mask: var(--qr-brush) 0 0 / 100% 100% no-repeat;
+  mask: var(--qr-brush) 0 0 / 100% 100% no-repeat;
   color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
-.qr-box-navy h4 { background: var(--qr-navy); }
-.qr-box-teal h4 { background: var(--qr-teal); }
-.qr-box-maroon h4 { background: var(--qr-maroon); }
-.qr-box-purple h4 { background: var(--qr-purple); }
-/* Gold is light enough that white header text (every other qr-box-* color
-   uses white) loses contrast, so the one box still using it — the "Where
-   Do I Look?" lookup table below — gets dark brown text instead. */
-.qr-box-gold h4 { background: var(--qr-gold); color: var(--qr-brown); }
-.qr-box-brown h4 { background: var(--qr-brown); }
-.qr-box-green h4 { background: var(--qr-green); }
+.qr-ico { width: 17px; height: 17px; flex-shrink: 0; }
+.qr-ico-sm { width: 14px; height: 14px; flex-shrink: 0; color: var(--qr-navy); }
 
-.qr-box ul, .qr-box ol {
-  margin: 0;
-  padding: 10px 14px 10px 30px;
-  font-size: 12px;
-  line-height: 1.4;
-}
-.qr-box > p.qr-plain { margin: 10px 14px; font-size: 12px; line-height: 1.4; }
-.qr-box li { margin-bottom: 6px; }
+.qr-box ul, .qr-box ol { margin: 0; padding: 0; list-style: none; }
+.qr-box li { position: relative; margin-bottom: 5px; }
 .qr-box li:last-child { margin-bottom: 0; }
-.qr-intro, .qr-note {
-  margin: 10px 14px 0;
-  font-size: 11.5px;
-  font-style: italic;
-  color: var(--qr-ink-dim);
-}
-.qr-box ul + .qr-note, .qr-box ol + .qr-note { margin-top: -2px; padding-bottom: 10px; }
-.qr-intro + ul, .qr-intro + ol { padding-top: 6px; }
-.qr-lead { margin: 10px 14px 0; font-size: 12.5px; font-weight: 700; }
-.qr-lead + ul { padding-top: 6px; }
+.qr-box ul > li { padding-left: 14px; }
+.qr-box ul > li::before { content: ""; position: absolute; left: 1px; top: .5em; width: 6px; height: 6px; border-radius: 50%; background: var(--qr-cat); }
+.qr-box ol { counter-reset: qr-step; }
+.qr-box ol > li { counter-increment: qr-step; padding-left: 26px; }
+.qr-box ol > li::before { content: counter(qr-step); position: absolute; left: 0; top: .1em; width: 18px; height: 18px; border-radius: 50%; background: var(--qr-cat); color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
+.qr-box p { margin: 0; }
+.qr-intro, .qr-note { font-size: 12.5px; font-style: italic; color: var(--qr-ink-dim); }
+.qr-intro { margin-bottom: 6px !important; }
+.qr-note { margin-top: 7px !important; }
+.qr-see { color: var(--qr-ink-dim); }
+.qr-arrow { font-weight: 700; color: var(--qr-cat); }
+.qr-die { display: inline-flex; align-items: center; justify-content: center; width: 1.35em; height: 1.35em; border: 1.5px solid var(--qr-ink); border-radius: 4px; font-weight: 700; font-size: 11px; line-height: 1; vertical-align: -0.2em; background: #fff; }
 
-/* "Where do I look?" — a quick symptom-to-section lookup table, the one
-   qr-box that isn't a ul/ol/p. Reuses qr-box-gold's header, cream fill and
-   a thicker gold border like qr-remember's, since it's meant to read as a
-   second at-a-table quick-reference, not just one more rule box. */
-.qr-box-lookup { border: 2px solid var(--qr-gold); }
-.qr-lookup { background: var(--qr-cream); }
+.qr-ladder { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 8px; }
+.qr-ladder-step { color: #fff; font-weight: 700; font-size: 12px; padding: 3px 11px; border-radius: 999px; letter-spacing: .03em; }
+.qr-ladder-arrow { color: var(--qr-ink-dim); font-weight: 700; }
+
+.qr-mods { display: grid; gap: 7px; }
+.qr-mod { display: grid; grid-template-columns: 36px 1fr; gap: 10px; align-items: center; }
+.qr-mod-badge { color: #fff; font-weight: 700; font-size: 14px; text-align: center; padding: 2px 0; border-radius: 999px; }
+.qr-mod-plus { background: var(--qr-green); }
+.qr-mod-minus { background: var(--qr-maroon); }
+
+/* "Where do I look?": the one section on a cream panel, its gold title
+   sitting on the panel's top edge. */
+.qr-box-lookup { padding: 0; }
+.qr-box-lookup::before { display: none; }
+.qr-box-lookup h4 { --qr-cat: var(--qr-gold-ink); margin: 0 0 -14px 10px; position: relative; z-index: 1; }
+.qr-lookup { background: var(--qr-cream); border: 1.5px solid var(--qr-gold); border-radius: 12px; padding: 18px 14px 8px; }
 .qr-lookup-row {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
   gap: 14px;
-  padding: 8px 14px;
-  font-size: 12px;
-  color: var(--qr-ink);
+  padding: 6px 0;
   border-bottom: 1px solid rgba(196, 154, 26, 0.35);
 }
 .qr-lookup-row:last-child { border-bottom: none; }
-.qr-lookup-a { font-weight: 700; color: var(--qr-navy); }
+.qr-lookup-a { display: flex; align-items: flex-start; gap: 6px; font-weight: 700; color: var(--qr-navy); }
+.qr-lookup-a .qr-ico-sm { margin-top: 2px; }
 
-/* Icons and visual markers (js/quickRef.js). Each box carries its
-   category colour in --qr-cat: header bar, left stripe, list markers. */
-.qr-box { border-left: 4px solid var(--qr-cat); }
-.qr-box h4 { display: flex; align-items: center; gap: 8px; background: var(--qr-cat); }
-.qr-box-lookup h4 { color: #5a3a0a; }
-.qr-ico { width: 17px; height: 17px; flex-shrink: 0; }
-.qr-ico-sm { width: 14px; height: 14px; flex-shrink: 0; color: var(--qr-navy); }
-.qr-ico-tip { width: 20px; height: 20px; flex-shrink: 0; color: #7a5a0a; }
-.qr-success { display: inline-flex; align-items: center; gap: 7px; }
-.qr-success-die { width: 22px; height: 22px; }
-.qr-cat-chip { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 4px; color: #fff; }
-.qr-cat-chip .qr-ico { width: 15px; height: 15px; }
-.qr-remember-tip { gap: 9px; }
-.qr-box ul { list-style: none; padding-left: 14px; }
-.qr-box ul > li { position: relative; padding-left: 14px; }
-.qr-box ul > li::before { content: ""; position: absolute; left: 0; top: .52em; width: 6px; height: 6px; background: var(--qr-cat); }
-.qr-box ol { list-style: none; counter-reset: qr-step; padding-left: 14px; }
-.qr-box ol > li { counter-increment: qr-step; position: relative; padding-left: 26px; }
-.qr-box ol > li::before { content: counter(qr-step); position: absolute; left: 0; top: .05em; width: 18px; height: 18px; border-radius: 50%; background: var(--qr-cat); color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
-.qr-see { color: var(--qr-ink-dim); }
-.qr-arrow { font-weight: 700; color: var(--qr-cat); }
-.qr-die { display: inline-flex; align-items: center; justify-content: center; width: 1.35em; height: 1.35em; border: 1.5px solid var(--qr-ink); border-radius: 4px; font-weight: 700; font-size: 11px; line-height: 1; vertical-align: -0.2em; background: #fff; }
-.qr-ladder { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 10px 14px 0; }
-.qr-ladder-step { color: #fff; font-weight: 700; font-size: 12px; padding: 3px 9px; border-radius: 3px; letter-spacing: .03em; }
-.qr-ladder-arrow { color: var(--qr-ink-dim); font-weight: 700; }
-.qr-ladder + ul { padding-top: 8px; }
-.qr-mods { padding: 10px 14px; display: grid; gap: 8px; font-size: 12px; line-height: 1.4; }
-.qr-mod { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; }
-.qr-mod-badge { color: #fff; font-weight: 700; font-size: 14px; text-align: center; padding: 3px 0; border-radius: 3px; }
-.qr-mod-plus { background: var(--qr-green); }
-.qr-mod-minus { background: var(--qr-maroon); }
-.qr-mods + .qr-note { margin-top: -2px; padding-bottom: 10px; }
-.qr-plain + .qr-note, .qr-lookup + .qr-note { padding-bottom: 10px; }
-.qr-lookup-a { display: flex; align-items: flex-start; gap: 6px; }
-.qr-lookup-a .qr-ico-sm { margin-top: 1px; }
+/* Colour key along the foot of each sheet, as in the PDF. */
+.qr-categories { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 18px; margin-top: 18px; padding-top: 10px; border-top: 1px solid #ece6d6; }
+.qr-cat { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--qr-ink); }
+.qr-cat-chip { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; color: #fff; }
+.qr-cat-chip .qr-ico { width: 13px; height: 13px; }
 
 @media (max-width: 760px) {
+  .qr-sheet { padding: 12px 12px 14px; }
   .qr-columns { grid-template-columns: 1fr; }
-  .qr-categories { gap: 14px 18px; }
-  .qr-remember { flex-direction: column; gap: 8px; }
-  .qr-remember-tip { border-left: none; padding-left: 0; border-top: 1px solid var(--qr-gold); padding-top: 8px; }
-  .qr-remember-label { padding-bottom: 4px; }
+  .qr-remember { flex-direction: column; align-items: flex-start; gap: 8px; border-radius: 14px; padding: 10px 14px; }
   .qr-banner { flex-direction: column; align-items: flex-start; }
   .qr-banner-right { text-align: left; }
   .qr-lookup-row { grid-template-columns: 1fr; gap: 2px; }
+  .qr-categories { justify-content: flex-start; }
 }
 
 /* ===================== ABOUT ===================== */

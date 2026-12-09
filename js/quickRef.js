@@ -288,14 +288,9 @@ function renderQuickReference() {
           <p class="qr-banner-sub">${pg.sub.replace(/&/g, '&amp;')}</p>
         </div>
         <div class="qr-banner-right">
-          <div class="qr-page-label">Page ${i + 1} of ${QR_PAGES.length}</div>
           <div class="qr-success">${qrIconSVG('die', 'qr-success-die')}Success = 4+</div>
-          <div class="qr-success-sub">on any die</div>
+          <div class="qr-success-sub">on any die · Page ${i + 1} of ${QR_PAGES.length}</div>
         </div>
-      </div>
-      <div class="qr-banner-accent"></div>
-      <div class="qr-categories">
-        ${QR_CAT_ORDER.map(k => `<div class="qr-cat"><span class="qr-cat-chip" style="background:${QR_CATS[k].color}">${qrIconSVG(QR_CATS[k].icon)}</span>${QR_CATS[k].label.replace(/&/g, '&amp;')}</div>`).join('')}
       </div>
       <div class="qr-remember">
         <div class="qr-remember-label">Remember</div>
@@ -303,6 +298,9 @@ function renderQuickReference() {
       </div>
       <div class="qr-columns">
         ${pg.columns.map(col => `<div class="qr-col">${col.map(qrBoxHTML).join('')}</div>`).join('')}
+      </div>
+      <div class="qr-categories" aria-label="Section colours">
+        ${QR_CAT_ORDER.map(k => `<div class="qr-cat"><span class="qr-cat-chip" style="background:${QR_CATS[k].color}">${qrIconSVG(QR_CATS[k].icon)}</span>${QR_CATS[k].label.replace(/&/g, '&amp;')}</div>`).join('')}
       </div>
     </div>`).join('');
 }
@@ -328,6 +326,8 @@ function qrHexRGB(hex) {
   const n = parseInt(hex.slice(1), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
+// Mix a colour toward white: t = 0 keeps it, t = 1 is white.
+function qrTint(rgb, t) { return rgb.map(v => Math.round(v + (255 - v) * t)); }
 
 // Splits rich text into words; each word is a list of runs that sit
 // together without a space between them.
@@ -359,33 +359,58 @@ function qrParseRich(s) {
   return words;
 }
 
+// Small seeded random so a brush stroke looks hand-made but is the same
+// every time the PDF is built.
+function qrRand(seed) {
+  let s = 0;
+  for (const ch of String(seed)) s = (s * 31 + ch.charCodeAt(0)) >>> 0;
+  return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+}
+
+// Closed smooth curve through points (Catmull-Rom turned into Beziers),
+// drawn with jsPDF's relative-segment lines().
+function qrSmoothShape(doc, pts, style) {
+  const n = pts.length, segs = [];
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    segs.push([c1[0] - p1[0], c1[1] - p1[1], c2[0] - p1[0], c2[1] - p1[1], p2[0] - p1[0], p2[1] - p1[1]]);
+  }
+  doc.lines(segs, pts[0][0], pts[0][1], [1, 1], style, true);
+}
+
+// Section titles sit on a torn brush stroke in the category colour, and a
+// faint rail in the same colour runs down beside the section's text.
+const QR_PDF_TITLE_H = 2.0;    // title band height, in ems of body text
+const QR_PDF_TITLE_GAP = 0.5;  // space under the title, in ems
+
 async function downloadQuickReferencePDF() {
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
   const PT = 25.4 / 72;
-  const pageW = 210, pageH = 297, M = 9, colGap = 4.5;
+  const pageW = 210, pageH = 297, M = 7, colGap = 6.5;
   const contentW = pageW - M * 2;
   const colW = (contentW - colGap) / 2;
-  const INK = [26, 26, 26], DIM = [80, 80, 80], GOLD = [196, 154, 26], CREAM = [251, 246, 228], BORDER = [207, 201, 184];
+  const INK = [28, 26, 24], DIM = [85, 82, 78], GOLD = [196, 154, 26], GOLD_INK = [150, 110, 14];
+  const CREAM = [251, 246, 228], NAVY = qrHexRGB(QR_CATS.turn.color);
 
-  // Rasterise every icon once, white for headers and coloured for the rest.
   const iconCache = {};
   async function icon(name, color) {
     const k = name + color;
     if (!iconCache[k]) iconCache[k] = await qrIconPNG(name, color, 96);
     return iconCache[k];
   }
-  const needed = new Set();
+  const needed = [];
   QR_PAGES.forEach(pg => {
-    pg.remember.forEach(r => needed.add([r.icon, '#7a5a0a']));
+    pg.remember.forEach(r => needed.push([r.icon, '#7a5a0a']));
     pg.columns.flat().forEach(b => {
-      needed.add([b.icon, b.cat === 'lookup' ? QR_CATS.lookup.text : '#ffffff']);
-      (b.lookup || []).forEach(row => needed.add([row[2], QR_CATS.turn.color]));
+      needed.push([b.icon, '#ffffff']);
+      (b.lookup || []).forEach(row => needed.push([row[2], QR_CATS.turn.color]));
     });
   });
-  QR_CAT_ORDER.forEach(k => needed.add([QR_CATS[k].icon, '#ffffff']));
-  needed.add(['die', '#ffffff']);
-  await Promise.all([...needed].map(([n, c]) => icon(n, c)));
+  needed.push(['die', '#ffffff']);
+  await Promise.all(needed.map(([n, c]) => icon(n, c)));
   const ic = (n, c) => iconCache[n + c];
 
   function setFont(run, size) {
@@ -402,7 +427,6 @@ async function downloadQuickReferencePDF() {
   }
   function wordW(word, size) { return word.reduce((a, r) => a + atomW(r, size), 0); }
 
-  // Lay out rich text: returns lines of words.
   function wrap(text, size, width, base) {
     const words = qrParseRich(text).map(w => w.map(r => Object.assign({}, base, r, { b: r.b || (base && base.b), i: r.i || (base && base.i) })));
     doc.setFont('helvetica', 'normal'); doc.setFontSize(size);
@@ -431,7 +455,7 @@ async function downloadQuickReferencePDF() {
           if (r.die) {
             const s = em * 0.98;
             doc.setDrawColor(...INK); doc.setLineWidth(0.18); doc.setFillColor(255, 255, 255);
-            doc.roundedRect(cx + 0.03 * em, base - em * 0.78, s, s, s * 0.2, s * 0.2, 'FD');
+            doc.roundedRect(cx + 0.03 * em, base - em * 0.78, s, s, s * 0.22, s * 0.22, 'FD');
             doc.setFont('helvetica', 'bold'); doc.setFontSize(size * 0.82); doc.setTextColor(...INK);
             doc.text(r.die, cx + 0.03 * em + s / 2, base - em * 0.06, { align: 'center' });
           } else if (r.arrow) {
@@ -449,25 +473,57 @@ async function downloadQuickReferencePDF() {
     });
   }
 
-  // ---- Box layout: measure (draw=false) or draw (draw=true). ----
+  // ---- Section titles ----
+  // Draws a section title on its brush stroke at (x, y); w is the most
+  // room it may take and h the band height.
+  function drawTitle(title, iconName, col, x, y, w, h, fs) {
+    const tfs = fs + 1.15;
+    const text = title.toUpperCase();
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(tfs);
+    const tw = doc.getTextWidth(text);
+    const icS = iconName ? h * 0.62 : 0;
+    const textY = y + h / 2 + tfs * PT * 0.35;
+    const pw = Math.min(w, (iconName ? icS + 2.8 : 1.6) + tw + 5.2);
+    const rnd = qrRand(title);
+    const j = (a) => (rnd() - 0.5) * a;
+    const tilt = (t) => -0.5 * t;
+    // Wavy top and bottom, ragged dry-brush tail on the right.
+    const pts = [];
+    const steps = 6;
+    for (let i = 0; i <= steps; i++) pts.push([x + 0.6 + (pw - 2.2) * i / steps, y + 0.2 + j(0.8) + tilt(i / steps)]);
+    pts.push([x + pw - 0.6, y + h * 0.2 + j(0.3)], [x + pw + 0.5, y + h * 0.35], [x + pw - 0.9, y + h * 0.52],
+      [x + pw + 0.2, y + h * 0.7], [x + pw - 1.2, y + h * 0.88]);
+    for (let i = steps; i >= 0; i--) pts.push([x + 0.9 + (pw - 2.6) * i / steps, y + h - 0.2 + j(0.8) + tilt(i / steps)]);
+    pts.push([x - 0.4, y + h * 0.8], [x + 0.5, y + h * 0.55], [x - 0.3, y + h * 0.3]);
+    doc.setFillColor(...col);
+    qrSmoothShape(doc, pts, 'F');
+    if (iconName) doc.addImage(ic(iconName, '#ffffff'), 'PNG', x + 1.6, y + (h - icS) / 2, icS, icS);
+    doc.setTextColor(255, 255, 255);
+    doc.text(text, x + (iconName ? 1.6 + icS + 1.3 : 2.4), textY);
+  }
+
+  // ---- One section: measure (draw=false) or draw (draw=true). ----
   function box(b, x, y, fs, draw) {
     const cat = QR_CATS[b.cat];
     const col = qrHexRGB(cat.color);
-    const em = fs * PT, lh = em * 1.24;
-    const hdrH = em * 2.05, padX = 2.2, padY = em * 0.62, stripe = 0.9;
-    const innerX = x + stripe + padX, innerW = colW - stripe - padX * 2;
-    let cy = y + hdrH + padY;
+    const em = fs * PT, lh = em * 1.22;
+    const hdrH = em * QR_PDF_TITLE_H;
+    const isLookup = !!b.lookup;
+    const padL = isLookup ? 2.4 : 2.2;
+    const innerX = x + padL, innerW = colW - padL - (isLookup ? 2.4 : 0);
+    let cy = y + hdrH + em * QR_PDF_TITLE_GAP + (isLookup ? 1.2 : 0);
+    const bodyTop = y + hdrH + em * 0.2;
     const ops = [];
 
     if (b.intro) {
-      const w = wrap(b.intro, fs - 0.5, innerW, { i: true }); const yy = cy;
-      ops.push(() => drawLines(w, innerX, yy, fs - 0.5, lh * 0.96, DIM));
+      const w = wrap(b.intro, fs - 0.4, innerW, { i: true }); const yy = cy;
+      ops.push(() => drawLines(w, innerX, yy, fs - 0.4, lh * 0.96, DIM));
       cy += w.lines.length * lh * 0.96 + em * 0.35;
     }
     if (b.ladder) {
-      const yy = cy, chipH = em * 1.45;
+      const yy = cy, chipH = em * 1.4;
       ops.push(() => {
-        doc.setFont('helvetica', 'bold'); doc.setFontSize(fs * 0.92);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(fs * 0.9);
         let cx = innerX;
         QR_LADDER.forEach(([l, c], i) => {
           if (i) {
@@ -477,54 +533,53 @@ async function downloadQuickReferencePDF() {
             doc.triangle(cx + em * 0.95, ay, cx + em * 0.65, ay - em * 0.2, cx + em * 0.65, ay + em * 0.2, 'F');
             cx += em * 1.15;
           }
-          const tw = doc.getTextWidth(l) + em * 1.0;
+          const tw = doc.getTextWidth(l) + em * 1.2;
           doc.setFillColor(...qrHexRGB(c));
-          doc.roundedRect(cx, yy, tw, chipH, 0.8, 0.8, 'F');
+          doc.roundedRect(cx, yy, tw, chipH, chipH / 2, chipH / 2, 'F');
           doc.setTextColor(255, 255, 255);
-          doc.text(l, cx + tw / 2, yy + chipH / 2 + em * 0.33, { align: 'center' });
+          doc.text(l, cx + tw / 2, yy + chipH / 2 + em * 0.32, { align: 'center' });
           cx += tw;
         });
       });
       cy += chipH + em * 0.5;
     }
     if (b.items) {
-      const mW = b.ordered ? em * 1.55 : em * 1.0;
+      const mW = b.ordered ? em * 1.6 : em * 0.95;
       b.items.forEach((t, i) => {
         const w = wrap(t, fs, innerW - mW);
         const yy = cy;
         ops.push(() => {
           if (b.ordered) {
-            const r = em * 0.52;
+            const r = em * 0.54;
             doc.setFillColor(...col);
-            doc.circle(innerX + r, yy + em * 0.48, r, 'F');
+            doc.circle(innerX + r, yy + em * 0.47, r, 'F');
             doc.setFont('helvetica', 'bold'); doc.setFontSize(fs * 0.78); doc.setTextColor(255, 255, 255);
-            doc.text(String(i + 1), innerX + r, yy + em * 0.48 + em * 0.27, { align: 'center' });
+            doc.text(String(i + 1), innerX + r, yy + em * 0.47 + em * 0.27, { align: 'center' });
           } else {
-            const s = em * 0.34;
             doc.setFillColor(...col);
-            doc.rect(innerX + em * 0.08, yy + em * 0.42 - s / 2, s, s, 'F');
+            doc.circle(innerX + em * 0.24, yy + em * 0.46, em * 0.16, 'F');
           }
           drawLines(w, innerX + mW, yy, fs, lh, INK);
         });
-        cy += w.lines.length * lh + em * 0.3;
+        cy += w.lines.length * lh + em * 0.28;
       });
-      cy -= em * 0.3;
+      cy -= em * 0.28;
     }
     if (b.mods) {
-      const bW = em * 2.1, bH = em * 1.3;
-      b.mods.forEach((m, i) => {
+      const bW = em * 2.2, bH = em * 1.3;
+      b.mods.forEach(m => {
         const w = wrap(m.text, fs, innerW - bW - em * 0.6);
         const yy = cy, rowH = Math.max(bH, w.lines.length * lh);
         ops.push(() => {
           doc.setFillColor(...(m.v.startsWith('+') ? [47, 107, 47] : [155, 28, 28]));
-          doc.roundedRect(innerX, yy, bW, bH, 0.7, 0.7, 'F');
-          doc.setFont('helvetica', 'bold'); doc.setFontSize(fs * 1.02); doc.setTextColor(255, 255, 255);
-          doc.text(m.v.replace('−', '–'), innerX + bW / 2, yy + bH / 2 + em * 0.35, { align: 'center' });
-          drawLines(w, innerX + bW + em * 0.6, yy + (bH - Math.min(bH, w.lines.length * lh)) / 2 * (w.lines.length === 1 ? 1 : 0), fs, lh, INK);
+          doc.roundedRect(innerX, yy, bW, bH, bH / 2, bH / 2, 'F');
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(fs); doc.setTextColor(255, 255, 255);
+          doc.text(m.v.replace('−', '–'), innerX + bW / 2, yy + bH / 2 + em * 0.34, { align: 'center' });
+          drawLines(w, innerX + bW + em * 0.6, yy + (w.lines.length === 1 ? (bH - lh) / 2 : 0), fs, lh, INK);
         });
-        cy += rowH + em * 0.35;
+        cy += rowH + em * 0.32;
       });
-      cy -= em * 0.35;
+      cy -= em * 0.32;
     }
     if (b.plain) {
       const w = wrap(b.plain, fs, innerW); const yy = cy;
@@ -532,44 +587,42 @@ async function downloadQuickReferencePDF() {
       cy += w.lines.length * lh;
     }
     if (b.lookup) {
-      const qW = innerW * 0.55, aX = innerX + qW + em * 0.5, aW = innerW - qW - em * 0.5, icS = em * 1.05;
+      const qW = innerW * 0.54, aX = innerX + qW + em * 0.6, aW = innerW - qW - em * 0.6, icS = em * 1.05;
       b.lookup.forEach(([q, a, icn, pg], i) => {
         const wq = wrap(q, fs, qW), wa = wrap(`**${a} · ${pg}**`, fs, aW - icS - em * 0.35);
         const yy = cy, rowH = Math.max(wq.lines.length, wa.lines.length) * lh;
         ops.push(() => {
           drawLines(wq, innerX, yy, fs, lh, INK);
           doc.addImage(ic(icn, QR_CATS.turn.color), 'PNG', aX, yy + em * 0.02, icS, icS);
-          drawLines(wa, aX + icS + em * 0.35, yy, fs, lh, qrHexRGB(QR_CATS.turn.color));
+          drawLines(wa, aX + icS + em * 0.35, yy, fs, lh, NAVY);
           if (i < b.lookup.length - 1) {
-            doc.setDrawColor(225, 205, 150); doc.setLineWidth(0.15);
-            doc.line(x + stripe, yy + rowH + em * 0.28, x + colW, yy + rowH + em * 0.28);
+            doc.setDrawColor(228, 210, 160); doc.setLineWidth(0.15);
+            doc.line(innerX, yy + rowH + em * 0.28, innerX + innerW, yy + rowH + em * 0.28);
           }
         });
         cy += rowH + em * 0.56;
       });
       cy -= em * 0.56;
+      cy += 1.6;
     }
     if (b.note) {
-      cy += em * 0.35;
-      const w = wrap(b.note, fs - 0.5, innerW, { i: true }); const yy = cy;
-      ops.push(() => drawLines(w, innerX, yy, fs - 0.5, lh * 0.96, DIM));
+      cy += em * 0.3;
+      const w = wrap(b.note, fs - 0.4, innerW, { i: true }); const yy = cy;
+      ops.push(() => drawLines(w, innerX, yy, fs - 0.4, lh * 0.96, DIM));
       cy += w.lines.length * lh * 0.96;
     }
-    cy += padY;
     const h = cy - y;
 
     if (draw) {
-      // Body, category stripe, header bar with icon.
-      if (b.lookup) { doc.setFillColor(...CREAM); doc.rect(x, y, colW, h, 'F'); }
-      doc.setDrawColor(...(b.lookup ? GOLD : BORDER)); doc.setLineWidth(b.lookup ? 0.45 : 0.2);
-      doc.rect(x, y, colW, h, 'S');
-      doc.setFillColor(...col);
-      doc.rect(x, y, stripe, h, 'F');
-      doc.rect(x, y, colW, hdrH, 'F');
-      const icS = hdrH * 0.66, hdrText = b.cat === 'lookup' ? qrHexRGB(cat.text) : [255, 255, 255];
-      doc.addImage(ic(b.icon, b.cat === 'lookup' ? cat.text : '#ffffff'), 'PNG', x + 1.8, y + (hdrH - icS) / 2, icS, icS);
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(fs + 0.9); doc.setTextColor(...hdrText);
-      doc.text(b.title.toUpperCase(), x + 1.8 + icS + 1.6, y + hdrH / 2 + (fs + 0.9) * PT * 0.35);
+      if (isLookup) {
+        doc.setFillColor(...CREAM); doc.setDrawColor(...GOLD); doc.setLineWidth(0.35);
+        doc.roundedRect(x, y + hdrH / 2, colW, h - hdrH / 2, 3, 3, 'FD');
+      }
+      if (!isLookup) {
+        doc.setFillColor(...qrTint(col, 0.72));
+        doc.roundedRect(x + 0.35, bodyTop, 0.75, y + h - bodyTop, 0.37, 0.37, 'F');
+      }
+      drawTitle(b.title, b.icon, isLookup ? GOLD_INK : col, x + (isLookup ? 2 : 0), y, colW - (isLookup ? 4 : 0), hdrH, fs);
       ops.forEach(f => f());
     }
     return h;
@@ -578,97 +631,95 @@ async function downloadQuickReferencePDF() {
   // ---- Page furniture ----
   function pageTop(pg, i, draw) {
     let y = M;
-    const bannerH = 15;
+    const bannerH = 12.5;
     if (draw) {
-      doc.setFillColor(...qrHexRGB(QR_CATS.turn.color));
-      doc.rect(M, y, contentW, bannerH, 'F');
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(17); doc.setTextColor(255, 255, 255);
-      doc.text('PULP ALLEY · QUICK REFERENCE', M + 4, y + 7.6);
-      doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(200, 205, 220);
-      doc.text(pg.sub, M + 4, y + 12.2);
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(7); doc.setTextColor(...GOLD);
-      doc.text(`PAGE ${i + 1} OF ${QR_PAGES.length}`, M + contentW - 4, y + 4.3, { align: 'right' });
-      doc.setFontSize(14); doc.setTextColor(255, 255, 255);
+      doc.setFillColor(...NAVY);
+      doc.roundedRect(M, y, contentW, bannerH, 3, 3, 'F');
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.setTextColor(255, 255, 255);
+      doc.text('PULP ALLEY · QUICK REFERENCE', M + 4.5, y + 6.6);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(7.6); doc.setTextColor(205, 210, 225);
+      doc.text(pg.sub, M + 4.5, y + 10.4);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(255, 255, 255);
       const sw = doc.getTextWidth('Success = 4+');
-      doc.text('Success = 4+', M + contentW - 4, y + 10, { align: 'right' });
-      doc.addImage(ic('die', '#ffffff'), 'PNG', M + contentW - 4 - sw - 6.2, y + 5.3, 5.2, 5.2);
-      doc.setFont('helvetica', 'normal'); doc.setFontSize(6.5); doc.setTextColor(200, 205, 220);
-      doc.text('on any die', M + contentW - 4, y + 13.2, { align: 'right' });
-      doc.setFillColor(...GOLD); doc.rect(M, y + bannerH, contentW, 1, 'F');
+      doc.text('Success = 4+', M + contentW - 4.5, y + 6.9, { align: 'right' });
+      doc.addImage(ic('die', '#ffffff'), 'PNG', M + contentW - 4.5 - sw - 5.8, y + 2.7, 4.8, 4.8);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(6.8); doc.setTextColor(...GOLD);
+      doc.text(`on any die  ·  page ${i + 1} of ${QR_PAGES.length}`, M + contentW - 4.5, y + 10.4, { align: 'right' });
     }
-    y += bannerH + 1;
+    y += bannerH + 2.6;
 
-    // Category legend.
-    const catH = 7;
-    if (draw) {
-      doc.setFillColor(242, 240, 232); doc.setDrawColor(...BORDER); doc.setLineWidth(0.2);
-      doc.rect(M, y, contentW, catH, 'FD');
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(7.3);
-      const widths = QR_CAT_ORDER.map(k => 4.6 + 1.6 + doc.getTextWidth(QR_CATS[k].label));
-      const gap = (contentW - 6 - widths.reduce((a, b) => a + b, 0)) / (QR_CAT_ORDER.length - 1);
-      let cx = M + 3;
-      QR_CAT_ORDER.forEach((k, j) => {
-        doc.setFillColor(...qrHexRGB(QR_CATS[k].color));
-        doc.roundedRect(cx, y + 1.2, 4.6, 4.6, 0.7, 0.7, 'F');
-        doc.addImage(ic(QR_CATS[k].icon, '#ffffff'), 'PNG', cx + 0.6, y + 1.8, 3.4, 3.4);
-        doc.setTextColor(...INK);
-        doc.text(QR_CATS[k].label, cx + 6.2, y + 4.6);
-        cx += widths[j] + gap;
-      });
-    }
-    y += catH + 2.4;
-
-    // Remember strip.
-    const labelW = 20, tipW = (contentW - labelW - 4) / 4, tfs = 7.4;
+    // Remember strip: label in the style's own title shape, then four tips.
+    const labelW = 25, tipW = (contentW - labelW) / 4, tfs = 7.6;
     let maxLines = 1;
-    const tips = pg.remember.map(r => { const w = wrap(r.text, tfs, tipW - 7.5); maxLines = Math.max(maxLines, w.lines.length); return w; });
-    const remH = maxLines * tfs * PT * 1.22 + 4.4;
+    const tips = pg.remember.map(r => { const w = wrap(r.text, tfs, tipW - 8.2); maxLines = Math.max(maxLines, w.lines.length); return w; });
+    const remH = maxLines * tfs * PT * 1.22 + 3.6;
     if (draw) {
-      doc.setFillColor(...CREAM); doc.setDrawColor(...GOLD); doc.setLineWidth(0.5);
-      doc.rect(M, y, contentW, remH, 'FD');
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(7.6); doc.setTextColor(...GOLD);
-      doc.text('REMEMBER', M + 3, y + remH / 2 + 1);
+      doc.setFillColor(...CREAM);
+      doc.roundedRect(M, y, contentW, remH, remH / 2, remH / 2, 'F');
+      const lh = 6;
+      drawTitle('Remember', null, GOLD_INK, M + 1.4, y + (remH - lh) / 2, labelW - 3, lh, 6.6);
       tips.forEach((w, j) => {
-        const tx = M + labelW + 2 + j * tipW;
-        doc.setDrawColor(...GOLD); doc.setLineWidth(0.2);
-        doc.line(tx, y + 1.8, tx, y + remH - 1.8);
-        doc.addImage(ic(pg.remember[j].icon, '#7a5a0a'), 'PNG', tx + 2, y + remH / 2 - 2.2, 4.4, 4.4);
+        const tx = M + labelW + j * tipW;
+        doc.addImage(ic(pg.remember[j].icon, '#7a5a0a'), 'PNG', tx + 1.4, y + remH / 2 - 2.3, 4.6, 4.6);
         const th = w.lines.length * tfs * PT * 1.22;
-        drawLines(w, tx + 7.6, y + (remH - th) / 2, tfs, tfs * PT * 1.22, INK);
+        drawLines(w, tx + 7.4, y + (remH - th) / 2, tfs, tfs * PT * 1.22, INK);
       });
     }
-    y += remH + 3.2;
+    y += remH + 3.6;
     return y;
   }
 
   function footer(draw) {
     if (!draw) return;
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(6.3); doc.setTextColor(130, 130, 130);
-    doc.text('Pulp Alley Workshop · fan-made reference for Pulp Alley 2nd Edition. Rules text summarised from the Core Rules (2019).', M, pageH - 5.2);
+    const fy = pageH - 4.6;
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(6); doc.setTextColor(130, 126, 120);
+    doc.text('Pulp Alley Workshop · fan-made, from the Core Rules (2019)', M, fy);
+    // Colour key on the right.
+    doc.setFont('helvetica', 'bold');
+    let cx = M + contentW;
+    [...QR_CAT_ORDER].reverse().forEach(k => {
+      const label = QR_CATS[k].label;
+      cx -= doc.getTextWidth(label);
+      doc.setTextColor(...qrHexRGB(QR_CATS[k].color));
+      doc.text(label, cx, fy);
+      cx -= 2.2;
+      doc.setFillColor(...qrHexRGB(QR_CATS[k].color));
+      doc.circle(cx + 0.9, fy - 0.75, 0.9, 'F');
+      cx -= 3.2;
+    });
   }
 
-  // ---- Fit: largest body size at which every column fits its page. ----
-  const bottom = pageH - M - 2;
+  // ---- Fit: split each page's sections between the two columns so they
+  // end level, at the largest text size that fits both pages. ----
+  const bottom = pageH - 8.5;
   const tops = QR_PAGES.map((pg, i) => pageTop(pg, i, false));
-  function columnHeight(col, fs) {
-    return col.reduce((a, b) => a + box(b, 0, 0, fs, false), 0);
+  const minGap = 3, maxGap = 6;
+  function split(pg, fs) {
+    const all = pg.columns.flat();
+    const hs = all.map(b => box(b, 0, 0, fs, false));
+    let best = null;
+    for (let k = 1; k < all.length; k++) {
+      const L = hs.slice(0, k), R = hs.slice(k);
+      const lh = L.reduce((a, b) => a + b, 0) + minGap * (L.length - 1);
+      const rh = R.reduce((a, b) => a + b, 0) + minGap * (R.length - 1);
+      const worst = Math.max(lh, rh);
+      if (!best || worst < best.worst) best = { worst, cols: [all.slice(0, k), all.slice(k)], hs: [L, R] };
+    }
+    return best;
   }
-  const minGap = 2.4;
-  let fs = 8.6;
-  const fits = f => QR_PAGES.every((pg, i) => pg.columns.every(col =>
-    tops[i] + columnHeight(col, f) + minGap * (col.length - 1) <= bottom));
-  while (fs > 6.4 && !fits(fs)) fs = Math.round((fs - 0.1) * 10) / 10;
+  let fs = 10;
+  const fits = f => QR_PAGES.every((pg, i) => tops[i] + split(pg, f).worst <= bottom);
+  while (fs > 6.4 && !fits(fs)) fs = Math.round((fs - 0.05) * 100) / 100;
 
   QR_PAGES.forEach((pg, i) => {
     if (i) doc.addPage();
     const top = pageTop(pg, i, true);
-    pg.columns.forEach((col, ci) => {
+    const sp = split(pg, fs);
+    sp.cols.forEach((col, ci) => {
       const x = M + ci * (colW + colGap);
-      const heights = col.map(b => box(b, 0, 0, fs, false));
+      const heights = sp.hs[ci];
       const slack = bottom - top - heights.reduce((a, b) => a + b, 0);
-      // Spread spare room between boxes so both columns end level, but cap
-      // the gap so a short column doesn't look stretched.
-      const gap = col.length > 1 ? Math.min(Math.max(minGap, slack / (col.length - 1)), 6) : 0;
+      const gap = col.length > 1 ? Math.min(Math.max(minGap, slack / (col.length - 1)), maxGap) : 0;
       let y = top;
       col.forEach((b, bi) => { box(b, x, y, fs, true); y += heights[bi] + gap; });
     });

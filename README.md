@@ -387,9 +387,11 @@ Contact: skirmishgames.app@gmail.com
   reload if 5 more changes have piled up since.
 - **Quick Reference** — a two-page cheat sheet distilled from the Core
   Rules, Terms & Flow v1.2, and the official Action Sequence reference.
-  Every section has its own icon and a header colour for one of five
-  categories (Turn & Activation, Fighting, Moving & Evading, Dice,
-  Modifiers & Saves, Actions, Perils & Scenario), with a health ladder,
+  Every section title sits on a torn brush stroke in the colour of one of
+  five categories (Turn & Activation, Fighting, Moving & Evading, Dice,
+  Modifiers & Saves, Actions, Perils & Scenario), with its own icon and a
+  faint rail of that colour beside the text instead of a box. There is a
+  colour key at the foot of each sheet, a health ladder,
   +1/-1 modifier badges, numbered steps and die faces in place of prose
   where they fit. The content lives once in `js/quickRef.js` (QR_PAGES),
   which builds both the on-screen sheets and the "Save as PDF" file, so the

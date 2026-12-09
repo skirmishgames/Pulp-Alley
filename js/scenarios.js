@@ -161,20 +161,44 @@ function scMapPNG(sc, px = 1400) {
 }
 
 // ---------------------------------------------------------------- reader
-// The scenario as a page, in the order of the official scenarios.
+// The scenario as a page: a readable main column in the order of the
+// official scenarios, with At a glance and the map in a side column that
+// stays in view while you read.
 function scReaderHTML(sc, opts = {}) {
   const base = opts.cardsBase || '';
-  const glance = scGlanceRows(sc).map(([k, v]) => `<div class="sc-glance-row"><dt>${scEsc(k)}</dt><dd>${scEsc(v)}</dd></div>`).join('');
   const hooks = sc.hooks.filter(h => h.trim());
+  const dp = SC_DEPLOYMENT[sc.deployment.preset] || SC_DEPLOYMENT.special;
+  const glanceRows = [
+    ['Players', sc.players || '1 to 4'],
+    ['Type', (sc.modes || []).join(', ') || 'Versus'],
+    ['Table', (SC_TABLES[sc.table] || SC_TABLES['3x3']).label.replace(' (standard)', '')],
+    ['Plot points', scPlotSummary(sc)],
+    ['Deployment', sc.deployment.preset === 'special' ? 'Special, see Set-up' : dp.short],
+    ['Turn limit', scTurnText(sc)],
+    ['Rewards', sc.rewards || '5 random Reward cards'],
+  ];
+  const glance = glanceRows.map(([k, v]) => `<div class="sc-glance-row"><dt>${scEsc(k)}</dt><dd>${scEsc(v)}</dd></div>`).join('');
+  const setupRows = [
+    ['Terrain', sc.setup.terrain],
+    ['Plot points', sc.setup.plotPoints],
+    ['Deployment', sc.deployment.note ? (sc.deployment.preset === 'special' ? sc.deployment.note : dp.short + '. ' + sc.deployment.note) : dp.short],
+    ['Rewards', sc.setup.rewards],
+  ].filter(([, v]) => v && String(v).trim());
+  const setup = setupRows.map(([k, v]) => `<div class="sc-setup-row"><dt>${scEsc(k)}</dt><dd>${scEsc(String(v).trim().replace(/([^.!?])$/, '$1.'))}</dd></div>`).join('');
   const ppHTML = sc.plotPoints.map((p, i) => `
-    <div class="sc-pp-item">
+    <div class="sc-pp-card ${p.kind === 'major' ? 'major' : ''}">
       <div class="sc-pp-head"><span class="sc-pp-badge ${p.kind === 'major' ? 'major' : ''}">${scPlotLabel(sc, i)}</span>
-        <strong>${scEsc(p.name || 'Unnamed plot point')}</strong> <span class="sc-pp-kind">(${p.kind === 'major' ? 'major' : 'minor'} plot point)</span>
-        ${p.tags.map(t => `<span class="sc-chip">${scEsc(t)}</span>`).join('')}</div>
+        <div class="sc-pp-titles"><span class="sc-pp-kind">${p.kind === 'major' ? 'Major plot point' : 'Minor plot point'}</span>
+        <strong class="sc-pp-name">${scEsc(p.name || 'Unnamed plot point')}</strong></div>
+        ${p.tags.length ? `<span class="sc-pp-tags">${p.tags.map(t => `<span class="sc-chip">${scEsc(t)}</span>`).join('')}</span>` : ''}</div>
       ${scParas(p.text)}
-      ${p.reward ? `<p class="sc-pp-reward">Reward: ${scEsc(p.reward)}</p>` : ''}
+      ${p.reward ? `<p class="sc-pp-reward"><span>Card</span> ${scEsc(p.reward)}</p>` : ''}
     </div>`).join('');
-  const rules = sc.rules.filter(r => r.name || r.text).map(r => `<div class="sc-rule"><h4>${scEsc(r.name || 'Special rule')}</h4>${scParas(r.text)}</div>`).join('');
+  const rules = sc.rules.filter(r => r.name || r.text).map(r => {
+    const twist = /^twist\s*:/i.test(r.name || '');
+    const name = twist ? r.name.replace(/^twist\s*:\s*/i, '') : (r.name || 'Special rule');
+    return `<div class="sc-rule-box${twist ? ' twist' : ''}">${twist ? '<span class="sc-rule-eye">Twist</span>' : ''}<h4>${scEsc(name)}</h4>${scParas(r.text)}</div>`;
+  }).join('');
   const cards = sc.cards.length ? `<section class="sc-sec"><h3>Scenario cards</h3><div class="sc-card-grid">${sc.cards.map(c => `<figure><img src="${scEsc(/^data:/.test(c.png) ? c.png : base + c.png)}" alt="${scEsc(c.name)}" loading="lazy"><figcaption>${scEsc(c.name)}</figcaption></figure>`).join('')}</div></section>` : '';
   return `
   <article class="sc-reader">
@@ -184,28 +208,53 @@ function scReaderHTML(sc, opts = {}) {
       <div class="sc-byline">${sc.author ? 'by ' + scEsc(sc.author) + ' · ' : ''}version ${scEsc(sc.version || '1.0')}</div>
       ${sc.tagline ? `<blockquote class="sc-tagline">“${scEsc(sc.tagline.replace(/^["“]|["”]$/g, ''))}”</blockquote>` : ''}
     </header>
-    <div class="sc-top">
-      <dl class="sc-glance">${glance}</dl>
-      <div class="sc-story">
+    <div class="sc-layout">
+      <aside class="sc-aside">
+        <section class="sc-side-box"><h3>At a glance</h3><dl class="sc-glance">${glance}</dl></section>
+        <section class="sc-side-box sc-map-sec"><h3>Map</h3><button type="button" class="sc-map sc-map-zoom" aria-label="Enlarge the map" title="Click to enlarge">${scMapSVG(sc)}<span class="sc-map-zoom-hint" aria-hidden="true">⤢ Enlarge</span></button>
+          <p class="sc-map-key"><span class="sc-key major">M</span> major plot point <span class="sc-key">1</span> minor plot point. Shaded strips are deployment zones. Grid squares are 6".</p></section>
+      </aside>
+      <div class="sc-main">
         <section class="sc-sec"><h3>Background</h3>${scParas(sc.background) || '<p class="hint">No background yet.</p>'}</section>
-        ${hooks.length ? `<section class="sc-sec"><h3>Why is your league here?</h3><ul>${hooks.map(h => `<li>${scEsc(h)}</li>`).join('')}</ul></section>` : ''}
+        ${hooks.length ? `<section class="sc-sec"><h3>Why is your league here?</h3><ul class="sc-hooks">${hooks.map(h => `<li>${scEsc(h)}</li>`).join('')}</ul></section>` : ''}
+        <section class="sc-sec"><h3>Set-up</h3><dl class="sc-setup">${setup}</dl></section>
+        <section class="sc-sec"><h3>Plot points</h3><div class="sc-pp-list">${ppHTML || '<p class="hint">No plot points yet.</p>'}</div></section>
+        ${rules ? `<section class="sc-sec"><h3>Special rules</h3><div class="sc-rule-list">${rules}</div></section>` : ''}
+        <section class="sc-sec"><h3>Wrap-up</h3><div class="sc-win">${scParas(sc.victory)}${sc.award ? `<p><strong>Award.</strong> ${scEsc(sc.award)}</p>` : ''}</div></section>
+        ${cards}
+        ${sc.notes ? `<section class="sc-sec"><h3>Designer's notes</h3><div class="sc-notes">${scParas(sc.notes)}</div></section>` : ''}
       </div>
     </div>
-    <section class="sc-sec"><h3>Set-up</h3>
-      ${sc.setup.terrain ? `<p><strong>Terrain.</strong> ${scEsc(sc.setup.terrain)}</p>` : ''}
-      ${sc.setup.plotPoints ? `<p><strong>Plot points.</strong> ${scEsc(sc.setup.plotPoints)}</p>` : ''}
-      ${sc.setup.rewards ? `<p><strong>Rewards.</strong> ${scEsc(sc.setup.rewards)}</p>` : ''}
-      <p><strong>Deployment.</strong> ${scEsc(scDeployText(sc))}.</p>
-    </section>
-    <section class="sc-sec sc-map-sec"><h3>Map</h3><div class="sc-map">${scMapSVG(sc)}</div>
-      <p class="hint">Plot points: M is the major plot point, numbers are minor ones. Shaded edges or corners are deployment zones. Grid squares are 6".</p></section>
-    <section class="sc-sec"><h3>Plot points</h3>${ppHTML || '<p class="hint">No plot points yet.</p>'}</section>
-    ${rules ? `<section class="sc-sec"><h3>Special rules</h3>${rules}</section>` : ''}
-    <section class="sc-sec"><h3>Wrap-up</h3>${scParas(sc.victory)}${sc.award ? `<p><strong>Award.</strong> ${scEsc(sc.award)}</p>` : ''}</section>
-    ${cards}
-    ${sc.notes ? `<section class="sc-sec"><h3>Designer's notes</h3>${scParas(sc.notes)}</section>` : ''}
   </article>`;
 }
+
+// Click a scenario map to see it full screen.
+function scOpenMapZoom(svgEl, title) {
+  const close = () => { ov.remove(); document.removeEventListener('keydown', esc); if (opener) opener.focus(); };
+  const esc = (e) => { if (e.key === 'Escape') close(); };
+  const opener = document.activeElement;
+  const big = svgEl.cloneNode(true);
+  big.removeAttribute('width'); big.removeAttribute('height');
+  const ov = scH('div', { class: 'modal-overlay sc-map-overlay', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Map' + (title ? ': ' + title : '') },
+    scH('div', { class: 'sc-map-big' },
+      scH('div', { class: 'sc-map-big-head' },
+        scH('h2', {}, title ? title + ': map' : 'Map'),
+        scH('button', { type: 'button', class: 'modal-close', 'aria-label': 'Close map', onclick: close }, '✕')),
+      scH('div', { class: 'sc-map-big-svg' }, big),
+      scH('p', { class: 'sc-map-key' }, scH('span', { class: 'sc-key major' }, 'M'), ' major plot point ', scH('span', { class: 'sc-key' }, '1'), ' minor plot point. Shaded strips are deployment zones. Grid squares are 6". Press Esc or click outside to close.')));
+  ov.addEventListener('click', (e) => { if (e.target === ov) close(); });
+  document.addEventListener('keydown', esc);
+  document.body.appendChild(ov);
+  ov.querySelector('.modal-close').focus();
+}
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.sc-map-zoom');
+  if (!btn) return;
+  const svg = btn.querySelector('svg'); if (!svg) return;
+  const reader = btn.closest('.sc-reader');
+  const t = reader && reader.querySelector('.sc-title');
+  scOpenMapZoom(svg, t ? t.textContent : '');
+});
 
 function scPlaytestPanel(sc) {
   const p = sc.playtest || {};
@@ -887,7 +936,7 @@ async function scOpenFan(id) {
   root.appendChild(scH('div', { class: 'panel sc-credit' },
     scH('p', {}, scH('strong', {}, e.title), ' by ', e.author || 'unknown', '. ', e.license || 'Shared for free, personal use.'),
     scH('div', { class: 'sc-row' }, pdfBtn, copyBtn, linkBtn)));
-  root.appendChild(scH('div', { class: 'panel', html: scReaderHTML(sc, { cardsBase: base }) }));
+  root.appendChild(scH('div', { class: 'panel sc-reader-panel', html: scReaderHTML(sc, { cardsBase: base }) }));
   root.appendChild(scPlaytestPanel(Object.assign({}, sc, { author: e.author })));
   window.scrollTo(0, 0);
 }

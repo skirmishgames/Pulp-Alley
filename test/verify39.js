@@ -19,7 +19,7 @@ function ok(label) { console.log('OK  ', label); }
 (async () => {
   const server = http.createServer((req, res) => handler(req, res, { public: ROOT }));
   await new Promise(r => server.listen(PORT, r));
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
+  const browser = await chromium.launch({ executablePath: process.env.PW_CHROME || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
   const ctx = await browser.newContext({ acceptDownloads: true });
   const page = await ctx.newPage();
   const errors = [];
@@ -75,6 +75,14 @@ function ok(label) { console.log('OK  ', label); }
   assert.strictEqual(categoryRowCount, 2, `expected a category legend row on both sheets, got ${categoryRowCount}`);
   ok('Both on-screen sheets render two columns each, a five-category legend row, and cover all the key sections from the source rules, including the p. 57-73 additions and the "Where do I look?" lookup table');
 
+  // Icons: every section header and category chip carries one.
+  const headerIcons = await page.$$eval('.qr-box h4 svg', els => els.length);
+  const boxCount = await page.$$eval('.qr-box', els => els.length);
+  assert.strictEqual(headerIcons, boxCount, `expected an icon on every section header (${boxCount}), got ${headerIcons}`);
+  const chipIcons = await page.$$eval('.qr-cat-chip svg', els => els.length);
+  assert.strictEqual(chipIcons, 10, `expected 5 category icons per sheet, got ${chipIcons}`);
+  ok('Every section header and category chip has an icon');
+
   // ---- 3. "Save as PDF" downloads a real PDF file named as expected. ----
   const [download] = await Promise.all([
     page.waitForEvent('download'),
@@ -104,26 +112,27 @@ print(json.dumps({"count": len(r.pages), "pages": pages}))
   // they're proving the section is present, not policing its letter case.
   const text1 = pages[0].toLowerCase();
   const expectedSectionsPage1 = [
-    'director', 'key terms', 'action sequence', 'health & recovery', 'engagement & dodge',
-    'blocking hits', 'dice modifiers', 'shooting sequence', 'brawling sequence',
-    'fortune cards', 'competitive rolls',
+    'director & initiative', 'key terms', 'activation sequence', 'moving', 'one action per turn',
+    'when a fight starts', 'fight sequence', 'blocking', 'health, hits & injuries', 'fight modifiers',
+    'opposed checks', 'end of turn: recovery', 'success = 4+',
   ];
   for (const section of expectedSectionsPage1) {
     assert.ok(text1.includes(section), `expected PDF page 1 to contain the "${section}" section, but it was missing`);
   }
   assert.ok(text1.includes('page 1 of 2'), 'expected PDF page 1\'s header to read "Page 1 of 2"');
-  ok('PDF page 1 carries every section from the turns/health/combat-basics half of the reference');
+  ok('PDF page 1 carries every section, Director through Recovery');
 
   const text2 = pages[1].toLowerCase();
   const expectedSectionsPage2 = [
-    'dodging', 'disengage', 'basic modifiers', 'defensive fire', 'splitting dice',
-    'cover save', 'shooting engaged characters', 'bursts', 'stealth', 'spotting', 'ambush',
+    'dodge', 'disengage', 'defensive fire', 'splitting dice', 'cover save',
+    'shooting into an engagement', 'perils & challenges', 'plot points', 'bursts',
+    'stealth, spotting & ambush', 'where do i look?',
   ];
   for (const section of expectedSectionsPage2) {
     assert.ok(text2.includes(section), `expected PDF page 2 to contain the "${section}" section, but it was missing`);
   }
   assert.ok(text2.includes('page 2 of 2'), 'expected PDF page 2\'s header to read "Page 2 of 2"');
-  ok('PDF page 2 carries every section added from Core Rules p. 57-73 — Dodging through Ambush');
+  ok('PDF page 2 carries every section, Dodge through Where Do I Look?');
 
   // Guard against the exact encoding bug found during development: jsPDF's
   // built-in Helvetica font silently mangles characters outside WinAnsi

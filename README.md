@@ -386,19 +386,16 @@ Contact: skirmishgames.app@gmail.com
   (✕) clears it for the rest of the session, and it reappears next time you
   reload if 5 more changes have piled up since.
 - **Quick Reference** — a two-page cheat sheet distilled from the Core
-  Rules, Terms & Flow v1.2, and the official Action Sequence reference,
-  each page laid out in two columns. Page 1 covers the turn/health basics:
-  the Director, key terms, the Direct & Act sequence, Health/Recovery, and
-  Engagement/Dodge on the left; blocking Hits, dice modifiers, the Shooting
-  and Brawling sequences, Fortune Cards — Peril and Challenge, and
-  Competitive Rolls on the right. Page 2 (Core Rules p. 57-73) goes deeper
-  on fights: Dodging, Disengage, Basic Modifiers (Close/Long Range,
-  Multiple Fights, Moving Fast), and Defensive Fire on the left; Splitting
-  Dice across multiple enemies, Cover Save, Shooting Engaged Characters,
-  Bursts, and Stealth (Hide & Sneak, Spotting, Ambush) on the right.
-  Viewable right in the tab, or "Save as PDF" downloads a real two-page PDF
-  (drawn directly, not a screenshot of the page) sized to print on two
-  sheets of A4 — no double-siding needed.
+  Rules, Terms & Flow v1.2, and the official Action Sequence reference.
+  Every section has its own icon and a header colour for one of five
+  categories (Turn & Activation, Fighting, Moving & Evading, Dice,
+  Modifiers & Saves, Actions, Perils & Scenario), with a health ladder,
+  +1/-1 modifier badges, numbered steps and die faces in place of prose
+  where they fit. The content lives once in `js/quickRef.js` (QR_PAGES),
+  which builds both the on-screen sheets and the "Save as PDF" file, so the
+  two never drift apart. The PDF is drawn directly with jsPDF (not a
+  screenshot) and picks the largest text size that keeps it to exactly two
+  A4 pages.
 - Fully offline-capable: fonts and the PDF library are bundled in the repo,
   no third-party CDN calls at runtime.
 - **About** - what the tool is, where to buy the official game, how to send
@@ -471,6 +468,7 @@ js/cardRenderer.js    Canvas renderer for a single card (750x1050px portrait; 10
 js/roster.js          A4 sheet layout (3x3 grid + crop marks)
 js/db.js               IndexedDB wrapper for saved cards + rosters, backup export/import
 js/app.js               Form wiring, portrait drag/zoom, gallery, exports, roster logic
+js/quickRef.js          Quick Reference content, icons, on-screen sheets and the two-page PDF
 js/abilitiesData.js     Full 153-ability catalog (Level 1-4 + Epic, incl. Special Burst and NPC-only abilities) + 6 Gang-only abilities
 js/perksData.js         Full 41-perk catalog (Background Perks, p. 22-26 + later additions)
 js/associatesData.js    Full 15-ability catalog (Associate Abilities, p. 27-28)

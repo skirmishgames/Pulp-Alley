@@ -52,32 +52,38 @@ const pdfPages = (file) => (fs.readFileSync(file, 'latin1').match(/\/Type\s*\/Pa
 
     // ---- Fan scenarios list ----
     await page.waitForSelector('.sc-fan-item');
-    assert.strictEqual(await page.locator('.sc-fan-item').count(), 3);
-    assert.strictEqual(await page.locator('.sc-fan-thumb svg').count(), 3, 'each entry has a map thumbnail');
+    assert.strictEqual(await page.locator('.sc-fan-item').count(), 4);
+    assert.strictEqual(await page.locator('.sc-fan-thumb svg').count(), 4, 'each entry has a map thumbnail');
     await page.fill('#sc-fan input[type="search"]', 'crime');
-    assert.strictEqual(await page.locator('.sc-fan-item').count(), 1);
+    assert.strictEqual(await page.locator('.sc-fan-item').count(), 2);
     await page.fill('#sc-fan input[type="search"]', '');
     await page.selectOption('#sc-fan select[aria-label="Type"]', 'Solo');
     assert.strictEqual(await page.locator('.sc-fan-item').count(), 0);
     assert(await page.isVisible('#sc-fan .library-empty'));
     await page.selectOption('#sc-fan select[aria-label="Type"]', '');
     await page.selectOption('#sc-fan select[aria-label="Genre"]', 'Sci-Fi');
-    assert.strictEqual(await page.locator('.sc-fan-item').count(), 2, 'two Sci-Fi scenarios');
+    assert.strictEqual(await page.locator('.sc-fan-item').count(), 3, 'three Sci-Fi scenarios');
     await page.selectOption('#sc-fan select[aria-label="Genre"]', 'Heist');
-    assert.deepStrictEqual(await page.$$eval('.sc-fan-item h3', hs => hs.map(h => h.textContent)), ['Ghost in the Vault', 'The Last Cut']);
+    assert.deepStrictEqual(await page.$$eval('.sc-fan-item h3', hs => hs.map(h => h.textContent)), ['Ghost in the Vault', 'The Last Cut', 'The Wreck of the Velvet Tusk']);
     await page.selectOption('#sc-fan select[aria-label="Genre"]', '');
-    ok('Fan scenarios list shows 3 scenarios with maps, search, genre and type filters');
+    ok('Fan scenarios list shows 4 scenarios with maps, search, genre and type filters');
 
     // ---- Address opens a fan scenario directly ----
     await page.goto(URL + '#scenarios/the-last-cut');
     await page.waitForSelector('.sc-reader');
     assert.strictEqual(await page.textContent('.sc-reader .sc-title'), 'The Last Cut');
     for (const h of ['Background', 'Why is your league here?', 'Set-up', 'Map', 'Plot points', 'Special rules', 'Wrap-up', "Designer's notes"]) {
-      assert(await page.locator('.sc-reader .sc-sec h3', { hasText: h }).count(), 'reader section ' + h);
+      assert(await page.locator('.sc-reader h3', { hasText: h }).count(), 'reader section ' + h);
     }
     assert.strictEqual(await page.locator('.sc-reader .sc-map svg .sc-pp').count(), 5);
     assert(/^mailto:skirmishgames\.app@gmail\.com\?subject=Playtest%20feedback/.test(await page.getAttribute('.sc-playtest a', 'href')));
-    ok('#scenarios/the-last-cut opens the reader with every section, the map and a feedback email');
+    await page.click('.sc-reader .sc-map-zoom');
+    await page.waitForSelector('.sc-map-overlay svg .sc-pp');
+    const big = await page.$eval('.sc-map-big-svg svg', el => el.getBoundingClientRect().width);
+    assert(big > 600, 'the enlarged map is large: ' + big);
+    await page.keyboard.press('Escape');
+    assert.strictEqual(await page.locator('.sc-map-overlay').count(), 0, 'Escape closes the map');
+    ok('#scenarios/the-last-cut opens the reader with every section and a feedback email, and the map enlarges on click');
 
     let [dl] = await Promise.all([page.waitForEvent('download'), page.click('#sc-fan-pdf')]);
     let file = path.join(tmp, 'fan.pdf'); await dl.saveAs(file);

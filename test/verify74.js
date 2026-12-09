@@ -64,6 +64,8 @@ const TABS = ['designer', 'adventure', 'gallery', 'roster', 'print', 'quickref',
     // Desktop keeps the original three-column designer and one-row menu.
     const page = await browser.newPage({ viewport: { width: 1500, height: 900 } });
     await page.goto(`http://localhost:${PORT}/index.html#designer`);
+    await page.waitForSelector('.designer-grid', { state: 'visible' });
+    await page.waitForTimeout(400);
     const desk = await page.evaluate(() => ({
       cols: getComputedStyle(document.querySelector('.designer-grid')).gridTemplateColumns.split(' ').length,
       sticky: getComputedStyle(document.querySelector('header.topbar')).position,

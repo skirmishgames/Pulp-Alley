@@ -411,6 +411,190 @@
           }
         ]
       }
+    },
+    {
+      "id": "the-wreck-of-the-velvet-tusk",
+      "title": "The Wreck of the Velvet Tusk",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Sci-Fi",
+        "Crime",
+        "Heist"
+      ],
+      "summary": "A dead Hutt, a live vault and three crews who all landed for the same reason. Two of them are going home poor.",
+      "players": "3",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "7 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-09",
+      "updated": "2026-12-09",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does Biggest Target keep all three crews in the game until Turn 7?",
+        "Is the Strange Box (3 successes, failure wipes progress) too hard for the vault core?",
+        "Does anyone go for the Signet, and do the Enforcers swing the game too much?",
+        "Is salvaging the Wreck deck worth an action?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "the-wreck-of-the-velvet-tusk/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 16
+          },
+          {
+            "kind": "minor",
+            "x": 10,
+            "y": 20
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 27
+          },
+          {
+            "kind": "minor",
+            "x": 26,
+            "y": 20
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 8
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 3,
+            "y": 21,
+            "w": 6,
+            "h": 30
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 33,
+            "w": 24,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 33,
+            "y": 21,
+            "w": 6,
+            "h": 30
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 18,
+            "y": 1.5,
+            "w": 36,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 18,
+            "y": 16,
+            "w": 14,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 9,
+            "y": 20,
+            "w": 5,
+            "h": 4
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 22,
+            "y": 27,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 27,
+            "y": 20,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 8,
+            "w": 6,
+            "h": 2
+          },
+          {
+            "shape": "circle",
+            "kind": "difficult",
+            "x": 7,
+            "y": 29,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "circle",
+            "kind": "difficult",
+            "x": 11,
+            "y": 25.5,
+            "w": 4,
+            "h": 3
+          },
+          {
+            "shape": "circle",
+            "kind": "difficult",
+            "x": 29,
+            "y": 29,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 4,
+            "y": 10,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 32,
+            "y": 10,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 24,
+            "y": 33.5,
+            "w": 10,
+            "h": 2
+          }
+        ]
+      }
     }
   ]
 }

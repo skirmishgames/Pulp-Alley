@@ -1,0 +1,268 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "The Wreck of the Velvet Tusk",
+    "author": "Ivan and Claude",
+    "tagline": "A dead Hutt, a live vault and three crews who all landed for the same reason. Two of them are going home poor.",
+    "setting": "",
+    "genres": [
+      "Sci-Fi",
+      "Crime",
+      "Heist"
+    ],
+    "version": "1.0",
+    "background": "The pleasure yacht Velvet Tusk came down hard in the Gorrak Wastes, ploughing a furrow half a kilometre long before it slammed into a canyon wall. Aboard was Maraga the Hutt, queen of three smuggling routes and owner of the most expensive vault core in the Outer Rim. Maraga did not survive. The vault did. Inside it sit her credits, her spice accounts and the codes to every cache she ever filled. Its distress beacon is still screaming.\n\nThree crews heard that beacon, and it does not matter who they are. A bounty hunter guild, a rebel cell short on funds, an Imperial salvage team, a Mandalorian clan or a rival cartel: every one of them knows that whoever walks away with that vault core walks away rich. Nobody brought enough firepower to fight two rivals at once, and nobody trusts anyone enough to share. Each crew has a ship waiting just over the dunes.\n\nThe crews come over the ridges at first light, close enough to see each other's dust. The wreck still smokes. Maraga's majordomo is staggering around the escape pod, the cockpit recorder is blinking and a coaxium tank is leaking by the engines. Inside the hull, what is left of the Hutt's own guard is cutting its way out, and those brutes answer to whoever wears their dead mistress's signet. Nobody wants to be near the hatch when it opens.",
+    "hooks": [
+      "You are bounty hunters, and Maraga's majordomo has a price on his head.",
+      "You are short on credits, and one Hutt fortune would fund your cause for years.",
+      "You worked for Maraga once, and you think the signet should be yours now."
+    ],
+    "players": "3",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Sides, 6\". Roll off: the highest roller picks the west, south or east side first. Nobody deploys on the north side, where the canyon wall and the wreck's hatch are"
+    },
+    "turnLimit": "7",
+    "turnNote": "",
+    "rewards": "Adventure Deck Scenario cards (no Reward cards)",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A desert crash site: the wreck of the Velvet Tusk just north of centre with its hatch facing the canyon wall along the north edge, the cockpit to the west, the escape pod to the south, a burning engine nacelle (perilous) to the east, three debris fields (difficult salvage points), rock spires between the deployment sides and a dune ridge along the south edge.",
+      "plotPoints": "Place the plot points as shown on the map, with each plot point's named Scenario card face up beside it.",
+      "rewards": "Uses the Adventure Deck instead of Reward cards: see Picking the Wreck."
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "Maraga's Vault Core",
+        "text": "An armoured strongbox the size of a speeder engine, wedged in the wreck's hold. Its challenge is the Strange Box card (PA SC 044): 3 successes with Might, Finesse or Cunning, and a failed attempt loses all previous successes. Worth 3 victory points.",
+        "tags": [],
+        "reward": "Strange Box (PA SC 044)",
+        "x": 18,
+        "y": 16
+      },
+      {
+        "kind": "minor",
+        "name": "The Flight Recorder",
+        "text": "The cockpit's black box holds the vault core's access log. Challenge card: Cryptic Message (PA SC 030). A character holding it gains a +1 bonus on the challenge for Maraga's Vault Core.",
+        "tags": [],
+        "reward": "Cryptic Message (PA SC 030)",
+        "x": 10,
+        "y": 20
+      },
+      {
+        "kind": "minor",
+        "name": "Ree-Lo Vosk, the Majordomo",
+        "text": "Maraga's Twi'lek majordomo, dazed and wandering, with a bounty on his head and a lifetime of secrets. Challenge card: Nervous Informant (PA SC 008). Wandering while unclaimed. Worth 2 victory points.",
+        "tags": [
+          "Wandering"
+        ],
+        "reward": "Nervous Informant (PA SC 008)",
+        "x": 18,
+        "y": 27
+      },
+      {
+        "kind": "minor",
+        "name": "The Coaxium Canister",
+        "text": "A leaking fuel canister worth a fortune to anyone with a ship. Challenge card: Unusual Package (PA SC 040). Worth 2 victory points if its holder ends the game within 6\" of their own deployment side, otherwise 1.",
+        "tags": [],
+        "reward": "Unusual Package (PA SC 040)",
+        "x": 26,
+        "y": 20
+      },
+      {
+        "kind": "minor",
+        "name": "Maraga's Signet",
+        "text": "The Hutt's seal ring, still on the guard captain who fled with it. Challenge card: The Ringleader (PA SC 046). The Hutt's Enforcers obey whoever holds it: see the twist.",
+        "tags": [],
+        "reward": "The Ringleader (PA SC 046)",
+        "x": 18,
+        "y": 8
+      }
+    ],
+    "rules": [
+      {
+        "name": "Picking the Wreck",
+        "text": "Set aside the five named cards and place each face up beside its plot point. Remove the three spoilers and shuffle the rest as the Wreck deck. Plot points use their named card as the challenge after the peril, as per the Adventure Deck. Salvage: as an action, a character in contact with a debris field may draw and roll the top Wreck card. Pass: keep its reward. Fail: resolve its fail effect there. Ignore Horror and marker-move results."
+      },
+      {
+        "name": "Biggest Target",
+        "text": "At the end of each turn, the league holding the most victory points (count them as in Salvage Rights) is the Biggest Target until the end of the next turn. The other two leagues gain a +1 bonus on Shoot and Brawl against its characters. If two or more leagues tie for the lead, nobody is the target. In a three-way fight, getting ahead first is how you get shot."
+      },
+      {
+        "name": "Salvage Rights",
+        "text": "At the end of Turn 7, score victory points: 3 for Maraga's Vault Core, 2 for Ree-Lo Vosk, 2 or 1 for the Coaxium Canister and 1 for each other minor plot point. Most victory points wins. If two leagues tie, the one holding more Scenario cards, including Wreck cards, wins."
+      },
+      {
+        "name": "Twist: The Hatch Opens",
+        "text": "End of Turn 3. Three Enforcers burst from the wreck's north hatch. Place them touching the north table edge in front of the wreck. They are non-player characters with Level 2 Brawler Backup stats. They activate after all leagues: each moves 6\" toward the closest character and attacks if able, ignoring the league that holds Maraga's Signet. A knocked-out Enforcer returns at the hatch at the end of the next turn. Any card that deploys an NPC deploys an Enforcer."
+      }
+    ],
+    "victory": "See Salvage Rights: victory points, with Ree-Lo Vosk worth 2 and the Coaxium Canister worth 2 if carried home.",
+    "award": "",
+    "notes": "Read Biggest Target aloud before deployment. It is what makes a three-way fight work: the leader gets shot from two sides, so a crew that grabs the vault core on Turn 2 has to hold it for five turns against everyone. Lay the five named cards face up so players can plan around their skills: the Strange Box needs 3 successes and a failure wipes your progress, so bring the Flight Recorder first. The Signet is the trailing crew's best friend, because from Turn 4 it turns the Enforcers on the other two. Announce the hatch at the end of Turn 2. Salvage gives a crew that falls behind something useful to do. Leagues of four or five characters each, at similar levels, work best.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Does Biggest Target keep all three crews in the game until Turn 7?",
+        "Is the Strange Box (3 successes, failure wipes progress) too hard for the vault core?",
+        "Does anyone go for the Signet, and do the Enforcers swing the game too much?",
+        "Is salvaging the Wreck deck worth an action?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "West crew",
+          "w": 6,
+          "h": 30,
+          "x": 3,
+          "y": 21
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "South crew",
+          "w": 24,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "East crew",
+          "w": 6,
+          "h": 30,
+          "x": 33,
+          "y": 21
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Canyon wall",
+          "w": 36,
+          "h": 3,
+          "x": 18,
+          "y": 1.5
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Velvet Tusk",
+          "w": 14,
+          "h": 6,
+          "x": 18,
+          "y": 16
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Cockpit",
+          "w": 5,
+          "h": 4,
+          "x": 9,
+          "y": 20
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Escape pod",
+          "w": 3,
+          "h": 3,
+          "x": 22,
+          "y": 27
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Engine",
+          "w": 4,
+          "h": 4,
+          "x": 27,
+          "y": 20
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Barricade",
+          "w": 6,
+          "h": 2,
+          "x": 18,
+          "y": 8
+        },
+        {
+          "shape": "circle",
+          "kind": "difficult",
+          "label": "Debris",
+          "w": 4,
+          "h": 4,
+          "x": 7,
+          "y": 29
+        },
+        {
+          "shape": "circle",
+          "kind": "difficult",
+          "label": "Debris",
+          "w": 4,
+          "h": 3,
+          "x": 11,
+          "y": 25.5
+        },
+        {
+          "shape": "circle",
+          "kind": "difficult",
+          "label": "Debris",
+          "w": 4,
+          "h": 4,
+          "x": 29,
+          "y": 29
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Spire",
+          "w": 3,
+          "h": 3,
+          "x": 4,
+          "y": 10
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Spire",
+          "w": 3,
+          "h": 3,
+          "x": 32,
+          "y": 10
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Dune ridge",
+          "w": 10,
+          "h": 2,
+          "x": 24,
+          "y": 33.5
+        }
+      ],
+      "extras": [
+        {
+          "label": "Hatch (turn 3)",
+          "x": 29,
+          "y": 6
+        }
+      ]
+    },
+    "cards": [],
+    "id": "the-wreck-of-the-velvet-tusk"
+  }
+}

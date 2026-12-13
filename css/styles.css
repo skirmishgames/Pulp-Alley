@@ -133,7 +133,8 @@ body {
 .backup-reminder-banner .btn-primary { padding: 6px 12px; font-size: 12.5px; }
 .backup-reminder-banner .btn-ghost { padding: 4px 8px; font-size: 14px; }
 
-.tabs { grid-area: tabs; display: flex; justify-content: flex-end; gap: 2px; }
+.tabs { grid-area: tabs; display: flex; justify-content: flex-start; gap: 2px; }
+@media (min-width: 761px) { .tabs { margin-left: 14px; } }
 .tab-btn {
   background: transparent;
   border: 1px solid transparent;
@@ -1102,6 +1103,16 @@ body.copying-roster-sheet #roster-print-sheet {
 .about-link { display: inline-block; text-decoration: none; }
 .about-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .about-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; max-width: 68ch; line-height: 1.6; font-size: 15px; }
+
+/* Buying guide */
+.bg-paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.bg-path { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+.bg-path h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 16px; letter-spacing: 0.02em; }
+.bg-path p { font-size: 14px; }
+.bg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.bg-list li { padding-left: 12px; border-left: 3px solid var(--border); line-height: 1.55; font-size: 15px; max-width: 68ch; }
+.bg-list strong { display: block; font-size: 15.5px; }
+.bg-list .bg-meta { display: block; font-size: 12.5px; color: var(--text-dim); margin-bottom: 2px; }
 .about-legal { margin: 0; padding-top: 18px; color: var(--text-dim); font-size: 12px; line-height: 1.5; }
 @media (max-width: 700px) { .about-panel { padding: 4px 16px 18px; } }
 
@@ -1547,6 +1558,7 @@ a.home-btn { text-decoration: none; display: inline-flex; align-items: center; p
 .home-group:nth-child(2) { grid-area: league; }
 .home-group:nth-child(3) { grid-area: scen; }
 .home-group:nth-child(4) { grid-area: rules; }
+.home-group:nth-child(5) { grid-column: 1 / -1; }
 .home-group h2, .home-bottom h2 { margin: 0 0 10px; padding: 3px 9px; display: inline-block; background: var(--legend-bg); color: var(--legend-text); font: 700 13px var(--font-display); text-transform: uppercase; letter-spacing: .08em; border-radius: 2px; }
 .home-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .home-tile {

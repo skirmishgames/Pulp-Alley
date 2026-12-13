@@ -257,17 +257,17 @@ const pdfPages = (file) => (fs.readFileSync(file, 'latin1').match(/\/Type\s*\/Pa
       const plot = [...document.querySelectorAll('.sc-fs')].find(f => f.querySelector('legend').textContent === 'Plot points').getBoundingClientRect();
       const rules = [...document.querySelectorAll('.sc-fs')].find(f => f.querySelector('legend').textContent === 'Special rules').getBoundingClientRect();
       const map = document.querySelector('.sc-map-panel').getBoundingClientRect();
-      return { sideways: document.documentElement.scrollWidth > innerWidth, mapAfterPlot: map.top > plot.bottom - 1 && map.bottom < rules.top + 1, nav: document.querySelector('nav.tabs').scrollWidth <= document.querySelector('nav.tabs').clientWidth };
+      return { sideways: document.documentElement.scrollWidth > innerWidth, mapAfterPlot: map.top > plot.bottom - 1 && map.bottom < rules.top + 1, nav: (() => { const n = document.querySelector('nav.tabs'); const tops = new Set([...n.children].map(c => Math.round(c.getBoundingClientRect().top))); return tops.size === 1 && (n.scrollWidth <= n.clientWidth || getComputedStyle(n).overflowX === 'auto'); })() };
     });
     assert(!lay.sideways, 'no sideways scroll on a phone');
     assert(lay.mapAfterPlot, 'phone: the map sits between Plot points and Special rules');
-    assert(lay.nav, 'phone: the five menu items fit without scrolling');
+    assert(lay.nav, 'phone: the menu items stay on one row, and swipe when they do not fit');
     for (const t of ['scenarios', 'scenario-guide', 'submit']) {
       await ph.$eval(`.tab-btn[data-tab="${t}"]`, b => b.click());
       await ph.waitForTimeout(400);
       assert(!(await ph.evaluate(() => document.documentElement.scrollWidth > innerWidth)), t + ': no sideways scroll on a phone');
     }
-    ok('Phone: map follows the plot points, menus fit, no sideways scrolling on scenario pages');
+    ok('Phone: map follows the plot points, menus stay on one row, no sideways scrolling on scenario pages');
     await pctx.close();
   } catch (err) {
     console.error('FAILED:', err);

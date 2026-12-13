@@ -10,7 +10,7 @@ const handler = require('serve-handler');
 const ROOT = path.join(__dirname, '..');
 const PORT = 8974;
 const ok = (m) => console.log('OK   ' + m);
-const TABS = ['designer', 'adventure', 'gallery', 'roster', 'print', 'quickref', 'rules-index', 'about'];
+const TABS = ['designer', 'adventure', 'gallery', 'roster', 'print', 'quickref', 'rules-index', 'buying-guide', 'about'];
 (async () => {
   const server = http.createServer((q, s) => handler(q, s, { public: ROOT }));
   await new Promise(r => server.listen(PORT, r));

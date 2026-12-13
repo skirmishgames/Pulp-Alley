@@ -9,7 +9,7 @@ Contact: skirmishgames.app@gmail.com
 
 ## Features
 
-- **Home**: the landing page, with what the site is for, a tile for every page (Cards, League, Scenarios, Rules), the latest fan scenarios and a count of what is saved in this browser. The logo in the top bar always comes back here.
+- **Home**: the landing page, with what the site is for, a tile for every page (Cards, League, Scenarios, Rules, Get the game), the latest fan scenarios and a count of what is saved in this browser. The logo in the top bar always comes back here.
 - **Character Cards** (the designer) — enter Name, Level, the six stats (Brawl, Shoot, Dodge,
   Might, Finesse, Cunning as dice pools), any number of Abilities, an optional
   flavor quote, and a starting Health die. The Portrait Image control sits
@@ -146,6 +146,13 @@ Contact: skirmishgames.app@gmail.com
   checks. Villain, Creature, Custom, Backup and Associates aren't checked.
   Custom abilities can't be read, so the warning says they weren't counted.
   `js/statRules.js` holds the rules and the ability effects table.
+- **Buying guide** — a top-level menu page (`#buying-guide`) that explains
+  what to buy for Pulp Alley 2nd Edition: three starting lists, the books, the
+  2nd Edition decks, how David Phipps builds his own Fortune deck, the 1st
+  Edition decks (still usable), the new Solo and Horror cards, and the other
+  card products. Every product links to its Pulp Alley store page. It carries
+  no prices and no stock claims on purpose, because the store changes; the
+  Pulp Alley store has both. It is static HTML in `index.html`.
 - **Rename an ability** — after picking an ability from autocomplete or the
   library, you can freely edit its displayed name (e.g. call Animal
   "Unarmed" to fit your character's genre) without touching what it actually

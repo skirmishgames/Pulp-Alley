@@ -46,9 +46,11 @@ const ok = (m) => console.log('OK   ' + m);
     // Every link opens in a new tab safely. Product links go to the Pulp Alley
     // store, and only the Where to buy list leaves it.
     const links = await page.$$eval('#tab-buying-guide a', as => as.map(a => ({ href: a.href, target: a.target, rel: a.rel })));
-    assert(links.length >= 28, 'expected plenty of links, got ' + links.length);
+    assert(links.length >= 32, 'expected plenty of links, got ' + links.length);
     const others = links.filter(l => !l.href.startsWith('https://www.pulpalley.com/')).map(l => l.href);
-    assert.deepStrictEqual(others, ['https://wargamesbuildings.co.uk/product-category/pulp_alley/', 'https://nobleknight.com/publisher/pulp-alley-miniatures', 'https://shippsy.com/r/NbgLpB']);
+    const KS = 'https://www.kickstarter.com/projects/pulp-alley/pulp-alley-tomb-of-the-serpent';
+    assert.deepStrictEqual(others.filter(h => h !== KS), ['https://wargamesbuildings.co.uk/product-category/pulp_alley/', 'https://nobleknight.com/publisher/pulp-alley-miniatures', 'https://shippsy.com/r/NbgLpB']);
+    assert.strictEqual(others.filter(h => h === KS).length, 4, 'Solo Bundle, Horror Bundle, the note and On the way link to the Kickstarter, without tracking parameters');
     links.forEach(l => {
       assert.strictEqual(l.target, '_blank');
       assert(/noopener/.test(l.rel), 'noopener on ' + l.href);

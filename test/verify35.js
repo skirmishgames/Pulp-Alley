@@ -31,8 +31,10 @@ function ok(label) { console.log('OK  ', label); }
     assert.deepStrictEqual(options, ['0', '6', '8', '10', '12'], `expected ${key}'s dice-type options to be [0,6,8,10,12], got ${JSON.stringify(options)}`);
   }
   ok('Every stat\'s dice-type dropdown now offers 0, alongside 6/8/10/12');
-  const brawlDefault = await page.$eval('.stat-row[data-stat="brawl"] select.stat-d', el => el.value);
-  const shootDefault = await page.$eval('.stat-row[data-stat="shoot"] select.stat-d', el => el.value);
+  // The markup's own default (the selected attribute), not the live value:
+  // on load the Designer now fills in the Leader's real starting dice.
+  const brawlDefault = await page.$eval('.stat-row[data-stat="brawl"] select.stat-d', el => el.querySelector('option[selected]').value);
+  const shootDefault = await page.$eval('.stat-row[data-stat="shoot"] select.stat-d', el => el.querySelector('option[selected]').value);
   assert.strictEqual(brawlDefault, '8', `expected Brawl's default die-type to stay 8, got ${brawlDefault}`);
   assert.strictEqual(shootDefault, '10', `expected Shoot's default die-type to stay 10, got ${shootDefault}`);
   ok('Adding the 0 option didn\'t change any stat\'s existing default die-type selection');

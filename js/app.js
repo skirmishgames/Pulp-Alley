@@ -695,6 +695,27 @@ function renderAbilityWarnings() {
   abilityWarningsEl.innerHTML = warnings.map(w => `<div class="roster-warning">⚠ ${escapeHtml(w)}</div>`).join('');
 }
 
+// Starting-profile check for Stats, Level and Health (see statRules.js).
+// Warning only: abilities legitimately push a card past the bare starting
+// profile, so nothing is blocked.
+const statWarningsEl = document.getElementById('stat-warnings');
+
+function renderStatWarnings() {
+  const cardType = document.getElementById('f-cardType').value;
+  const check = computeStatCheck(cardType, {
+    stats: collectStats(),
+    level: document.getElementById('f-level').value,
+    healthStart: document.getElementById('f-healthStart').value,
+    healthAsterisk: document.getElementById('f-healthAsterisk').checked,
+    models: +document.getElementById('f-gangModels').value || 5,
+    abilities: state.abilities,
+  });
+  statWarningsEl.innerHTML = check.warnings.map(w => `<div class="roster-warning">⚠ ${escapeHtml(w)}</div>`).join('');
+  document.querySelectorAll('.stat-row').forEach(row => {
+    row.classList.toggle('stat-flag', check.flagged.includes(row.dataset.stat));
+  });
+}
+
 function updateSkillDiceHint() {
   const cardType = document.getElementById('f-cardType').value;
   const preset = TYPE_PRESETS[cardType];
@@ -1165,6 +1186,7 @@ function updatePreview() {
   renderAnyCard(canvas, data);
   updateSkillDiceHint();
   renderAbilityWarnings();
+  renderStatWarnings();
 }
 
 // ---------------- Portrait upload / zoom / drag ----------------
@@ -3084,6 +3106,11 @@ if (document.fonts && document.fonts.load) {
   Promise.all(['600 40px Rajdhani', '700 40px Rajdhani', '400 24px Inter', '500 24px Inter', '600 24px Inter', '700 24px Inter', '800 24px Inter']
     .map(f => document.fonts.load(f).catch(() => null))).then(updatePreview);
 }
+// The form's static placeholder numbers are a sample profile with ability
+// bonuses already added, which the starting-profile check would flag on a
+// blank card. Start from the Card Type's real p. 9 allocation instead, the
+// same as New Card does.
+applyDefaultStatsForType(document.getElementById('f-cardType').value);
 updatePreview();
 // Populate the Designer's Theme and Affiliation autocomplete (and both
 // filter dropdowns for each) from whatever's already saved, so they're

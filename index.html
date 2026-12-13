@@ -337,6 +337,7 @@
         <div class="stat-row" data-stat="finesse"><span>Finesse</span><select class="stat-n"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select><span class="d">d</span><select class="stat-d"><option>0</option><option>6</option><option>8</option><option selected>10</option><option>12</option></select></div>
         <div class="stat-row" data-stat="dodge"><span>Dodge</span><select class="stat-n"><option>0</option><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select><span class="d">d</span><select class="stat-d"><option>0</option><option>6</option><option>8</option><option selected>10</option><option>12</option></select></div>
         <div class="stat-row" data-stat="cunning"><span>Cunning</span><select class="stat-n"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select><span class="d">d</span><select class="stat-d"><option>0</option><option>6</option><option>8</option><option selected>10</option><option>12</option></select></div>
+        <div id="stat-warnings" class="roster-warnings" role="status"></div>
         <div class="stat-grid-actions fieldset-tools">
           <button type="button" id="reset-stats" class="btn-ghost stat-reset-btn">↺ Reset</button>
         </div>
@@ -692,7 +693,7 @@
         <button id="btn-qr-save-pdf" class="btn-primary">⬇ Save as PDF</button>
       </div>
     </div>
-    <p class="hint">A two-page cheat sheet distilled from the Core Rules, Terms &amp; Flow, and the official Action Sequence reference: everything you need at the table without opening the rulebook. Save as PDF and print on two sheets of A4.</p>
+    <p class="hint">A two-page cheat sheet distilled from the Core Rules, Terms &amp; Flow, and the official Action Sequence reference: everything you need at the table without opening the rulebook. Save as PDF and print on two sheets of US Letter.</p>
 
     <div id="qr-sheets"></div>
   </div>
@@ -933,6 +934,7 @@
 <script src="js/db.js"></script>
 <script src="js/roster.js"></script>
 <script src="js/abilitiesData.js"></script>
+<script src="js/statRules.js"></script>
 <script src="js/perksData.js"></script>
 <script src="js/associatesData.js"></script>
 <script src="js/resourceCardsData.js"></script>

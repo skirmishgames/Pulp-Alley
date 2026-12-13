@@ -134,6 +134,18 @@ Contact: skirmishgames.app@gmail.com
   skill to no-dice (No-Dice), or two abilities that both prevent actions
   (No-Action). Like the League Roster warnings, these are informational only
   — nothing is blocked, since homebrew exceptions are common.
+- **Starting-profile check** — under Stats, a warning appears when the card's
+  Stats, Level or Health don't fit its Card Type's starting profile (Core
+  Rules p. 9-10: Leader 4 skills at 3d10 and 2 at 2d8, Sidekick 3 at 3d8 and
+  3 at 2d6, Ally 2 at 2d6 and 4 at 1d6, Follower all 1d6, Health d10/d8/d6/d6*;
+  Gangs follow the p. 22 model-count formula). Abilities that add dice or
+  shift dice-types are counted, so the rulebook's own Raven (4d10 Shoot via
+  Marksman) passes. The check asks whether any legal starting allocation plus
+  the card's abilities gives the stats shown, and flags the skills that are
+  furthest off. Warning only, never a block, in line with the other rule
+  checks. Villain, Creature, Custom, Backup and Associates aren't checked.
+  Custom abilities can't be read, so the warning says they weren't counted.
+  `js/statRules.js` holds the rules and the ability effects table.
 - **Rename an ability** — after picking an ability from autocomplete or the
   library, you can freely edit its displayed name (e.g. call Animal
   "Unarmed" to fit your character's genre) without touching what it actually
@@ -397,7 +409,7 @@ Contact: skirmishgames.app@gmail.com
   which builds both the on-screen sheets and the "Save as PDF" file, so the
   two never drift apart. The PDF is drawn directly with jsPDF (not a
   screenshot) and picks the largest text size that keeps it to exactly two
-  A4 pages.
+  US Letter pages (it prints on A4 too, with "Fit to page").
 - Fully offline-capable: fonts and the PDF library are bundled in the repo,
   no third-party CDN calls at runtime.
 - **About** - what the tool is, where to buy the official game, how to send
@@ -458,7 +470,7 @@ from `file://`.
 - For the crispest results, use "Download PDF" and print that file rather
   than printing straight from the browser tab.
 - Quick Reference's "Save as PDF" produces exactly 2 pages — the whole
-  cheat sheet across two sheets of A4, no double-siding needed.
+  cheat sheet across two sheets of US Letter, no double-siding needed.
 
 ## Project structure
 

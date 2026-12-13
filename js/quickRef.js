@@ -1,6 +1,6 @@
 // ---------------- Quick Reference ----------------
 // One source of truth (QR_PAGES below) drives both the on-screen sheets in
-// #qr-sheets and the two-page A4 PDF from "Save as PDF", so a rules fix is
+// #qr-sheets and the two-page US Letter PDF from "Save as PDF", so a rules fix is
 // made once and both stay in step.
 //
 // Rich-text markup used in the data:
@@ -387,9 +387,10 @@ const QR_PDF_TITLE_GAP = 0.5;  // space under the title, in ems
 
 async function downloadQuickReferencePDF() {
   const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  // US Letter (215.9 x 279.4 mm). It also prints on A4 with "Fit to page".
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'letter' });
   const PT = 25.4 / 72;
-  const pageW = 210, pageH = 297, M = 7, colGap = 6.5;
+  const pageW = 215.9, pageH = 279.4, M = 7, colGap = 6.5;
   const contentW = pageW - M * 2;
   const colW = (contentW - colGap) / 2;
   const INK = [28, 26, 24], DIM = [85, 82, 78], GOLD = [196, 154, 26], GOLD_INK = [150, 110, 14];

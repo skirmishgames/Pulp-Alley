@@ -436,6 +436,7 @@ Contact: skirmishgames.app@gmail.com
 
 - **Scenario Design** writes a scenario in the shape of the official ones: title and pulp quote, background, why your league is here, at a glance (players, type, table, deployment, turn limit, rewards), set-up, plot points, special rules, wrap-up and designer's notes. A map editor places plot points, terrain, areas and markers on a 2' to 4' table and warns when plot points are under 6" from a side or from each other. NPC cards from My Cards and Reward or Spoiler cards from the Adventure Deck can be attached. It saves as you type, prints as an A4 PDF (cards 9 to a page with crop marks, Adventure backs mirrored), and exports or imports a `.pulp-scenario.json` file to share with friends.
 - **Fan scenarios** lists shared scenarios from `scenarios/index.json`, with search and filters. Each one opens as a page (`#scenarios/<id>`), prints as a PDF, copies into Scenario Design, and has a Send playtest feedback email. A scenario counts as Playtested after 3 reports.
+- **Scenario Generator** rolls a whole scenario in one click: a genre and place, a shape (the six Core Rules scenarios plus Extraction and Hold the Centre), five plot points where each minor does a different job, 1 to 3 special rules, a timed twist, an optional spoiler card, a victory condition and a call to action. Options pick the type (Versus, Co-op, Solo), players, genre, size and non-player characters. Every part can be locked or re-rolled on its own. The whole scenario is in the address (`#scenario-gen/<code>`), so a link opens the exact same one. It copies as text, and **Open in Scenario Design** sends it to the editor to adjust, map and print. The tables live in `js/scenarioGenData.js`: plot point names from the Core Rules d10 tables (p. 78), 14 genres, 8 shapes, 15 plot point jobs, 25 special rules, 12 twists and 3 spoiler cards. Parts that conflict (two rules that both limit line-of-sight, say) are never combined. To add content, add an entry to the right table; no other code changes.
 - **Design guide** covers the parts of a scenario, plot points, deployment, twists, NPCs, common special rules (with book pages) and playtesting, plus a spark generator.
 - **Submit** packs a scenario into a submission file and opens a pre-filled email to skirmishgames.app@gmail.com.
 
@@ -527,6 +528,8 @@ js/abilitiesData.js     Full 153-ability catalog (Level 1-4 + Epic, incl. Specia
 js/abilityTags.js       Ability Library categories (Melee, Ranged, Bursts and areas, ...) for every ability
 js/rulesIndexData.js    Rules Index keywords -> book + printed page (Core Rules, Gadgets Guns & Vehicles, Vice Alley)
 js/rulesIndexQuickstart.js  Rule text from the free Quickstart for the Core Rules keywords it explains
+js/scenarioGenData.js   Tables for the Scenario Generator (genres, shapes, plot point jobs, rules, twists)
+js/scenarioGen.js       Scenario Generator: rolling, locking, share code, copy, hand-over to Scenario Design
 js/perksData.js         Full 41-perk catalog (Background Perks, p. 22-26 + later additions)
 js/associatesData.js    Full 15-ability catalog (Associate Abilities, p. 27-28)
 js/rosterRules.js       League roster slot math (p. 8), incl. Gang + Associate cost

@@ -1048,7 +1048,7 @@ function scRenderGuide() {
     '<li>Watch for a plot point nobody goes for, a rule people keep asking about, and games decided by turn 3.</li>' +
     '<li>Raise the version each time you change rules after feedback. Fan scenarios count as Playtested after ' + SC_PLAYTESTS_NEEDED + ' reports.</li></ul>'));
   root.appendChild(scH('section', { class: 'panel sc-guide-sec', id: 'g-spark' }, scH('h3', {}, 'Spark generator'),
-    scH('p', {}, 'Stuck for an idea? Roll a spark and build from it.'), sparkOut,
+    scH('p', {}, 'Stuck for an idea? Roll a spark and build from it. Want a whole scenario to start from? Try the ', scH('a', { href: '#scenario-gen' }, 'Scenario Generator'), '.'), sparkOut,
     scH('div', { class: 'sc-row' },
       scH('button', { type: 'button', class: 'btn-secondary', id: 'sc-spark-roll', onclick: roll }, '🎲 Roll again'),
       scH('button', { type: 'button', class: 'btn-primary', id: 'sc-spark-use', onclick: () => scStartNew({

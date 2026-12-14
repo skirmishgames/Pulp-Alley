@@ -66,6 +66,7 @@ const pdfPages = (file) => (fs.readFileSync(file, 'latin1').match(/\/Type\s*\/Pa
     await page.selectOption('#sc-fan select[aria-label="Genre"]', 'Heist');
     assert.deepStrictEqual(await page.$$eval('.sc-fan-item h3', hs => hs.map(h => h.textContent)), ['Ghost in the Vault', 'The Last Cut', 'The Wreck of the Velvet Tusk']);
     await page.selectOption('#sc-fan select[aria-label="Genre"]', '');
+    assert.deepStrictEqual(await page.$$eval('#sc-fan select[aria-label="Genre"] option', os => os.map(o => o.value)), ['', 'Action', 'Crime', 'Espionage', 'Heist', 'Sci-Fi'], 'the Genre filter lists only genres that have a scenario');
     ok('Fan scenarios list shows 5 scenarios with maps, search, genre and type filters');
 
     // ---- Address opens a fan scenario directly ----

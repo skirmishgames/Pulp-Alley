@@ -875,7 +875,7 @@ async function scRenderFanList() {
   root.innerHTML = '';
   const list = scH('div', { class: 'sc-fan-list' }, scH('p', { class: 'hint' }, 'Loading…'));
   const q = scH('input', { type: 'search', placeholder: 'Search scenarios', 'aria-label': 'Search fan scenarios', class: 'gallery-search' });
-  const genre = scH('select', { 'aria-label': 'Genre' }, scH('option', { value: '' }, 'Any genre'), SC_GENRES.map(g => scH('option', { value: g }, g)));
+  const genre = scH('select', { 'aria-label': 'Genre' }, scH('option', { value: '' }, 'Any genre'));
   const mode = scH('select', { 'aria-label': 'Type' }, scH('option', { value: '' }, 'Any type'), ['Versus', 'Co-op', 'Solo'].map(m => scH('option', { value: m }, m)));
   const played = scH('select', { 'aria-label': 'Playtested' }, scH('option', { value: '' }, 'Played or not'), scH('option', { value: 'yes' }, 'Playtested'), scH('option', { value: 'no' }, 'Needs playtest'));
   root.appendChild(scH('div', { class: 'panel' },
@@ -887,6 +887,10 @@ async function scRenderFanList() {
     list));
   let idx;
   try { idx = await scLoadIndex(); } catch (e) { list.innerHTML = ''; list.appendChild(scH('p', {}, e.message)); return; }
+  // Only genres that at least one fan scenario uses, so no choice leads to an empty list.
+  const usedGenres = SC_GENRES.filter(g => (idx.entries || []).some(e => scGenresOf(e).includes(g)));
+  usedGenres.forEach(g => genre.appendChild(scH('option', { value: g }, g)));
+  if (!usedGenres.length) genre.hidden = true;
   const draw = () => {
     list.innerHTML = '';
     const term = q.value.trim().toLowerCase();

@@ -8,7 +8,7 @@
 
 // ---------------------------------------------------------------- state
 const SG = {
-  opts: { players: 'any', mode: 'any', genre: 'any', complexity: 2, npcs: 'auto' },
+  opts: { players: 'any', mode: 'any', genre: 'any', complexity: 2, npcs: 'auto', cards: 'deck' },
   picks: null,
   locked: new Set(),
   S: null,
@@ -90,6 +90,7 @@ function sgCtx(picks, excl) {
     minors,
     vpNotes: vpBits.length ? ', except ' + vpBits.join(' and ') : '',
     twistTurn: picks.tw ? picks.tw.t : 3,
+    dk: !!(picks.fl && picks.fl.dk),
     has: (k) => used.has(k),
   };
   // A fifth plot point for the "A New Lead" twist, worked out from the twist seed.
@@ -125,6 +126,7 @@ function sgJobAllowed(job, kind, c, taken) {
   if (job.needsMajor && (c.frame.noMajor || c.frame.noMajorAtSetup)) return false;
   if (c.frame.jobOnly && !c.frame.jobOnly.includes(job.id)) return false;
   if (c.frame.jobExclude && c.frame.jobExclude.includes(job.id)) return false;
+  if (job.rwd && c.dk) return false;
   if ((job.uses || []).some(k => c.has(k))) return false;
   return true;
 }
@@ -280,7 +282,7 @@ function sgRoll(only) {
     if (opts.npcs === 'auto' && !coop) npc = Math.random() < 0.4;
     if (opts.npcs === 'no' && coop) SG.notes.push('Co-op needs an opposition, so non-player characters are in.');
     const hp = picks.st.g === 'Horror' ? 0.7 : ['Fantasy', 'Mystery'].includes(picks.st.g) ? 0.2 : 0;
-    picks.fl = { npc, horror: Math.random() < hp };
+    picks.fl = { npc, horror: Math.random() < hp, dk: opts.cards !== 'core' };
   }
   if (SG_FRAMES[picks.fr.id].noMajor) picks.mj = null;
   else if (!picks.mj || !skip('major')) picks.mj = sgRollMajor(picks);
@@ -354,6 +356,39 @@ function sgRepair(picks) {
   }
 }
 
+// ---------------------------------------------------------------- Adventure Deck cards
+// One Scenario card per plot point, picked to suit the plot point's kind. The cards
+// are shuffled into a stack at the table, so which plot point gets which card is
+// random in play. Spoilers and cards the scenario cannot use are left out.
+function sgDeckLine(card) {
+  const names = card.sk.split('').map(k => SG_DECK_SKILL[k]);
+  const list = names.length < 3 ? names.join(' or ') : names.slice(0, -1).join(', ') + ', or ' + names[names.length - 1];
+  return `Roll ${card.k} success${card.k > 1 ? 'es' : ''} with ${list}.`;
+}
+function sgPickCards(picks, c, hasNpc) {
+  const plots = (picks.mj ? [picks.mj] : []).concat(picks.mi);
+  const horror = (picks.ru || []).some(u => u.id === 'horror');
+  const noMove = !!(picks.mj && picks.mj.job === 'wanders');
+  const ok = card => !(card.fail === 'horror' && !horror) && !(card.fail === 'df2npc' && !hasNpc) && !(card.fail === 'move' && noMove);
+  const used = new Set();
+  const out = [];
+  plots.forEach(p => {
+    const r = sgRng(p.s + 99);
+    const named = SG_DECK.find(d => d.name === p.name && ok(d) && !used.has(d.n));
+    let card = named;
+    if (!card) {
+      const fit = SG_DECK_FIT[p.kind] || SG_DECK_FIT.info;
+      const pool = SG_DECK.filter(d => ok(d) && !used.has(d.n));
+      card = r.wpick(pool, d => fit[d.kind] || 0.5);
+    }
+    if (card) {
+      used.add(card.n);
+      out.push({ n: card.n, no: 'PA SC ' + String(card.n).padStart(3, '0'), name: card.name, k: card.k, line: sgDeckLine(card), pass: SG_DECK_PASS[card.pass], fail: SG_DECK_FAIL[card.fail] });
+    }
+  });
+  return out;
+}
+
 // ---------------------------------------------------------------- resolve to text
 function sgResolve(picks) {
   const c = sgCtx(picks);
@@ -387,9 +422,8 @@ function sgResolve(picks) {
     const job = jobs.find(j => j.id === p.job);
     const r = sgRng(p.s);
     const text = job && job.text ? job.text(c, r) : '';
-    const adv = SG_ADVENTURE_CARDS[p.name];
     const vp = major ? 3 : (job && job.vp) || 1;
-    plots.push({ label, major, kind: p.kind, kindLabel: SG_KIND_LABEL[p.kind], name: p.name, the: sgThe(p.name), text, tag: job && job.tag ? job.tag : null, vp, adv: adv ? `Adventure Deck option: ${p.name} (${adv}) can be its challenge card.` : '', slot: major ? 'major' : 'minor' + idx });
+    plots.push({ label, major, kind: p.kind, kindLabel: SG_KIND_LABEL[p.kind], name: p.name, the: sgThe(p.name), text, tag: job && job.tag ? job.tag : null, vp, slot: major ? 'major' : 'minor' + idx });
   };
   if (picks.mj) addPlot(picks.mj, 'M', true, 0);
   picks.mi.forEach((m, i) => addPlot(m, String(i + 1), false, i));
@@ -410,7 +444,12 @@ function sgResolve(picks) {
   }
   // spoiler
   const spd = SG_SPOILERS[picks.sp.id];
-  const spoiler = spd && spd.text ? { name: spd.name, text: spd.text(Object.assign({}, c, { twistTurn: picks.tw ? picks.tw.t : 3 })), ref: spd.ref } : null;
+  let spoiler = spd && spd.text ? { name: spd.name, text: spd.text(Object.assign({}, c, { twistTurn: picks.tw ? picks.tw.t : 3 })), ref: spd.ref } : null;
+  if (spoiler && c.dk) {
+    const no = 'PA SC ' + String(SG_DECK_SPOILER[picks.sp.id]).padStart(3, '0');
+    spoiler = { name: spoiler.name, no, ref: 'Adventure Deck ' + no, text: spoiler.text.replace(/Reward stack/g, 'Scenario stack').replace(/the Rewards\b/g, 'the Scenario stack') };
+  }
+  const cards = c.dk ? sgPickCards(picks, c, rules.some(x => x.npc)) : [];
   // victory
   let victory;
   if (c.mode === 'Co-op' && !frame.roles) {
@@ -425,7 +464,9 @@ function sgResolve(picks) {
     { label: 'Plot points', text: frame.pp(c) + ' Mark each with a 20 mm (0.75") marker.' },
     { label: 'Deployment', text: frame.id === 'deathtrap' ? 'See Plot points for how each league deploys.' : (dep.text + (c.leagues < 4 && picks.fr.d === 'corners' ? ' With fewer than four leagues, some corners stay empty.' : '')) },
     { label: 'Director', text: SG_SETUP_LINES.director + ' ' + SG_SETUP_LINES.deck },
-    { label: 'Rewards', text: `Draw five random Reward cards to form the rewards stack.` + (spoiler ? ` Add the ${spoiler.name} spoiler (see below).` : '') },
+    c.dk
+      ? { label: 'Scenario cards', text: `Take the ${cards.length} cards listed under Scenario cards from the Adventure Deck${spoiler ? ` and add the ${spoiler.name} (${spoiler.no})` : ''}. Shuffle them into one face-down Scenario stack. When a character passes the peril of a plot point, draw the top Scenario card instead of a Fortune card. It is the challenge. If the character passes it, its printed reward replaces a Reward card and the character becomes Director. If they fail, apply its Fail effect each time it is failed.` }
+      : { label: 'Rewards', text: `Draw five random Reward cards to form the rewards stack.` + (spoiler ? ` Add the ${spoiler.name} spoiler (see below).` : '') },
     { label: 'Random events', text: SG_SETUP_LINES.events },
   ];
   if (c.mode === 'Solo') setup.push({ label: 'Solo', text: SG_SETUP_LINES.solo });
@@ -441,7 +482,7 @@ function sgResolve(picks) {
     ['Plot points', ppText],
     ['Deployment', frame.id === 'deathtrap' ? 'Special (see set-up)' : dep.short],
     ['Turn limit', `${c.turns} turns`],
-    ['Rewards', '5 random Reward cards' + (spoiler ? ` + ${spoiler.name}` : '')],
+    c.dk ? ['Cards', `${cards.length} Adventure Deck Scenario cards` + (spoiler ? ` + ${spoiler.name}` : '')] : ['Rewards', '5 random Reward cards' + (spoiler ? ` + ${spoiler.name}` : '')],
   ];
   const notes = [];
   notes.push(`Shape: ${frame.name}. ${frame.blurb} ${frame.core ? 'See' : 'Source:'} ${frame.ref}.`);
@@ -449,7 +490,7 @@ function sgResolve(picks) {
   if (picks.cx === 1) notes.push('Simple: one special rule and no twist, a good start for a first game.');
   const hookTitle = frame.roles ? 'Which side are you?' : 'Why is your league here?';
   return {
-    title, tagline, cta, hooks, hookTitle, plots, rules, twist, spoiler, victory, setup, glance, notes,
+    title, tagline, cta, hooks, hookTitle, plots, cards, rules, twist, spoiler, victory, setup, glance, notes,
     c, picks, npcRule, mode: c.mode, players: c.players, turns: c.turns, genre: picks.st.g, frame,
   };
 }
@@ -481,6 +522,7 @@ function sgValidate(p) {
   if (!SG_SPOILERS[p.sp.id]) return false;
   p.cx = [1, 2, 3].includes(p.cx) ? p.cx : 2;
   p.fl = p.fl || { npc: false, horror: false };
+  p.fl.dk = !!p.fl.dk;
   if (f.noMajor) p.mj = null;
   return true;
 }
@@ -510,12 +552,17 @@ function sgToText(S) {
   S.setup.forEach(x => L.push(`${x.label}: ${x.text}`));
   L.push('');
   L.push('PLOT POINTS');
-  S.plots.forEach(p => L.push(`${p.major ? 'Major' : 'Minor ' + p.label}: ${p.name} (${p.kindLabel}, ${p.vp} VP).${p.text ? ' ' + p.text : ''}${p.adv ? ' ' + p.adv : ''}`));
+  S.plots.forEach(p => L.push(`${p.major ? 'Major' : 'Minor ' + p.label}: ${p.name} (${p.kindLabel}, ${p.vp} VP).${p.text ? ' ' + p.text : ''}`));
   L.push('');
+  if (S.cards.length) {
+    L.push('SCENARIO CARDS (Adventure Deck, shuffled into one stack)');
+    S.cards.forEach(k => L.push(`${k.no} ${k.name}. ${k.line} Pass: ${k.pass} Fail: ${k.fail}`));
+    L.push('');
+  }
   L.push('SPECIAL RULES');
   S.rules.forEach(r => L.push(`${r.name}. ${r.text}`));
   if (S.twist) { L.push(''); L.push(`TWIST: ${S.twist.name} (end of turn #${S.twist.turn}; announce it one turn early)`); L.push(S.twist.text); }
-  if (S.spoiler) { L.push(''); L.push(`SPOILER: ${S.spoiler.name}`); L.push(S.spoiler.text); }
+  if (S.spoiler) { L.push(''); L.push(`SPOILER: ${S.spoiler.name}${S.spoiler.no ? ' (' + S.spoiler.no + ')' : ''}`); L.push(S.spoiler.text); }
   L.push('');
   L.push('VICTORY');
   L.push(S.victory);
@@ -549,9 +596,9 @@ function sgToDesign(S) {
     modes: [c.mode],
     deployment: { preset: SC_DEPLOYMENT[deployPreset] ? deployPreset : 'special', note: S.frame.id === 'deathtrap' ? 'See Set-up.' : '' },
     turnLimit,
-    rewards: '5 random Reward cards' + (S.spoiler ? ` + ${S.spoiler.name}` : ''),
+    rewards: (S.cards.length ? `${S.cards.length} Adventure Deck Scenario cards` : '5 random Reward cards') + (S.spoiler ? ` + ${S.spoiler.name}` : ''),
     table: '3x3',
-    setup: { terrain: S.setup[0].text.replace(/^Use a 3' x 3' table with 6 to 8 terrain pieces\. /, ''), plotPoints: S.setup[1].text, rewards: S.spoiler ? S.spoiler.text : '' },
+    setup: { terrain: S.setup[0].text.replace(/^Use a 3' x 3' table with 6 to 8 terrain pieces\. /, ''), plotPoints: S.setup[1].text, rewards: S.cards.length ? S.setup.find(x => x.label === 'Scenario cards').text + (S.spoiler ? ' ' + S.spoiler.text : '') + ' Cards: ' + S.cards.map(k => `${k.no} ${k.name}`).join(', ') + '.' : (S.spoiler ? S.spoiler.text : '') },
     plotPoints, rules, victory: S.victory, award: '',
     notes: `Made with the Scenario Generator.\n${sgShareUrl()}`,
   };
@@ -576,7 +623,8 @@ function sgBuildShell() {
     sgSelect('sg-o-players', 'Players', [['any', 'Any'], [1, '1'], [2, '2'], [3, '3'], [4, '4']], o.players),
     sgSelect('sg-o-genre', 'Genre', [['any', 'Any']].concat(SG_GENRE_NAMES.map(g => [g, g])), o.genre),
     sgSelect('sg-o-cx', 'Size', [[1, 'Simple'], [2, 'Standard'], [3, 'Busy']], o.complexity),
-    sgSelect('sg-o-npc', 'Non-player characters', [['auto', 'Maybe'], ['yes', 'Always'], ['no', 'Never']], o.npcs));
+    sgSelect('sg-o-npc', 'Non-player characters', [['auto', 'Maybe'], ['yes', 'Always'], ['no', 'Never']], o.npcs),
+    sgSelect('sg-o-cards', 'Plot point cards', [['deck', 'Adventure Deck'], ['core', 'Core rules (Reward cards)']], o.cards));
   root.appendChild(scH('div', { class: 'panel sg-head' },
     scH('h2', { class: 'ac-h' }, 'Scenario Generator'),
     scH('p', {}, 'Roll a complete scenario in one click: a setting, a shape, five plot points that each do something different, special rules, a twist and a call to action. Lock the parts you like and re-roll the rest. When you are happy, copy it, share the link or open it in Scenario Design to edit and print.'),
@@ -593,9 +641,9 @@ function sgBuildShell() {
   root.appendChild(sgFeedbackPanel());
 
   const readOpts = () => {
-    SG.opts = { players: sgEl('sg-o-players').value, mode: sgEl('sg-o-mode').value, genre: sgEl('sg-o-genre').value, complexity: +sgEl('sg-o-cx').value, npcs: sgEl('sg-o-npc').value };
+    SG.opts = { players: sgEl('sg-o-players').value, mode: sgEl('sg-o-mode').value, genre: sgEl('sg-o-genre').value, complexity: +sgEl('sg-o-cx').value, npcs: sgEl('sg-o-npc').value, cards: sgEl('sg-o-cards').value };
   };
-  ['sg-o-mode', 'sg-o-players', 'sg-o-genre', 'sg-o-cx', 'sg-o-npc'].forEach(id => sgEl(id).addEventListener('change', () => { readOpts(); sgRollAndShow(null, 'Options changed. Rolled again, keeping anything you locked.'); }));
+  ['sg-o-mode', 'sg-o-players', 'sg-o-genre', 'sg-o-cx', 'sg-o-npc', 'sg-o-cards'].forEach(id => sgEl(id).addEventListener('change', () => { readOpts(); sgRollAndShow(null, 'Options changed. Rolled again, keeping anything you locked.'); }));
   sgEl('sg-roll-all').addEventListener('click', () => { readOpts(); sgRollAndShow(null, 'Rolled a new scenario.'); });
   sgEl('sg-unlock').addEventListener('click', () => { SG.locked.clear(); sgRender(); sgSay('Everything is unlocked.'); });
   sgEl('sg-copy').addEventListener('click', () => sgCopy(sgToText(SG.S), 'Copied the scenario as text.'));
@@ -624,7 +672,7 @@ function sgFeedbackPanel() {
   const mail = `mailto:${SC_CONTACT}?subject=${encodeURIComponent('Scenario Generator feedback')}&body=${body}`;
   return scH('section', { class: 'panel sg-feedback' },
     scH('h3', {}, 'How it works, and how to help'),
-    scH('p', {}, `The generator draws from ${n(SG_GENRES)} genres with ${places} places, ${plotNames} plot point names (the 40 printed in the Core Rules, p. 78, plus our own), ${n(SG_FRAMES)} scenario shapes (the six Core Rules scenarios plus two of ours), ${SG_JOBS.length} plot point jobs, ${n(SG_RULES)} special rules, ${n(SG_TWISTS)} twists and ${n(SG_SPOILERS) - 1} spoiler cards. Everything it writes is a starting point to playtest, not a finished scenario.`),
+    scH('p', {}, `The generator draws from ${n(SG_GENRES)} genres with ${places} places, ${plotNames} plot point names (the 40 printed in the Core Rules, p. 78, plus our own), ${n(SG_FRAMES)} scenario shapes (the six Core Rules scenarios plus two of ours), ${SG_JOBS.length} plot point jobs, ${n(SG_RULES)} special rules, ${n(SG_TWISTS)} twists and ${n(SG_SPOILERS) - 1} spoiler cards. Plot point challenges and rewards come from the ${SG_DECK.length} Scenario cards of the Adventure Deck (2024), or from the core Fortune and Reward cards if you switch that option. Everything it writes is a starting point to playtest, not a finished scenario.`),
     scH('p', {}, 'Each minor plot point gets a different job, so four minors do four things. Special rules and twists are checked against each other, so two things that change the same part of the game are never combined. Where a rule comes from the Scenarios book, its page is shown.'),
     scH('p', {}, 'Found something that reads wrong, plays badly, or is missing? Send the scenario code with a note, or send new content: a rule, a twist, a plot point, a place or a whole genre.'),
     scH('p', {}, scH('a', { class: 'btn-secondary sg-mail', href: mail }, '✉ Send feedback or new content')));
@@ -710,6 +758,19 @@ function sgRender() {
     scH('div', { class: 'sg-plot-body' }, scH('div', { class: 'sg-plot-top' }, scH('strong', {}, 'Major: the Defending Leader'), scH('span', { class: 'sg-chip sg-chip-vp' }, '3 VP')),
       scH('p', {}, 'No major plot point is placed. The Defending Leader takes its place (see Set-up).'))), pl.firstChild);
   card.appendChild(scH('div', { class: 'sg-block' }, scH('div', { class: 'sg-block-head' }, scH('h3', {}, 'Plot points')), pl));
+
+  // Adventure Deck cards
+  if (S.cards.length) {
+    const cl = scH('ul', { class: 'sg-cards' });
+    S.cards.forEach(k => cl.appendChild(scH('li', { class: 'sg-dcard' },
+      scH('div', { class: 'sg-plot-top' }, scH('strong', {}, k.name), scH('span', { class: 'sg-chip' }, k.no), scH('span', { class: 'sg-chip sg-chip-vp' }, `${k.k} success${k.k > 1 ? 'es' : ''}`)),
+      scH('p', {}, k.line),
+      scH('p', {}, scH('strong', {}, 'Pass: '), k.pass),
+      scH('p', {}, scH('strong', {}, 'Fail: '), k.fail))));
+    card.appendChild(sgBlock('Scenario cards', null, '', scH('div', {},
+      scH('p', { class: 'sg-note' }, 'From the Adventure Deck (2024). Shuffle these into the Scenario stack. They are drawn at random, so any card can land on any plot point. Without the deck, set Plot point cards to Core rules above.'),
+      cl)));
+  }
 
   // rules
   const rl = scH('div', { class: 'sg-rules' });

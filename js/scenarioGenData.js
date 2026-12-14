@@ -24,14 +24,97 @@ const SG_CORE_PLOT = {
 const SG_KIND_LABEL = { info: 'Information', enc: 'Encounter', treasure: 'Treasure', contraband: 'Contraband' };
 const SG_KINDS = ['info', 'enc', 'treasure', 'contraband'];
 
-// Adventure Deck cards we already know by name (used by the fan scenarios).
-// When a plot point shares a name with one, the generator mentions the card.
-const SG_ADVENTURE_CARDS = {
-  'Nervous Informant': 'PA SC 008',
-  'Cryptic Message': 'PA SC 030',
-  'Unusual Package': 'PA SC 040',
-  'Strange Box': 'PA SC 044',
-  'The Ringleader': 'PA SC 046',
+// Adventure Deck (2024) Scenario cards, PA SC 001 to 047, transcribed from the
+// printed cards (full list: Card Decks folder, "Adventure Deck 2024 - Scenario Cards.txt").
+// A plot point card gives the challenge (replacing the Fortune card) and the reward
+// (replacing the Reward card). Rows: [number, name, successes, skills (M F C), pass, fail, kind].
+// kind is the generator's own tag for matching plot points: info, enc (a person),
+// item (an object) or lock (a barrier or machine in the way).
+const SG_DECK_PASS = {
+  f1: "Draw 1 Fortune card (one-use).",
+  f2: "Draw 2 Fortune cards and then discard 1 card (one-use).",
+  rr_mf: "Once per turn, you may re-roll a Might or Finesse die.",
+  rr_ff: "Once per turn, you may re-roll a Finesse or Cunning die.",
+  rr_cm: "Once per turn, you may re-roll a Cunning or Might die.",
+  rr_any: "Once per turn, you may re-roll one Might, Finesse, or Cunning die.",
+  rr_mf_typo: "Once per turn, you may re-roll a Might or Finesse die." /* printed as "One per turn" on PA SC 013 */,
+  bx: "Before you roll for a challenge, you may gain a +X bonus (one-use).",
+  bx_g: "Before you roll for a challenge, gain a +X bonus (one-use).",
+  s1: "After you roll for a challenge, you may add 1 success (one-use).",
+  sx: "After you roll for a challenge, you may add X successes (one-use).",
+  p1m: "You gain a +1 bonus to all Might rolls.",
+  p1f: "You gain a +1 bonus to all Finesse rolls.",
+  p1c: "You gain a +1 bonus to all Cunning rolls.",
+  rec: "Roll a Recovery check or draw 2 Fortune cards (one-use).",
+};
+const SG_DECK_FAIL = {
+  df: "Discard 1 random Fortune card.",
+  diff: "The difficulty of this challenge is increased by 1.",
+  peril: "The area (3\" dia.) around this marker becomes perilous.",
+  horror: "Draw 1 Horror card.",
+  move: "Move this marker 1d8\" in a random direction.",
+  noprev: "Previous successes do not apply. (no Long Actions)",
+  none: "No effect.",
+  df2npc: "Discard 2 random Fortune cards or deploy an NPC in contact.",
+};
+const SG_DECK_SKILL = { M: 'Might', F: 'Finesse', C: 'Cunning' };
+const SG_DECK = [
+  [1, "Strong-Arm", 1, 'M', 'f1', 'df', 'enc'],
+  [2, "Menacing Brute", 2, 'M', 'rr_mf', 'df', 'enc'],
+  [3, "Show of Strength", 2, 'M', 'bx', 'peril', 'lock'],
+  [4, "Rusty Lock", 1, 'M', 'f1', 'diff', 'lock'],
+  [5, "Heavy Barrier", 2, 'M', 's1', 'noprev', 'lock'],
+  [6, "Disturbing Remains", 2, 'M', 'bx_g', 'horror', 'item'],
+  [7, "Probing Inquiry", 1, 'MF', 'f1', 'diff', 'info'],
+  [8, "Nervous Informant", 2, 'MF', 's1', 'move', 'enc'],
+  [9, "The Negotiator", 3, 'MF', 'sx', 'df', 'enc'],
+  [10, "Locked Door", 1, 'MF', 'f1', 'none', 'lock'],
+  [11, "System Failure", 2, 'MF', 'rr_mf', 'peril', 'lock'],
+  [12, "Startling Image", 3, 'MF', 'p1m', 'horror', 'info'],
+  [13, "Back-Alley Deal", 2, 'MF', 'rr_mf_typo', 'peril', 'enc'],
+  [14, "Talk Fast", 1, 'F', 'f1', 'df', 'enc'],
+  [15, "Talented Performer", 2, 'F', 'rr_ff', 'df', 'enc'],
+  [16, "Old Friend", 2, 'F', 'bx', 'move', 'enc'],
+  [17, "Lucky Find", 1, 'F', 'f1', 'none', 'item'],
+  [18, "Underhanded Scheme", 2, 'F', 's1', 'df', 'enc'],
+  [19, "Hidden Compartment", 2, 'F', 'bx', 'noprev', 'item'],
+  [20, "Familiar Face", 1, 'FC', 'f1', 'move', 'enc'],
+  [21, "Complex Apparatus", 2, 'FC', 'rr_ff', 'peril', 'lock'],
+  [22, "Sophisticated Device", 3, 'FC', 'rr_any', 'diff', 'lock'],
+  [23, "Junction Box", 1, 'FC', 's1', 'none', 'lock'],
+  [24, "Clue Fragment", 2, 'FC', 'bx', 'noprev', 'info'],
+  [25, "Formal Introduction", 3, 'FC', 'p1f', 'move', 'enc'],
+  [26, "Connect the Pieces", 2, 'FC', 'rr_ff', 'none', 'info'],
+  [27, "Gathering Facts", 1, 'C', 'f1', 'none', 'info'],
+  [28, "Puzzling Advice", 2, 'C', 'rr_cm', 'df', 'info'],
+  [29, "Mysterious Code", 2, 'C', 's1', 'none', 'info'],
+  [30, "Cryptic Message", 1, 'C', 'f1', 'diff', 'info'],
+  [31, "Restricted Knowledge", 2, 'C', 'bx', 'df', 'info'],
+  [32, "Lost Key", 2, 'C', 's1', 'noprev', 'item'],
+  [33, "The Fixer", 1, 'CM', 'f1', 'none', 'enc'],
+  [34, "Suspicious Stranger", 2, 'CM', 'rr_cm', 'move', 'enc'],
+  [35, "The Brain", 3, 'FC', 'sx', 'none', 'enc'],
+  [36, "Cursed Object", 1, 'CM', 'f1', 'horror', 'item'],
+  [37, "Unsettling Oddity", 2, 'CM', 'f2', 'horror', 'enc'],
+  [38, "Forced Shutdown", 3, 'CM', 'p1c', 'peril', 'lock'],
+  [39, "Persuasive Argument", 2, 'CM', 'rr_cm', 'df', 'enc'],
+  [40, "Unusual Package", 2, 'MFC', 'f2', 'none', 'item'],
+  [41, "Secret Rendezvous", 3, 'MFC', 'sx', 'df', 'enc'],
+  [42, "Chance Encounter", 1, 'MFC', 'f1', 'move', 'enc'],
+  [43, "Missing Parts", 2, 'MFC', 'rr_any', 'none', 'item'],
+  [44, "Strange Box", 3, 'MFC', 'rec', 'noprev', 'item'],
+  [45, "Corrupt Official", 3, 'MFC', 'rr_any', 'df2npc', 'enc'],
+  [46, "The Ringleader", 3, 'MFC', 'f2', 'df2npc', 'enc'],
+  [47, "Remarkable Discovery", 3, 'MFC', 'rec', 'none', 'item'],
+].map(r => ({ n: r[0], name: r[1], k: r[2], sk: r[3], pass: r[4], fail: r[5], kind: r[6] }));
+// Spoiler cards in the same deck.
+const SG_DECK_SPOILER = { herring: 48, trap: 49, twist: 50 };
+// Which kind of card suits which kind of plot point, with weights.
+const SG_DECK_FIT = {
+  info: { info: 6, lock: 2, enc: 1 },
+  enc: { enc: 6, lock: 1 },
+  treasure: { item: 6, lock: 3 },
+  contraband: { item: 6, lock: 3 },
 };
 
 // ---------------------------------------------------------------- genres
@@ -205,10 +288,10 @@ const SG_JOBS = [
   { id: 'guide', kinds: ['enc'], tag: 'Wandering', uses: ['wander'], text: () => `Wandering. While nobody holds it, it moves 1d8" in a random direction at the end of each turn.` },
   { id: 'double', kinds: ['treasure', 'contraband', 'enc'], vp: 2, uses: ['vp'], text: () => `Worth 2 victory points instead of 1.` },
   { id: 'drain', kinds: ['contraband', 'treasure', 'info'], uses: ['fortune'], text: () => `When a character takes it, each other player discards one Fortune card of their choice. A player with no Fortune card discards nothing.` },
-  { id: 'cache', kinds: ['contraband', 'treasure'], uses: ['reward'], text: () => `The character who passes it draws two Reward cards, keeps one and returns the other to the stack.` },
+  { id: 'cache', kinds: ['contraband', 'treasure'], uses: ['reward'], rwd: true, text: () => `The character who passes it draws two Reward cards, keeps one and returns the other to the stack.` },
   { id: 'leverage', kinds: ['info', 'enc'], uses: ['vp'], text: () => `The league holding it at the end of the game takes 1 victory point from one other league of its choice.` },
   { id: 'nodrop', kinds: ['info', 'treasure', 'enc'], tag: 'No-Drop', uses: ['hold'], text: () => `No-drop. Once claimed it cannot be dropped, transferred or lost.` },
-  { id: 'bound', kinds: ['info', 'treasure', 'contraband'], tag: 'Bound', uses: ['bound'], text: () => `Bound. It stays on the table after it is passed. Every league may pass it once, and each draws its own Reward card when it does.` },
+  { id: 'bound', kinds: ['info', 'treasure', 'contraband'], tag: 'Bound', uses: ['bound'], rwd: true, text: () => `Bound. It stays on the table after it is passed. Every league may pass it once, and each draws its own Reward card when it does.` },
   { id: 'late', kinds: ['info', 'enc', 'contraband', 'treasure'], tag: 'Placed later', uses: ['late'], text: (c, r) => `Not placed at set-up. At the end of turn #${r.int(2, 3)} the Director places it ${r.pick(['touching the centre of the table', 'in the middle of any table quarter', 'on the side of the table furthest from the Director'])}, in full view of everyone.` },
   { id: 'recruit', kinds: ['enc'], uses: ['backup'], text: () => `The league that takes it gains one random Level 1 Backup character (Brawler, Shooter, Animal or Scout) until the end of the scenario. Place it in contact with the character who passed the plot point.` },
   { id: 'tonic', kinds: ['contraband', 'treasure'], uses: ['recover'], text: () => `The league holding it gets a +1 bonus on its Recovery checks.` },
@@ -255,7 +338,7 @@ const SG_FRAMES = {
     deploy: [['corners', 1]], turns: [6, 6, 7], noMajorAtSetup: true, jobExclude: ['late', 'key'],
     noRules: ['guards', 'strict', 'heart', 'moving'],
     cta: 'Follow the trail. Whoever cracks the first clue finds the real prize.',
-    pp: () => `Do not place the major plot point at set-up. Take turns placing one minor plot point 12" from each table corner. The first player to pass a minor plot point places the major plot point (as well as drawing a Reward as normal). It must be over 6" from that player's characters and over 6" from all table sides.`,
+    pp: c => `Do not place the major plot point at set-up. Take turns placing one minor plot point 12" from each table corner. The first player to pass a minor plot point places the major plot point (as well as drawing ${c.dk ? 'a Scenario card' : 'a Reward'} as normal). It must be over 6" from that player's characters and over 6" from all table sides.`,
     victory: SG_STD_VP,
     blurb: 'The major plot point only appears once somebody follows the first clue.',
   },
@@ -265,7 +348,7 @@ const SG_FRAMES = {
     cta: 'Trust nothing you pick up. Some of it was left for you on purpose.',
     pp: SG_PP_NORMAL, victory: SG_STD_VP,
     special: () => ({ name: 'Sign of Four', text: `All plot points are no-drop for this scenario: they cannot be dropped, transferred or lost.` }),
-    blurb: 'Every plot point is no-drop, and a Red Herring is shuffled into the Rewards.',
+    blurb: 'Every plot point is no-drop, and a Red Herring is shuffled in with the cards that are drawn for plot points.',
   },
   delivery: {
     name: 'Dangerous Delivery', core: true, ref: 'Core Rules p. 81 (scenario #5)', players: [1, 2], modes: ['Versus', 'Solo'], roles: ['Attackers', 'Defenders'],

@@ -1801,6 +1801,10 @@ button.sc-map-zoom:hover .sc-map-zoom-hint { background: #b52f28; color: #fff; }
 .sg-plot p { margin: 4px 0 0; line-height: 1.5; }
 .sg-plain { color: var(--text-dim); }
 .sg-adv { font-size: 13px; color: var(--text-dim); }
+.sg-note { margin: 0 0 10px; color: var(--text-dim); font-size: 13.5px; line-height: 1.5; }
+.sg-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.sg-dcard { padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); }
+.sg-dcard p { margin: 4px 0 0; line-height: 1.45; font-size: 14px; }
 .sg-chip { display: inline-block; font: 700 11px var(--font-display); text-transform: uppercase; letter-spacing: .06em; padding: 2px 7px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--border); color: var(--text-dim); }
 .sg-chip-n { width: 28px; height: 28px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-size: 14px; }
 .sg-chip-tag { color: var(--text); }

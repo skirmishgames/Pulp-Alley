@@ -12,6 +12,8 @@
   const typeEl = document.getElementById('ri-type');
   const countEl = document.getElementById('ri-count');
   const qsOnlyEl = document.getElementById('ri-qs-only');
+  const lettersEl = document.getElementById('ri-letters');
+  let letter = '';   // '' = all keywords, otherwise 'A'..'Z' or '#' (starts with a digit)
   const emptyEl = document.getElementById('ri-empty');
 
   // Lowercase, drop apostrophes, turn every other non-alphanumeric run into one space.
@@ -79,6 +81,27 @@
     return 4;
   }
 
+  const groupOf = term => {
+    const c = term.charAt(0).toUpperCase();
+    return c >= 'A' && c <= 'Z' ? c : '#';
+  };
+
+  // The A to Z bar. Counts follow the book, type and Quickstart filters (not the
+  // search box), and a letter with nothing under it is disabled.
+  function renderLetters(pool) {
+    const counts = {};
+    pool.forEach(x => { const g = groupOf(x.r.term); counts[g] = (counts[g] || 0) + 1; });
+    const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+    if (counts['#']) letters.unshift('#');
+    lettersEl.innerHTML =
+      `<button type="button" class="ri-letter ri-letter-all${letter ? '' : ' active'}" data-letter="" aria-pressed="${!letter}">All</button>` +
+      letters.map(l => {
+        const n = counts[l] || 0;
+        return `<button type="button" class="ri-letter${letter === l ? ' active' : ''}" data-letter="${l}" aria-pressed="${letter === l}"` +
+          `${n === 0 && letter !== l ? ' disabled' : ''} title="${n} keyword${n === 1 ? '' : 's'}">${l}</button>`;
+      }).join('');
+  }
+
   function pagesText(pages) {
     return (pages.length > 1 ? 'pp. ' : 'p. ') + pages.join(', ');
   }
@@ -106,10 +129,10 @@
     const q = norm(searchEl.value);
     const tokens = q ? q.split(' ') : [];
     const book = bookEl.value, type = typeEl.value;
-    let hits = rows.filter(x =>
-      (!book || x.r.book === book) &&
-      (!type || x.r.type === type) &&
-      (!qsOnly || x.qs) &&
+    const pool = rows.filter(x => (!book || x.r.book === book) && (!type || x.r.type === type) && (!qsOnly || x.qs));
+    renderLetters(pool);
+    let hits = pool.filter(x =>
+      (!letter || groupOf(x.r.term) === letter) &&
       tokens.every(t => x.hay.includes(t))
     );
     hits = hits
@@ -136,7 +159,8 @@
         `<td class="ri-page">p. <strong>${r.page}</strong>${also}</td>` +
         `<td class="ri-section">${escapeHtml(r.section)}</td></tr>` + (open ? detailHtml(r, qs) : '');
     }).join('');
-    countEl.textContent = `Showing ${hits.length} of ${rows.length} keywords. ${qsCount} have Quickstart text.`;
+    countEl.textContent = `Showing ${hits.length} of ${rows.length} keywords` +
+      (letter ? ` starting with ${letter === '#' ? 'a number' : letter}` : '') + `. ${qsCount} have Quickstart text.`;
     emptyEl.style.display = hits.length ? 'none' : '';
   }
 
@@ -150,7 +174,24 @@
     if (again) again.focus();
   });
   if (qsOnlyEl) qsOnlyEl.addEventListener('change', render);
-  searchEl.addEventListener('input', render);
+  // Picking a letter replaces any search, and starting a search goes back to
+  // all letters, so the two never fight over the list.
+  lettersEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('.ri-letter');
+    if (!btn || btn.disabled) return;
+    letter = btn.dataset.letter;
+    searchEl.value = '';
+    render();
+    const again = lettersEl.querySelector(`.ri-letter[data-letter="${letter}"]`);
+    if (again) again.focus({ preventScroll: true });
+    // Bring the letters and the first keyword into view if the page was scrolled away.
+    const top = lettersEl.getBoundingClientRect().top;
+    if (top < 60 || top > window.innerHeight * 0.5) lettersEl.scrollIntoView({ block: 'start' });
+  });
+  searchEl.addEventListener('input', () => {
+    if (letter && searchEl.value.trim()) letter = '';
+    render();
+  });
   bookEl.addEventListener('change', render);
   typeEl.addEventListener('change', render);
   render();

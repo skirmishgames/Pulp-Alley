@@ -1163,6 +1163,15 @@ body.copying-roster-sheet #roster-print-sheet {
 .ri-also { color: var(--text-dim); font-size: 12px; margin-left: 6px; }
 .ri-section { color: var(--text-dim); }
 .ri-qs-toggle { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; font-size: 13px; color: var(--text-dim); white-space: nowrap; cursor: pointer; }
+.ri-letters { display: flex; flex-wrap: wrap; gap: 4px; margin: 12px 0 0; scroll-margin-top: 76px; }
+.ri-letter {
+  min-width: 32px; height: 32px; padding: 0 6px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--panel-2); color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer; font-family: var(--font-ui);
+}
+.ri-letter-all { padding: 0 12px; }
+.ri-letter:hover:not(:disabled):not(.active) { border-color: var(--accent); color: var(--accent); }
+.ri-letter.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.ri-letter:disabled { opacity: .35; cursor: default; }
 .ri-qs-toggle input { width: auto; flex: none; margin: 0; }
 .ri-qs-btn {
   margin-left: 8px; padding: 1px 9px; border-radius: 999px; border: 1px solid var(--accent); background: transparent;

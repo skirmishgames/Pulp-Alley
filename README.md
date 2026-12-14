@@ -497,7 +497,10 @@ Quickstart Rules also explain (dice, moving, perils, challenges, Health,
 fighting, plot points, recovery, set-up, wrap-up, ten abilities and three
 perks), a "Quickstart text" button opens the rule as the Quickstart words it,
 with the Quickstart page and the Core Rules page for the full version. A
-"Quickstart text only" checkbox lists just those. Everything the Quickstart
+"Quickstart text only" checkbox lists just those. An A to Z bar above the
+table shows one letter's keywords at a time (numbers sit under #), so there is
+less scrolling. Picking a letter clears the search, starting a search goes back
+to all letters, and the bar follows the book, type and Quickstart filters. Everything the Quickstart
 leaves out (bursts, stealth, horror, vehicles, most abilities and perks, the
 other books) stays a page reference.
 

@@ -12,7 +12,7 @@
       "Crime",
       "Action"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Hollow Reach is a Tibanna gas refinery hung on repulsors above a storm that never ends. Its carbon-freeze chamber is meant for cargo, but last night the platform's Baron used it on a man. Dax Orrin, the slicer who emptied three Imperial payroll accounts and hid the credits where only he can find them, now stands in a slab of carbonite on the chamber floor, waiting for the morning freighter.\n\nTwo teams want him before that freighter docks. Each team is two crews who would rather not have needed each other: smugglers and a rebel cell, say, or Hutt bounty hunters and a Mandalorian clan. Any factions will do. Each team has a ship on its own landing pad and one plan. Get the slab aboard, then thaw Dax somewhere quiet and make him talk. Nobody gets a carbonite slab across a refinery alone.\n\nThe Baron has bolted. His Ugnaught foreman is still at the cargo lifts, his ledger is in the records vault, his bribe case is in his office and the thaw controls are blinking in the booth. The slab is losing temperature fast. Hibernation sickness or not, in a few hours Dax Orrin will be on his feet and running for whoever looks least likely to shoot him. Both teams land at once.",
     "hooks": [
       "You are owed money by the Baron, and Dax's hidden credits would settle the debt twice over.",
@@ -24,14 +24,14 @@
     ],
     "deployment": {
       "preset": "special",
-      "note": "Teams of two, roll off for the north or south edge. Each player deploys within 12\" of one corner of their team's edge."
+      "note": "Teams of two, roll off for the north or south edge. Each player deploys within 12\" of one corner of their team's edge. A team's landing pad is everything within 6\" of its own edge."
     },
     "turnLimit": "7",
     "turnNote": "",
     "rewards": "5 random Reward cards",
     "table": "3x3",
     "setup": {
-      "terrain": "A gas-mining refinery platform. The carbon-freeze chamber sits dead centre with its freeze pit (difficult) and a lift pad beside it. Venting gas stacks (perilous, 3\" across) stand north and south of the chamber. The records vault and the Baron's office block line of sight; the lift workshop is difficult and the control booth is obscuring. Two narrow gantries (difficult) lead off the chamber. Crate stacks block line of sight near each deployment corner, and railings along the east and west edges are obscuring. A cargo lift pad sits at the centre of each team's edge.",
+      "terrain": "A gas-mining refinery platform. The carbon-freeze chamber sits dead centre with its freeze pit (difficult). Venting gas stacks (perilous, 3\" across) stand north and south of the chamber. The records vault (far west) and the Baron's office (far east) block line of sight; the lift workshop (west of the chamber) is difficult and the control booth (east) is obscuring. Four narrow gantries (difficult) link the chamber to those buildings. Seven cargo lift pads, 3\" across: one beside the freeze pit, one at the centre of each team's edge and one against each of the four buildings. Crate stacks block line of sight in front of each deployment corner, and railings along the east and west edges are obscuring.",
       "plotPoints": "Place Dax in the freeze pit and the minor plot points as shown on the map. The table is the same for both teams turned half round: each team starts nearer two of the minors.",
       "rewards": ""
     },
@@ -39,7 +39,7 @@
       {
         "kind": "major",
         "name": "Dax Orrin, in Carbonite",
-        "text": "A man frozen mid-shout in a slab of carbonite, standing in the freeze pit at the centre of the platform. He is too heavy to run with until he thaws: see Dead Weight. Worth 3 victory points, or 5 on your team's landing pad.",
+        "text": "A man frozen mid-shout in a slab of carbonite, standing in the freeze pit at the centre of the platform. He is too heavy to run with until he thaws: see Dead Weight. Worth 3 victory points, or 5 on your team's landing pad.\n\n**Peril:** Coolant lines hiss white around the pit. One slip on the frosted grating and the cold takes your fingers before you feel it.\n**Challenge:** Unclamp the slab from its cradle and tip a ton of carbonite onto a repulsor sled without cracking the man inside.",
         "tags": [],
         "reward": "",
         "x": 18,
@@ -48,7 +48,7 @@
       {
         "kind": "minor",
         "name": "The Baron's Freeze Ledger",
-        "text": "A datapad listing who paid to have Dax frozen, and how much. Blackmail material for whoever goes home without him. Worth 2 victory points to a team that does not hold Dax at the end, 1 to a team that does.",
+        "text": "A datapad listing who paid to have Dax frozen, and how much. Blackmail material for whoever goes home without him. Worth 2 victory points to a team that does not hold Dax at the end, 1 to a team that does.\n\n**Peril:** The vault door runs on a timer the Baron never switched off. It will slam shut whether you are clear or not.\n**Challenge:** Slice the datapad before it wipes itself. Three wrong codes and the only proof is scrap.",
         "tags": [],
         "reward": "",
         "x": 5,
@@ -57,7 +57,7 @@
       {
         "kind": "minor",
         "name": "Foreman Grubb, the Ugnaught",
-        "text": "The lift foreman, who knows every gantry on Hollow Reach and will run the cargo lifts for whoever looks most dangerous. While held, his team may use the cargo lifts: see Two Crews, One Contract. Worth 1 victory point.",
+        "text": "The lift foreman, who knows every gantry on Hollow Reach and will run the cargo lifts for whoever looks most dangerous. While held, only his team may ride the lifts: see Two Crews, One Contract. Worth 1 victory point.\n\n**Peril:** Grubb keeps a shock prod under the workbench and uses it first. Questions come after.\n**Challenge:** Convince him your crew is the one that pays, and the one that walks off this platform alive.",
         "tags": [],
         "reward": "",
         "x": 11,
@@ -66,7 +66,7 @@
       {
         "kind": "minor",
         "name": "The Baron's Bribe Case",
-        "text": "Hard credits and promissory chits, packed for a quick getaway. When a character takes it, each player on the other team discards one Fortune card of their choice. Worth 1 victory point.",
+        "text": "Hard credits and promissory chits, packed for a quick getaway. When a character takes it, each player on the other team discards one Fortune card of their choice. Worth 1 victory point.\n\n**Peril:** The case is wired to a blaster in the desk drawer. Lift it wrong and the drawer fires.\n**Challenge:** Crack a two-key lock with one key, a vibro-knife and very steady hands.",
         "tags": [],
         "reward": "",
         "x": 31,
@@ -75,7 +75,7 @@
       {
         "kind": "minor",
         "name": "The Thaw Controls",
-        "text": "The chamber's control booth, with the heating cycle half run. The team holding the Thaw Controls at the end of Turn 3 decides when the thaw comes: see the twist. Worth 1 victory point.",
+        "text": "The chamber's control booth, with the heating cycle half run. The team holding the Thaw Controls at the end of Turn 3 decides when the thaw comes: see the twist. Worth 1 victory point.\n\n**Peril:** Sparks rain from a cracked panel and the booth reeks of burnt wiring and Tibanna gas.\n**Challenge:** Read Ugnaught script fast enough to halt the thaw cycle, or kick it forward, before the panel shorts.",
         "tags": [],
         "reward": "",
         "x": 25,
@@ -85,11 +85,11 @@
     "rules": [
       {
         "name": "Two Crews, One Contract",
-        "text": "Teammates' characters are friendly to each other. They are never enemies, so they cannot be attacked or rushed, and you may not shoot into a group that holds one. A plot point may be transferred to a teammate's character as if they were a colleague. Cargo lifts: while your team holds Foreman Grubb, a character of your team that starts its activation on a lift pad may be placed on any other lift pad as its whole move."
+        "text": "Teammates' characters are friendly to each other: they cannot be attacked or rushed, and you may not shoot into a group that holds one. A plot point may be transferred to a teammate's character as if they were a colleague. Cargo lifts: any character that ends its move on a lift pad may ride to any other pad. Place it there and its move is over, but it may still take its action. A character holding Dax may ride only if it started its activation on the pad, and its helper rides with it. While a team holds Foreman Grubb, only that team's characters may ride."
       },
       {
         "name": "Dead Weight",
-        "text": "Until the thaw, a character holding Dax moves at most 4\" and may not Shoot. Carry together: when the holder activates, one friendly character in contact with it may help, from either league on the team, if it is ready, not engaged and its player agrees. Move the pair up to 8\" along the same path, ending in contact. The helper counts as having activated this turn. A holder that goes down drops Dax as usual. Dax may ride a cargo lift."
+        "text": "Until the thaw, a character holding Dax moves at most 4\" and may not Shoot. Carry together: when the holder activates, one friendly character in contact with it may help, from either league on the team, if it is ready, not engaged and its player agrees. Move the pair up to 8\" along the same path, ending in contact. The helper counts as having activated this turn. A holder that goes down drops Dax as usual."
       },
       {
         "name": "Payday",
@@ -102,7 +102,7 @@
     ],
     "victory": "See Payday: team victory points, with Dax worth 5 on your own landing pad.",
     "award": "",
-    "notes": "Teams sit on the same side of the table and talk openly. Read Dead Weight aloud before deployment, because it decides the game: one character alone crawls with the slab, but a holder and a teammate's helper move it 8\" a turn. So the two leagues on a team have to plan every move together. Foreman Grubb is the other way home, since the lifts can jump Dax from the pit to your landing pad in one move. The Thaw Controls let a team time the twist: thaw early if you are hauling, late if you are guarding. After the thaw, Dax is fast but slippery, so any hit on his holder puts him back in play. Leagues of four or five characters each, at similar levels, keep the table manageable.",
+    "notes": "Teams sit on the same side of the table and talk openly. Read Dead Weight and the cargo lifts aloud before deployment, because together they decide the game. One character alone crawls with the slab, but a holder and a teammate's helper move it 8\" a turn, so the two leagues on a team have to plan every move together. The seven lift pads put every minor plot point one ride from the centre and give the only fast way home with Dax. They are open to everyone until a team takes Foreman Grubb, then they are that team's alone, so expect a fight in the lift workshop early. The Thaw Controls let a team time the twist: thaw early if you are hauling, late if you are guarding. After the thaw, Dax is fast but slippery, so any hit on his holder puts him back in play. Leagues of four or five characters each, at similar levels, keep the table manageable.",
     "playtest": {
       "status": "needs",
       "feedback": 0,
@@ -285,6 +285,24 @@
           "h": 10,
           "x": 35.4,
           "y": 14
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "",
+          "w": 3,
+          "h": 1.4,
+          "x": 12,
+          "y": 16.3
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "",
+          "w": 3,
+          "h": 1.4,
+          "x": 23.5,
+          "y": 20.8
         }
       ],
       "extras": [
@@ -302,6 +320,26 @@
           "label": "Lift",
           "x": 18,
           "y": 33
+        },
+        {
+          "label": "Lift",
+          "x": 9.5,
+          "y": 14
+        },
+        {
+          "label": "Lift",
+          "x": 26.5,
+          "y": 22
+        },
+        {
+          "label": "Lift",
+          "x": 14.8,
+          "y": 23.5
+        },
+        {
+          "label": "Lift",
+          "x": 25,
+          "y": 16.4
         }
       ]
     },

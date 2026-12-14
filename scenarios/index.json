@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-14",
   "entries": [
     {
       "id": "ghost-in-the-vault",
@@ -18,9 +18,9 @@
       "turnLimit": "6 turns",
       "deployment": "Scattered",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-09",
-      "updated": "2026-12-08",
+      "updated": "2026-12-14",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -168,9 +168,9 @@
       "turnLimit": "7 turns",
       "deployment": "Sides: 6\"",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-09",
-      "updated": "2026-12-08",
+      "updated": "2026-12-14",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -302,9 +302,9 @@
       "turnLimit": "6 turns",
       "deployment": "Sides: 6\"",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-09",
-      "updated": "2026-12-08",
+      "updated": "2026-12-14",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -429,9 +429,9 @@
       "turnLimit": "7 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-09",
-      "updated": "2026-12-09",
+      "updated": "2026-12-14",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -613,9 +613,9 @@
       "turnLimit": "7 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-09",
-      "updated": "2026-12-09",
+      "updated": "2026-12-14",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -808,6 +808,22 @@
             "y": 14,
             "w": 1,
             "h": 10
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 12,
+            "y": 16.3,
+            "w": 3,
+            "h": 1.4
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 23.5,
+            "y": 20.8,
+            "w": 3,
+            "h": 1.4
           }
         ]
       }

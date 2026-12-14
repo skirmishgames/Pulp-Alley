@@ -12,7 +12,7 @@
       "Crime",
       "Heist"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "The pleasure yacht Velvet Tusk came down hard in the Gorrak Wastes, ploughing a furrow half a kilometre long before it slammed into a canyon wall. Aboard was Maraga the Hutt, queen of three smuggling routes and owner of the most expensive vault core in the Outer Rim. Maraga did not survive. The vault did. Inside it sit her credits, her spice accounts and the codes to every cache she ever filled. Its distress beacon is still screaming.\n\nThree crews heard that beacon, and it does not matter who they are. A bounty hunter guild, a rebel cell short on funds, an Imperial salvage team, a Mandalorian clan or a rival cartel: every one of them knows that whoever walks away with that vault core walks away rich. Nobody brought enough firepower to fight two rivals at once, and nobody trusts anyone enough to share. Each crew has a ship waiting just over the dunes.\n\nThe crews come over the ridges at first light, close enough to see each other's dust. The wreck still smokes. Maraga's majordomo is staggering around the escape pod, the cockpit recorder is blinking and a coaxium tank is leaking by the engines. Inside the hull, what is left of the Hutt's own guard is cutting its way out, and those brutes answer to whoever wears their dead mistress's signet. Nobody wants to be near the hatch when it opens.",
     "hooks": [
       "You are bounty hunters, and Maraga's majordomo has a price on his head.",
@@ -40,7 +40,7 @@
       {
         "kind": "major",
         "name": "Maraga's Vault Core",
-        "text": "An armoured strongbox the size of a speeder engine, wedged in the wreck's hold. Its challenge is the Strange Box card (PA SC 044): 3 successes with Might, Finesse or Cunning, and a failed attempt loses all previous successes. Worth 3 victory points.",
+        "text": "An armoured strongbox the size of a speeder engine, wedged in the wreck's hold. Its challenge is the Strange Box card (PA SC 044): 3 successes with Might, Finesse or Cunning, and a failed attempt loses all previous successes. Worth 3 victory points.\n\n**Peril:** The hold is still settling. Torn deck plates groan overhead and a severed power line whips sparks across the strongbox.\n**Challenge:** Work the Hutt lock's three tumblers in order. Slip on one and the whole sequence spins back to zero.",
         "tags": [],
         "reward": "Strange Box (PA SC 044)",
         "x": 18,
@@ -49,7 +49,7 @@
       {
         "kind": "minor",
         "name": "The Flight Recorder",
-        "text": "The cockpit's black box holds the vault core's access log. Challenge card: Cryptic Message (PA SC 030). A character holding it gains a +1 bonus on the challenge for Maraga's Vault Core.",
+        "text": "The cockpit's black box holds the vault core's access log. Challenge card: Cryptic Message (PA SC 030). A character holding it gains a +1 bonus on the challenge for Maraga's Vault Core.\n\n**Peril:** The cockpit hangs over the drop where the nose snapped off, and its floor tilts a little further with every step.\n**Challenge:** Pull the black box and read Maraga's access log, written in a smuggler's cipher, before the memory core fries.",
         "tags": [],
         "reward": "Cryptic Message (PA SC 030)",
         "x": 10,
@@ -58,7 +58,7 @@
       {
         "kind": "minor",
         "name": "Ree-Lo Vosk, the Majordomo",
-        "text": "Maraga's Twi'lek majordomo, dazed and wandering, with a bounty on his head and a lifetime of secrets. Challenge card: Nervous Informant (PA SC 008). Wandering while unclaimed. Worth 2 victory points.",
+        "text": "Maraga's Twi'lek majordomo, dazed and wandering, with a bounty on his head and a lifetime of secrets. Challenge card: Nervous Informant (PA SC 008). Wandering while unclaimed. Worth 2 victory points.\n\n**Peril:** Ree-Lo has a holdout blaster and a concussion. He fires at anything that comes out of the smoke.\n**Challenge:** Calm him before he bolts into the dunes, and convince him your ship is the safest way off this rock.",
         "tags": [
           "Wandering"
         ],
@@ -69,7 +69,7 @@
       {
         "kind": "minor",
         "name": "The Coaxium Canister",
-        "text": "A leaking fuel canister worth a fortune to anyone with a ship. Challenge card: Unusual Package (PA SC 040). Worth 2 victory points if its holder ends the game within 6\" of their own deployment side, otherwise 1.",
+        "text": "A leaking fuel canister worth a fortune to anyone with a ship. Challenge card: Unusual Package (PA SC 040). Worth 2 victory points if its holder ends the game within 6\" of their own deployment side, otherwise 1.\n\n**Peril:** Coaxium vapour is pooling beside the burning nacelle. One spark the wrong way and the whole engine goes up.\n**Challenge:** Seal the leak and lift the canister off its mount without a jolt. Raw coaxium does not forgive a bump.",
         "tags": [],
         "reward": "Unusual Package (PA SC 040)",
         "x": 26,
@@ -78,7 +78,7 @@
       {
         "kind": "minor",
         "name": "Maraga's Signet",
-        "text": "The Hutt's seal ring, still on the guard captain who fled with it. Challenge card: The Ringleader (PA SC 046). The Hutt's Enforcers obey whoever holds it: see the twist.",
+        "text": "The Hutt's seal ring, still on the guard captain who fled with it. Challenge card: The Ringleader (PA SC 046). The Hutt's Enforcers obey whoever holds it: see the twist.\n\n**Peril:** The guard captain's Gamorreans have barricaded themselves in with vibro-axes and nothing left to lose.\n**Challenge:** Get the ring off the captain's finger, by bribe, bluff or force, before he whistles up the rest of the guard.",
         "tags": [],
         "reward": "The Ringleader (PA SC 046)",
         "x": 18,

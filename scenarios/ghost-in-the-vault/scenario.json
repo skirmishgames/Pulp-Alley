@@ -7,7 +7,7 @@
     "author": "Ivan and Claude",
     "tagline": "The codes are scattered. The vault is sealed. And you are not the only one who wants what is inside.",
     "setting": "",
-    "version": "1.0",
+    "version": "1.1",
     "background": "Deep inside a remote Imperial relay station, a Rebel intelligence operative has done the unthinkable. Before she was taken, Agent Kira Senn burned the vault's master authorisation and left the lock running on its fallback registry: four separate credentials, each still recognised by the door, each sitting somewhere else in the station. The central archive holds months of classified fleet movement orders. It sealed itself the moment she did it. Any one of those four credentials will open it, and right now nobody holds any of them.\n\nTwo teams hit the facility within minutes of each other. A Rebel squad came in on Kira's last transmission to pull her out and get the data off the station before the Empire resets the security grid. An Imperial rapid-response unit, dispatched the second the alarm sounded, has orders to wipe the archive and leave nothing behind worth recovering. Both sides have the same floor plan. Both can see exactly what is lying around the station. That is precisely the problem.\n\nThe two sides do not want the same outcome, and that is what makes this ugly. The Empire only has to reach the terminal and trigger the purge. Thirty seconds at the console and the problem stops existing. The Rebels have to open the vault, take what is inside, and carry it off the station alive. One of those jobs is far harder than the other, and the grid is already rebooting.",
     "hooks": [
       "You are the Rebel squad sent in on Agent Kira Senn's last transmission to get her, and the data, off the station.",
@@ -34,7 +34,7 @@
       {
         "kind": "major",
         "name": "The Data Vault Terminal",
-        "text": "The station's central archive, sealed behind a credential lock. No character may attempt it empty-handed. The Rebels need what is inside; the Empire needs it gone. Same door, opposite reasons.",
+        "text": "The station's central archive, sealed behind a credential lock. No character may attempt it empty-handed. The Rebels need what is inside; the Empire needs it gone. Same door, opposite reasons.\n\n**Peril:** Power conduits arc along the platform's edge, and every pulse of the rebooting grid sends the sparks higher.\n**Challenge:** Present your credentials and hold the lock open while the archive spools. Thirty seconds that feel like thirty minutes.",
         "tags": [],
         "reward": "",
         "x": 18,
@@ -43,7 +43,7 @@
       {
         "kind": "minor",
         "name": "Duty Officer's Datapad",
-        "text": "Dropped in the rush to answer the alarm and still logged into the security net, showing the vault's lock state in real time. A character holding it gains a +1 bonus on the plot point challenge for the Data Vault Terminal.",
+        "text": "Dropped in the rush to answer the alarm and still logged into the security net, showing the vault's lock state in real time. A character holding it gains a +1 bonus on the plot point challenge for the Data Vault Terminal.\n\n**Peril:** The checkpoint's sentry droid is still on its rounds, and it does not recognise anyone's codes tonight.\n**Challenge:** Keep the datapad logged in. Answer its security prompts before the session times out and locks for good.",
         "tags": [],
         "reward": "",
         "x": 18,
@@ -52,7 +52,7 @@
       {
         "kind": "minor",
         "name": "Agent Kira Senn",
-        "text": "The wounded spy who caused all of this, hiding in a maintenance alcove with a bypass code she never wrote down. She goes with whoever reaches her. She counts as two credentials for Clearance Protocol: the Empire wants her silent, the Rebellion wants her testimony.",
+        "text": "The wounded spy who caused all of this, hiding in a maintenance alcove with a bypass code she never wrote down. She goes with whoever reaches her. She counts as two credentials for Clearance Protocol: the Empire wants her silent, the Rebellion wants her testimony.\n\n**Peril:** Kira rigged her alcove with a thermal detonator on a pressure switch. She has not decided who it is for.\n**Challenge:** Get her moving on a bleeding leg and make her believe you, before her hand drifts back to the switch.",
         "tags": [],
         "reward": "",
         "x": 8,
@@ -61,7 +61,7 @@
       {
         "kind": "minor",
         "name": "Imperial Security Keycard",
-        "text": "Lifted off an abandoned guard post. The easiest credential on the table to pick up and good for exactly one authorisation. Discard it immediately after it is used to attempt the Data Vault Terminal, whether that attempt succeeded or not.",
+        "text": "Lifted off an abandoned guard post. The easiest credential on the table to pick up and good for exactly one authorisation. Discard it immediately after it is used to attempt the Data Vault Terminal, whether that attempt succeeded or not.\n\n**Peril:** The guard post's ray shield flickers on and off at random. Reach through at the wrong moment and lose a hand.\n**Challenge:** Pry the keycard out of the jammed reader without snapping the chip inside.",
         "tags": [],
         "reward": "",
         "x": 18,
@@ -70,7 +70,7 @@
       {
         "kind": "minor",
         "name": "MSE-6 Maintenance Droid",
-        "text": "A mouse droid with hardcoded access to the secondary lock, running its scheduled rounds through a firefight it does not understand. While unclaimed, move it 3\" directly toward the Data Vault Terminal at the end of every turn. It stops when it reaches the vault platform. It is heading there anyway.",
+        "text": "A mouse droid with hardcoded access to the secondary lock, running its scheduled rounds through a firefight it does not understand. While unclaimed, move it 3\" directly toward the Data Vault Terminal at the end of every turn. It stops when it reaches the vault platform. It is heading there anyway.\n\n**Peril:** The droid's route runs straight through the crossfire, and its chassis is live with stray current.\n**Challenge:** Catch the droid and coax its access chip loose before it shrieks and bolts for a vent.",
         "tags": [],
         "reward": "",
         "x": 28,

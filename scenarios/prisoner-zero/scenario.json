@@ -7,7 +7,7 @@
     "author": "Ivan and Claude",
     "tagline": "She knows everything. And right now, she is somewhere on this ship.",
     "setting": "",
-    "version": "1.0",
+    "version": "1.1",
     "background": "The Vengeance runs a clean manifest: corporate freight, standard maintenance staff, and one high-priority container marked Bio Research Material, Restricted. Nobody outside three board members and the ship's captain knows that container is a reinforced cell, or that it holds Dr. Yara Solis, the senior research director who walked out of Helix Industries six weeks ago with a head full of other people's crimes and nowhere to put them. She was caught. Her testimony was sealed. The Vengeance was supposed to deliver her somewhere she would quietly stop being a problem.\n\nSomeone found out. Wren's Irregulars, a small professional crew who ask no questions and finish the job, cut through the maintenance airlock from a disguised salvage freighter running dark alongside. They have floor plans, a countdown, and a contact name: Chief Mechanic Dawes, a ship's hand who wants off the Vengeance more than he wants anything else. On the Bridge, Corporate Security Chief Harkov took the hull-breach alarm thirty seconds ago and already has his people moving.\n\nBoth teams are heading for the same place. The Brig sits off the main corridor spine past several bulkhead junctions, and the cell door needs a physical keycard last seen in the Captain's Cabin. The corridors are about to get very crowded. The ship's AI has already begun its lockdown sequence, and it does not care which side anybody is on.",
     "hooks": [
       "You are Wren's Irregulars, hired to get Dr. Yara Solis off the ship alive.",
@@ -34,7 +34,7 @@
       {
         "kind": "major",
         "name": "Dr. Yara Solis",
-        "text": "The prisoner herself, locked inside the Brig tile. She cannot be claimed until a character holding the Brig Access Codes attempts her, or until Chief Mechanic Dawes cuts the door from Turn 4. The cell is physically sealed and nothing else opens it.",
+        "text": "The prisoner herself, locked inside the Brig tile. She cannot be claimed until a character holding the Brig Access Codes attempts her, or until Chief Mechanic Dawes cuts the door from Turn 4. The cell is physically sealed and nothing else opens it.\n\n**Peril:** A ceiling turret tracks anything that crosses the Brig's threshold. It does not care whose uniform you wear.\n**Challenge:** Get Solis out of the restraint frame and on her feet. She is sedated, suspicious and has no reason to trust you.",
         "tags": [],
         "reward": "",
         "x": 29,
@@ -43,7 +43,7 @@
       {
         "kind": "minor",
         "name": "Brig Access Codes",
-        "text": "A physical keycard in the Captain's Cabin. Standard issue, no copies, and the fast way into Dr. Solis's cell. A character must hold this to attempt her at all before Turn 4.",
+        "text": "A physical keycard in the Captain's Cabin. Standard issue, no copies, and the fast way into Dr. Solis's cell. A character must hold this to attempt her at all before Turn 4.\n\n**Peril:** The cabin's emergency vents are cycling. Linger by the captain's desk and the air thins fast.\n**Challenge:** Open the captain's wall safe and fool its palm reader into accepting a hand it has never met.",
         "tags": [],
         "reward": "",
         "x": 9,
@@ -52,7 +52,7 @@
       {
         "kind": "minor",
         "name": "Chief Mechanic Dawes",
-        "text": "An unaligned ship's technician hiding in the Engine Room, not picking sides, just desperate to get off the Vengeance. He is the slow way into the cell: a character holding Dawes may attempt Dr. Solis without the keycard, but not before Turn 4. Cutting a cell door takes time and makes noise.",
+        "text": "An unaligned ship's technician hiding in the Engine Room, not picking sides, just desperate to get off the Vengeance. He is the slow way into the cell: a character holding Dawes may attempt Dr. Solis without the keycard, but not before Turn 4. Cutting a cell door takes time and makes noise.\n\n**Peril:** Dawes has crawled into a coolant junction. The pipes around him are scalding and spitting steam.\n**Challenge:** Convince him you are his ticket off this ship, then keep him moving once the shooting starts.",
         "tags": [],
         "reward": "",
         "x": 18,
@@ -61,7 +61,7 @@
       {
         "kind": "minor",
         "name": "Emergency Arms Locker",
-        "text": "A break-seal weapons cache in the Maintenance Corridor, personal defence weapons behind a foamed-in blast panel. The character who claims it draws two Reward cards, keeps one and returns the other to the stack.",
+        "text": "A break-seal weapons cache in the Maintenance Corridor, personal defence weapons behind a foamed-in blast panel. The character who claims it draws two Reward cards, keeps one and returns the other to the stack.\n\n**Peril:** The panel's release charges are old. Pull the wrong tab and they blow in your face.\n**Challenge:** Cut through the hardened foam and break the seals before the locker's alarm brings company.",
         "tags": [],
         "reward": "",
         "x": 12,
@@ -70,7 +70,7 @@
       {
         "kind": "minor",
         "name": "Bridge Override Console",
-        "text": "The ship's security management terminal, sitting on the Bridge in plain sight. The league holding it is pushing back against the AI and keeps the corridors passable for its own figures. See Alert Escalation.",
+        "text": "The ship's security management terminal, sitting on the Bridge in plain sight. The league holding it is pushing back against the AI and keeps the corridors passable for its own figures. See Alert Escalation.\n\n**Peril:** The AI has charged the deck plating around the console. Every step closer crackles.\n**Challenge:** Wrestle security control back from the AI line by line while it rewrites itself against you.",
         "tags": [],
         "reward": "",
         "x": 18,
@@ -84,7 +84,7 @@
       },
       {
         "name": "Get Her Off The Ship",
-        "text": "The two leagues win differently. Wren's Irregulars win by claiming Dr. Solis and moving the character holding her off the table through their own deployment edge. Corporate Security wins if Dr. Solis is still aboard when the turn limit expires, whether that is because Security is holding her or because nobody managed to get her out. Security does not have to win the firefight. They only have to win the clock."
+        "text": "The two leagues win differently. Wren's Irregulars win by claiming Dr. Solis and moving the character holding her off the table through their own deployment edge. Corporate Security wins if Dr. Solis is still aboard when the turn limit expires, whether that is because Security is holding her or because nobody managed to get her out. Security does not have to win the firefight. They only have to win the clock. Red Herring: the plot point is not passed. Move it 1d8\" in a random direction and shuffle the card back in."
       },
       {
         "name": "Alert Escalation",
@@ -97,7 +97,7 @@
     ],
     "victory": "See Get Her Off The Ship. The two leagues win in different ways.",
     "award": "",
-    "notes": "Security has the shorter walk to the Captain's Cabin and can sit on the keycard early, but doing that pulls figures off the Bridge Override Console and hands Extraction two cheap turns in the corridors. Both players feel that pull from the first activation and it is the best decision in the scenario. Announce the Alert Escalation upgrade at the end of Turn 2 so nobody is ambushed by it. Lockdown Complete is the one to telegraph in character: a klaxon on the PA, a status board going red, one turn of warning, then seal the edge at the end of Turn 4. Extraction will have spent four turns treating the Engine Room as home, so watch the player's face when it stops being an exit. The Red Herring in the deck is there for flavour as much as anything, since a corporate manifest that lists a person as research material is already lying to somebody.",
+    "notes": "Security has the shorter walk to the Captain's Cabin and can sit on the keycard early, but that pulls figures off the Bridge Override Console and hands Extraction two cheap turns in the corridors. That pull is the best decision in the scenario. Announce Alert Escalation at the end of Turn 2. Telegraph Lockdown Complete in character: a klaxon, a status board going red, one turn of warning, then seal the edge. Extraction will have spent four turns treating the Engine Room as home, so watch the player's face when it stops being an exit.",
     "playtest": {
       "status": "needs",
       "feedback": 0,

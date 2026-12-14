@@ -1,6 +1,8 @@
 // rulesIndex.js
 // Rules Index tab: searchable table of keywords -> book + printed page.
-// Data lives in rulesIndexData.js (RULES_INDEX, RULES_INDEX_BOOKS).
+// Data lives in rulesIndexData.js (RULES_INDEX, RULES_INDEX_BOOKS). Core Rules
+// keywords that the free Quickstart also explains get an expandable panel with
+// that text (rulesIndexQuickstart.js, RULES_QUICKSTART).
 
 (function () {
   const body = document.getElementById('ri-body');
@@ -9,6 +11,7 @@
   const bookEl = document.getElementById('ri-book');
   const typeEl = document.getElementById('ri-type');
   const countEl = document.getElementById('ri-count');
+  const qsOnlyEl = document.getElementById('ri-qs-only');
   const emptyEl = document.getElementById('ri-empty');
 
   // Lowercase, drop apostrophes, turn every other non-alphanumeric run into one space.
@@ -17,8 +20,15 @@
   }
 
   const BOOK_ORDER = ['core', 'ggv', 'vice'];
+  const QS = (typeof RULES_QUICKSTART !== 'undefined') ? RULES_QUICKSTART : {};
+  // Only Core Rules rows carry Quickstart text, so the Core page is always
+  // there to send the reader to the full rule.
+  const qsOf = r => (r.book === 'core' && QS[r.term]) || null;
+  const rowKey = r => `${r.book}|${r.type}|${r.term}`;
+  const expanded = new Set();
   const rows = RULES_INDEX.map(r => ({
     r,
+    qs: qsOf(r),
     term: norm(r.term),
     hay: norm([r.term, r.alt, r.section, r.type, RULES_INDEX_BOOKS[r.book]].join(' '))
   }));
@@ -69,13 +79,37 @@
     return 4;
   }
 
+  function pagesText(pages) {
+    return (pages.length > 1 ? 'pp. ' : 'p. ') + pages.join(', ');
+  }
+
+  function blocksHtml(blocks) {
+    return blocks.map(b => {
+      if (typeof b === 'string') return `<p>${escapeHtml(b)}</p>`;
+      if (Array.isArray(b)) return '<ul>' + b.map(i => `<li>${escapeHtml(i)}</li>`).join('') + '</ul>';
+      if (b.ol) return '<ol>' + b.ol.map(i => `<li>${escapeHtml(i)}</li>`).join('') + '</ol>';
+      if (b.h) return `<h4>${escapeHtml(b.h)}</h4>`;
+      return '';
+    }).join('');
+  }
+
+  function detailHtml(r, qs) {
+    const core = `Core Rules ${pagesText([r.page].concat(r.also || []))}`;
+    return `<tr class="ri-detail" data-book="${r.book}"><td colspan="4"><div class="ri-qs">` +
+      `<div class="ri-qs-head"><strong>${escapeHtml(r.term)}</strong> in the Quickstart, ${pagesText(qs.qs)}. ` +
+      `Full rules: <strong>${escapeHtml(core)}</strong>.</div>` +
+      `<div class="ri-qs-body">${blocksHtml(qs.text)}</div></div></td></tr>`;
+  }
+
   function render() {
+    const qsOnly = qsOnlyEl && qsOnlyEl.checked;
     const q = norm(searchEl.value);
     const tokens = q ? q.split(' ') : [];
     const book = bookEl.value, type = typeEl.value;
     let hits = rows.filter(x =>
       (!book || x.r.book === book) &&
       (!type || x.r.type === type) &&
+      (!qsOnly || x.qs) &&
       tokens.every(t => x.hay.includes(t))
     );
     hits = hits
@@ -87,18 +121,35 @@
         BOOK_ORDER.indexOf(a.x.r.book) - BOOK_ORDER.indexOf(b.x.r.book))
       .map(h => h.x.r);
 
+    const qsCount = rows.filter(x => x.qs).length;
+    const qsOf2 = new Map(rows.map(x => [x.r, x.qs]));
     body.innerHTML = hits.map(r => {
+      const qs = qsOf2.get(r);
+      const open = !!qs && expanded.has(rowKey(r));
+      const qsBtn = qs
+        ? `<button type="button" class="ri-qs-btn" data-key="${escapeHtml(rowKey(r))}" aria-expanded="${open}">Quickstart text</button>`
+        : '';
       const also = r.also && r.also.length ? `<span class="ri-also">also p. ${r.also.join(', ')}</span>` : '';
-      return `<tr data-book="${r.book}"><td><span class="ri-term">${highlight(r.term, tokens)}</span>` +
-        `<span class="ri-type-tag">${escapeHtml(r.type)}</span></td>` +
+      return `<tr data-book="${r.book}"${qs ? ' data-qs="1"' : ''}><td><span class="ri-term">${highlight(r.term, tokens)}</span>` +
+        `<span class="ri-type-tag">${escapeHtml(r.type)}</span>${qsBtn}</td>` +
         `<td>${escapeHtml(RULES_INDEX_BOOKS[r.book])}</td>` +
         `<td class="ri-page">p. <strong>${r.page}</strong>${also}</td>` +
-        `<td class="ri-section">${escapeHtml(r.section)}</td></tr>`;
+        `<td class="ri-section">${escapeHtml(r.section)}</td></tr>` + (open ? detailHtml(r, qs) : '');
     }).join('');
-    countEl.textContent = `Showing ${hits.length} of ${rows.length} keywords`;
+    countEl.textContent = `Showing ${hits.length} of ${rows.length} keywords. ${qsCount} have Quickstart text.`;
     emptyEl.style.display = hits.length ? 'none' : '';
   }
 
+  body.addEventListener('click', (e) => {
+    const btn = e.target.closest('.ri-qs-btn');
+    if (!btn) return;
+    const key = btn.dataset.key;
+    if (expanded.has(key)) expanded.delete(key); else expanded.add(key);
+    render();
+    const again = Array.from(body.querySelectorAll('.ri-qs-btn')).find(b => b.dataset.key === key);
+    if (again) again.focus();
+  });
+  if (qsOnlyEl) qsOnlyEl.addEventListener('change', render);
   searchEl.addEventListener('input', render);
   bookEl.addEventListener('change', render);
   typeEl.addEventListener('change', render);

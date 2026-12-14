@@ -5,7 +5,8 @@
 //   ggv  = Gadgets, Guns & Vehicles (2014)
 //   vice = Vice Alley (2014)
 // Row layout: [keyword, book, type, section, page, alsoPages, searchAliases].
-// The index only points to the rule. It does not reproduce rule text.
+// This file only points to the rule. Rule text from the free Quickstart for
+// some Core Rules keywords lives in rulesIndexQuickstart.js.
 
 const RULES_INDEX_BOOKS = {
   core: 'Core Rules (2019)',

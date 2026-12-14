@@ -1162,6 +1162,23 @@ body.copying-roster-sheet #roster-print-sheet {
 .ri-page strong { font-variant-numeric: tabular-nums; }
 .ri-also { color: var(--text-dim); font-size: 12px; margin-left: 6px; }
 .ri-section { color: var(--text-dim); }
+.ri-qs-toggle { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; font-size: 13px; color: var(--text-dim); white-space: nowrap; cursor: pointer; }
+.ri-qs-toggle input { width: auto; flex: none; margin: 0; }
+.ri-qs-btn {
+  margin-left: 8px; padding: 1px 9px; border-radius: 999px; border: 1px solid var(--accent); background: transparent;
+  color: var(--accent); font-size: 11px; font-weight: 600; cursor: pointer; font-family: var(--font-ui); white-space: nowrap;
+}
+.ri-qs-btn:hover { background: var(--accent); color: var(--on-accent); }
+.ri-qs-btn[aria-expanded="true"] { background: var(--accent); color: var(--on-accent); }
+.ri-table tbody tr.ri-detail:hover { background: transparent; }
+.ri-table tr.ri-detail td { background: var(--panel-2); padding: 12px 16px 16px; }
+.ri-qs { max-width: 76ch; font-size: 14px; line-height: 1.55; }
+.ri-qs-head { margin-bottom: 8px; color: var(--text-dim); font-size: 13px; }
+.ri-qs-head strong { color: var(--text); }
+.ri-qs-body p { margin: 0 0 8px; }
+.ri-qs-body h4 { margin: 12px 0 4px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+.ri-qs-body ul, .ri-qs-body ol { margin: 0 0 8px; padding-left: 22px; }
+.ri-qs-body li { margin-bottom: 4px; }
 .ri-table mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1px; }
 @media (max-width: 700px) {
   .ri-search { width: 100%; }

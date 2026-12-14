@@ -489,6 +489,26 @@ from `file://`.
 - Quick Reference's "Save as PDF" produces exactly 2 pages — the whole
   cheat sheet across two sheets of US Letter, no double-siding needed.
 
+## Rules Index and the Quickstart
+
+The Rules Index lists about 600 keywords with the book and printed page where
+the rule lives. For the 82 Core Rules keywords that the free Pulp Alley
+Quickstart Rules also explain (dice, moving, perils, challenges, Health,
+fighting, plot points, recovery, set-up, wrap-up, ten abilities and three
+perks), a "Quickstart text" button opens the rule as the Quickstart words it,
+with the Quickstart page and the Core Rules page for the full version. A
+"Quickstart text only" checkbox lists just those. Everything the Quickstart
+leaves out (bursts, stealth, horror, vehicles, most abilities and perks, the
+other books) stays a page reference.
+
+The text lives in `js/rulesIndexQuickstart.js`, keyed by the keyword in
+`js/rulesIndexData.js`. The wording is the Quickstart's. The only changes are
+punctuation (long dashes become colons or commas), two typo fixes and a table
+written out as list items. Where the Quickstart's wording is shorter than the
+Core Rules (the sample-league abilities, for example), the Core Rules page is
+the final word, and the page says so. `test/verify81.js` checks the data and
+the panel.
+
 ## Project structure
 
 ```
@@ -501,6 +521,9 @@ js/db.js               IndexedDB wrapper for saved cards + rosters, backup expor
 js/app.js               Form wiring, portrait drag/zoom, gallery, exports, roster logic
 js/quickRef.js          Quick Reference content, icons, on-screen sheets and the two-page PDF
 js/abilitiesData.js     Full 153-ability catalog (Level 1-4 + Epic, incl. Special Burst and NPC-only abilities) + 6 Gang-only abilities
+js/abilityTags.js       Ability Library categories (Melee, Ranged, Bursts and areas, ...) for every ability
+js/rulesIndexData.js    Rules Index keywords -> book + printed page (Core Rules, Gadgets Guns & Vehicles, Vice Alley)
+js/rulesIndexQuickstart.js  Rule text from the free Quickstart for the Core Rules keywords it explains
 js/perksData.js         Full 41-perk catalog (Background Perks, p. 22-26 + later additions)
 js/associatesData.js    Full 15-ability catalog (Associate Abilities, p. 27-28)
 js/rosterRules.js       League roster slot math (p. 8), incl. Gang + Associate cost

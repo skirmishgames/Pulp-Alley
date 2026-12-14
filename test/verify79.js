@@ -40,17 +40,17 @@ const ok = (m) => console.log('OK   ' + m);
 
     // Sections, in order.
     const heads = await page.$$eval('#tab-buying-guide h2', els => els.map(e => e.textContent.trim()));
-    assert.deepStrictEqual(heads, ['Buying guide', 'Start here', 'Where to buy', 'Books', '2nd Edition cards', 'How David builds his Fortune deck', '1st Edition cards (before 2019)', 'New Solo and Horror cards', 'Other cards in the store', 'On the way']);
-    ok('All ten sections are there, in order');
+    assert.deepStrictEqual(heads, ['Buying guide', 'Start here', 'Where to buy', 'Books', '2nd Edition cards', 'How David builds his Fortune deck', '1st Edition cards (before 2019)', 'New Solo and Horror cards', 'Tomb of the Serpent', 'Other cards in the store', 'On the way']);
+    ok('All eleven sections are there, in order');
 
     // Every link opens in a new tab safely. Product links go to the Pulp Alley
     // store, and only the Where to buy list leaves it.
     const links = await page.$$eval('#tab-buying-guide a', as => as.map(a => ({ href: a.href, target: a.target, rel: a.rel })));
-    assert(links.length >= 32, 'expected plenty of links, got ' + links.length);
+    assert(links.length >= 33, 'expected plenty of links, got ' + links.length);
     const others = links.filter(l => !l.href.startsWith('https://www.pulpalley.com/')).map(l => l.href);
     const KS = 'https://www.kickstarter.com/projects/pulp-alley/pulp-alley-tomb-of-the-serpent';
     assert.deepStrictEqual(others.filter(h => h !== KS), ['https://wargamesbuildings.co.uk/product-category/pulp_alley/', 'https://nobleknight.com/publisher/pulp-alley-miniatures', 'https://shippsy.com/r/NbgLpB']);
-    assert.strictEqual(others.filter(h => h === KS).length, 4, 'Solo Bundle, Horror Bundle, the note and On the way link to the Kickstarter, without tracking parameters');
+    assert.strictEqual(others.filter(h => h === KS).length, 5, 'Solo Bundle, Horror Bundle, the note, the Tomb of the Serpent intro and On the way link to the Kickstarter, without tracking parameters');
     links.forEach(l => {
       assert.strictEqual(l.target, '_blank');
       assert(/noopener/.test(l.rel), 'noopener on ' + l.href);

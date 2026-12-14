@@ -1852,7 +1852,33 @@ function updateSelectedCount() {
   // "Deselect All" clears it, so pressing it a second time always gets you
   // back to zero.
   selectAllBtn.textContent = state.selected.size > 0 ? 'Deselect All' : 'Select All';
+  const delBtn = document.getElementById('delete-selected-btn');
+  if (delBtn) {
+    delBtn.style.display = state.selected.size > 0 ? '' : 'none';
+    delBtn.textContent = `🗑 Delete selected (${state.selected.size})`;
+  }
 }
+
+// Moves every selected card to Recently Deleted in one go, after one confirm
+// that names the cards. Selected cards hidden by a filter are included, the
+// same as Print selected, and the confirm says how many.
+document.getElementById('delete-selected-btn').addEventListener('click', async () => {
+  const ids = [...state.selected];
+  if (!ids.length) return;
+  const all = await getAllCards();
+  const records = ids.map(id => all.find(c => c.id === id)).filter(Boolean);
+  if (!records.length) { state.selected.clear(); refreshGallery(); return; }
+  const names = records.map(r => r.formData?.name || 'Unnamed');
+  const shown = names.slice(0, 8).map(n => `  • ${n}`).join('\n') + (names.length > 8 ? `\n  and ${names.length - 8} more` : '');
+  const hidden = records.filter(r => !latestGalleryCards.some(c => c.id === r.id)).length;
+  const note = hidden ? `\n\n${hidden} of them are hidden by your current search or filter.` : '';
+  if (!confirm(`Delete ${records.length} card${records.length === 1 ? '' : 's'}?\n\n${shown}${note}\n\nThey'll sit in Recently Deleted (top bar) for 30 days in case you change your mind.`)) return;
+  for (const r of records) await trashCard(r.id);
+  state.selected.clear();
+  refreshGallery();
+  refreshTrashBadge();
+  refreshBackupBanner();
+});
 
 selectAllBtn.addEventListener('click', () => {
   if (state.selected.size > 0) {

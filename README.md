@@ -232,7 +232,9 @@ Contact: skirmishgames.app@gmail.com
   as you want for the Print Sheet — selection isn't capped at 9 — or use
   "Select All" next to the counter to grab all of them in one click instead
   of one at a time — it's a toggle, so pressing it again clears the
-  selection back to zero. A search box finds a card by (partial,
+  selection back to zero. Once anything is selected, a "Delete selected (N)" button
+  appears next to Print selected. It asks once, names the cards, and moves
+  them all to Recently Deleted. A search box finds a card by (partial,
   case-insensitive) name, and Select All only grabs whatever's currently
   shown — handy once you've got more cards than fit on one screen. A
   "Card Type" filter dropdown next to the search box narrows My Cards down

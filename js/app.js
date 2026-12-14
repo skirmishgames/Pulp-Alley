@@ -101,9 +101,26 @@ function routeFromHash() {
   if (!h) { activateTab('home', { keepHash: true }); return; }
   const [tab, sub] = h.split('/');
   if (tab === 'scenarios' && sub) { activateTab('scenarios', { keepHash: true }); if (typeof scOpenFan === 'function') scOpenFan(sub); return; }
+  if (tab === 'buying-guide' && sub) { activateTab('buying-guide', { keepHash: true }); requestAnimationFrame(() => bgScrollTo(sub)); return; }
   if (TAB_IDS.has(tab)) activateTab(tab, { keepHash: true });
 }
-window.addEventListener('hashchange', () => { routeFromHash(); window.scrollTo(0, 0); });
+// Buying guide: jump to a section (#buying-guide/books) without scrolling to the top after.
+function bgScrollTo(key) {
+  const el = document.getElementById('bg-' + key);
+  if (!el) return false;
+  const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  el.focus({ preventScroll: true });
+  return true;
+}
+document.getElementById('tab-buying-guide').addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-bg]');
+  if (!a) return;
+  e.preventDefault();
+  const key = a.dataset.bg;
+  if (bgScrollTo(key) && history.replaceState) history.replaceState(null, '', key === 'contents' ? '#buying-guide' : '#buying-guide/' + key);
+});
+window.addEventListener('hashchange', () => { routeFromHash(); if (!/^#\/?buying-guide\/./.test(location.hash)) window.scrollTo(0, 0); });
 // The logo always goes back to the home page.
 document.getElementById('brand-home').addEventListener('click', (e) => {
   e.preventDefault();

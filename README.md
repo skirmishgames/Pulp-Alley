@@ -152,7 +152,9 @@ Contact: skirmishgames.app@gmail.com
   Edition decks (still usable), the new Solo and Horror cards, and the other
   card products. Every product links to its Pulp Alley store page. It carries
   no prices and no stock claims on purpose, because the store changes; the
-  Pulp Alley store has both. It is static HTML in `index.html`.
+  Pulp Alley store has both. A "Jump to" index at the top and a "Contents" link on each section keep scrolling short, and
+  `#buying-guide/<section>` links (for example `#buying-guide/books`) open at that section.
+  It is static HTML in `index.html`.
 - **Rename an ability** — after picking an ability from autocomplete or the
   library, you can freely edit its displayed name (e.g. call Animal
   "Unarmed" to fit your character's genre) without touching what it actually

@@ -1109,6 +1109,15 @@ body.copying-roster-sheet #roster-print-sheet {
 .bg-path { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
 .bg-path h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 16px; letter-spacing: 0.02em; }
 .bg-path p { font-size: 14px; }
+.bg-section, .bg-index { position: relative; scroll-margin-top: calc(var(--header-h) + 8px); }
+.bg-section:focus, .bg-index:focus { outline: none; }
+.bg-index ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.bg-index li a { display: inline-block; padding: 6px 13px; border: 1px solid var(--border); border-radius: 999px; background: var(--panel-2); color: var(--text); text-decoration: none; font-size: 13.5px; font-weight: 600; }
+.bg-index li a:hover, .bg-index li a:focus-visible { border-color: var(--accent); color: var(--accent); }
+.bg-index li a:focus-visible, .bg-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bg-top { position: absolute; top: 26px; right: 0; font-size: 12.5px; font-weight: 600; text-decoration: none; color: var(--accent); }
+.bg-top:hover { text-decoration: underline; }
+@media (max-width: 760px) { .bg-section, .bg-index { scroll-margin-top: 12px; } }
 .bg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .bg-list li { padding-left: 12px; border-left: 3px solid var(--border); line-height: 1.55; font-size: 15px; max-width: 68ch; }
 .bg-list strong { display: block; font-size: 15.5px; }

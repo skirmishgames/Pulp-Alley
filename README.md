@@ -107,8 +107,16 @@ Contact: skirmishgames.app@gmail.com
   any custom/homebrew ability name from scratch — it just won't autocomplete.
 - **Ability Library** — "Browse Ability Library" opens a searchable, filterable
   catalog of all 153 abilities sorted by level exactly as in the rulebook
-  (Level 1 → 2 → 3 → 4 → Epic). Filter to one level or search by name/text,
-  then hit + on any ability to add it straight to the character card you're
+  (Level 1 → 2 → 3 → 4 → Epic). Filter to one level, narrow by category
+  (Melee, Ranged, Bursts and areas, Defence and recovery, Movement, Stealth
+  and spotting, Skill dice and bonuses, Fortune and perils, Team and
+  resources, Control and horror, Creatures and NPCs, Drawbacks), or search by
+  name/text. The three filters combine, and the number on each category chip
+  follows the level and search you have set. Every ability shows its categories
+  as small tags you can click to filter. The categories are this tool's own
+  grouping, kept in `js/abilityTags.js` (the rulebook only sorts by level), and
+  an ability can sit in more than one. Associate Abilities have no category row.
+  Then hit + on any ability to add it straight to the character card you're
   building — the library stays open so you can add several in a row. It also
   won't let you add the same ability to a card twice, matching the rulebook's
   "No Duplicates" rule. Abilities above the current Card Type's level cap are

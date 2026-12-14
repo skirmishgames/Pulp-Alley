@@ -754,6 +754,24 @@ button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); 
   font-family: var(--font-ui);
 }
 .level-btn:hover { color: var(--text); border-color: var(--accent); }
+.level-btn:disabled { opacity: 0.4; cursor: default; }
+.level-btn:disabled:hover { color: var(--text-dim); border-color: var(--border); }
+.level-btn-count { font-weight: 400; opacity: 0.75; margin-left: 2px; }
+.category-filter .level-btn { padding: 4px 10px; font-size: 11.5px; }
+.category-filter[hidden] { display: none; }
+.library-item-cats { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.library-cat-tag {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 10.5px;
+  cursor: pointer;
+  font-family: var(--font-ui);
+}
+.library-cat-tag:hover { color: var(--text); border-color: var(--accent); }
+.library-cat-tag.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .level-btn.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 
 #library-search {
@@ -1712,3 +1730,10 @@ button.sc-map-zoom:hover .sc-map-zoom-hint { background: #b52f28; color: #fff; }
 .sc-map-big-svg { flex: 1; min-height: 0; display: flex; justify-content: center; }
 .sc-map-big-svg svg { width: 100%; height: auto; max-height: calc(96vh - 120px); display: block; border-radius: 4px; }
 .sc-map-big .sc-map-key { margin-top: 8px; }
+
+/* Phone: the category chips are a swipeable row, so the list keeps its height. */
+@media (max-width: 600px) {
+  .category-filter { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+  .category-filter::-webkit-scrollbar { display: none; }
+  .category-filter .level-btn { flex: 0 0 auto; white-space: nowrap; }
+}

@@ -469,6 +469,8 @@ const libraryList = document.getElementById('library-list');
 const librarySearch = document.getElementById('library-search');
 const levelFilterBar = document.getElementById('level-filter');
 let libraryLevel = 'all';
+let libraryCategory = 'all';
+const categoryFilterBar = document.getElementById('category-filter');
 
 function libraryLevelButtonsHtml(order) {
   return '<button type="button" class="level-btn active" data-level="all">All</button>' +
@@ -481,6 +483,7 @@ document.getElementById('open-ability-library').addEventListener('click', () => 
     cardType === 'Gang' ? GANG_LEVEL_ORDER : cardType === 'Associate' ? ASSOCIATE_LEVEL_ORDER : LEVEL_ORDER
   );
   libraryLevel = 'all';
+  libraryCategory = 'all';
   libraryModal.classList.remove('hidden');
   renderLibraryList();
   if (!isTouchScreen()) librarySearch.focus(); // no surprise keyboard on iPad
@@ -508,6 +511,23 @@ levelFilterBar.addEventListener('click', (e) => {
 });
 librarySearch.addEventListener('input', renderLibraryList);
 
+// Category chips (Melee, Ranged, ...). Same chip row is used for the small
+// category tags on each ability, so clicking either one sets the filter.
+function setLibraryCategory(id) {
+  libraryCategory = libraryCategory === id ? 'all' : id;
+  renderLibraryList();
+}
+categoryFilterBar.addEventListener('click', (e) => {
+  const btn = e.target.closest('.level-btn');
+  if (!btn || btn.disabled) return;
+  libraryCategory = btn.dataset.category;
+  renderLibraryList();
+});
+libraryList.addEventListener('click', (e) => {
+  const tag = e.target.closest('.library-cat-tag');
+  if (tag) setLibraryCategory(tag.dataset.category);
+});
+
 function renderLibraryList() {
   const cardType = document.getElementById('f-cardType').value;
   const isGang = cardType === 'Gang';
@@ -522,12 +542,30 @@ function renderLibraryList() {
   // (not hard-block) approach to rules everywhere else.
   const maxAbilityLevel = TYPE_PRESETS[cardType]?.maxAbilityLevel;
 
+  // Associate Abilities are resource perks and aren't categorised.
+  const useCategories = !isAssociate;
+  if (!useCategories) libraryCategory = 'all';
+  const matchesText = a => !q || a.name.toLowerCase().includes(q) || a.text.toLowerCase().includes(q);
+  // Chip counts follow the current level and search, so a chip never
+  // promises results the list can't show.
+  const inScope = pool.filter(a => levels.includes(a.level) && matchesText(a));
+  categoryFilterBar.hidden = !useCategories;
+  if (useCategories) {
+    categoryFilterBar.innerHTML =
+      `<button type="button" class="level-btn${libraryCategory === 'all' ? ' active' : ''}" data-category="all">Any category</button>` +
+      ABILITY_CATEGORIES.map(c => {
+        const n = inScope.filter(a => abilityCategoriesOf(a).includes(c.id)).length;
+        const active = libraryCategory === c.id;
+        return `<button type="button" class="level-btn${active ? ' active' : ''}" data-category="${c.id}" title="${escapeAttr(c.hint)}"${n === 0 && !active ? ' disabled' : ''}>${escapeHtml(c.label)} <span class="level-btn-count">${n}</span></button>`;
+      }).join('');
+  }
+
   let html = '';
   let anyResults = false;
   for (const lvl of levels) {
-    let items = pool.filter(a => a.level === lvl);
-    if (q) {
-      items = items.filter(a => a.name.toLowerCase().includes(q) || a.text.toLowerCase().includes(q));
+    let items = pool.filter(a => a.level === lvl && matchesText(a));
+    if (libraryCategory !== 'all') {
+      items = items.filter(a => abilityCategoriesOf(a).includes(libraryCategory));
     }
     if (!items.length) continue;
     anyResults = true;
@@ -541,6 +579,10 @@ function renderLibraryList() {
           ${overCap ? `<span class="library-item-overcap-tag">Above ${cardType} cap</span>` : ''}
           ${a.npcOnly ? `<span class="library-item-npc-tag">NPC only</span>` : ''}
           <div class="library-item-text">${escapeHtml(a.text)}</div>
+          ${useCategories ? `<div class="library-item-cats">${abilityCategoriesOf(a).map(id => {
+            const c = ABILITY_CATEGORIES.find(x => x.id === id);
+            return c ? `<button type="button" class="library-cat-tag${libraryCategory === id ? ' active' : ''}" data-category="${id}" title="Filter by ${escapeAttr(c.label)}">${escapeHtml(c.label)}</button>` : '';
+          }).join('')}</div>` : ''}
         </div>
         <button type="button" class="library-add-btn" data-name="${escapeAttr(a.name)}" title="Add to card">+</button>
       </div>
@@ -551,7 +593,7 @@ function renderLibraryList() {
     ? '<div class="library-empty">No matching abilities. Gangs can only take the 6 Gang-only abilities plus a specific subset of Level 1–2 abilities (p. 22).</div>'
     : isAssociate
       ? '<div class="library-empty">No matching Associate Abilities. You can still type a custom ability name and description on the card. Some official Associate cards do.</div>'
-      : '<div class="library-empty">No abilities match your search.</div>');
+      : '<div class="library-empty">No abilities match these filters.</div>');
 
   libraryList.querySelectorAll('.library-add-btn').forEach(btn => {
     btn.addEventListener('click', () => {

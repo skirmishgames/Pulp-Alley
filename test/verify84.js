@@ -53,7 +53,7 @@ const ok = (m) => console.log('OK   ' + m);
     assert.strictEqual(nCards, hasMajorPlot ? 5 : 4);
     assert(nPlots >= nCards);
     const first = await page.$eval('#sg-out .sg-dcard', e => e.innerText);
-    assert(/Roll \d successes? with /.test(first) && /Pass:/.test(first) && /Fail:/.test(first), first);
+    assert(/Roll \d success(es)? with /.test(first) && /Pass:/.test(first) && /Fail:/.test(first), first);
     ok('the default scenario lists one Adventure Deck card per plot point, in full');
 
     // set-up and glance describe the Scenario stack, no Reward stack

@@ -127,6 +127,8 @@ function ok(label) { console.log('OK  ', label); }
 
   await page.$eval('.tab-btn[data-tab=\"gallery\"]', b => b.click());
   await page.waitForTimeout(300);
+  await page.click('.gallery-section-btn[data-section="assets"]');
+  await page.waitForTimeout(200);
   await page.click('.gallery-card:has-text("Test Minion") [data-act="edit"]');
   await page.waitForTimeout(200);
   const reloadedCardType = await page.inputValue('#f-cardType');

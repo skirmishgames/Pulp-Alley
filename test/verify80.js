@@ -15,7 +15,7 @@ const ok = (m) => console.log('OK   ' + m);
 (async () => {
   const server = http.createServer((q, s) => handler(q, s, { public: ROOT }));
   await new Promise(r => server.listen(PORT, r));
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
+  const browser = await chromium.launch({});
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     const errors = [];
@@ -48,10 +48,10 @@ const ok = (m) => console.log('OK   ' + m);
     await page.waitForTimeout(200);
     const chipLabels = await page.$$eval('#category-filter .level-btn', b => b.map(x => x.firstChild.textContent.trim()));
     assert.strictEqual(chipLabels[0], 'Any category');
-    assert.strictEqual(chipLabels.length, 13);
+    assert.strictEqual(chipLabels.length, 12);
     const total = await page.$$eval('#library-list .library-item', e => e.length);
     assert.strictEqual(total, 154);
-    ok('13 category chips (Any + 12) and all 154 abilities show by default');
+    ok('12 category chips (Any + 11) and all 154 abilities show by default');
 
     // Melee filter shows only melee abilities, and the chip count matches.
     const meleeCount = +(await page.$eval('#category-filter [data-category="melee"] .level-btn-count', e => e.textContent));
@@ -99,7 +99,7 @@ const ok = (m) => console.log('OK   ' + m);
     ok('Tags on an ability set the category filter, clicking the active one clears it');
 
     // Adding still works while filtered.
-    await page.click('#category-filter [data-category="drawback"]');
+    await page.click('#category-filter [data-category="skills"]');
     await page.click('#library-list .library-item:has(.library-item-name:text-is("Dithering")) .library-add-btn');
     await page.waitForTimeout(100);
     assert((await page.$eval('#abilities-list', e => e.textContent)).includes('Dithering'));

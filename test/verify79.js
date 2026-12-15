@@ -14,7 +14,7 @@ const ok = (m) => console.log('OK   ' + m);
 (async () => {
   const server = http.createServer((q, s) => handler(q, s, { public: ROOT }));
   await new Promise(r => server.listen(PORT, r));
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
+  const browser = await chromium.launch({});
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     const errors = [];
@@ -24,7 +24,7 @@ const ok = (m) => console.log('OK   ' + m);
 
     // Menu item sits between Rules and About, and opens the page.
     const top = await page.$$eval('nav.tabs > .menu > .menu-btn, nav.tabs > .top-tab', els => els.map(e => e.textContent.trim()));
-    assert.deepStrictEqual(top, ['Cards', 'League Roster', 'Scenarios', 'Rules', 'Buying guide', 'About']);
+    assert.deepStrictEqual(top, ['Cards Design', 'My Cards', 'League Roster', 'Scenarios', 'Rules', 'Buying guide', 'About']);
     await page.click('.tab-btn[data-tab="buying-guide"]');
     await page.waitForTimeout(250);
     assert(await page.isVisible('#tab-buying-guide'));

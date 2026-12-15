@@ -870,17 +870,26 @@ function scFanThumb(e) {
     table: e.map.table, deployment: { preset: e.map.deployment }, map: { terrain: (e.map.terrain || []).map(t => Object.assign({}, t, { label: '' })), extras: [] } });
   return scMapSVG(stub);
 }
+// Player counts a free-text players value covers: "2" is [2], "2 to 4" is
+// [2, 3, 4], "1 or 2" is [1, 2]. Lets the list filter by number of players.
+function scPlayerCounts(text) {
+  const s = String(text || '');
+  const r = s.match(/(\d+)\s*(?:to|-|\u2013)\s*(\d+)/i);
+  if (r) { const out = []; for (let n = +r[1]; n <= Math.min(+r[2], 12); n++) out.push(n); return out; }
+  return (s.match(/\d+/g) || []).map(Number);
+}
 async function scRenderFanList() {
   const root = scRoot('sc-fan'); if (!root) return;
   root.innerHTML = '';
   const list = scH('div', { class: 'sc-fan-list' }, scH('p', { class: 'hint' }, 'Loading…'));
   const q = scH('input', { type: 'search', placeholder: 'Search scenarios', 'aria-label': 'Search fan scenarios', class: 'gallery-search' });
   const genre = scH('select', { 'aria-label': 'Genre' }, scH('option', { value: '' }, 'Any genre'));
-  const mode = scH('select', { 'aria-label': 'Type' }, scH('option', { value: '' }, 'Any type'), ['Versus', 'Co-op', 'Solo'].map(m => scH('option', { value: m }, m)));
+  const players = scH('select', { 'aria-label': 'Players' }, scH('option', { value: '' }, 'Any number of players'));
+  const mode = scH('select', { 'aria-label': 'Type' }, scH('option', { value: '' }, 'Any type'));
   const played = scH('select', { 'aria-label': 'Playtested' }, scH('option', { value: '' }, 'Played or not'), scH('option', { value: 'yes' }, 'Playtested'), scH('option', { value: 'no' }, 'Needs playtest'));
   root.appendChild(scH('div', { class: 'panel' },
     scH('div', { class: 'gallery-toolbar' }, scH('h2', {}, 'Fan scenarios'),
-      scH('div', { class: 'gallery-meta' }, q, genre, mode, played,
+      scH('div', { class: 'gallery-meta' }, q, genre, players, mode, played,
         scH('button', { type: 'button', class: 'btn-secondary', onclick: () => activateTab('scenario-design') }, '✎ Write your own'),
         scH('button', { type: 'button', class: 'btn-primary', onclick: () => activateTab('submit') }, '✉ Submit yours'))),
     scH('p', { class: 'hint' }, 'Scenarios made by fans, credited to their designers and free to play. Read one here, print it as a PDF, or copy it into Scenario Design to change it. You need the Pulp Alley Core Rules to play.'),
@@ -891,10 +900,19 @@ async function scRenderFanList() {
   const usedGenres = SC_GENRES.filter(g => (idx.entries || []).some(e => scGenresOf(e).includes(g)));
   usedGenres.forEach(g => genre.appendChild(scH('option', { value: g }, g)));
   if (!usedGenres.length) genre.hidden = true;
+  // Same for player counts and types: only what a fan scenario offers. There are
+  // no Co-op or Solo scenarios yet, so the Type filter stays hidden until at least
+  // two types are in use (a one-choice filter narrows nothing).
+  const usedCounts = [...new Set((idx.entries || []).flatMap(e => scPlayerCounts(e.players)))].sort((a, b) => a - b);
+  usedCounts.forEach(n => players.appendChild(scH('option', { value: String(n) }, n + (n === 1 ? ' player' : ' players'))));
+  if (!usedCounts.length) players.hidden = true;
+  const usedModes = SC_MODES.filter(m => (idx.entries || []).some(e => (e.modes || []).includes(m)));
+  usedModes.forEach(m => mode.appendChild(scH('option', { value: m }, m)));
+  if (usedModes.length < 2) mode.hidden = true;
   const draw = () => {
     list.innerHTML = '';
     const term = q.value.trim().toLowerCase();
-    const items = (idx.entries || []).filter(e => (!genre.value || scGenresOf(e).includes(genre.value)) && (!mode.value || (e.modes || []).includes(mode.value)) && (!played.value || (played.value === 'yes') === !!e.playtested) &&
+    const items = (idx.entries || []).filter(e => (!genre.value || scGenresOf(e).includes(genre.value)) && (!players.value || scPlayerCounts(e.players).includes(+players.value)) && (!mode.value || (e.modes || []).includes(mode.value)) && (!played.value || (played.value === 'yes') === !!e.playtested) &&
       (!term || [e.title, scGenresOf(e).join(' '), e.author, e.summary].join(' ').toLowerCase().includes(term)));
     if (!items.length) { list.appendChild(scH('p', { class: 'library-empty' }, 'No scenarios match. ', scH('a', { href: '#submit' }, 'Submit yours'), '.')); return; }
     items.forEach(e => list.appendChild(scH('a', { class: 'sc-fan-item', href: '#scenarios/' + encodeURIComponent(e.id), onclick: (ev) => { ev.preventDefault(); scOpenFan(e.id); } },
@@ -906,7 +924,7 @@ async function scRenderFanList() {
         scGenresOf(e).length ? scH('div', { class: 'sc-genre-tags' }, scGenresOf(e).map(g => scH('span', { class: 'sc-chip' }, g))) : null,
         scFanBadges(e)))));
   };
-  q.addEventListener('input', draw); genre.addEventListener('change', draw); mode.addEventListener('change', draw); played.addEventListener('change', draw);
+  q.addEventListener('input', draw); genre.addEventListener('change', draw); players.addEventListener('change', draw); mode.addEventListener('change', draw); played.addEventListener('change', draw);
   draw();
 }
 async function scOpenFan(id) {

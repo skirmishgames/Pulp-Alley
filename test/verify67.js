@@ -12,18 +12,19 @@ function ok(label) { console.log('OK  ', label); }
 (async () => {
   const server = http.createServer((req, res) => handler(req, res, { public: ROOT }));
   await new Promise(r => server.listen(PORT, r));
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
+  const browser = await chromium.launch({});
   const page = await browser.newPage();
   page.on('pageerror', err => { console.error('PAGE ERROR:', err); process.exitCode = 1; });
   await page.goto(`http://localhost:${PORT}/index.html#designer`);
   await page.waitForTimeout(400);
 
   const text = (await page.textContent('.site-footer')).replace(/\s+/g, ' ').trim();
-  assert(/Feedback · Version \d{4}-\d{2}-\d{2}/.test(text), `footer line 1, got "${text}"`);
+  assert(/Feedback · Buy Ivan a coffee · Version \d{4}-\d{2}-\d{2}/.test(text), `footer line 1, got "${text}"`);
   assert(/A fan-made workshop for Pulp Alley, made with permission from David Phipps\. Pulp Alley/.test(text), `footer line 2, got "${text}"`);
   const links = await page.$$eval('.site-footer a', as => as.map(a => [a.textContent, a.href, a.target, a.rel]));
   assert.deepStrictEqual(links, [
     ['Feedback', 'mailto:skirmishgames.app@gmail.com', '', ''],
+    ['Buy Ivan a coffee', 'https://buymeacoffee.com/skirmishgames', '_blank', 'noopener'],
     ['Pulp Alley', 'https://www.pulpalley.com/', '_blank', 'noopener'],
   ]);
   ok('Footer text and both links are correct');

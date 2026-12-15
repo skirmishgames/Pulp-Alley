@@ -1,11 +1,12 @@
 // db.js — tiny IndexedDB wrapper for saved cards + league rosters
 const DB_NAME = 'pulp-alley-cards';
-const DB_VERSION = 5;
+const DB_VERSION = 6;
 const STORE = 'cards';
 const ADV_STORE = 'adventure';
 const ROSTER_STORE = 'rosters';
 const TRASH_STORE = 'trash';
 const SCEN_STORE = 'scenarios';
+const VEH_STORE = 'vehicles';
 const TRASH_RETENTION_DAYS = 30;
 
 function openDB() {
@@ -36,6 +37,11 @@ function openDB() {
       if (!db.objectStoreNames.contains(SCEN_STORE)) {
         const scenStore = db.createObjectStore(SCEN_STORE, { keyPath: 'id' });
         scenStore.createIndex('updatedAt', 'updatedAt');
+      }
+      // Vehicle Cards (version 6).
+      if (!db.objectStoreNames.contains(VEH_STORE)) {
+        const vehStore = db.createObjectStore(VEH_STORE, { keyPath: 'id' });
+        vehStore.createIndex('updatedAt', 'updatedAt');
       }
       if (!db.objectStoreNames.contains(TRASH_STORE)) {
         const trashStore = db.createObjectStore(TRASH_STORE, { keyPath: 'id' });
@@ -159,6 +165,31 @@ async function trashScenario(id) {
   if (!record) return false;
   await moveToTrash('scenario', record);
   await deleteScenario(id);
+  return true;
+}
+
+// ---------------- Vehicles ----------------
+function vehTx(mode, fn) {
+  return openDB().then(db => new Promise((resolve, reject) => {
+    const tx = db.transaction(VEH_STORE, mode);
+    const out = fn(tx.objectStore(VEH_STORE));
+    tx.oncomplete = () => resolve(out && 'result' in out ? out.result : out);
+    tx.onerror = () => reject(tx.error);
+  }));
+}
+function saveVehicle(record) { return vehTx('readwrite', st => { st.put(record); return record; }); }
+function deleteVehicle(id) { return vehTx('readwrite', st => { st.delete(id); }); }
+function getVehicle(id) { return vehTx('readonly', st => st.get(id)).then(r => r || null); }
+async function getAllVehicles() {
+  const items = (await vehTx('readonly', st => st.getAll())) || [];
+  items.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  return items;
+}
+async function trashVehicle(id) {
+  const record = await getVehicle(id);
+  if (!record) return false;
+  await moveToTrash('vehicle', record);
+  await deleteVehicle(id);
   return true;
 }
 
@@ -295,6 +326,7 @@ async function restoreFromTrash(trashId) {
   if (entry.kind === 'card') await saveCard(entry.record);
   else if (entry.kind === 'adventure') await saveAdventure(entry.record);
   else if (entry.kind === 'scenario') await saveScenario(entry.record);
+  else if (entry.kind === 'vehicle') await saveVehicle(entry.record);
   else await saveRoster(entry.record);
   await removeFromTrash(trashId);
   return entry.kind;
@@ -330,7 +362,7 @@ const BACKUP_SCHEMA_VERSION = 1;
 // (keeping a themed export small and self-contained). Leaving themeFilter
 // unset exports everything, unchanged from before this option existed.
 async function exportAllData(themeFilter) {
-  const [allCards, allRosters, allAdventure, allScenarios] = await Promise.all([getAllCards(), getAllRosters(), getAllAdventure(), getAllScenarios()]);
+  const [allCards, allRosters, allAdventure, allScenarios, allVehicles] = await Promise.all([getAllCards(), getAllRosters(), getAllAdventure(), getAllScenarios(), getAllVehicles()]);
   const cards = themeFilter
     ? allCards.filter(c => (c.formData?.collection || '') === themeFilter)
     : allCards;
@@ -338,6 +370,7 @@ async function exportAllData(themeFilter) {
   // Adventure cards have no Theme, so a Theme-filtered export leaves them out, like rosters.
   const adventureCards = themeFilter ? [] : allAdventure;
   const scenarios = themeFilter ? [] : allScenarios;
+  const vehicles = themeFilter ? [] : allVehicles;
   return {
     app: BACKUP_APP_ID,
     schemaVersion: BACKUP_SCHEMA_VERSION,
@@ -347,6 +380,7 @@ async function exportAllData(themeFilter) {
     rosters,
     adventureCards,
     scenarios,
+    vehicles,
   };
 }
 
@@ -383,5 +417,11 @@ async function importAllData(data) {
     await saveScenario(sc);
     scenariosImported++;
   }
-  return { cardsImported, rostersImported, adventureImported, scenariosImported };
+  let vehiclesImported = 0;
+  for (const v of (Array.isArray(data.vehicles) ? data.vehicles : [])) {
+    if (!v || !v.id) continue;
+    await saveVehicle(v);
+    vehiclesImported++;
+  }
+  return { cardsImported, rostersImported, adventureImported, scenariosImported, vehiclesImported };
 }

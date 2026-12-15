@@ -31,14 +31,14 @@
   </a>
   <nav class="tabs" aria-label="Main">
     <div class="menu" data-menu="cards">
-      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-cards">Cards</button>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-cards">Cards Design</button>
       <div class="menu-panel" id="menu-cards" hidden>
         <button class="tab-btn" data-tab="designer">Character Cards</button>
         <button class="tab-btn" data-tab="adventure">Adventure Cards</button>
-        <button class="tab-btn" data-tab="gallery">My Cards</button>
-        <button class="tab-btn" data-tab="print">Print</button>
+        <button class="tab-btn" data-tab="vehicles">Vehicle Cards</button>
       </div>
     </div>
+    <button class="tab-btn top-tab" data-tab="gallery">My Cards</button>
     <button class="tab-btn top-tab" data-tab="roster">League Roster</button>
     <div class="menu" data-menu="scenarios">
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-scenarios">Scenarios</button>
@@ -99,6 +99,7 @@
       <div class="home-tiles">
         <a class="home-tile" href="#designer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="1.5"/><circle cx="12" cy="9" r="2.6"/><path d="M7.5 17c.8-2.6 2.5-3.8 4.5-3.8s3.7 1.2 4.5 3.8"/></svg><span class="home-tile-title">Character Cards</span><span class="home-tile-text">Design a character, villain, gang or asset card.</span></a>
         <a class="home-tile" href="#adventure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="1.5"/><path d="M5 7h14"/><path d="M12 10.5v5"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg><span class="home-tile-title">Adventure Cards</span><span class="home-tile-text">Your own Challenge, Peril, Reward and Spoiler cards.</span></a>
+        <a class="home-tile" href="#vehicles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5V12l2.2-4.6A1.5 1.5 0 0 1 6.6 6.5h10.8a1.5 1.5 0 0 1 1.4.9L21 12v3.5"/><path d="M3 12h18"/><rect x="2.5" y="12" width="19" height="4.5" rx="1"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span class="home-tile-title">Vehicle Cards</span><span class="home-tile-text">Cars, boats, airships and planes, with armor and guns.</span></a>
         <a class="home-tile" href="#gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="5.5" width="12" height="16" rx="1.5"/><path d="M5 18.5V4a1.5 1.5 0 0 1 1.5-1.5H16"/></svg><span class="home-tile-title">My Cards</span><span class="home-tile-text">Everything you have saved, plus backups.</span></a>
         <a class="home-tile" href="#print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="1.5"/><rect x="7" y="13" width="10" height="8"/></svg><span class="home-tile-title">Print</span><span class="home-tile-text">Lay saved cards out 9 to an A4 page.</span></a>
       </div>
@@ -155,6 +156,7 @@
 
     <form id="card-form">
      <div class="panel form-panel designer-col-left">
+      <div class="designer-nav"><button type="button" id="btn-back-gallery" class="btn-ghost" title="Back to My Cards. Anything you have not saved stays in the form">← My Cards</button></div>
       <div class="field-row">
         <div class="card-type-field">
           <div class="card-type-caption">
@@ -412,24 +414,7 @@
           <option value="name">Sort: Name</option>
           <option value="latest">Sort: Latest</option>
         </select>
-        <select id="gallery-type-filter" class="theme-filter-select">
-          <option value="">All Types</option>
-          <option>Leader</option>
-          <option>Sidekick</option>
-          <option>Ally</option>
-          <option>Follower</option>
-          <option>Villain</option>
-          <option>Creature</option>
-          <option>Gang</option>
-          <option>Custom</option>
-          <option>Associate</option>
-          <option>Contacts</option>
-          <option>Gear</option>
-          <option>Backup</option>
-          <option>Minions</option>
-          <option>Cult</option>
-          <option>Gifts</option>
-        </select>
+        <select id="gallery-type-filter" class="theme-filter-select" aria-label="Filter by card type"></select>
         <select id="gallery-theme-filter" class="theme-filter-select">
           <option value="">All Themes</option>
         </select>
@@ -446,6 +431,10 @@
         <button id="go-print" class="btn-primary">Print selected →</button>
       </div>
     </div>
+    <div class="gallery-sections" role="tablist" aria-label="Kind of card">
+      <button type="button" class="gallery-section-btn" role="tab" data-section="characters">Characters <span class="gs-count" id="gs-count-characters"></span></button>
+      <button type="button" class="gallery-section-btn" role="tab" data-section="assets">Assets <span class="gs-count" id="gs-count-assets"></span></button>
+    </div>
     <div class="backup-actions" role="group" aria-label="Backup">
       <span class="backup-label">Backup</span>
       <select id="backup-theme-filter" class="theme-filter-select backup-theme-filter" title="Limit Export Backup to one Theme. Leave as All Themes to export everything, including rosters.">
@@ -456,6 +445,7 @@
       <input type="file" id="import-backup-file" accept="application/json,.json" style="display:none">
       <button type="button" id="btn-recently-deleted" class="btn-secondary" title="Restore a card or roster deleted in the last 30 days">🗑 Recently Deleted<span id="trash-count-badge"></span></button>
     </div>
+    <p class="hint gallery-section-hint" id="gallery-section-hint"></p>
     <div id="gallery-grid" class="gallery-grid"></div>
     <p id="gallery-empty" class="hint">No saved cards yet. Build one in the Character Cards tab and hit “Save to My Cards.”</p>
     <p id="gallery-no-match" class="hint" style="display:none">No cards match your search/filter.</p>
@@ -528,7 +518,11 @@
 <section id="tab-print" class="tab-panel">
   <div class="panel">
     <div class="gallery-toolbar">
-      <h2 id="print-sheet-heading">Print sheet (A4)</h2>
+      <div class="print-head">
+        <button type="button" id="btn-print-back" class="btn-ghost" title="Back to My Cards to change the selection">← My Cards</button>
+        <button class="tab-btn" data-tab="print" style="display:none" tabindex="-1" aria-hidden="true">Print</button>
+        <h2 id="print-sheet-heading">Print sheet (A4)</h2>
+      </div>
       <div class="gallery-meta">
         <button id="print-download-png" class="btn-secondary">⬇ Download PNG</button>
         <button id="print-download-pdf" class="btn-secondary">⬇ Download PDF</button>
@@ -638,18 +632,6 @@
             <input type="text" id="ac-number" maxlength="8" placeholder="optional">
           </label>
         </div>
-
-        <fieldset>
-          <legend>Image</legend>
-          <input type="file" id="ac-image-file" accept="image/*">
-          <div class="ac-img-controls" id="ac-img-controls" style="display:none">
-            <label>Zoom <input type="range" id="ac-zoom" min="1" max="3" step="0.05" value="1"></label>
-            <label>Left / right <input type="range" id="ac-pan-x" min="-1" max="1" step="0.02" value="0"></label>
-            <label>Up / down <input type="range" id="ac-pan-y" min="-1" max="1" step="0.02" value="0"></label>
-            <label class="checkbox-label" id="ac-sepia-label"><input type="checkbox" id="ac-sepia" checked> Sepia tone</label>
-            <button type="button" id="ac-remove-image" class="btn-secondary">Remove image</button>
-          </div>
-        </fieldset>
       </form>
     </div>
 
@@ -659,7 +641,21 @@
         <button type="button" class="btn-secondary active" id="ac-show-front">Front</button>
         <button type="button" class="btn-secondary" id="ac-show-back">Back</button>
       </div>
-      <canvas id="ac-canvas" width="750" height="1050"></canvas>
+      <canvas id="ac-canvas" width="750" height="1050" title="Drop an image here"></canvas>
+      <div class="vc-image-bar" id="ac-image-bar">
+        <button type="button" id="ac-image-btn" class="btn-primary">🖼 Upload image</button>
+        <input type="file" id="ac-image-file" accept="image/*" hidden>
+        <p class="hint" id="ac-image-hint">No image? The card shows a plain art panel. You can also drop an image on the card. Images show on the front.</p>
+        <div class="ac-img-controls vc-img-controls" id="ac-img-controls" style="display:none">
+          <label>Zoom <input type="range" id="ac-zoom" min="1" max="3" step="0.05" value="1"></label>
+          <label>Left / right <input type="range" id="ac-pan-x" min="-1" max="1" step="0.02" value="0"></label>
+          <label>Up / down <input type="range" id="ac-pan-y" min="-1" max="1" step="0.02" value="0"></label>
+          <div class="vc-img-row">
+            <label class="checkbox-label" id="ac-sepia-label"><input type="checkbox" id="ac-sepia" checked> Sepia tone</label>
+            <button type="button" id="ac-remove-image" class="btn-ghost">Remove image</button>
+          </div>
+        </div>
+      </div>
       <div class="ac-actions">
         <button type="button" id="ac-save" class="btn-primary">Save to Adventure Deck</button>
         <button type="button" id="ac-new" class="btn-secondary">New Card</button>
@@ -684,6 +680,165 @@
       <p class="hint">PDF: A4, 9 cards per page with crop marks. Fronts first, then backs (flipped for double-sided printing). Print at 100%.</p>
       <div id="ac-list" class="ac-list"></div>
       <p id="ac-empty" class="hint">No Adventure cards yet. Build one and press Save.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VEHICLE CARDS ===================== -->
+<section id="tab-vehicles" class="tab-panel">
+  <div class="ac-grid">
+    <div class="panel ac-form-panel">
+      <h2 class="ac-h">Vehicle Card</h2>
+      <p class="hint">Cars, boats, airships and planes from Gadgets, Guns &amp; Vehicles (2014). Pick a profile, add armor, guns and modifications, and the card works out the points.</p>
+      <form id="vc-form" autocomplete="off" onsubmit="return false">
+        <div class="vc-style-row" role="radiogroup" aria-label="Card style">
+          <label class="vc-style-opt"><input type="radio" name="vc-style" value="classical" checked><span>Classical pulp</span></label>
+          <label class="vc-style-opt"><input type="radio" name="vc-style" value="modern"><span>Modern</span></label>
+          <label class="vc-style-opt"><input type="radio" name="vc-style" value="scifi"><span>Sci-fi</span></label>
+        </div>
+
+        <div class="field-row">
+          <label class="grow">Vehicle profile
+            <select id="vc-preset"></select>
+          </label>
+        </div>
+        <input type="hidden" id="vc-cat" value="ground">
+        <p class="hint" id="vc-cat-hint"></p>
+
+        <div class="field-row ac-title-row">
+          <label class="grow">Vehicle name
+            <span class="vc-name-wrap">
+              <input type="text" id="vc-name" list="vc-name-list" maxlength="40" placeholder="Pick a suggestion or type your own" autocomplete="off">
+              <button type="button" id="vc-name-roll" class="btn-secondary" title="Random name for this style and vehicle">🎲</button>
+            </span>
+          </label>
+          <datalist id="vc-name-list"></datalist>
+        </div>
+        <div class="field-row">
+          <label class="grow">Type on card
+            <input type="text" id="vc-type" maxlength="30" placeholder="e.g. Coupe">
+          </label>
+        </div>
+
+        <fieldset>
+          <legend>Profile</legend>
+          <div class="fieldset-tools"><button type="button" id="vc-preset-reset" class="btn-ghost" title="Put the book profile back">↺ Reset</button></div>
+          <div class="field-row">
+            <label class="narrow">Size
+              <select id="vc-size"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+            </label>
+            <label class="narrow">Passengers
+              <input type="number" id="vc-pass" min="1" max="30" value="4">
+            </label>
+            <label class="narrow">Reliability
+              <select id="vc-rel"><option>d6</option><option selected>d8</option><option>d10</option><option>d12</option></select>
+            </label>
+            <label class="narrow" id="vc-defense-wrap" style="display:none">Defense
+              <input type="number" id="vc-defense" min="0" max="4" value="0">
+            </label>
+            <label class="narrow">Base points
+              <input type="number" id="vc-points" min="0" max="12" value="2">
+            </label>
+          </div>
+          <div class="ac-skills" id="vc-specials"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend id="vc-mods-legend">Modifications</legend>
+          <p class="hint">Two modification points cost 1 Gear point (GGV p. 15).</p>
+          <div class="field-row" id="vc-armor-wrap">
+            <label class="grow">Armor
+              <select id="vc-armor">
+                <option value="none">None</option>
+                <option value="lightArmor">Light Armor (1 Armor, 1 pt)</option>
+                <option value="mediumArmor">Medium Armor (2 Armor, 2 pts, Size 2+)</option>
+                <option value="heavyArmor">Heavy Armor (3 Armor, 3 pts, Size 3+, Slow)</option>
+                <option value="superHeavyArmor">Super-Heavy Armor (4 Armor, 4 pts, Size 4, Slow, Lumbering)</option>
+              </select>
+            </label>
+          </div>
+          <div class="vc-mods" id="vc-mods"></div>
+        </fieldset>
+
+        <fieldset id="vc-guns-fieldset">
+          <legend>Guns</legend>
+          <div id="vc-guns"></div>
+          <button type="button" id="vc-gun-add" class="btn-secondary">+ Add gun</button>
+        </fieldset>
+
+        <p class="vc-points" id="vc-points-summary"></p>
+        <ul class="vc-warnings" id="vc-warnings" style="display:none"></ul>
+
+        <fieldset>
+          <legend>Card</legend>
+          <div class="field-row">
+            <label class="grow">Card size
+              <select id="vc-cardsize">
+                <option value="auto">Auto by Size</option>
+                <option value="standard">Standard (2.5 x 3.5 in)</option>
+                <option value="tarot">Tarot (2.75 x 4.75 in)</option>
+                <option value="large">Large (3.5 x 5 in)</option>
+              </select>
+            </label>
+            <label class="narrow">Accent
+              <span class="vc-name-wrap"><input type="color" id="vc-accent" value="#9e2a1e"><button type="button" id="vc-accent-reset" class="btn-ghost" title="Back to the style's colour">↺</button></span>
+            </label>
+          </div>
+          <p class="hint" id="vc-size-hint"></p>
+          <label class="checkbox-label"><input type="checkbox" id="vc-showrules" checked> Print rules text (untick for keywords only)</label>
+          <label class="ac-block">Notes (optional)
+            <textarea id="vc-notes" rows="2" maxlength="220" placeholder="Extra rules for this vehicle"></textarea>
+          </label>
+          <label class="ac-block">Quote (optional)
+            <input type="text" id="vc-quote" maxlength="90" placeholder="Short flavour line">
+          </label>
+        </fieldset>
+
+      </form>
+    </div>
+
+    <div class="panel ac-preview-panel" id="vc-preview-panel">
+      <button type="button" class="btn-secondary sheet-close" aria-label="Close card view">✕ Close</button>
+      <canvas id="vc-canvas" width="825" height="1425" title="Drop an image here"></canvas>
+      <div class="vc-image-bar">
+        <button type="button" id="vc-image-btn" class="btn-primary">🖼 Upload image</button>
+        <input type="file" id="vc-image-file" accept="image/*" hidden>
+        <p class="hint" id="vc-image-hint">No image? The card shows a drawing of the vehicle. You can also drop an image on the card.</p>
+        <div class="ac-img-controls vc-img-controls" id="vc-img-controls" style="display:none">
+          <label>Zoom <input type="range" id="vc-zoom" min="1" max="3" step="0.05" value="1"></label>
+          <label>Left / right <input type="range" id="vc-pan-x" min="-1" max="1" step="0.02" value="0"></label>
+          <label>Up / down <input type="range" id="vc-pan-y" min="-1" max="1" step="0.02" value="0"></label>
+          <div class="vc-img-row">
+            <label class="checkbox-label"><input type="checkbox" id="vc-sepia" checked> Sepia tone</label>
+            <button type="button" id="vc-remove-image" class="btn-ghost">Remove image</button>
+          </div>
+        </div>
+      </div>
+      <div class="ac-actions">
+        <button type="button" id="vc-save" class="btn-primary">Save to My Vehicles</button>
+        <button type="button" id="vc-new" class="btn-secondary">New Vehicle</button>
+        <button type="button" id="vc-png" class="btn-secondary">Download PNG</button>
+      </div>
+      <p class="hint" id="vc-save-status" aria-live="polite"></p>
+    </div>
+
+    <div class="panel ac-deck-panel">
+      <div class="gallery-toolbar">
+        <h2 id="vc-deck-title">My Vehicles</h2>
+      </div>
+      <div class="ac-deck-tools">
+        <select id="vc-filter-style" class="theme-filter-select" aria-label="Filter by style">
+          <option value="">All styles</option>
+          <option value="classical">Classical pulp</option>
+          <option value="modern">Modern</option>
+          <option value="scifi">Sci-fi</option>
+        </select>
+        <button type="button" id="vc-select-all" class="btn-secondary">Select all</button>
+        <button type="button" id="vc-pdf" class="btn-primary">Print selected (PDF)</button>
+      </div>
+      <p class="hint">PDF: A4 with crop marks. Standard cards 9 to a page, Tarot and Large 4 to a page. Each size gets its own pages. Print at 100%.</p>
+      <div id="vc-list" class="ac-list"></div>
+      <p id="vc-empty" class="hint">No vehicles yet. Build one and press Save.</p>
     </div>
   </div>
 </section>
@@ -917,6 +1072,14 @@
     </div>
 
     <div class="about-block">
+      <h2>Support the project</h2>
+      <p>Pulp Alley Workshop is free, with no ads and no account. If it saves you time at the table, you can buy Ivan a coffee. It is never required, and nothing is locked behind it.</p>
+      <div class="about-actions">
+        <a class="btn-secondary about-link" href="https://buymeacoffee.com/skirmishgames" target="_blank" rel="noopener">&#9749; Buy Ivan a coffee</a>
+      </div>
+    </div>
+
+    <div class="about-block">
       <h2>Good to know</h2>
       <ul class="about-list">
         <li>Your cards and rosters are saved in this browser only. Nothing is uploaded. Use Export Backup to keep a copy or move to another computer, and Recently Deleted to restore anything removed in the last 30 days.</li>
@@ -933,7 +1096,7 @@
 </main>
 
 <footer class="site-footer">
-  <p><a href="mailto:skirmishgames.app@gmail.com">Feedback</a> · Version 2026-12-09</p>
+  <p><a href="mailto:skirmishgames.app@gmail.com">Feedback</a> · <a href="https://buymeacoffee.com/skirmishgames" target="_blank" rel="noopener">Buy Ivan a coffee</a> · Version 2026-12-15</p>
   <p>A fan-made workshop for Pulp Alley, made with permission from David Phipps. <a href="https://www.pulpalley.com" target="_blank" rel="noopener">Pulp Alley</a></p>
 </footer>
 
@@ -1019,6 +1182,7 @@
         <button type="button" class="level-btn" data-slots="4">4 slots</button>
         <button type="button" class="level-btn" data-slots="10">10 slots</button>
       </div>
+      <div class="level-filter category-filter" id="perk-category-filter" role="group" aria-label="Filter by category"></div>
       <input type="text" id="perk-search" placeholder="Search perks…">
     </div>
     <div id="perk-library-list" class="library-list"></div>
@@ -1100,6 +1264,7 @@
 <script src="js/abilityTags.js"></script>
 <script src="js/statRules.js"></script>
 <script src="js/perksData.js"></script>
+<script src="js/perkTags.js"></script>
 <script src="js/associatesData.js"></script>
 <script src="js/resourceCardsData.js"></script>
 <script src="js/rosterRules.js"></script>
@@ -1110,6 +1275,10 @@
 <script src="js/quickRef.js"></script>
 <script src="js/adventureRenderer.js"></script>
 <script src="js/adventure.js"></script>
+<script src="js/vehicleData.js"></script>
+<script src="js/vehicleIcons.js"></script>
+<script src="js/vehicleRenderer.js"></script>
+<script src="js/vehicles.js"></script>
 <script src="js/scenarioData.js"></script>
 <script src="js/scenarios.js"></script>
 <script src="js/scenarioGenData.js"></script>

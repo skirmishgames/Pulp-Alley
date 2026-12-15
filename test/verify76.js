@@ -20,7 +20,7 @@ const pdfPages = (file) => (fs.readFileSync(file, 'latin1').match(/\/Type\s*\/Pa
 (async () => {
   const server = http.createServer((q, s) => handler(q, s, { public: ROOT }));
   await new Promise(r => server.listen(PORT, r));
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
+  const browser = await chromium.launch({});
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pa-sc-'));
   try {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
@@ -57,17 +57,23 @@ const pdfPages = (file) => (fs.readFileSync(file, 'latin1').match(/\/Type\s*\/Pa
     await page.fill('#sc-fan input[type="search"]', 'crime');
     assert.strictEqual(await page.locator('.sc-fan-item').count(), 3);
     await page.fill('#sc-fan input[type="search"]', '');
-    await page.selectOption('#sc-fan select[aria-label="Type"]', 'Solo');
-    assert.strictEqual(await page.locator('.sc-fan-item').count(), 0);
-    assert(await page.isVisible('#sc-fan .library-empty'));
-    await page.selectOption('#sc-fan select[aria-label="Type"]', '');
+    // Players filter: only counts a fan scenario offers. Co-op and Solo are gone until one exists.
+    assert.deepStrictEqual(await page.$$eval('#sc-fan select[aria-label="Players"] option', os => os.map(o => o.value)), ['', '2', '3', '4'], 'the Players filter lists the counts in use');
+    await page.selectOption('#sc-fan select[aria-label="Players"]', '2');
+    assert.strictEqual(await page.locator('.sc-fan-item').count(), 3, 'three 2-player scenarios');
+    await page.selectOption('#sc-fan select[aria-label="Players"]', '4');
+    assert.deepStrictEqual(await page.$$eval('.sc-fan-item h3', hs => hs.map(h => h.textContent)), ['Frozen Asset']);
+    await page.selectOption('#sc-fan select[aria-label="Players"]', '');
+    assert.strictEqual(await page.locator('.sc-fan-item').count(), 5);
+    assert(!(await page.isVisible('#sc-fan select[aria-label="Type"]')), 'Type filter hidden while every scenario is Versus');
+    assert.strictEqual(await page.$$eval('#sc-fan select[aria-label="Type"] option', os => os.some(o => /Co-op|Solo/.test(o.textContent))), false, 'no Co-op or Solo option');
     await page.selectOption('#sc-fan select[aria-label="Genre"]', 'Sci-Fi');
     assert.strictEqual(await page.locator('.sc-fan-item').count(), 4, 'four Sci-Fi scenarios');
     await page.selectOption('#sc-fan select[aria-label="Genre"]', 'Heist');
     assert.deepStrictEqual(await page.$$eval('.sc-fan-item h3', hs => hs.map(h => h.textContent)), ['Ghost in the Vault', 'The Last Cut', 'The Wreck of the Velvet Tusk']);
     await page.selectOption('#sc-fan select[aria-label="Genre"]', '');
     assert.deepStrictEqual(await page.$$eval('#sc-fan select[aria-label="Genre"] option', os => os.map(o => o.value)), ['', 'Action', 'Crime', 'Espionage', 'Heist', 'Sci-Fi'], 'the Genre filter lists only genres that have a scenario');
-    ok('Fan scenarios list shows 5 scenarios with maps, search, genre and type filters');
+    ok('Fan scenarios list shows 5 scenarios with maps, search, genre and players filters');
 
     // ---- Address opens a fan scenario directly ----
     await page.goto(URL + '#scenarios/the-last-cut');

@@ -35,16 +35,19 @@ function activateTab(tab, opts = {}) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tab}`));
   // A menu button lights up when one of the pages inside it is open.
   document.querySelectorAll('.menu').forEach(m => m.classList.toggle('active', !!m.querySelector(`.tab-btn[data-tab="${tab}"]`)));
+  // The Print page is opened from My Cards, so My Cards stays lit there.
+  if (tab === 'print') document.querySelectorAll('nav.tabs .tab-btn[data-tab="gallery"]').forEach(b => b.classList.add('active'));
   closeMenus();
   if (tab === 'gallery') refreshGallery();
   if (tab === 'roster') refreshRosterTab();
   if (tab === 'print') refreshPrintSheet();
   if (tab === 'adventure' && typeof refreshAdventure === 'function') refreshAdventure();
+  if (tab === 'vehicles' && typeof refreshVehicles === 'function') refreshVehicles();
   // On touch screens focusing the search box would pop up the keyboard
   // every time the tab opens, so only do it with a mouse or trackpad.
   if (tab === 'rules-index' && !isTouchScreen()) { const ri = document.getElementById('ri-search'); if (ri) ri.focus(); }
   // On phones the tab menu is a swipeable row: keep the active item in view.
-  const btn = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
+  const btn = document.querySelector(`nav.tabs .tab-btn[data-tab="${tab === 'print' ? 'gallery' : tab}"]`);
   const top = btn && (btn.closest('.menu') || btn);
   if (top && top.scrollIntoView && top.parentElement.scrollWidth > top.parentElement.clientWidth) {
     top.scrollIntoView({ block: 'nearest', inline: 'center' });
@@ -128,6 +131,11 @@ document.getElementById('brand-home').addEventListener('click', (e) => {
   window.scrollTo(0, 0);
 });
 document.getElementById('go-print').addEventListener('click', () => activateTab('print'));
+document.getElementById('btn-print-back').addEventListener('click', () => { activateTab('gallery'); window.scrollTo(0, 0); });
+document.getElementById('btn-back-gallery').addEventListener('click', () => {
+  if (typeof setGallerySection === 'function') setGallerySection(isAssetCardType(document.getElementById('f-cardType')?.value) ? 'assets' : 'characters');
+  activateTab('gallery'); window.scrollTo(0, 0);
+});
 
 // ---------------- UI theme (Light/Dark) ----------------
 // This is the app's own chrome (page background, panels, text) — unrelated
@@ -192,8 +200,8 @@ cardStyleDetails.addEventListener('toggle', () => {
 // all its controls (portrait, Save, Download) still working.
 const phoneQuery = window.matchMedia('(max-width: 760px)');
 const viewCardBtn = document.getElementById('btn-view-card');
-const SHEET_PANELS = { designer: document.getElementById('preview-panel'), adventure: document.getElementById('ac-preview-panel') };
-const sheetPanelOnScreen = { designer: true, adventure: true };
+const SHEET_PANELS = { designer: document.getElementById('preview-panel'), adventure: document.getElementById('ac-preview-panel'), vehicles: document.getElementById('vc-preview-panel') };
+const sheetPanelOnScreen = { designer: true, adventure: true, vehicles: true };
 let activeTabName = (document.querySelector('.tab-panel.active') || { id: 'tab-home' }).id.replace('tab-', '');
 let openSheet = null;
 let sheetScrollY = 0;
@@ -240,6 +248,7 @@ if ('IntersectionObserver' in window) {
   };
   watch('designer', document.getElementById('card-canvas'));
   watch('adventure', document.getElementById('ac-canvas'));
+  watch('vehicles', document.getElementById('vc-canvas'));
 }
 
 // ---------------- Ability rows ----------------
@@ -1666,6 +1675,41 @@ gallerySearchInput.addEventListener('input', refreshGallery);
 galleryThemeFilterSelect.addEventListener('change', () => { refreshGallery(); updateRenameThemeButtonState(); });
 galleryAffiliationFilterSelect.addEventListener('change', () => { refreshGallery(); updateRenameAffiliationButtonState(); });
 galleryTypeFilterSelect.addEventListener('change', refreshGallery);
+
+// ---------------- My Cards sections: Characters / Assets ----------------
+// Asset cards (Contacts, Gear with its Gadgets, and the Dominion tables:
+// Minions, Cult, Gifts; Core Rules p. 93-100) are one-scenario resources
+// with no stats, so they get their own section. Backup stays with the
+// characters: it uses the character layout and fights on the table.
+const GALLERY_SECTION_KEY = 'pulp-alley-gallery-section';
+const GALLERY_CHARACTER_TYPES = ['Leader', 'Sidekick', 'Ally', 'Follower', 'Villain', 'Creature', 'Gang', 'Custom', 'Associate', 'Backup'];
+const GALLERY_ASSET_TYPES = ['Contacts', 'Gear', '__gadgets__', 'Minions', 'Cult', 'Gifts'];
+const GALLERY_SECTION_HINTS = {
+  characters: '',
+  assets: 'Resources bought for one scenario: Contacts, Gear and Gadgets, and the Dominion tables (Minions, Cult and Gifts).',
+};
+let gallerySection = (() => { try { return localStorage.getItem(GALLERY_SECTION_KEY) === 'assets' ? 'assets' : 'characters'; } catch { return 'characters'; } })();
+function cardIsAsset(c) { return isAssetCardType(c.formData?.cardType); }
+function cardIsGadget(c) { return c.formData?.cardType === 'Gear' && /^\s*Gadget\./.test(c.formData?.assetDescription || ''); }
+function setGallerySection(section) {
+  gallerySection = section === 'assets' ? 'assets' : 'characters';
+  try { localStorage.setItem(GALLERY_SECTION_KEY, gallerySection); } catch { /* private browsing */ }
+  const types = gallerySection === 'assets' ? GALLERY_ASSET_TYPES : GALLERY_CHARACTER_TYPES;
+  const keep = galleryTypeFilterSelect.value;
+  galleryTypeFilterSelect.innerHTML = `<option value="">All ${gallerySection === 'assets' ? 'assets' : 'characters'}</option>` +
+    types.map(t => t === '__gadgets__' ? '<option value="__gadgets__">Gadgets (Gear)</option>' : `<option>${t}</option>`).join('');
+  galleryTypeFilterSelect.value = types.includes(keep) ? keep : '';
+  document.querySelectorAll('.gallery-section-btn').forEach(b => {
+    const on = b.dataset.section === gallerySection;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  const hint = document.getElementById('gallery-section-hint');
+  hint.textContent = GALLERY_SECTION_HINTS[gallerySection];
+  hint.style.display = GALLERY_SECTION_HINTS[gallerySection] ? '' : 'none';
+}
+document.querySelectorAll('.gallery-section-btn').forEach(b => b.addEventListener('click', () => { setGallerySection(b.dataset.section); refreshGallery(); }));
+setGallerySection(gallerySection);
 gallerySortSelect.addEventListener('change', refreshGallery);
 
 // "Rename Theme" only makes sense once a specific Theme is picked in the
@@ -1778,13 +1822,17 @@ async function refreshGallery() {
   const themeFilter = galleryThemeFilterSelect.value;
   const affiliationFilter = galleryAffiliationFilterSelect.value;
   const typeFilter = galleryTypeFilterSelect.value;
-  const cards = allCards.filter(c => {
+  const wantAssets = gallerySection === 'assets';
+  const sectionCards = allCards.filter(c => cardIsAsset(c) === wantAssets);
+  document.getElementById('gs-count-characters').textContent = `(${allCards.length - allCards.filter(cardIsAsset).length})`;
+  document.getElementById('gs-count-assets').textContent = `(${allCards.filter(cardIsAsset).length})`;
+  const cards = sectionCards.filter(c => {
     const matchesSearch = !searchText || (c.formData?.name || '').toLowerCase().includes(searchText);
     const matchesTheme = !themeFilter
       || (themeFilter === '__none__' ? !(c.formData?.collection || '').trim() : (c.formData?.collection || '') === themeFilter);
     const matchesAffiliation = !affiliationFilter
       || (affiliationFilter === '__none__' ? !(c.formData?.affiliation || '').trim() : (c.formData?.affiliation || '') === affiliationFilter);
-    const matchesType = !typeFilter || (c.formData?.cardType || '') === typeFilter;
+    const matchesType = !typeFilter || (typeFilter === '__gadgets__' ? cardIsGadget(c) : (c.formData?.cardType || '') === typeFilter);
     return matchesSearch && matchesTheme && matchesAffiliation && matchesType;
   });
 
@@ -1799,8 +1847,11 @@ async function refreshGallery() {
 
   latestGalleryCards = cards;
   const filtering = !!(searchText || themeFilter || affiliationFilter || typeFilter);
-  galleryEmpty.style.display = (!allCards.length && !filtering) ? 'block' : 'none';
-  galleryNoMatch.style.display = (allCards.length && filtering && !cards.length) ? 'block' : 'none';
+  galleryEmpty.textContent = wantAssets
+    ? 'No asset cards yet. In Character Cards, set Card Type to Contacts, Gear, Minions, Cult or Gifts, then save.'
+    : 'No saved cards yet. Build one in the Character Cards tab and hit “Save to My Cards.”';
+  galleryEmpty.style.display = (!sectionCards.length && !filtering) ? 'block' : 'none';
+  galleryNoMatch.style.display = (sectionCards.length && filtering && !cards.length) ? 'block' : 'none';
   galleryGrid.innerHTML = '';
   cards.forEach(record => {
     const el = document.createElement('div');
@@ -2899,6 +2950,8 @@ const perkLibraryList = document.getElementById('perk-library-list');
 const perkSearch = document.getElementById('perk-search');
 const perkSlotFilterBar = document.getElementById('perk-slot-filter');
 let perkSlotFilter = 'all';
+let perkCategory = 'all';
+const perkCategoryFilterBar = document.getElementById('perk-category-filter');
 
 document.getElementById('open-perk-library').addEventListener('click', () => {
   perkLibraryModal.classList.remove('hidden');
@@ -2920,15 +2973,42 @@ perkSlotFilterBar.addEventListener('click', (e) => {
 });
 perkSearch.addEventListener('input', renderPerkLibrary);
 
+// Category chips (Resource points, Extra abilities, ...). The small tags on
+// each perk set the same filter, as in the Ability Library.
+perkCategoryFilterBar.addEventListener('click', (e) => {
+  const btn = e.target.closest('.level-btn');
+  if (!btn || btn.disabled) return;
+  perkCategory = btn.dataset.category;
+  renderPerkLibrary();
+});
+perkLibraryList.addEventListener('click', (e) => {
+  const tag = e.target.closest('.library-cat-tag');
+  if (!tag) return;
+  perkCategory = perkCategory === tag.dataset.category ? 'all' : tag.dataset.category;
+  renderPerkLibrary();
+});
+
 function renderPerkLibrary() {
   const q = perkSearch.value.trim().toLowerCase();
   const slotLevels = perkSlotFilter === 'all' ? SLOT_ORDER : [+perkSlotFilter];
+  const matchesText = p => !q || p.name.toLowerCase().includes(q) || p.text.toLowerCase().includes(q);
+
+  // Chip counts follow the current slot filter and search, so a chip never
+  // promises results the list can't show.
+  const inScope = PERKS.filter(p => slotLevels.includes(p.slots) && matchesText(p));
+  perkCategoryFilterBar.innerHTML =
+    `<button type="button" class="level-btn${perkCategory === 'all' ? ' active' : ''}" data-category="all">Any category</button>` +
+    PERK_CATEGORIES.map(c => {
+      const n = inScope.filter(p => perkCategoriesOf(p).includes(c.id)).length;
+      const active = perkCategory === c.id;
+      return `<button type="button" class="level-btn${active ? ' active' : ''}" data-category="${c.id}" title="${escapeAttr(c.hint)}"${n === 0 && !active ? ' disabled' : ''}>${escapeHtml(c.label)} <span class="level-btn-count">${n}</span></button>`;
+    }).join('');
 
   let html = '';
   let anyResults = false;
   for (const slots of slotLevels) {
-    let items = PERKS.filter(p => p.slots === slots);
-    if (q) items = items.filter(p => p.name.toLowerCase().includes(q) || p.text.toLowerCase().includes(q));
+    let items = PERKS.filter(p => p.slots === slots && matchesText(p));
+    if (perkCategory !== 'all') items = items.filter(p => perkCategoriesOf(p).includes(perkCategory));
     if (!items.length) continue;
     anyResults = true;
     html += `<div class="library-level-heading">${slots} slot${slots === 1 ? '' : 's'}</div>`;
@@ -2937,12 +3017,16 @@ function renderPerkLibrary() {
         <div class="library-item-body">
           <span class="library-item-name">${escapeHtml(p.name)}</span><span class="library-item-level">${p.slots} slot${p.slots === 1 ? '' : 's'}</span>
           <div class="library-item-text">${escapeHtml(p.text)}</div>
+          <div class="library-item-cats">${perkCategoriesOf(p).map(id => {
+            const c = PERK_CATEGORIES.find(x => x.id === id);
+            return c ? `<button type="button" class="library-cat-tag${perkCategory === id ? ' active' : ''}" data-category="${id}" title="Filter by ${escapeAttr(c.label)}">${escapeHtml(c.label)}</button>` : '';
+          }).join('')}</div>
         </div>
         <button type="button" class="library-add-btn" data-name="${escapeAttr(p.name)}" title="Add to roster">+</button>
       </div>
     `).join('');
   }
-  perkLibraryList.innerHTML = anyResults ? html : '<div class="library-empty">No perks match your search.</div>';
+  perkLibraryList.innerHTML = anyResults ? html : '<div class="library-empty">No perks match these filters.</div>';
 
   perkLibraryList.querySelectorAll('.library-add-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -3008,8 +3092,8 @@ function setLastBackupAt(ts) {
 async function refreshBackupBanner() {
   if (backupBannerDismissed) { backupBanner.classList.add('hidden'); return; }
   const lastBackupAt = getLastBackupAt();
-  const [cards, rosters, adv, scen] = await Promise.all([getAllCards(), getAllRosters(), getAllAdventure(), getAllScenarios()]);
-  const changedCount = [...cards, ...rosters, ...adv, ...scen].filter(r => (r.updatedAt || 0) > lastBackupAt).length;
+  const [cards, rosters, adv, scen, veh] = await Promise.all([getAllCards(), getAllRosters(), getAllAdventure(), getAllScenarios(), getAllVehicles()]);
+  const changedCount = [...cards, ...rosters, ...adv, ...scen, ...veh].filter(r => (r.updatedAt || 0) > lastBackupAt).length;
   if (changedCount < BACKUP_NAG_THRESHOLD) { backupBanner.classList.add('hidden'); return; }
   backupBannerText.textContent = lastBackupAt
     ? `${changedCount} cards/rosters changed since your last backup. Everything lives only in this browser.`
@@ -3028,7 +3112,7 @@ document.getElementById('backup-reminder-dismiss').addEventListener('click', () 
 document.getElementById('btn-export-backup').addEventListener('click', async () => {
   const themeFilter = backupThemeFilterSelect.value;
   const data = await exportAllData(themeFilter || undefined);
-  if (!data.cards.length && !data.rosters.length && !data.adventureCards.length && !(data.scenarios || []).length) {
+  if (!data.cards.length && !data.rosters.length && !data.adventureCards.length && !(data.scenarios || []).length && !(data.vehicles || []).length) {
     alert(themeFilter
       ? `No cards found in the “${themeFilter}” Theme yet.`
       : 'Nothing saved yet. Build and save a card or roster first.');
@@ -3071,12 +3155,13 @@ importBackupFile.addEventListener('change', async (e) => {
   const rosterCount = Array.isArray(data?.rosters) ? data.rosters.length : 0;
   const adventureCount = Array.isArray(data?.adventureCards) ? data.adventureCards.length : 0;
   const scenarioCount = Array.isArray(data?.scenarios) ? data.scenarios.length : 0;
-  if (!cardCount && !rosterCount && !adventureCount && !scenarioCount) {
+  const vehicleCount = Array.isArray(data?.vehicles) ? data.vehicles.length : 0;
+  if (!cardCount && !rosterCount && !adventureCount && !scenarioCount && !vehicleCount) {
     alert('This file doesn’t look like a Pulp Alley Workshop backup.');
     return;
   }
   const proceed = confirm(
-    `Import ${cardCount} card(s), ${rosterCount} roster(s), ${adventureCount} Adventure card(s) and ${scenarioCount} scenario(s) from this backup?\n\n` +
+    `Import ${cardCount} card(s), ${rosterCount} roster(s), ${adventureCount} Adventure card(s), ${vehicleCount} vehicle(s) and ${scenarioCount} scenario(s) from this backup?\n\n` +
     `Anything already saved here with a matching ID will be overwritten by the backup’s version. Nothing else is deleted.`
   );
   if (!proceed) return;
@@ -3086,9 +3171,10 @@ importBackupFile.addEventListener('change', async (e) => {
     await refreshGallery();
     await refreshRosterTab();
     if (typeof refreshAdventure === 'function') await refreshAdventure();
+    if (typeof refreshVehicles === 'function') await refreshVehicles();
     if (typeof scRefreshMine === 'function') await scRefreshMine();
     refreshBackupBanner();
-    saveStatus.textContent = `Imported ${result.cardsImported} card(s), ${result.rostersImported} roster(s), ${result.adventureImported} Adventure card(s) and ${result.scenariosImported} scenario(s).`;
+    saveStatus.textContent = `Imported ${result.cardsImported} card(s), ${result.rostersImported} roster(s), ${result.adventureImported} Adventure card(s), ${result.vehiclesImported} vehicle(s) and ${result.scenariosImported} scenario(s).`;
     setTimeout(() => { saveStatus.textContent = ''; }, 4000);
   } catch (err) {
     alert('Import failed: ' + err.message);
@@ -3127,9 +3213,10 @@ async function refreshTrashModal() {
   }
   trashListEl.innerHTML = trash.map(entry => {
     const isAdv = entry.kind === 'adventure';
+    const isVeh = entry.kind === 'vehicle';
     const isScen = entry.kind === 'scenario';
-    const isCard = entry.kind === 'card' || isAdv;
-    const name = isScen ? (entry.record.title || 'Untitled scenario') : isAdv ? (entry.record.formData?.title || 'Untitled') : isCard ? (entry.record.formData?.name || 'Unnamed') : (entry.record.name || 'Untitled Roster');
+    const isCard = entry.kind === 'card' || isAdv || isVeh;
+    const name = isScen ? (entry.record.title || 'Untitled scenario') : isVeh ? (entry.record.formData?.name || 'Unnamed vehicle') : isAdv ? (entry.record.formData?.title || 'Untitled') : isCard ? (entry.record.formData?.name || 'Unnamed') : (entry.record.name || 'Untitled Roster');
     const daysLeft = Math.max(0, TRASH_RETENTION_DAYS - Math.floor((Date.now() - entry.deletedAt) / 86400000));
     const thumb = isCard
       ? `<img class="library-item-thumb" src="${entry.record.pngDataURL}" alt="">`
@@ -3138,7 +3225,7 @@ async function refreshTrashModal() {
       <div class="library-item" data-trash-id="${escapeAttr(entry.id)}">
         ${thumb}
         <div class="library-item-body">
-          <span class="library-item-name">${escapeHtml(name)}</span><span class="library-item-level">${isScen ? 'Scenario' : isAdv ? 'Adventure card' : isCard ? 'Card' : 'Roster'}</span>
+          <span class="library-item-name">${escapeHtml(name)}</span><span class="library-item-level">${isScen ? 'Scenario' : isVeh ? 'Vehicle' : isAdv ? 'Adventure card' : isCard ? 'Card' : 'Roster'}</span>
           <div class="library-item-text">Deleted ${formatDaysAgo(entry.deletedAt)}, ${daysLeft > 0 ? `auto-removes in ${daysLeft} day${daysLeft === 1 ? '' : 's'}` : 'auto-removing soon'}</div>
         </div>
         <div class="library-item-actions">
@@ -3167,6 +3254,7 @@ trashListEl.addEventListener('click', async (e) => {
     const kind = await restoreFromTrash(trashId);
     if (kind === 'card') { await refreshGallery(); getAllCards().then(refreshThemeOptions); }
     else if (kind === 'adventure') { if (typeof refreshAdventure === 'function') await refreshAdventure(); }
+    else if (kind === 'vehicle') { if (typeof refreshVehicles === 'function') await refreshVehicles(); }
     else if (kind === 'roster') { await refreshRosterTab(); }
     else if (kind === 'scenario') { if (typeof scRefreshMine === 'function') await scRefreshMine(); }
     await refreshTrashModal();

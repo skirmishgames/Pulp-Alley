@@ -30,7 +30,7 @@ const ok = (m) => console.log('OK   ' + m);
 
     // Every tile leads to its page, and the logo always comes back home.
     const tiles = await page.$$eval('.home-tile', as => as.map(a => a.getAttribute('href').slice(1)));
-    assert.deepStrictEqual(tiles, ['designer', 'adventure', 'gallery', 'print', 'roster', 'scenarios', 'scenario-gen', 'scenario-design', 'scenario-guide', 'submit', 'quickref', 'rules-index', 'buying-guide']);
+    assert.deepStrictEqual(tiles, ['designer', 'adventure', 'vehicles', 'gallery', 'print', 'roster', 'scenarios', 'scenario-gen', 'scenario-design', 'scenario-guide', 'submit', 'quickref', 'rules-index', 'buying-guide']);
     for (const t of tiles) {
       await page.click(`.home-tile[href="#${t}"]`);
       await page.waitForTimeout(250);
@@ -42,7 +42,7 @@ const ok = (m) => console.log('OK   ' + m);
       assert(await page.isVisible('#tab-home'), 'logo goes home from ' + t);
       assert.strictEqual(await page.evaluate(() => location.hash), '');
     }
-    ok('All 13 tiles open their page, and the logo brings you back home each time');
+    ok('All 14 tiles open their page, and the logo brings you back home each time');
 
     await page.click('.home-cta a[href="#designer"]');
     await page.waitForSelector('#tab-designer', { state: 'visible' });

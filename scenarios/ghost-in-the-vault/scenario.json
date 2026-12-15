@@ -7,7 +7,7 @@
     "author": "Ivan and Claude",
     "tagline": "The codes are scattered. The vault is sealed. And you are not the only one who wants what is inside.",
     "setting": "",
-    "version": "1.1",
+    "version": "1.0",
     "background": "Deep inside a remote Imperial relay station, a Rebel intelligence operative has done the unthinkable. Before she was taken, Agent Kira Senn burned the vault's master authorisation and left the lock running on its fallback registry: four separate credentials, each still recognised by the door, each sitting somewhere else in the station. The central archive holds months of classified fleet movement orders. It sealed itself the moment she did it. Any one of those four credentials will open it, and right now nobody holds any of them.\n\nTwo teams hit the facility within minutes of each other. A Rebel squad came in on Kira's last transmission to pull her out and get the data off the station before the Empire resets the security grid. An Imperial rapid-response unit, dispatched the second the alarm sounded, has orders to wipe the archive and leave nothing behind worth recovering. Both sides have the same floor plan. Both can see exactly what is lying around the station. That is precisely the problem.\n\nThe two sides do not want the same outcome, and that is what makes this ugly. The Empire only has to reach the terminal and trigger the purge. Thirty seconds at the console and the problem stops existing. The Rebels have to open the vault, take what is inside, and carry it off the station alive. One of those jobs is far harder than the other, and the grid is already rebooting.",
     "hooks": [
       "You are the Rebel squad sent in on Agent Kira Senn's last transmission to get her, and the data, off the station.",

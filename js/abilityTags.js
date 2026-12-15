@@ -13,32 +13,31 @@ const ABILITY_CATEGORIES = [
   { id: 'fortune',  label: 'Fortune and perils',     hint: 'Fortune cards, challenges and perils' },
   { id: 'team',     label: 'Team and resources',     hint: 'Helping colleagues, roster, gear and other resource points' },
   { id: 'control',  label: 'Control and horror',     hint: 'Controlling enemies, mind effects and Horror' },
-  { id: 'creature', label: 'Creatures and NPCs',     hint: 'Animals, monsters, minions and NPC-only abilities' },
-  { id: 'drawback', label: 'Drawbacks',              hint: 'Abilities that cost you something, or are taken for a trade-off' }
+  { id: 'creature', label: 'Creatures and NPCs',     hint: 'Animals, monsters, minions and NPC-only abilities' }
 ];
 
 // Two-letter codes keep this table short. Keys are ability names.
 const ABILITY_CATEGORY_CODES = {
   me: 'melee', ra: 'ranged', bu: 'bursts', de: 'defence', mo: 'movement', st: 'stealth',
-  sk: 'skills', fo: 'fortune', te: 'team', co: 'control', cr: 'creature', dr: 'drawback'
+  sk: 'skills', fo: 'fortune', te: 'team', co: 'control', cr: 'creature'
 };
 
 const ABILITY_TAGS_RAW = {
   // Level 1
   'Acrobat': 'sk de', 'Agile': 'sk de', 'Animal': 'cr sk', 'Aquatic': 'cr mo',
-  'Armored': 'de', 'Beast': 'cr dr', 'Brainy': 'sk', 'Brute': 'me sk', 'Clever': 'sk',
+  'Armored': 'de', 'Beast': 'cr', 'Brainy': 'sk', 'Brute': 'me sk', 'Clever': 'sk',
   'Covert': 'st', 'Crafty': 'sk', 'Crush': 'me cr', 'Evasive': 'st cr', 'Fierce': 'me sk',
-  'Goon': 'cr dr', 'Hard-Nosed': 'sk', 'Marksman': 'ra sk', 'Mighty': 'sk', 'Mindless': 'cr sk',
-  'Monster': 'cr co', 'Mounted': 'mo', 'Plan': 'sk', 'Reanimated': 'cr de dr', 'Savvy': 'sk',
+  'Goon': 'cr', 'Hard-Nosed': 'sk', 'Marksman': 'ra sk', 'Mighty': 'sk', 'Mindless': 'cr sk',
+  'Monster': 'cr co', 'Mounted': 'mo', 'Plan': 'sk', 'Reanimated': 'cr de', 'Savvy': 'sk',
   'Shadowy': 'st', 'Sharp': 'ra sk', 'Short Burst': 'bu', 'Short Range': 'ra', 'Slam': 'me sk',
   'Sly': 'sk de', 'Speedy': 'mo', 'Swarm': 'cr fo', 'Torment': 'co cr', 'Toxin': 'cr de',
-  'Trick': 'ra sk', 'Vicious': 'cr fo', 'True Believer': 'sk dr', 'Two-Fisted': 'sk dr', 'Winged': 'mo cr',
+  'Trick': 'ra sk', 'Vicious': 'cr fo', 'True Believer': 'sk', 'Two-Fisted': 'sk', 'Winged': 'mo cr',
   // Level 2
   'Big': 'de sk', 'Long Burst': 'bu', 'Burst Fire': 'bu', 'Close Combat': 'me ra', 'Daredevil': 'fo',
-  'Dithering': 'dr', 'Doc': 'te de', 'Drag': 'ra', 'Eagle-Eyed': 'ra', 'Faint of Heart': 'dr',
-  'Harmless': 'dr', 'Hindrance': 'dr', 'Insight': 'fo', 'Intrepid': 'mo', 'Impetuous': 'dr',
+  'Dithering': 'sk', 'Doc': 'te de', 'Drag': 'ra', 'Eagle-Eyed': 'ra', 'Faint of Heart': 'de',
+  'Harmless': 'de sk', 'Hindrance': 'sk', 'Insight': 'fo', 'Intrepid': 'mo', 'Impetuous': 'fo',
   'Inventor': 'te', 'Noblesse': 'de', 'Relentless': 'me mo', 'Shapeshifter': 'cr', 'Shock': 'co',
-  'Smoke': 'bu st', 'Unearthly': 'de co', 'Unlucky': 'dr fo', 'T.B.D.': 'sk', 'Trench Fighter': 'de ra',
+  'Smoke': 'bu st', 'Unearthly': 'de co', 'Unlucky': 'fo', 'T.B.D.': 'sk', 'Trench Fighter': 'de ra',
   'Drop Burst': 'bu mo', 'Extended Burst': 'bu', 'Heavy Burst': 'bu', 'Sustained Burst': 'bu',
   'Sweeping Burst': 'bu', 'Tactical Burst': 'bu',
   // Level 3
@@ -58,7 +57,7 @@ const ABILITY_TAGS_RAW = {
   'Summon': 'te cr', 'Tactician': 'te', 'Untouchable': 'de', 'Wealthy': 'te', 'Fade': 'st',
   'Gambler': 'fo', 'Wild Card': 'fo',
   // Epic
-  'Blood Frenzy': 'me mo', 'Concentrate': 'sk', 'Consume': 'me', 'Creeper': 'dr', 'Dauntless': 'sk de',
+  'Blood Frenzy': 'me mo', 'Concentrate': 'sk', 'Consume': 'me', 'Creeper': 'mo', 'Dauntless': 'sk de',
   'Double-Dealing': 'me', 'Immolate': 'bu ra', 'Giant': 'de sk cr', 'Insidious': 'co', 'Juggernaut': 'mo',
   'Long Reach': 'me ra', 'Mend': 'de', 'Mesmerize': 'co', 'Monstrous': 'de cr', 'Predator': 'st cr',
   'Protection': 'fo de', 'Rampage': 'bu', 'Revive': 'de', 'Unspeakable': 'co',

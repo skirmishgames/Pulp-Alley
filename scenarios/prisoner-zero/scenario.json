@@ -7,7 +7,7 @@
     "author": "Ivan and Claude",
     "tagline": "She knows everything. And right now, she is somewhere on this ship.",
     "setting": "",
-    "version": "1.1",
+    "version": "1.0",
     "background": "The Vengeance runs a clean manifest: corporate freight, standard maintenance staff, and one high-priority container marked Bio Research Material, Restricted. Nobody outside three board members and the ship's captain knows that container is a reinforced cell, or that it holds Dr. Yara Solis, the senior research director who walked out of Helix Industries six weeks ago with a head full of other people's crimes and nowhere to put them. She was caught. Her testimony was sealed. The Vengeance was supposed to deliver her somewhere she would quietly stop being a problem.\n\nSomeone found out. Wren's Irregulars, a small professional crew who ask no questions and finish the job, cut through the maintenance airlock from a disguised salvage freighter running dark alongside. They have floor plans, a countdown, and a contact name: Chief Mechanic Dawes, a ship's hand who wants off the Vengeance more than he wants anything else. On the Bridge, Corporate Security Chief Harkov took the hull-breach alarm thirty seconds ago and already has his people moving.\n\nBoth teams are heading for the same place. The Brig sits off the main corridor spine past several bulkhead junctions, and the cell door needs a physical keycard last seen in the Captain's Cabin. The corridors are about to get very crowded. The ship's AI has already begun its lockdown sequence, and it does not care which side anybody is on.",
     "hooks": [
       "You are Wren's Irregulars, hired to get Dr. Yara Solis off the ship alive.",

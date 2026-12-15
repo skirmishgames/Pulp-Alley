@@ -105,12 +105,20 @@ Contact: skirmishgames.app@gmail.com
   text is a starting point, not locked in — edit it freely afterward to tweak
   wording or write a homebrew variant, same as the name. You can still type
   any custom/homebrew ability name from scratch — it just won't autocomplete.
+- **Perk Library** — "Browse Perk Library" on the League Roster lists all 41
+  perks by slot cost, as in the rulebook. Filter by slots, narrow by category
+  (Resource points, Extra abilities, Roster and leadership, Combat and
+  shooting, Dice and re-rolls, Fortune and recovery, Dominion), or
+  search. The filters combine, the number on each chip follows the slot filter
+  and search, and every perk shows its categories as small tags you can click
+  to filter. The categories are this tool's own grouping, kept in
+  `js/perkTags.js`, and a perk can sit in more than one.
 - **Ability Library** — "Browse Ability Library" opens a searchable, filterable
   catalog of all 153 abilities sorted by level exactly as in the rulebook
   (Level 1 → 2 → 3 → 4 → Epic). Filter to one level, narrow by category
   (Melee, Ranged, Bursts and areas, Defence and recovery, Movement, Stealth
   and spotting, Skill dice and bonuses, Fortune and perils, Team and
-  resources, Control and horror, Creatures and NPCs, Drawbacks), or search by
+  resources, Control and horror, Creatures and NPCs), or search by
   name/text. The three filters combine, and the number on each category chip
   follows the level and search you have set. Every ability shows its categories
   as small tags you can click to filter. The categories are this tool's own
@@ -224,6 +232,9 @@ Contact: skirmishgames.app@gmail.com
   the card's plain background instead). Previously transparent areas
   flattened to solid black; images are now re-encoded to preserve alpha
   instead of forcing JPEG.
+- **Character Cards** has a "← My Cards" button at the top of the form, so you can get back to your saved cards in one click. Anything not yet saved stays in the form.
+- **Header menu**: **Cards Design** holds Character Cards, Adventure Cards and Vehicle Cards. **My Cards** is its own button next to it, one click away. The Print page is opened from My Cards ("Print selected →"), keeps My Cards lit in the header, and has "← My Cards" to go back; `#print` still opens it directly.
+- **My Cards** has two sections. **Characters** holds Leaders, Sidekicks, Allies, Followers, Villains, Creatures, Gangs, Custom, Associates and Backup. **Assets** holds the one-scenario resource cards from Core Rules p. 93-100: Contacts, Gear (with a Gadgets filter for Gear whose text starts "Gadget."), Minions, Cult and Gifts. Each section has its own Card Type filter and a count, the open section is remembered, and "← My Cards" in the designer opens the section of the card being edited.
 - **My Cards** — save cards locally in your browser (IndexedDB), edit or
   delete them later, no server required. Saving requires no confirmation
   unless the Name field is blank, in which case a quick "save it anyway as
@@ -432,12 +443,14 @@ Contact: skirmishgames.app@gmail.com
 - Fully offline-capable: fonts and the PDF library are bundled in the repo,
   no third-party CDN calls at runtime.
 - **About** - what the tool is, where to buy the official game, how to send
-  feedback through GitHub Issues, and notes on storage and printing.
+  feedback through GitHub Issues, and notes on storage and printing. A "Support the project" block links to the Buy Me a Coffee page, and the footer on every page has a "Buy Ivan a coffee" link to the same place (https://buymeacoffee.com/skirmishgames). Both open in a new tab and neither is on cards or PDFs.
 
 ## Scenarios
 
 - **Scenario Design** writes a scenario in the shape of the official ones: title and pulp quote, background, why your league is here, at a glance (players, type, table, deployment, turn limit, rewards), set-up, plot points, special rules, wrap-up and designer's notes. A map editor places plot points, terrain, areas and markers on a 2' to 4' table and warns when plot points are under 6" from a side or from each other. NPC cards from My Cards and Reward or Spoiler cards from the Adventure Deck can be attached. It saves as you type, prints as an A4 PDF (cards 9 to a page with crop marks, Adventure backs mirrored), and exports or imports a `.pulp-scenario.json` file to share with friends.
-- **Fan scenarios** lists shared scenarios from `scenarios/index.json`, with search and filters. Each one opens as a page (`#scenarios/<id>`), prints as a PDF, copies into Scenario Design, and has a Send playtest feedback email. A scenario counts as Playtested after 3 reports.
+- **Fan scenarios** lists shared scenarios from `scenarios/index.json`, with search and filters for genre, number of players, type and Playtested. The Players and Type choices only list what a fan scenario offers ("2 to 4" counts as 2, 3 and 4 players), and the Type filter stays hidden until at least two types are in use, so there is no Co-op or Solo option yet. Each one opens as a page (`#scenarios/<id>`), prints as a PDF, copies into Scenario Design, and has a Send playtest feedback email. A scenario counts as Playtested after 3 reports.
+- **Vehicle Cards** (Cards menu) makes cards for cars, primitive vehicles, boats, airships and airplanes from Gadgets, Guns & Vehicles (2014). Pick one of the book's 30 profiles and it fills Size, Passengers, Reliability, Defense, Special and Points. Add armor, guns (each with its own gun modifications) and vehicle or airplane modifications, and the card works out Passengers, Armor, Reliability, the extra Special rules and the total points (two modification points per Gear point, GGV p. 15). Warnings flag a modification that is too big for the vehicle, guns without enough crew seats, and Open with Enclosed. Three styles: Classical pulp, Modern and Sci-fi. Each style offers the vehicles of its era: Classical has all 30, Modern drops the horse-drawn vehicles, and Sci-fi also drops the dog sled, kayak and canoe. Switching style on a vehicle the new style does not offer moves it to the nearest profile it does (same kind, closest Size, then closest seats). Each style renames the vehicle types (a Coupe is a Muscle Car in Modern and a Landspeeder in Sci-fi) and has its own list of 12 names per vehicle family, with a dice button to roll one. Card size follows Size: Standard (2.5 x 3.5 in) for Size 1, Tarot (2.75 x 4.75 in) for Size 2, Large (3.5 x 5 in) for Size 3 and 4, or pick one. Upload image sits right under the card preview (or drop an image on the card), with zoom, pan, sepia and remove controls once an image is in. With no image uploaded, the card shows a drawing of the vehicle in the card's style (1930s for Classical, today's for Modern, wheel-less repulsor craft for Sci-fi; `js/vehicleIcons.js`). The card has a Reliability track to mark damage (d12 to Wreck) and a seat for every passenger, driver first. Vehicles save to My Vehicles (own IndexedDB store, in backups and Recently Deleted) and print as an A4 PDF with crop marks, 9 Standard or 4 Tarot or Large cards to a page. Profiles, modifications, rules summaries and names live in `js/vehicleData.js`, drawing in `js/vehicleRenderer.js`.
+- **Adventure Cards** image upload sits right under the card preview, like Vehicle Cards: an "Upload image" button (it becomes "Change image"), drop an image on the card, then zoom, pan, sepia and remove. The art prints on the front only, so uploading from the Back view flips to the Front.
 - **Scenario Generator** rolls a whole scenario in one click: a genre and place, a shape (the six Core Rules scenarios plus Extraction and Hold the Centre), five plot points where each minor does a different job, 1 to 3 special rules, a timed twist, an optional spoiler card, a victory condition and a call to action. Options pick the type (Versus, Co-op, Solo), players, genre, size, non-player characters and the plot point cards. By default the plot point challenges and rewards come from the Adventure Deck (2024): the generator picks one of its 47 Scenario cards per plot point to suit its kind (an object, a person, a clue, a lock in the way), shows each card in full, and puts the spoiler card in with them. Switch to Core rules for Fortune and Reward cards instead. Every part can be locked or re-rolled on its own. The whole scenario is in the address (`#scenario-gen/<code>`), so a link opens the exact same one. It copies as text, and **Open in Scenario Design** sends it to the editor to adjust, map and print. The tables live in `js/scenarioGenData.js`: the Adventure Deck Scenario cards (PA SC 001 to 047, `SG_DECK`), plot point names from the Core Rules d10 tables (p. 78), 14 genres, 8 shapes, 15 plot point jobs, 25 special rules, 12 twists and 3 spoiler cards. Parts that conflict (two rules that both limit line-of-sight, say) are never combined. To add content, add an entry to the right table; no other code changes.
 - **Design guide** covers the parts of a scenario, plot points, deployment, twists, NPCs, common special rules (with book pages) and playtesting, plus a spark generator.
 - **Submit** packs a scenario into a submission file and opens a pre-filled email to skirmishgames.app@gmail.com.
@@ -518,7 +531,7 @@ the panel.
 ## Project structure
 
 ```
-index.html          Single-page app (Character Cards / Adventure Cards / My Cards / League Roster / Print Sheet / Quick Reference / Rules Index / About)
+index.html          Single-page app (Character Cards / Adventure Cards / Vehicle Cards / My Cards / League Roster / Print Sheet / Quick Reference / Rules Index / About)
 css/styles.css       App UI styling
 css/fonts.css         Self-hosted Inter + Rajdhani font faces
 js/cardRenderer.js    Canvas renderer for a single card (750x1050px portrait; 1050x750px landscape for the Associate Card Type)
@@ -528,6 +541,7 @@ js/app.js               Form wiring, portrait drag/zoom, gallery, exports, roste
 js/quickRef.js          Quick Reference content, icons, on-screen sheets and the two-page PDF
 js/abilitiesData.js     Full 153-ability catalog (Level 1-4 + Epic, incl. Special Burst and NPC-only abilities) + 6 Gang-only abilities
 js/abilityTags.js       Ability Library categories (Melee, Ranged, Bursts and areas, ...) for every ability
+js/perkTags.js          Perk Library categories (Resource points, Extra abilities, Dominion, ...) for every perk
 js/rulesIndexData.js    Rules Index keywords -> book + printed page (Core Rules, Gadgets Guns & Vehicles, Vice Alley)
 js/rulesIndexQuickstart.js  Rule text from the free Quickstart for the Core Rules keywords it explains
 js/scenarioGenData.js   Tables for the Scenario Generator (genres, shapes, plot point jobs, rules, twists)

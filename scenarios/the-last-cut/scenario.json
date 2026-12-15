@@ -7,7 +7,7 @@
     "author": "Ivan and Claude",
     "tagline": "Ortega skipped. The money did not. Tonight that gets settled.",
     "setting": "",
-    "version": "1.1",
+    "version": "1.0",
     "background": "Ortega's Den has no official name and no official existence. It is three connected buildings arranged around a central cantina at the edge of a frontier settlement the maps label only as Waypoint 7. The compound has a walled yard, a docking bay big enough for two light freighters, and passages running between the buildings at odd angles, the result of six years of additions nobody planned. Ortega ran his operation out of here until he miscounted which debts were safe to leave unpaid. The place has been dark for three months.\n\nWord got out that Ortega's last deal never settled. The payout, hard credits and a ledger naming every buyer in three systems, never left the compound. Two outfits chase the same rumour on the same night. Crew Velasco ran the original job and never saw a credit of it, which in their reading makes the money theirs. On the far side of the compound wall, Crew Mira work for the syndicate that bankrolled the operation in the first place. They want their stake back and they want the ledger in their own hands rather than anybody else's.\n\nBoth crews breach the perimeter through opposite entry points within minutes of each other. The cantina's strip lighting blinks on, rigged by Ortega out of spite before he ran or tripped by a pressure sensor nobody ever disabled. Two outfits now stand in the same cramped compound chasing the same prize, and there is nothing left for either of them to negotiate.",
     "hooks": [
       "You are Crew Velasco: you ran Ortega's last job and never saw a credit of it.",

@@ -12,7 +12,7 @@
       "Crime",
       "Heist"
     ],
-    "version": "1.1",
+    "version": "1.0",
     "background": "The pleasure yacht Velvet Tusk came down hard in the Gorrak Wastes, ploughing a furrow half a kilometre long before it slammed into a canyon wall. Aboard was Maraga the Hutt, queen of three smuggling routes and owner of the most expensive vault core in the Outer Rim. Maraga did not survive. The vault did. Inside it sit her credits, her spice accounts and the codes to every cache she ever filled. Its distress beacon is still screaming.\n\nThree crews heard that beacon, and it does not matter who they are. A bounty hunter guild, a rebel cell short on funds, an Imperial salvage team, a Mandalorian clan or a rival cartel: every one of them knows that whoever walks away with that vault core walks away rich. Nobody brought enough firepower to fight two rivals at once, and nobody trusts anyone enough to share. Each crew has a ship waiting just over the dunes.\n\nThe crews come over the ridges at first light, close enough to see each other's dust. The wreck still smokes. Maraga's majordomo is staggering around the escape pod, the cockpit recorder is blinking and a coaxium tank is leaking by the engines. Inside the hull, what is left of the Hutt's own guard is cutting its way out, and those brutes answer to whoever wears their dead mistress's signet. Nobody wants to be near the hatch when it opens.",
     "hooks": [
       "You are bounty hunters, and Maraga's majordomo has a price on his head.",

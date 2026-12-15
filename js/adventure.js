@@ -70,7 +70,11 @@ function advApplyKind() {
 }
 
 function advSetImageControls() {
-  advEl('ac-img-controls').style.display = advState.image ? '' : 'none';
+  const has = !!advState.image;
+  advEl('ac-img-controls').style.display = has ? '' : 'none';
+  advEl('ac-image-hint').style.display = has ? 'none' : '';
+  advEl('ac-image-btn').textContent = has ? '🖼 Change image' : '🖼 Upload image';
+  advEl('ac-image-btn').className = has ? 'btn-secondary' : 'btn-primary';
 }
 
 let advDrawToken = 0;
@@ -124,6 +128,7 @@ function advResetForm() {
   advState.image = null;
   advSetImageControls();
   advEl('ac-zoom').value = 1; advEl('ac-pan-x').value = 0; advEl('ac-pan-y').value = 0;
+  advEl('ac-sepia').checked = true; // the image controls sit outside the form, so reset() misses them
   advApplyKind();
   advRedraw();
 }
@@ -307,16 +312,25 @@ function advSyncSideButtons() {
     const p = advEl('ac-preset');
     if (p.value && p.value !== advEl('ac-title').value) p.value = '';
   });
-  advEl('ac-image-file').addEventListener('change', async (e) => {
-    const file = e.target.files[0];
+  const useImageFile = async (file) => {
     if (!file) return;
+    if (!/^image\//.test(file.type)) { advFlash('That file is not an image.'); return; }
     try {
       await advSetImageFromDataURL(await advLoadImageFile(file));
       advEl('ac-zoom').value = 1; advEl('ac-pan-x').value = 0; advEl('ac-pan-y').value = 0;
+      if (advState.side !== 'front') { advState.side = 'front'; advSyncSideButtons(); } // the art only prints on the front
       advRedraw();
     } catch (err) { advFlash(err.message); }
-    e.target.value = '';
-  });
+  };
+  advEl('ac-image-btn').addEventListener('click', () => advEl('ac-image-file').click());
+  advEl('ac-image-file').addEventListener('change', async (e) => { await useImageFile(e.target.files[0]); e.target.value = ''; });
+  const acv = advEl('ac-canvas');
+  acv.addEventListener('dragover', (e) => { e.preventDefault(); acv.classList.add('is-drop'); });
+  acv.addEventListener('dragleave', () => acv.classList.remove('is-drop'));
+  acv.addEventListener('drop', (e) => { e.preventDefault(); acv.classList.remove('is-drop'); useImageFile(e.dataTransfer.files[0]); });
+  // The image controls sit under the preview, outside the form.
+  advEl('ac-img-controls').addEventListener('input', () => advRedraw());
+  advEl('ac-img-controls').addEventListener('change', () => advRedraw());
   advEl('ac-remove-image').addEventListener('click', async () => { await advSetImageFromDataURL(null); advRedraw(); });
 
   advEl('ac-show-front').addEventListener('click', () => { advState.side = 'front'; advSyncSideButtons(); advRedraw(); });

@@ -7,10 +7,11 @@ async function homeRefreshCounts() {
   const el = document.getElementById('home-counts');
   if (!el) return;
   try {
-    const [cards, adv, rosters, scen] = await Promise.all([getAllCards(), getAllAdventure(), getAllRosters(), getAllScenarios()]);
+    const [cards, adv, rosters, scen, veh] = await Promise.all([getAllCards(), getAllAdventure(), getAllRosters(), getAllScenarios(), getAllVehicles()]);
     const parts = [];
     if (cards.length) parts.push(homePlural(cards.length, 'character card', 'character cards'));
     if (adv.length) parts.push(homePlural(adv.length, 'Adventure card', 'Adventure cards'));
+    if (veh.length) parts.push(homePlural(veh.length, 'vehicle card', 'vehicle cards'));
     if (rosters.length) parts.push(homePlural(rosters.length, 'league roster', 'league rosters'));
     if (scen.length) parts.push(homePlural(scen.length, 'scenario', 'scenarios'));
     if (!parts.length) { el.textContent = 'Nothing saved yet. Start with a character card or a scenario.'; return; }

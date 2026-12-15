@@ -1298,7 +1298,7 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 @media (max-width: 760px) {
   header.topbar { position: static; padding: 10px 14px; }
   main { padding: 16px 12px 48px; }
-  .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; max-width: 100%; }
   .tabs::-webkit-scrollbar { display: none; }
   .tabs .tab-btn, .tabs .btn-icon { flex: none; }
   .backup-actions { width: 100%; }
@@ -1433,7 +1433,6 @@ body.sheet-open { overflow: hidden; }
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
 .menu-panel[hidden] { display: none; }
-.menu-btn, .menu-panel .tab-btn { touch-action: manipulation; -webkit-tap-highlight-color: rgba(255, 255, 255, 0.15); }
 .menu-panel .tab-btn { text-align: left; width: 100%; padding: 10px 12px; }
 .menu-panel .tab-btn.active { background: var(--mustard); color: #241b13; }
 

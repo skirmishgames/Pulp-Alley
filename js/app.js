@@ -31,13 +31,13 @@ function isTouchScreen() {
 const TAB_IDS = new Set(['home', ...[...document.querySelectorAll('.tab-btn')].map(b => b.dataset.tab)]);
 function activateTab(tab, opts = {}) {
   if (!TAB_IDS.has(tab)) tab = 'home';
-  closeMenus();
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tab}`));
   // A menu button lights up when one of the pages inside it is open.
   document.querySelectorAll('.menu').forEach(m => m.classList.toggle('active', !!m.querySelector(`.tab-btn[data-tab="${tab}"]`)));
   // The Print page is opened from My Cards, so My Cards stays lit there.
   if (tab === 'print') document.querySelectorAll('nav.tabs .tab-btn[data-tab="gallery"]').forEach(b => b.classList.add('active'));
+  closeMenus();
   if (tab === 'gallery') refreshGallery();
   if (tab === 'roster') refreshRosterTab();
   if (tab === 'print') refreshPrintSheet();
@@ -61,22 +61,15 @@ function activateTab(tab, opts = {}) {
 }
 
 // ---------------- Header menus (Cards, Scenarios, Rules) ----------------
-// While a menu is open its panel is moved to <body>. On phones the tab row is a
-// swipeable scroller, and iOS Safari clips or mis-stacks a fixed panel that
-// sits inside a scroller, so the menu looked dead. Closing puts it back.
-const menuOpenAt = { y: 0, w: 0 };
 function closeMenus(except) {
   document.querySelectorAll('.menu').forEach(m => {
     if (m === except) return;
-    const b = m.querySelector('.menu-btn'), p = m._panel;
-    if (!p) return;
+    const b = m.querySelector('.menu-btn'), p = m.querySelector('.menu-panel');
     b.setAttribute('aria-expanded', 'false'); p.hidden = true;
-    if (p.parentElement !== m) m.appendChild(p);
   });
 }
 document.querySelectorAll('.menu').forEach(m => {
   const b = m.querySelector('.menu-btn'), p = m.querySelector('.menu-panel');
-  m._panel = p;
   b.addEventListener('click', (e) => {
     e.stopPropagation();
     const open = p.hidden;
@@ -84,8 +77,6 @@ document.querySelectorAll('.menu').forEach(m => {
     p.hidden = !open;
     b.setAttribute('aria-expanded', String(open));
     if (open) {
-      document.body.appendChild(p);
-      menuOpenAt.y = window.scrollY; menuOpenAt.w = window.innerWidth;
       // Fixed position, so a swipeable (overflow) tab row on phones never clips it.
       const r = b.getBoundingClientRect();
       const hdr = document.querySelector('header.topbar').getBoundingClientRect();
@@ -93,27 +84,19 @@ document.querySelectorAll('.menu').forEach(m => {
       const w = p.offsetWidth;
       p.style.left = Math.round(Math.max(8, Math.min(r.left, window.innerWidth - w - 8))) + 'px';
       const first = p.querySelector('.tab-btn'); if (first && e.detail === 0) first.focus();
-    } else if (p.parentElement !== m) m.appendChild(p);
+    }
   });
-  const onKey = (e) => {
+  m.addEventListener('keydown', (e) => {
     const items = [...p.querySelectorAll('.tab-btn')];
     const i = items.indexOf(document.activeElement);
     if (e.key === 'Escape') { closeMenus(); b.focus(); }
     else if (e.key === 'ArrowDown' && !p.hidden) { e.preventDefault(); items[(i + 1) % items.length].focus(); }
     else if (e.key === 'ArrowUp' && !p.hidden) { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
-  };
-  m.addEventListener('keydown', onKey);
-  p.addEventListener('keydown', onKey);
+  });
 });
-// A tap outside closes the menu. iOS does not send click for taps on plain
-// page areas, so listen for the touch itself as well.
-const menuOutside = (e) => { if (!e.target.closest('.menu, .menu-panel')) closeMenus(); };
-document.addEventListener('click', menuOutside);
-document.addEventListener('touchstart', menuOutside, { passive: true });
-// iOS fires resize when the address bar slides and scroll for tiny nudges, so
-// close only on a real width change or a real scroll.
-window.addEventListener('resize', () => { if (window.innerWidth !== menuOpenAt.w) closeMenus(); });
-window.addEventListener('scroll', () => { if (Math.abs(window.scrollY - menuOpenAt.y) > 24) closeMenus(); }, { passive: true });
+document.addEventListener('click', (e) => { if (!e.target.closest('.menu')) closeMenus(); });
+window.addEventListener('resize', () => closeMenus());
+window.addEventListener('scroll', () => closeMenus(), { passive: true });
 
 // Open the page named in the address (#about, #scenarios/<id> and so on).
 function routeFromHash() {

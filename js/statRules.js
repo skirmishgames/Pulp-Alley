@@ -24,10 +24,13 @@ const STAT_DIE_ORDER = [6, 8, 10, 12];
 
 // hi = the higher tier [dice, die-type], lo = the lower tier. "high" is how
 // many of the six skills start at the higher tier.
+// Number of dice and dice-type are chosen separately (p. 9-10): a Leader
+// puts 3 dice on four skills and d10 on four skills, but they need not be
+// the same four. The rulebook's own Sky Pirates do this.
 const STAT_START = {
-  Leader:   { high: 4, hi: [3, 10], lo: [2, 8], page: 9,  text: 'four skills start at 3d10 and two at 2d8' },
-  Sidekick: { high: 3, hi: [3, 8],  lo: [2, 6], page: 9,  text: 'three skills start at 3d8 and three at 2d6' },
-  Ally:     { high: 2, hi: [2, 6],  lo: [1, 6], page: 10, text: 'two skills start at 2d6 and four at 1d6' },
+  Leader:   { high: 4, hi: [3, 10], lo: [2, 8], page: 9,  text: 'four skills start with 3 dice and two with 2, and separately four skills start at d10 and two at d8' },
+  Sidekick: { high: 3, hi: [3, 8],  lo: [2, 6], page: 9,  text: 'three skills start with 3 dice and three with 2, and separately three skills start at d8 and three at d6' },
+  Ally:     { high: 2, hi: [2, 6],  lo: [1, 6], page: 10, text: 'two skills start with 2 dice and four with 1, all at d6' },
   Follower: { high: 0, hi: [1, 6],  lo: [1, 6], page: 10, text: 'every skill starts at 1d6' },
 };
 
@@ -95,7 +98,8 @@ function statGap(a, b) {
 }
 
 // The expected starting skills for a card type, as a list of candidate
-// profiles (one per way of choosing which skills get the higher tier).
+// profiles: every way of choosing which skills get more dice, crossed with
+// every way of choosing which skills get the bigger die.
 function statBaseCandidates(cardType, models, mob) {
   if (cardType === 'Gang') {
     const combat = mob ? 1 : Math.min(5, Math.max(1, Math.ceil((models || 5) / 2)));
@@ -105,11 +109,21 @@ function statBaseCandidates(cardType, models, mob) {
   }
   const start = STAT_START[cardType];
   if (!start) return null;
-  return statSubsets(STAT_KEYS, start.high).map(high => {
-    const skills = {};
-    STAT_KEYS.forEach(k => { const t = high.includes(k) ? start.hi : start.lo; skills[k] = { n: t[0], d: t[1] }; });
-    return skills;
+  const subsets = statSubsets(STAT_KEYS, start.high);
+  const out = [];
+  subsets.forEach(moreDice => {
+    subsets.forEach(biggerDie => {
+      const skills = {};
+      STAT_KEYS.forEach(k => {
+        skills[k] = {
+          n: moreDice.includes(k) ? start.hi[0] : start.lo[0],
+          d: biggerDie.includes(k) ? start.hi[1] : start.lo[1],
+        };
+      });
+      out.push(skills);
+    });
   });
+  return out;
 }
 
 function statCloneSkills(skills) {

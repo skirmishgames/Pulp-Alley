@@ -1,0 +1,14 @@
+{
+  "updated": "2026-12-15",
+  "sets": [
+    {
+      "id": "star-wars",
+      "title": "Star Wars Cards",
+      "file": "fancards/star-wars.json",
+      "author": "Ivan and Claude",
+      "theme": "Star Wars",
+      "summary": "Rebels, the Empire and the galaxy's mercenaries, built from the official Pulp Alley abilities with names to match. Made for Star Wars: Legion miniatures, from Luke and Vader down to Ewoks, Mudtroopers and Weequay pirates.",
+      "added": "2026-12-15"
+    }
+  ]
+}

@@ -36,6 +36,7 @@
         <button class="tab-btn" data-tab="designer">Character Cards</button>
         <button class="tab-btn" data-tab="adventure">Adventure Cards</button>
         <button class="tab-btn" data-tab="vehicles">Vehicle Cards</button>
+        <button class="tab-btn" data-tab="fan-cards">Fan Made Cards</button>
       </div>
     </div>
     <button class="tab-btn top-tab" data-tab="gallery">My Cards</button>
@@ -101,6 +102,7 @@
         <a class="home-tile" href="#adventure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="1.5"/><path d="M5 7h14"/><path d="M12 10.5v5"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg><span class="home-tile-title">Adventure Cards</span><span class="home-tile-text">Your own Challenge, Peril, Reward and Spoiler cards.</span></a>
         <a class="home-tile" href="#vehicles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5V12l2.2-4.6A1.5 1.5 0 0 1 6.6 6.5h10.8a1.5 1.5 0 0 1 1.4.9L21 12v3.5"/><path d="M3 12h18"/><rect x="2.5" y="12" width="19" height="4.5" rx="1"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span class="home-tile-title">Vehicle Cards</span><span class="home-tile-text">Cars, boats, airships and planes, with armor and guns.</span></a>
         <a class="home-tile" href="#gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="5.5" width="12" height="16" rx="1.5"/><path d="M5 18.5V4a1.5 1.5 0 0 1 1.5-1.5H16"/></svg><span class="home-tile-title">My Cards</span><span class="home-tile-text">Everything you have saved, plus backups.</span></a>
+        <a class="home-tile" href="#fan-cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="11" height="15" rx="1.5"/><rect x="9.5" y="3" width="11" height="15" rx="1.5"/><path d="M15 8.5l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/></svg><span class="home-tile-title">Fan Made Cards</span><span class="home-tile-text">Ready-made card sets to add to My Cards.</span></a>
         <a class="home-tile" href="#print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="1.5"/><rect x="7" y="13" width="10" height="8"/></svg><span class="home-tile-title">Print</span><span class="home-tile-text">Lay saved cards out 9 to an A4 page.</span></a>
       </div>
     </section>
@@ -844,6 +846,7 @@
 </section>
 
 <!-- ===================== SCENARIOS ===================== -->
+<section id="tab-fan-cards" class="tab-panel"><div id="fc-root"></div></section>
 <section id="tab-scenarios" class="tab-panel"><div id="sc-fan"></div></section>
 <section id="tab-scenario-gen" class="tab-panel"><div id="sg-root"></div></section>
 <section id="tab-scenario-design" class="tab-panel"><div id="sc-design"></div></section>
@@ -1284,5 +1287,6 @@
 <script src="js/scenarioGenData.js"></script>
 <script src="js/scenarioGen.js"></script>
 <script src="js/home.js"></script>
+<script src="js/fanCards.js"></script>
 </body>
 </html>

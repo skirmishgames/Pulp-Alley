@@ -123,6 +123,13 @@ document.getElementById('tab-buying-guide').addEventListener('click', (e) => {
   const key = a.dataset.bg;
   if (bgScrollTo(key) && history.replaceState) history.replaceState(null, '', key === 'contents' ? '#buying-guide' : '#buying-guide/' + key);
 });
+// Resources: jump to a section without changing the page address.
+document.getElementById('tab-resources').addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-res]'); if (!a) return;
+  e.preventDefault();
+  const el = document.getElementById(a.dataset.res);
+  if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.focus({ preventScroll: true }); }
+});
 window.addEventListener('hashchange', () => { routeFromHash(); if (!/^#\/?buying-guide\/./.test(location.hash)) window.scrollTo(0, 0); });
 // The logo always goes back to the home page.
 document.getElementById('brand-home').addEventListener('click', (e) => {

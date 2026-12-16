@@ -58,6 +58,7 @@
         <button class="tab-btn" data-tab="rules-index">Rules Index</button>
       </div>
     </div>
+    <button class="tab-btn top-tab" data-tab="resources">Resources</button>
     <button class="tab-btn top-tab" data-tab="buying-guide">Buying guide</button>
     <button class="tab-btn top-tab" data-tab="about">About</button>
   </nav>
@@ -133,6 +134,12 @@
       <h2>Get the game</h2>
       <div class="home-tiles">
         <a class="home-tile" href="#buying-guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12.5H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="home-tile-title">Buying guide</span><span class="home-tile-text">The books and card decks, and what to buy first.</span></a>
+      </div>
+    </section>
+    <section class="panel home-group">
+      <h2>Extras</h2>
+      <div class="home-tiles">
+        <a class="home-tile" href="#resources"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="4.5"/><path d="M14 20l3.5-11L21 20z"/><path d="M3.5 20h7"/></svg><span class="home-tile-title">Resources</span><span class="home-tile-text">3D-printable tokens and burst templates, and binder dividers.</span></a>
       </div>
     </section>
   </div>
@@ -1049,6 +1056,75 @@
 </section>
 
 <!-- ===================== ABOUT ===================== -->
+<section id="tab-resources" class="tab-panel">
+  <div class="panel about-panel res-panel">
+    <div class="about-block">
+      <h2>Resources</h2>
+      <p>Free things to print for your table: status tokens and burst templates for a 3D printer, and binder dividers for your cards. Everything here is free for personal use.</p>
+      <ul class="res-jump">
+        <li><a href="#resources" data-res="res-tokens">Status tokens</a></li>
+        <li><a href="#resources" data-res="res-bursts">Burst templates</a></li>
+        <li><a href="#resources" data-res="res-dividers">Binder dividers</a></li>
+      </ul>
+    </div>
+
+    <div class="about-block res-section" id="res-tokens" tabindex="-1">
+      <h2>Status tokens</h2>
+      <p>Double-sided 20 mm tokens for keeping track of the table. Each one is two halves printed face down and glued back to back, so the faces come out smooth and both sides are usable. Every token uses two PLA colours.</p>
+      <div class="res-grid">
+          <figure class="res-item res-pair"><div class="res-imgs"><img src="assets/resources/token-ready.png" width="300" height="275" loading="lazy" alt="Ready side: green play symbol"><img src="assets/resources/token-activated.png" width="300" height="275" loading="lazy" alt="Activated side: red stop symbol"></div><figcaption><strong>Ready / Activated</strong><span>Green side up until the character activates, then flip it to red.</span></figcaption></figure>
+          <figure class="res-item"><div class="res-imgs"><img src="assets/resources/token-fought.png" width="300" height="275" loading="lazy" alt="Orange burst symbol"></div><figcaption><strong>Fought</strong><span>Marks a character that has been in a fight this turn.</span></figcaption></figure>
+          <figure class="res-item"><div class="res-imgs"><img src="assets/resources/token-hidden.png" width="300" height="275" loading="lazy" alt="Navy eye with a slash"></div><figcaption><strong>Hidden</strong><span>Marks a hidden character.</span></figcaption></figure>
+          <figure class="res-item"><div class="res-imgs"><img src="assets/resources/token-cantshoot.png" width="300" height="275" loading="lazy" alt="Black pistol with a slash"></div><figcaption><strong>Can't shoot</strong><span>For a card or scenario rule that stops a character shooting.</span></figcaption></figure>
+          <figure class="res-item"><div class="res-imgs"><img src="assets/resources/token-perilpassed.png" width="300" height="275" loading="lazy" alt="Gold triangle with a check mark"></div><figcaption><strong>Peril passed</strong><span>Put it on a plot point once its peril is passed. Stack them to count successes.</span></figcaption></figure>
+          <figure class="res-item"><div class="res-imgs"><img src="assets/resources/token-perilous.png" width="300" height="275" loading="lazy" alt="Yellow token with black hazard stripes"></div><figcaption><strong>Perilous area</strong><span>Marks a spot a card or scenario makes perilous.</span></figcaption></figure>
+          <figure class="res-item res-pair"><div class="res-imgs"><img src="assets/resources/token-skull-pulp.png" width="300" height="275" loading="lazy" alt="Purple pulp-style skull"><img src="assets/resources/token-skull-modern.png" width="300" height="275" loading="lazy" alt="Purple angular skull"></div><figcaption><strong>Horror</strong><span>Marks a character hit by a Horror card. Two skull styles, pick one or mix them.</span></figcaption></figure>
+          <figure class="res-item res-pair"><div class="res-imgs"><img src="assets/resources/token-back-hole.png" width="300" height="275" loading="lazy" alt="Back of a half with a centre hole"><img src="assets/resources/token-back-peg.png" width="300" height="275" loading="lazy" alt="Back of a half with a centre peg"></div><figcaption><strong>How the halves fit</strong><span>One half has a hole and the other a peg, so the two faces line up when you glue them.</span></figcaption></figure>
+      </div>
+      <ul class="about-list">
+        <li>Each half is 1.5 mm thick, 3 mm once glued. The symbol is the first 0.52 mm of the face, printed in the second colour.</li>
+        <li>Glue a Ready half to an Activated half. For every other token, glue a hole half to a peg half.</li>
+        <li>The Bambu Studio file has one plate per token, never more than two colours on a plate: 20 Ready/Activated, 20 Fought, 6 Hidden, 4 Can't shoot, 6 Peril passed, 16 Perilous area and 10 of each skull.</li>
+        <li>Other slicers: the STL zip has a body and a symbol file for each half. Load both as one object and give each its own filament.</li>
+        <li>One colour printer? Print only the body file. The symbol comes out recessed and can be painted.</li>
+      </ul>
+      <div class="about-actions">
+        <a class="btn-primary about-link" href="assets/print/3d/pulp-alley-status-tokens.3mf" download>&#11015; Tokens for Bambu Studio (3MF, 5.9 MB)</a>
+        <a class="btn-secondary about-link" href="assets/print/3d/pulp-alley-status-tokens-stl.zip" download>&#11015; Tokens as STL (ZIP, 7.5 MB)</a>
+      </div>
+    </div>
+
+    <div class="about-block res-section" id="res-bursts" tabindex="-1">
+      <h2>Burst templates</h2>
+      <p>The three burst templates at the same size as the ones in the rulebook. They are open frames, so they lie flat among miniature bases and you can see every base the template touches. Orange and black PLA, 2.4 mm thick, with a 10 mm rim.</p>
+      <div class="res-grid res-grid-bursts">
+          <figure class="res-item"><div class="res-imgs"><img src="assets/resources/burst-3in.png" width="440" height="409" loading="lazy" alt="Orange ring template labelled 3 inch burst"></div><figcaption><strong>3" burst</strong><span>76.2 mm across. Ticks at 12, 3 and 9 o'clock: a ruler across the side ticks crosses the centre.</span></figcaption></figure>
+          <figure class="res-item"><div class="res-imgs"><img src="assets/resources/burst-short.png" width="440" height="587" loading="lazy" alt="Orange teardrop template labelled short burst"></div><figcaption><strong>Short burst</strong><span>109 x 67 mm. The narrow tip goes against the shooter's base.</span></figcaption></figure>
+          <figure class="res-item"><div class="res-imgs"><img src="assets/resources/burst-long.png" width="410" height="700" loading="lazy" alt="Orange teardrop template labelled long burst"></div><figcaption><strong>Long burst</strong><span>166 x 79 mm. Print two: Sweeping Burst lays two side by side.</span></figcaption></figure>
+      </div>
+      <ul class="about-list">
+        <li>Print face down for a smooth face. The label and tick marks are a flush black inlay.</li>
+        <li>The Bambu Studio file has two of each template, one template per plate.</li>
+        <li>One colour printer? Print only the frame file from the STL zip. The label comes out recessed.</li>
+      </ul>
+      <div class="about-actions">
+        <a class="btn-primary about-link" href="assets/print/3d/pulp-alley-burst-templates.3mf" download>&#11015; Templates for Bambu Studio (3MF)</a>
+        <a class="btn-secondary about-link" href="assets/print/3d/pulp-alley-burst-templates-stl.zip" download>&#11015; Templates as STL (ZIP)</a>
+      </div>
+    </div>
+
+    <div class="about-block res-section" id="res-dividers" tabindex="-1">
+      <h2>Binder dividers</h2>
+      <p>Ten divider cards, one per character type, for keeping your printed cards in a binder. Print at 100% (actual size).</p>
+      <div class="about-actions">
+        <a class="btn-primary about-link" href="assets/print/Pulp-Alley-Binder-Dividers.pdf" download>&#11015; Binder dividers (PDF)</a>
+      </div>
+    </div>
+
+    <p class="about-legal">Pulp Alley is the property of David Phipps. These are fan-made designs, not official Pulp Alley products.</p>
+  </div>
+</section>
+
 <section id="tab-about" class="tab-panel">
   <div class="panel about-panel">
     <div class="about-block">

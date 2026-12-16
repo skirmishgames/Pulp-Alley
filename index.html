@@ -37,6 +37,7 @@
         <button class="tab-btn" data-tab="adventure">Adventure Cards</button>
         <button class="tab-btn" data-tab="vehicles">Vehicle Cards</button>
         <button class="tab-btn" data-tab="fan-cards">Fan Made Cards</button>
+        <button class="tab-btn" data-tab="dividers">Binder Dividers</button>
       </div>
     </div>
     <button class="tab-btn top-tab" data-tab="gallery">My Cards</button>
@@ -104,6 +105,7 @@
         <a class="home-tile" href="#vehicles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5V12l2.2-4.6A1.5 1.5 0 0 1 6.6 6.5h10.8a1.5 1.5 0 0 1 1.4.9L21 12v3.5"/><path d="M3 12h18"/><rect x="2.5" y="12" width="19" height="4.5" rx="1"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span class="home-tile-title">Vehicle Cards</span><span class="home-tile-text">Cars, boats, airships and planes, with armor and guns.</span></a>
         <a class="home-tile" href="#gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="5.5" width="12" height="16" rx="1.5"/><path d="M5 18.5V4a1.5 1.5 0 0 1 1.5-1.5H16"/></svg><span class="home-tile-title">My Cards</span><span class="home-tile-text">Everything you have saved, plus backups.</span></a>
         <a class="home-tile" href="#fan-cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="11" height="15" rx="1.5"/><rect x="9.5" y="3" width="11" height="15" rx="1.5"/><path d="M15 8.5l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/></svg><span class="home-tile-title">Fan Made Cards</span><span class="home-tile-text">Ready-made card sets to add to My Cards.</span></a>
+        <a class="home-tile" href="#dividers"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="13" height="18" rx="1.5"/><path d="M17 6h3v4h-3M17 12h3v4h-3"/></svg><span class="home-tile-title">Binder Dividers</span><span class="home-tile-text">Divider cards in four themes, as a PDF.</span></a>
         <a class="home-tile" href="#print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="1.5"/><rect x="7" y="13" width="10" height="8"/></svg><span class="home-tile-title">Print</span><span class="home-tile-text">Lay saved cards out 9 to an A4 page.</span></a>
       </div>
     </section>
@@ -536,7 +538,7 @@
         <button id="print-download-png" class="btn-secondary">⬇ Download PNG</button>
         <button id="print-download-pdf" class="btn-secondary">⬇ Download PDF</button>
         <button id="print-browser" class="btn-primary">🖨 Print</button>
-        <a id="print-dividers" class="btn-secondary about-link" href="assets/print/Pulp-Alley-Binder-Dividers.pdf" download title="Ten binder divider cards, one per character type">⬇ Binder dividers (PDF)</a>
+        <a id="print-dividers" class="btn-secondary about-link" href="#dividers" title="Divider cards for every card type, in four themes">Binder dividers</a>
       </div>
     </div>
     <p class="hint">Cards render at true Standard Playing Card size (2.5″ × 3.5″) on A4 pages with crop marks, 9 per page. Select more than 9 in My Cards and they spill onto more pages. Print at 100% scale (“Actual size”), not “Fit to page”.</p>
@@ -854,6 +856,7 @@
 
 <!-- ===================== SCENARIOS ===================== -->
 <section id="tab-fan-cards" class="tab-panel"><div id="fc-root"></div></section>
+<section id="tab-dividers" class="tab-panel"><div id="dv-root"></div></section>
 <section id="tab-scenarios" class="tab-panel"><div id="sc-fan"></div></section>
 <section id="tab-scenario-gen" class="tab-panel"><div id="sg-root"></div></section>
 <section id="tab-scenario-design" class="tab-panel"><div id="sc-design"></div></section>
@@ -1115,9 +1118,9 @@
 
     <div class="about-block res-section" id="res-dividers" tabindex="-1">
       <h2>Binder dividers</h2>
-      <p>Ten divider cards, one per character type, for keeping your printed cards in a binder. Print at 100% (actual size).</p>
+      <p>Divider cards for every card type the workshop makes, in four themes: Pulp, Modern, Retro sci-fi and Space opera. Pick the ones you want and download them as a PDF.</p>
       <div class="about-actions">
-        <a class="btn-primary about-link" href="assets/print/Pulp-Alley-Binder-Dividers.pdf" download>&#11015; Binder dividers (PDF)</a>
+        <a class="btn-primary about-link" href="#dividers">Make binder dividers</a>
       </div>
     </div>
 
@@ -1364,5 +1367,9 @@
 <script src="js/scenarioGen.js"></script>
 <script src="js/home.js"></script>
 <script src="js/fanCards.js"></script>
+<script src="js/dividerData.js"></script>
+<script src="js/dividerIcons.js"></script>
+<script src="js/dividerRenderer.js"></script>
+<script src="js/dividers.js"></script>
 </body>
 </html>

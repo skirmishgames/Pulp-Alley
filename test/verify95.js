@@ -35,9 +35,11 @@ const CHROME = ['/opt/pw-browsers/chromium-1194/chrome-linux/chrome', '/opt/pw-b
       ok(`${vp.width}px: all ${imgs.length} images load and have alt text`);
 
       const links = await page.$$eval('#tab-resources a[download]', as => as.map(a => a.getAttribute('href')));
-      assert.strictEqual(links.length, 5);
+      assert.strictEqual(links.length, 4);
       links.forEach(h => assert.ok(fs.statSync(path.join(ROOT, h)).size > 1000, 'missing download: ' + h));
-      ok(`${vp.width}px: 5 download links point at real files`);
+      ok(`${vp.width}px: 4 download links point at real files`);
+      assert.strictEqual(await page.$eval('#res-dividers a.btn-primary', a => a.getAttribute('href')), '#dividers');
+      ok(`${vp.width}px: Binder dividers links to the dividers page`);
 
       await page.click('a[data-res="res-bursts"]');
       await page.waitForTimeout(900);

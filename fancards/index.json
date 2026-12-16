@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "sets": [
     {
       "id": "star-wars",
@@ -9,6 +9,15 @@
       "theme": "Star Wars",
       "summary": "Rebels, the Empire and the galaxy's mercenaries, built from the official Pulp Alley abilities with names to match. Made for Star Wars: Legion miniatures, from Luke and Vader down to Ewoks, Mudtroopers and Weequay pirates.",
       "added": "2026-12-15"
+    },
+    {
+      "id": "die-hard",
+      "title": "Die Hard Cards",
+      "file": "fancards/die-hard.json",
+      "author": "Ivan and Claude",
+      "theme": "Die Hard",
+      "summary": "Nakatomi Plaza and the streets of New York, built from the official Pulp Alley abilities with names to match. McClane, Powell, Zeus and the cops against Hans and Simon Gruber and their crews, from Die Hard and Die Hard with a Vengeance.",
+      "added": "2026-12-16"
     }
   ]
 }

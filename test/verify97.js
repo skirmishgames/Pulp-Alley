@@ -55,6 +55,20 @@ const CHROME = ['/opt/pw-browsers/chromium-1194/chrome-linux/chrome', '/opt/pw-b
     assert.strictEqual(r.foot, '34,56,90', 'navy line above the Health row');
     ok('diamond badge, steel lines and Health row are drawn where the design puts them');
 
+    // the name is centred on the card (x 375), not on the space right of the badge
+    for (const nm of ['John Wick', 'X', 'Din Djarin']) {
+      const c = await page.evaluate(async (nm) => {
+        const cv = document.createElement('canvas');
+        renderAnyCard(cv, { name: nm, level: 3, cardType: 'Leader', accentColor: '#b3262b', theme: 'sciFi', stats: {}, abilities: [], health: { sequence: ['d6'] }, portraitImg: null, portraitView: { scale: 1, offsetX: 0, offsetY: 0 } });
+        const d = cv.getContext('2d').getImageData(130, 12, 600, 62).data;
+        let lo = 1e9, hi = -1;
+        for (let y = 0; y < 62; y++) for (let x = 0; x < 600; x++) { if (d[(y * 600 + x) * 4] < 150) { lo = Math.min(lo, x); hi = Math.max(hi, x); } }
+        return (lo + hi) / 2 + 130;
+      }, nm);
+      assert(Math.abs(c - 375) <= 4, nm + ' name centre ' + c + ' should be 375');
+    }
+    ok('card name is centred on the card width');
+
     // every card type draws under Sci-Fi without errors
     const types = ['Leader', 'Sidekick', 'Ally', 'Follower', 'Villain', 'Creature', 'Gang', 'Custom', 'Associate', 'Contacts', 'Gear', 'Backup'];
     for (const t of types) {

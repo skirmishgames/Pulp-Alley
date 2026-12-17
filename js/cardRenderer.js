@@ -938,7 +938,10 @@ function renderCard(canvas, data, opts = {}) {
   // narrows the Name to stay clear of the pill.
   {
     const nameLeft = SF ? 140 : 150;
-    const nameCenterX = SF ? (140 + CARD_W - 40) / 2 : CARD_W / 2;
+    // Sci-Fi: true card centre too. Canvas letterSpacing adds 4px after the
+    // last glyph as well, so shift 2px right to keep the glyphs optically centred.
+    const nameCenterX = CARD_W / 2;
+    const nameDrawX = SF ? nameCenterX + 2 : nameCenterX;
     const nameMaxW = 2 * Math.min(nameCenterX - nameLeft, tagLeft - 16 - nameCenterX);
     let fontSize = SF ? 52 : 42;
     ctx.textAlign = 'center';
@@ -959,7 +962,7 @@ function renderCard(canvas, data, opts = {}) {
       name = name.replace(/\s+$/, '') + '...';
     }
     ctx.fillStyle = SF ? T.sfName : T.textPrimary;
-    ctx.fillText(name, nameCenterX, NB / 2 + 2);
+    ctx.fillText(name, nameDrawX, NB / 2 + 2);
     ctx.letterSpacing = '0px';
   }
 

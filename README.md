@@ -185,6 +185,13 @@ Contact: skirmishgames.app@gmail.com
   300dpi (750×1050px) — so exported PNGs are print-ready. The Card Type
   tag (top right) and the Health track pills (bottom) are sized for
   legibility at that print size, not just on screen.
+- **Sci-Fi card background** — a Star Wars flavoured layout, not just a
+  recolour: ice-blue header with a diamond Level badge, the portrait running
+  to the card's left edge beside one merged Stats panel, steel-blue and navy
+  lines, and slanted Health pills. Red is the card's Accent Color (the diamond,
+  the dice values and the Health dice), and picking Sci-Fi sets it to red;
+  it stays editable. The portrait box is 463×390 here instead of 440×430. The
+  Star Wars fan set uses it.
 - **Classical (no skull) background by default** — the Card Background
   dropdown defaults to the aged-parchment Classical look (no skull
   watermark), with the skull-watermark Classical variant right below it as

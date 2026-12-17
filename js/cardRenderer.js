@@ -358,6 +358,40 @@ const THEMES = {
     badgeRing: '#0d0d0c',
     cornerAccentAlpha: 0,
   },
+  // 'Sci-Fi' is a Star Wars flavoured layout, not just a recolour: ice-blue
+  // header with a diamond Level badge, a full-bleed portrait running to the
+  // card edge beside one merged Stats panel, and slanted Health pills. Red
+  // is the card's accent (Accent Color, red by default via app.js), steel
+  // blue and navy are fixed structure colours. layout:'sciFi' switches
+  // renderCard onto SCIFI_* geometry; every other key is the same set the
+  // other themes carry, so Associate and Asset cards still render under it.
+  sciFi: {
+    layout: 'sciFi',
+    bgTop: '#fdfefe', bgBottom: '#fdfefe',
+    textPrimary: '#1e2a35',
+    textSecondary: '#1e2a35',
+    textMuted: 'rgba(30,42,53,0.55)',
+    nameBarBg: 'rgba(0,0,0,0)',
+    healthBarBg: '#dfe7f1',
+    borderSubtle: 'rgba(34,56,90,0.25)',
+    outerBorder: '#9db4c6',
+    placeholderBg: '#e6eef4',
+    placeholderPattern: 'rgba(79,115,145,0.12)',
+    placeholderText: 'rgba(44,71,94,0.5)',
+    tintAlpha: 0.11,
+    tint2: '#eef1f3',
+    fixedTint: '#dceaf3',
+    fixedTint2: '#eef1f3',
+    downOutFill: '#9fb0c6',
+    downOutBorder: '#9fb0c6',
+    downOutText: '#172338',
+    cornerAccentAlpha: 0,
+    sfHeadTop: '#e6f0f6',
+    sfLine: '#4f7391',
+    sfFootLine: '#22385a',
+    sfName: '#2c475e',
+    sfAbilName: '#2c475e',
+  },
 };
 
 // Build a Health dice sequence from a starting die type, e.g. 'd10' -> ['d10','d8','d6']
@@ -465,6 +499,127 @@ function wrapRichLine(ctx, tokens, maxWidth, normalFont, boldFont) {
   return lines;
 }
 
+// ---- Sci-Fi layout helpers ----
+// Ability names print in Rajdhani caps, so lines are wrapped word by word with
+// each word measured in its own font (and letter spacing) instead of wrapLines.
+function sfFont(ctx, bold, fs) {
+  ctx.font = bold ? `700 ${Math.round(fs * 1.09 * 10) / 10}px Rajdhani, Inter, sans-serif` : `400 ${fs}px Inter, sans-serif`;
+  ctx.letterSpacing = bold ? '1px' : '0px';
+}
+function buildSciFiBlocks(ctx, abilities, fs, maxWidth) {
+  sfFont(ctx, false, fs);
+  const spaceW = ctx.measureText(' ').width;
+  let totalLines = 0;
+  const out = abilities.map(a => {
+    const words = [];
+    if (a.name) {
+      (a.name + (a.text ? ':' : '')).toUpperCase().split(/\s+/).filter(Boolean).forEach(t => words.push({ text: t, bold: true }));
+    }
+    (a.text || '').split(/\s+/).filter(Boolean).forEach(t => words.push({ text: t, bold: false }));
+    const lines = [];
+    let cur = [], curW = 0;
+    for (const w of words) {
+      sfFont(ctx, w.bold, fs);
+      w.w = ctx.measureText(w.text).width;
+      const add = cur.length ? spaceW + w.w : w.w;
+      if (curW + add > maxWidth && cur.length) { lines.push(cur); cur = [w]; curW = w.w; }
+      else { cur.push(w); curW += add; }
+    }
+    if (cur.length) lines.push(cur);
+    totalLines += lines.length;
+    return { lines, spaceW };
+  });
+  ctx.letterSpacing = '0px';
+  return { out, totalLines };
+}
+function drawSciFiAbilities(ctx, blocks, fs, lineHeight, left, top, T) {
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  let y = top + fs;
+  for (const block of blocks) {
+    for (const line of block.lines) {
+      let x = left;
+      for (const w of line) {
+        sfFont(ctx, w.bold, fs);
+        ctx.fillStyle = w.bold ? T.sfAbilName : T.textSecondary;
+        ctx.fillText(w.text, x, y);
+        x += w.w + block.spaceW;
+      }
+      y += lineHeight;
+    }
+    y += 8;
+  }
+  ctx.letterSpacing = '0px';
+}
+// Diamond Level badge: a rounded square turned 45 degrees, filled with the
+// card's accent, with the Level in white.
+function drawSciFiBadge(ctx, data, accent) {
+  const cx = 85, cy = 46, side = 54.6;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(Math.PI / 4);
+  roundedRectPath(ctx, -side / 2, -side / 2, side, side, 9.8);
+  ctx.fillStyle = accent;
+  ctx.fill();
+  ctx.restore();
+  const text = String(data.level ?? '');
+  ctx.font = '700 40px Rajdhani, Inter, sans-serif';
+  ctx.fillStyle = '#ffffff';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+  const m = ctx.measureText(text);
+  ctx.fillText(text, cx, cy + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+}
+// One merged Stats panel: the two three-row groups on their own fills, a 3px
+// steel line between them, a steel line down its left edge, and a steel line
+// closing the portrait and the panel along the bottom.
+function drawSciFiStats(ctx, data, S, P, accent, T, statsFontSize) {
+  const rows = [
+    ['Brawl', data.stats?.brawl], ['Shoot', data.stats?.shoot], ['Dodge', data.stats?.dodge],
+    ['Might', data.stats?.might], ['Finesse', data.stats?.finesse], ['Cunning', data.stats?.cunning],
+  ];
+  const lineW = 3;
+  const x0 = S.x + lineW, w = S.w - lineW;
+  const y0 = S.y, y1 = S.y + S.h - lineW;
+  const g1H = Math.round((y1 - y0 - lineW) / 2) + 1;
+  const g2Y = y0 + g1H + lineW;
+  ctx.fillStyle = T.fixedTint;
+  ctx.fillRect(x0, y0, w, g1H);
+  ctx.fillStyle = T.fixedTint2;
+  ctx.fillRect(x0, g2Y, w, y1 - g2Y);
+  ctx.fillStyle = T.sfLine;
+  ctx.fillRect(x0, y0 + g1H, w, lineW);
+  ctx.fillRect(S.x, S.y, lineW, S.h);
+  ctx.fillRect(0, y1, CARD_W, lineW);
+
+  const sfDieStr = (val) => !val ? '\u2014' : (val.n === 0 && val.d === 0) ? '\u2013D\u2013' : `${val.n} D ${val.d}`;
+  const pad = 14;
+  let fs = statsFontSize + 2;
+  const fits = (f) => rows.every(([label, val]) => {
+    ctx.font = `600 ${f}px Rajdhani, Inter, sans-serif`;
+    ctx.letterSpacing = '1px';
+    const lw = ctx.measureText(label.toUpperCase()).width;
+    ctx.font = `700 ${f}px Rajdhani, Inter, sans-serif`;
+    return lw + ctx.measureText(sfDieStr(val)).width + 16 <= w - pad * 2;
+  });
+  while (fs > 18 && !fits(fs)) fs -= 1;
+  const rowH1 = g1H / 3, rowH2 = (y1 - g2Y) / 3;
+  rows.forEach(([label, val], i) => {
+    const cy = i < 3 ? y0 + rowH1 * (i + 0.5) : g2Y + rowH2 * (i - 3 + 0.5);
+    ctx.textBaseline = 'middle';
+    ctx.font = `600 ${fs}px Rajdhani, Inter, sans-serif`;
+    ctx.letterSpacing = '1px';
+    ctx.fillStyle = T.textPrimary;
+    ctx.textAlign = 'left';
+    ctx.fillText(label.toUpperCase(), x0 + pad, cy + 2);
+    ctx.font = `700 ${fs}px Rajdhani, Inter, sans-serif`;
+    ctx.fillStyle = accent;
+    ctx.textAlign = 'right';
+    ctx.fillText(sfDieStr(val), x0 + w - pad, cy + 2);
+  });
+  ctx.letterSpacing = '0px';
+}
+
 // Faint stylized skull watermark, echoing the official card template's
 // background motif. Drawn as one flat silhouette with the eyes/nose
 // punched out via destination-out compositing.
@@ -526,6 +681,12 @@ const NAME_BAR_H = 118;
 // gap inside each row — which hands the reclaimed width to the portrait.
 const PORTRAIT = { x: 0, y: NAME_BAR_H, w: 440, h: 430 };
 const STATS = { x: 440, y: NAME_BAR_H, w: CARD_W - 440, h: 430 };
+// Sci-Fi layout: shorter header, portrait runs to the card's left edge (inside
+// the 2px outer border), and one merged Stats panel on the right. A 3px steel
+// line closes both along y:478 (SCIFI_PORTRAIT.y + .h).
+const SCIFI_NAME_BAR_H = 88;
+const SCIFI_PORTRAIT = { x: 2, y: 88, w: 463, h: 390 };
+const SCIFI_STATS = { x: 465, y: 88, w: 283, h: 393 };
 
 // Associate cards (renderAssociateCard below) are landscape — a completely
 // different canvas size from every other Card Type, which all stay
@@ -568,9 +729,10 @@ const ASSET_PORTRAIT = { x: (CARD_W - 412) / 2, y: PORTRAIT.y, w: 412, h: 412 };
 
 // Card-type-aware: Associate and Asset cards' portraits live at different
 // positions/sizes than every other (character) Card Type's.
-function getPortraitBox(cardType) {
+function getPortraitBox(cardType, theme) {
   if (cardType === 'Associate') return { ...ASSOCIATE_PORTRAIT };
   if (TYPE_PRESETS[cardType]?.isAsset) return { ...ASSET_PORTRAIT };
+  if (THEMES[theme]?.layout === 'sciFi') return { ...SCIFI_PORTRAIT };
   return { ...PORTRAIT };
 }
 function getThemeNames() { return Object.keys(THEMES); }
@@ -615,13 +777,13 @@ function cardTypeLabel(cardType, gangStyle) {
 
 // Top-right Card Type pill shared by renderCard and renderAssetCard. 27px label, pill height centered on the Name text's own
 // vertical center (NAME_BAR_H/2+2). Returns the pill's left edge (x).
-function drawCardTypeTag(ctx, cardType, accent, tint) {
+function drawCardTypeTag(ctx, cardType, accent, tint, barH = NAME_BAR_H) {
   const label = String(cardType).toUpperCase();
   ctx.font = '700 27px Rajdhani, Inter, sans-serif';
   const tw = ctx.measureText(label).width;
   const padX = 18, pillH = 40;
   const pillW = tw + padX * 2;
-  const px = CARD_W - 24 - pillW, py = (NAME_BAR_H / 2 + 2) - pillH / 2;
+  const px = CARD_W - 24 - pillW, py = (barH / 2 + 2) - pillH / 2;
   roundedRectPath(ctx, px, py, pillW, pillH, pillH / 2);
   ctx.fillStyle = tint;
   ctx.fill();
@@ -653,6 +815,10 @@ function renderCard(canvas, data, opts = {}) {
   const preset = TYPE_PRESETS[data.cardType] || TYPE_PRESETS.Custom;
   const accent = data.accentColor || preset.accent;
   const T = THEMES[data.theme] || THEMES.ivory;
+  const SF = T.layout === 'sciFi';
+  const NB = SF ? SCIFI_NAME_BAR_H : NAME_BAR_H;
+  const P = SF ? SCIFI_PORTRAIT : PORTRAIT;
+  const S = SF ? SCIFI_STATS : STATS;
   // Classical uses the official template's fixed terracotta/taupe bands
   // instead of accent-tinted ones; light/dark tint the stat rows with the
   // chosen accent color.
@@ -684,16 +850,29 @@ function renderCard(canvas, data, opts = {}) {
   ctx.restore();
 
   // ---- Name bar ----
-  ctx.fillStyle = T.nameBarBg;
-  ctx.fillRect(0, 0, CARD_W, NAME_BAR_H);
-  ctx.fillStyle = accent;
-  ctx.fillRect(0, NAME_BAR_H - 4, CARD_W, 4);
+  if (SF) {
+    const hg = ctx.createLinearGradient(0, 0, 0, NB - 3);
+    hg.addColorStop(0, T.sfHeadTop);
+    hg.addColorStop(1, T.bgTop);
+    ctx.fillStyle = hg;
+    ctx.fillRect(0, 0, CARD_W, NB - 3);
+    ctx.fillStyle = T.sfLine;
+    ctx.fillRect(0, NB - 3, CARD_W, 3);
+  } else {
+    ctx.fillStyle = T.nameBarBg;
+    ctx.fillRect(0, 0, CARD_W, NB);
+    ctx.fillStyle = accent;
+    ctx.fillRect(0, NB - 4, CARD_W, 4);
+  }
 
   // Level badge — PREVIEW ONLY, not yet committed: three-color medallion
   // (outer ring / colored band / white center) per explicit user request,
   // matching the look of the official printed Pulp Alley cards. Ring and
   // band keep the theme's existing colors (T.badgeRing/T.badgeFill, same
   // as before); only the inner white circle + black digit are new.
+  if (SF) {
+    drawSciFiBadge(ctx, data, accent);
+  } else {
   const badgeCx = 85, badgeCy = 59, badgeR = 38, badgeInnerR = 27;
   ctx.beginPath();
   ctx.arc(badgeCx, badgeCy, badgeR, 0, Math.PI * 2);
@@ -732,6 +911,7 @@ function renderCard(canvas, data, opts = {}) {
   ctx.textBaseline = 'alphabetic';
   const levelBaselineY = badgeCy + (levelMetrics.actualBoundingBoxAscent - levelMetrics.actualBoundingBoxDescent) / 2;
   ctx.fillText(levelText, badgeCx, levelBaselineY);
+  }
 
   // Card Type tag (top-right pill, e.g. "LEADER") — opt-in via the
   // "include" checkbox beside Card Type in the Designer (data.showCardType,
@@ -741,7 +921,7 @@ function renderCard(canvas, data, opts = {}) {
   // keep clear of it.
   let tagLeft = CARD_W;
   if (data.showCardType && data.cardType) {
-    tagLeft = drawCardTypeTag(ctx, cardTypeLabel(data.cardType, data.gangStyle), accent, tint);
+    tagLeft = drawCardTypeTag(ctx, cardTypeLabel(data.cardType, data.gangStyle), accent, tint, NB);
   }
 
   // Name text (auto-shrink to fit), centered on the card's own true
@@ -757,13 +937,14 @@ function renderCard(canvas, data, opts = {}) {
   // tag on, the right side is the tighter one, so the same symmetric rule
   // narrows the Name to stay clear of the pill.
   {
-    const nameLeft = 150;
-    const nameCenterX = CARD_W / 2;
+    const nameLeft = SF ? 140 : 150;
+    const nameCenterX = SF ? (140 + CARD_W - 40) / 2 : CARD_W / 2;
     const nameMaxW = 2 * Math.min(nameCenterX - nameLeft, tagLeft - 16 - nameCenterX);
-    let fontSize = 42;
+    let fontSize = SF ? 52 : 42;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     let name = data.name || 'Unnamed Character';
+    if (SF) { name = name.toUpperCase(); ctx.letterSpacing = '4px'; }
     do {
       ctx.font = `700 ${fontSize}px Rajdhani, Inter, sans-serif`;
       if (ctx.measureText(name).width <= nameMaxW || fontSize <= 22) break;
@@ -777,8 +958,9 @@ function renderCard(canvas, data, opts = {}) {
       }
       name = name.replace(/\s+$/, '') + '...';
     }
-    ctx.fillStyle = T.textPrimary;
-    ctx.fillText(name, nameCenterX, NAME_BAR_H / 2 + 2);
+    ctx.fillStyle = SF ? T.sfName : T.textPrimary;
+    ctx.fillText(name, nameCenterX, NB / 2 + 2);
+    ctx.letterSpacing = '0px';
   }
 
   // ---- Portrait ----
@@ -800,7 +982,7 @@ function renderCard(canvas, data, opts = {}) {
   // Square corners (radius 0) to match the Stats box beside it — the two
   // sit flush together, and rounded portrait corners next to Stats'
   // square ones used to look mismatched.
-  roundedRectPath(ctx, PORTRAIT.x, PORTRAIT.y, PORTRAIT.w, PORTRAIT.h, 0);
+  roundedRectPath(ctx, P.x, P.y, P.w, P.h, 0);
   ctx.save();
   ctx.clip();
   if (data.portraitImg) {
@@ -808,12 +990,12 @@ function renderCard(canvas, data, opts = {}) {
   } else {
     ctx.fillStyle = T.placeholderBg;
   }
-  ctx.fillRect(PORTRAIT.x, PORTRAIT.y, PORTRAIT.w, PORTRAIT.h);
+  ctx.fillRect(P.x, P.y, P.w, P.h);
 
   if (data.portraitImg) {
     const img = data.portraitImg;
     const view = data.portraitView || { scale: 1, offsetX: 0, offsetY: 0 };
-    const boxW = PORTRAIT.w, boxH = PORTRAIT.h;
+    const boxW = P.w, boxH = P.h;
     const coverScale = Math.max(boxW / img.width, boxH / img.height) * (view.scale || 1);
     const dw = img.width * coverScale;
     const dh = img.height * coverScale;
@@ -821,15 +1003,15 @@ function renderCard(canvas, data, opts = {}) {
     const maxOffY = Math.max(0, (dh - boxH) / 2);
     const ox = Math.max(-maxOffX, Math.min(maxOffX, view.offsetX || 0));
     const oy = Math.max(-maxOffY, Math.min(maxOffY, view.offsetY || 0));
-    const dx = PORTRAIT.x + (boxW - dw) / 2 + ox;
-    const dy = PORTRAIT.y + (boxH - dh) / 2 + oy;
+    const dx = P.x + (boxW - dw) / 2 + ox;
+    const dy = P.y + (boxH - dh) / 2 + oy;
     ctx.drawImage(img, dx, dy, dw, dh);
   } else {
     // placeholder pattern
-    for (let i = -PORTRAIT.h; i < PORTRAIT.w; i += 24) {
+    for (let i = -P.h; i < P.w; i += 24) {
       ctx.beginPath();
-      ctx.moveTo(PORTRAIT.x + i, PORTRAIT.y);
-      ctx.lineTo(PORTRAIT.x + i + PORTRAIT.h, PORTRAIT.y + PORTRAIT.h);
+      ctx.moveTo(P.x + i, P.y);
+      ctx.lineTo(P.x + i + P.h, P.y + P.h);
       ctx.lineWidth = 10;
       ctx.strokeStyle = T.placeholderPattern;
       ctx.stroke();
@@ -838,13 +1020,13 @@ function renderCard(canvas, data, opts = {}) {
     ctx.font = '600 20px Inter, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('UPLOAD', PORTRAIT.x + PORTRAIT.w / 2, PORTRAIT.y + PORTRAIT.h / 2 - 14);
-    ctx.fillText('IMAGE', PORTRAIT.x + PORTRAIT.w / 2, PORTRAIT.y + PORTRAIT.h / 2 + 14);
+    ctx.fillText('UPLOAD', P.x + P.w / 2, P.y + P.h / 2 - 14);
+    ctx.fillText('IMAGE', P.x + P.w / 2, P.y + P.h / 2 + 14);
   }
   ctx.restore();
   if (showFrame) {
     // Square corners, matching the clip path above.
-    roundedRectPath(ctx, PORTRAIT.x, PORTRAIT.y, PORTRAIT.w, PORTRAIT.h, 0);
+    roundedRectPath(ctx, P.x, P.y, P.w, P.h, 0);
     ctx.lineWidth = 3;
     ctx.strokeStyle = accent;
     ctx.stroke();
@@ -852,9 +1034,9 @@ function renderCard(canvas, data, opts = {}) {
 
   // ---- Abilities geometry + auto-fit font size ----
   const isGang = data.cardType === 'Gang';
-  const abilTop = PORTRAIT.y + PORTRAIT.h + 22;
-  const abilLeft = 28;
-  const abilRight = CARD_W - 28;
+  const abilTop = P.y + P.h + (SF ? 20 : 22);
+  const abilLeft = SF ? 34 : 28;
+  const abilRight = CARD_W - (SF ? 32 : 28);
   const abilMaxWidth = abilRight - abilLeft;
   const healthBarH = 78;
 
@@ -883,7 +1065,7 @@ function renderCard(canvas, data, opts = {}) {
 
   const abilities = (data.abilities || []).filter(a => a.name || a.text);
   // Stats (labels + dice values) always render at exactly the picked
-  // Ability Text Size — Stats has its own fixed row height (STATS.h / 6 ≈
+  // Ability Text Size — Stats has its own fixed row height (S.h / 6 ≈
   // 71.7px) that comfortably fits any of the four presets (29-42px), so it
   // never needs to shrink and stays a plain, predictable size no matter
   // how long the Abilities text is. Only the Abilities block below
@@ -893,6 +1075,7 @@ function renderCard(canvas, data, opts = {}) {
   let lineHeight;
   if (abilities.length) {
     const buildBlocks = (fs) => {
+      if (SF) return buildSciFiBlocks(ctx, abilities, fs, abilMaxWidth);
       ctx.font = `400 ${fs}px Inter, sans-serif`;
       let totalLines = 0;
       const out = abilities.map(a => {
@@ -953,7 +1136,9 @@ function renderCard(canvas, data, opts = {}) {
   }
 
   // ---- Stats table ----
-  {
+  if (SF) {
+    drawSciFiStats(ctx, data, S, P, accent, T, statsFontSize);
+  } else {
     const rows = [
       ['Brawl', data.stats?.brawl],
       ['Shoot', data.stats?.shoot],
@@ -962,7 +1147,7 @@ function renderCard(canvas, data, opts = {}) {
       ['Finesse', data.stats?.finesse],
       ['Cunning', data.stats?.cunning],
     ];
-    const rowH = STATS.h / 6;
+    const rowH = S.h / 6;
     // Paint each same-colour group (Brawl/Shoot/Dodge, then Might/Finesse/
     // Cunning) as one fillRect instead of one per row. Three adjacent
     // same-colour fillRect calls sharing a fractional-pixel edge each get
@@ -970,22 +1155,22 @@ function renderCard(canvas, data, opts = {}) {
     // rows even though the colour either side of it was identical — one
     // rect per group has no internal edge left to seam.
     ctx.fillStyle = tint;
-    ctx.fillRect(STATS.x, STATS.y, STATS.w, rowH * 3);
+    ctx.fillRect(S.x, S.y, S.w, rowH * 3);
     ctx.fillStyle = tint2;
-    ctx.fillRect(STATS.x, STATS.y + rowH * 3, STATS.w, STATS.h - rowH * 3);
+    ctx.fillRect(S.x, S.y + rowH * 3, S.w, S.h - rowH * 3);
     rows.forEach(([label, val], i) => {
-      const ry = STATS.y + i * rowH;
+      const ry = S.y + i * rowH;
       if (i === 3) {
         ctx.fillStyle = accent;
         ctx.globalAlpha = 0.6;
-        ctx.fillRect(STATS.x, ry, STATS.w, 2);
+        ctx.fillRect(S.x, ry, S.w, 2);
         ctx.globalAlpha = 1;
       }
       ctx.fillStyle = T.textPrimary;
       ctx.font = `600 ${statsFontSize}px Inter, sans-serif`;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(label, STATS.x + 20, ry + rowH / 2 + 1);
+      ctx.fillText(label, S.x + 20, ry + rowH / 2 + 1);
 
       // Dice pool value uses the same Inter family and the same fixed
       // statsFontSize as the stat label — bold weight keeps it the visual
@@ -998,12 +1183,12 @@ function renderCard(canvas, data, opts = {}) {
       ctx.font = `700 ${statsFontSize}px Inter, sans-serif`;
       ctx.textAlign = 'right';
       ctx.fillStyle = accent;
-      ctx.fillText(dieStr, STATS.x + STATS.w - 20, ry + rowH / 2 + 1);
+      ctx.fillText(dieStr, S.x + S.w - 20, ry + rowH / 2 + 1);
     });
     // outer border
     ctx.strokeStyle = T.borderSubtle;
     ctx.lineWidth = 1;
-    ctx.strokeRect(STATS.x + 0.5, STATS.y + 0.5, STATS.w - 1, STATS.h - 1);
+    ctx.strokeRect(S.x + 0.5, S.y + 0.5, S.w - 1, S.h - 1);
   }
 
   if (T.skullWatermark) {
@@ -1013,7 +1198,11 @@ function renderCard(canvas, data, opts = {}) {
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
 
-  if (abilities.length) {
+  if (abilities.length && SF) {
+    // Unrounded line height: the fit above budgets fs * 1.28 per line, and
+    // rounding it per line let a long block creep a few px past that budget.
+    drawSciFiAbilities(ctx, res.out, abilFontSize, abilFontSize * 1.28, abilLeft, abilTop, T);
+  } else if (abilities.length) {
     const fontSize = abilFontSize;
     let y = abilTop + fontSize;
     for (const block of res.out) {
@@ -1090,8 +1279,8 @@ function renderCard(canvas, data, opts = {}) {
   const hbY = CARD_H - healthBarH;
   ctx.fillStyle = T.healthBarBg;
   ctx.fillRect(0, hbY, CARD_W, healthBarH);
-  ctx.fillStyle = accent;
-  ctx.fillRect(0, hbY, CARD_W, 3);
+  ctx.fillStyle = SF ? T.sfFootLine : accent;
+  ctx.fillRect(0, hbY, CARD_W, SF ? 4 : 3);
 
   // Gangs never roll Health checks — instead of a die-based track ending in
   // Down/Out, they show a model-count track (e.g. 5 → 4 → 3) ending in a
@@ -1103,33 +1292,52 @@ function renderCard(canvas, data, opts = {}) {
   const noDownState = isGangHealth || !!data.health?.asterisk;
   const seq = (data.health?.sequence && data.health.sequence.length) ? data.health.sequence : (isGangHealth ? ['5', '4', '3'] : ['d6']);
   const pills = noDownState ? [...seq, 'Out'] : [...seq, 'Down', 'Out'];
-  ctx.font = '700 30px Rajdhani, Inter, sans-serif';
-  const gap = 14;
+  ctx.font = `700 ${SF ? 28 : 30}px Rajdhani, Inter, sans-serif`;
+  const gap = SF ? 12 : 14;
   let totalW = 0;
   const widths = pills.map(p => {
-    const w = ctx.measureText(p.toUpperCase()).width + 26;
+    const w = SF ? Math.max(70, ctx.measureText(p.toUpperCase()).width + 28) : ctx.measureText(p.toUpperCase()).width + 26;
     totalW += w + gap;
     return w;
   });
   totalW -= gap;
   let px = (CARD_W - totalW) / 2;
-  const pillH = 42;
-  const pillY = hbY + (healthBarH - pillH) / 2; // vertically centered in the bar, not top-hugging
+  const pillH = SF ? 44 : 42;
+  const pillY = SF ? hbY + 4 + (healthBarH - 4 - pillH) / 2 : hbY + (healthBarH - pillH) / 2; // vertically centered in the bar, not top-hugging
   pills.forEach((p, i) => {
     const w = widths[i];
     const isDie = i < seq.length;
-    roundedRectPath(ctx, px, pillY, w, pillH, pillH / 2);
-    ctx.fillStyle = isDie ? tint : T.downOutFill;
-    ctx.fill();
-    ctx.strokeStyle = isDie ? accent : T.downOutBorder;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-    ctx.fillStyle = isDie ? accent : T.downOutText;
+    if (SF) {
+      // Slanted pill: a parallelogram leaning right, 12px each side.
+      ctx.beginPath();
+      ctx.moveTo(px + 12, pillY);
+      ctx.lineTo(px + w, pillY);
+      ctx.lineTo(px + w - 12, pillY + pillH);
+      ctx.lineTo(px, pillY + pillH);
+      ctx.closePath();
+      ctx.fillStyle = isDie ? accent : T.downOutFill;
+      ctx.fill();
+    } else {
+      roundedRectPath(ctx, px, pillY, w, pillH, pillH / 2);
+      ctx.fillStyle = isDie ? tint : T.downOutFill;
+      ctx.fill();
+      ctx.strokeStyle = isDie ? accent : T.downOutBorder;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+    ctx.fillStyle = SF ? (isDie ? '#ffffff' : T.downOutText) : (isDie ? accent : T.downOutText);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(p.toUpperCase() + (isDie && data.health?.asterisk && i === 0 ? '*' : ''), px + w / 2, pillY + pillH / 2 + 2);
     px += w + gap;
   });
+
+  if (SF) {
+    // 2px outer border, drawn last so nothing paints over it.
+    ctx.strokeStyle = T.outerBorder;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(1, 1, CARD_W - 2, CARD_H - 2);
+  }
 
   ctx.restore(); // end clip
 

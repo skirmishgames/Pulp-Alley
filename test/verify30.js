@@ -128,8 +128,8 @@ function hue(r, g, b) {
   await page.reload();
   await page.waitForTimeout(400);
   const themeOptions = await page.$$eval('#f-theme option', els => els.map(e => e.value));
-  assert.deepStrictEqual(themeOptions, ['classicalNoSkull', 'classical', 'stone', 'ivory', 'light', 'sciFiBlue', 'sciFiRed', 'sciFiGreen'],
-    `expected Card Background options in order [classicalNoSkull, classical, stone, ivory, light, sciFiBlue, sciFiRed, sciFiGreen], got ${JSON.stringify(themeOptions)}`);
+  assert.deepStrictEqual(themeOptions, ['classicalNoSkull', 'classical', 'stone', 'sciFi', 'ivory', 'light', 'sciFiBlue', 'sciFiRed', 'sciFiGreen'],
+    `expected Card Background options in order [classicalNoSkull, classical, stone, sciFi, ivory, light, sciFiBlue, sciFiRed, sciFiGreen], got ${JSON.stringify(themeOptions)}`);
   ok('Card Background options are ordered Classical (no skull), Classical, Stone, Ivory, Light, SciFi Blue, SciFi Red, SciFi Green, with Dark removed');
 
   const selectedTheme = await page.$eval('#f-theme', el => el.value);

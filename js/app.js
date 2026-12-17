@@ -831,6 +831,7 @@ const THEME_FIXED_ACCENTS = {
   classical: '#000000',
   classicalNoSkull: '#000000',
   stone: '#1d1c1a',
+  sciFi: '#b3262b',
   sciFiBlue: '#1f5fa6',
   sciFiRed: '#b3262b',
   sciFiGreen: '#208858',
@@ -1375,7 +1376,7 @@ let dragStart = null;
 canvas.addEventListener('pointerdown', (e) => {
   if (!state.portraitImg) return;
   const { cx, cy } = toCanvasCoords(e);
-  const box = getPortraitBox(document.getElementById('f-cardType').value);
+  const box = getPortraitBox(document.getElementById('f-cardType').value, document.getElementById('f-theme').value);
   if (cx < box.x || cx > box.x + box.w || cy < box.y || cy > box.y + box.h) return;
   dragging = true;
   dragStart = { x: e.clientX, y: e.clientY, offsetX: state.portraitView.offsetX, offsetY: state.portraitView.offsetY };
@@ -1434,7 +1435,7 @@ document.getElementById('btn-save-card').addEventListener('click', async () => {
   let portraitDataURL = state.portraitOriginalDataURL;
   let portraitView = state.portraitView;
   if (state.portraitImg) {
-    portraitDataURL = renderPortraitCrop(state.portraitImg, state.portraitView, getPortraitBox(data.cardType));
+    portraitDataURL = renderPortraitCrop(state.portraitImg, state.portraitView, getPortraitBox(data.cardType, data.theme));
     portraitView = { scale: 1, offsetX: 0, offsetY: 0 };
     state.portraitOriginalDataURL = portraitDataURL;
     state.portraitImg = await loadImage(portraitDataURL);

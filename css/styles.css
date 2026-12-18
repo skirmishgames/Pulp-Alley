@@ -1592,10 +1592,11 @@ a.brand { text-decoration: none; border-radius: 4px; }
 a.brand:focus-visible { outline: 2px solid var(--mustard); outline-offset: 4px; }
 a.brand:hover .brand-name strong { color: #fff; }
 .home-hero {
-  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr); gap: 22px; align-items: center;
   background: #241b13; color: #fbf7ee; border-radius: var(--radius); border-bottom: 5px solid var(--mustard);
-  padding: 26px 28px; margin-bottom: 14px;
+  margin-bottom: 14px; overflow: hidden;
 }
+.home-hero-top { position: relative; padding: 28px 28px 22px; min-height: 340px; display: flex; align-items: center; }
+.home-hero-text { position: relative; z-index: 1; max-width: 660px; }
 .home-kicker { margin: 0 0 6px; font: 700 13px var(--font-display); text-transform: uppercase; letter-spacing: .12em; color: var(--mustard); }
 .home-title { margin: 0; font-family: var(--font-brand); font-weight: 400; font-size: clamp(32px, 5vw, 54px); line-height: 1.02; color: var(--mustard); text-shadow: 0 3px 0 rgba(0,0,0,.35); }
 .home-lead { margin: 12px 0 18px; font-size: 16.5px; line-height: 1.55; color: #e9dcc0; max-width: 60ch; }
@@ -1603,9 +1604,15 @@ a.brand:hover .brand-name strong { color: #fff; }
 a.home-btn { text-decoration: none; display: inline-flex; align-items: center; padding: 11px 18px; font-size: 14.5px; }
 .home-hero .btn-secondary { background: transparent; color: #fbf7ee; border-color: #8a765a; }
 .home-hero .btn-secondary:hover { border-color: var(--mustard); color: var(--mustard); }
-.home-steps { margin: 0; padding: 16px 18px 16px 40px; background: #31261b; border: 1px solid #4d3d2c; border-radius: 4px; display: flex; flex-direction: column; gap: 10px; line-height: 1.45; color: #e9dcc0; font-size: 14px; }
-.home-steps li::marker { font: 700 15px var(--font-display); color: var(--mustard); }
+.home-steps { margin: 0 28px 24px; padding: 14px 16px; list-style: none; counter-reset: step; background: #31261b; border: 1px solid #4d3d2c; border-radius: 4px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; line-height: 1.45; color: #e9dcc0; font-size: 13px; }
+.home-steps li { counter-increment: step; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 6px; }
+.home-steps li::before { content: counter(step); font: 700 20px/1 var(--font-display); color: var(--mustard); }
 .home-steps strong { color: #fbf7ee; }
+.home-cover { position: absolute; top: 0; right: 0; bottom: 0; width: min(64%, 860px); margin: 0; z-index: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 46%), linear-gradient(180deg, #000 78%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 46%), linear-gradient(180deg, #000 78%, transparent); mask-composite: intersect; }
+.home-cover picture { display: block; width: 100%; height: 100%; }
+.home-cover img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 68% 38%; }
 .home-groups { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "cards scen" "league rules"; gap: 14px; }
 .home-group:nth-child(1) { grid-area: cards; }
 .home-group:nth-child(2) { grid-area: league; }
@@ -1636,8 +1643,17 @@ a.home-btn { text-decoration: none; display: inline-flex; align-items: center; p
 .home-yours p { margin: 0 0 8px; line-height: 1.5; }
 .home-yours a { color: var(--accent); }
 #home-counts { font-weight: 600; }
+@media (max-width: 1239px) {
+  .home-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-cover { width: 50%; }
+}
 @media (max-width: 979px) {
-  .home-hero { grid-template-columns: 1fr; padding: 22px 20px; }
+  .home-hero-top { display: block; padding: 22px 20px 16px; min-height: 0; }
+  .home-hero-text { max-width: none; }
+  .home-cover { position: static; width: auto; margin-bottom: 16px; -webkit-mask-image: none; mask-image: none; }
+  .home-cover picture { height: auto; }
+  .home-cover img { height: auto; aspect-ratio: 2.6 / 1; object-position: 50% 38%; border-radius: 4px; border: 3px solid #4d3d2c; box-shadow: 0 8px 22px rgba(0,0,0,.5); box-sizing: border-box; }
+  .home-steps { margin: 0 20px 20px; }
   .home-groups { grid-template-columns: 1fr; grid-template-areas: "cards" "league" "scen" "rules"; }
   .home-bottom { grid-template-columns: 1fr; }
 }
@@ -1647,7 +1663,7 @@ a.home-btn { text-decoration: none; display: inline-flex; align-items: center; p
 }
 @media (max-width: 760px) {
   .home-steps { display: none; }
-  .home-hero { padding: 18px 16px; }
+  .home-hero-top { padding: 16px 16px 14px; }
   .home-tile { padding: 10px; }
 }
 .sc-genres { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -1933,3 +1949,9 @@ button.sc-map-zoom:hover .sc-map-zoom-hint { background: #b52f28; color: #fff; }
 .dv-name { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 600; }
 .dv-name input { width: 16px; height: 16px; margin: 0; flex: none; }
 @media (max-width: 520px) { .dv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .dv-name { font-size: 12px; gap: 4px; } }
+@media (max-width: 760px) {
+  .home-cover img { aspect-ratio: 16 / 9; }
+}
+@media (min-width: 980px) {
+  .home-hero .home-lead { max-width: 47ch; }
+}

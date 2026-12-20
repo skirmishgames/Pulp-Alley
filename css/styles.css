@@ -498,6 +498,9 @@ button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); 
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: 16px;
 }
+.gallery-group { grid-column: 1 / -1; margin: 10px 0 0; font-family: var(--font-display); font-size: 18px; letter-spacing: .03em; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+.gallery-group:first-child { margin-top: 0; }
+.gallery-group-n { color: var(--text-dim); font-weight: 600; font-size: 14px; }
 .gallery-card {
   background: var(--panel-2);
   border: 2px solid var(--border);

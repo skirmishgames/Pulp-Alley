@@ -1821,6 +1821,9 @@ btnRenameAffiliation.addEventListener('click', async () => {
 
 updateRenameAffiliationButtonState();
 
+const GALLERY_TYPE_ORDER = ['Leader', 'Sidekick', 'Ally', 'Follower', 'Gang'];
+const GALLERY_TYPE_HEADINGS = { Leader: 'Leaders', Sidekick: 'Sidekicks', Ally: 'Allies', Follower: 'Followers', Gang: 'Gangs' };
+
 async function refreshGallery() {
   const allCards = await getAllCards();
   refreshThemeOptions(allCards);
@@ -1853,6 +1856,15 @@ async function refreshGallery() {
     cards.sort((a, b) => (a.formData?.name || '').localeCompare(b.formData?.name || '', undefined, { sensitivity: 'base' }));
   }
 
+  // Character cards are grouped under a heading per Card Type (Leaders first,
+  // then Sidekicks, Allies, Followers, Gangs). The sort above still decides the
+  // order inside each group. Asset cards are not grouped.
+  const groupByType = !wantAssets;
+  if (groupByType) {
+    const rank = c => { const i = GALLERY_TYPE_ORDER.indexOf(c.formData?.cardType); return i < 0 ? GALLERY_TYPE_ORDER.length : i; };
+    cards.sort((a, b) => rank(a) - rank(b) || (rank(a) === GALLERY_TYPE_ORDER.length ? (a.formData?.cardType || '').localeCompare(b.formData?.cardType || '') : 0));
+  }
+
   latestGalleryCards = cards;
   const filtering = !!(searchText || themeFilter || affiliationFilter || typeFilter);
   galleryEmpty.textContent = wantAssets
@@ -1861,7 +1873,19 @@ async function refreshGallery() {
   galleryEmpty.style.display = (!sectionCards.length && !filtering) ? 'block' : 'none';
   galleryNoMatch.style.display = (sectionCards.length && filtering && !cards.length) ? 'block' : 'none';
   galleryGrid.innerHTML = '';
+  let lastGroup = null;
   cards.forEach(record => {
+    if (groupByType && !typeFilter) {
+      const group = record.formData?.cardType || 'Other';
+      if (group !== lastGroup) {
+        lastGroup = group;
+        const n = cards.filter(c => (c.formData?.cardType || 'Other') === group).length;
+        const h = document.createElement('h3');
+        h.className = 'gallery-group';
+        h.innerHTML = `${escapeHtml(GALLERY_TYPE_HEADINGS[group] || group)} <span class="gallery-group-n">${n}</span>`;
+        galleryGrid.appendChild(h);
+      }
+    }
     const el = document.createElement('div');
     el.className = 'gallery-card' + (state.selected.has(record.id) ? ' selected' : '');
     el.innerHTML = `

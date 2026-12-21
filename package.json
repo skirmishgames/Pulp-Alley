@@ -5,7 +5,7 @@
   "description": "Character card designer & A4 roster print sheet for Pulp Alley 2nd Edition. Static site, no build step.",
   "scripts": {
     "start": "python3 -m http.server 8000",
-    "test": "node test/verify.js && node test/verify2.js"
+    "test": "node test/smoke.js"
   },
   "license": "ISC",
   "devDependencies": {

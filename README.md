@@ -535,8 +535,17 @@ The text lives in `js/rulesIndexQuickstart.js`, keyed by the keyword in
 punctuation (long dashes become colons or commas), two typo fixes and a table
 written out as list items. Where the Quickstart's wording is shorter than the
 Core Rules (the sample-league abilities, for example), the Core Rules page is
-the final word, and the page says so. `test/verify81.js` checks the data and
-the panel.
+the final word, and the page says so.
+
+## Tests
+
+```
+npm install
+npx playwright install chromium   # once per computer
+npm test
+```
+
+`test/smoke.js` checks that every scenario and fan card set listed in the index files exists and parses, then opens every page in the top menu and every fan scenario in Chromium. It fails on any script error or on a page that stays empty. Run it before pushing.
 
 ## Project structure
 
@@ -561,7 +570,7 @@ js/associatesData.js    Full 15-ability catalog (Associate Abilities, p. 27-28)
 js/rosterRules.js       League roster slot math (p. 8), incl. Gang + Associate cost
 js/vendor/jspdf.umd.min.js   Bundled PDF export library
 assets/fonts/           Self-hosted woff2 font files
-test/verify.js, verify2.js   Playwright smoke tests (dev-only)
+test/smoke.js        Smoke test (dev-only): checks the scenario and fan card data, then opens every page and fan scenario in Chromium
 ```
 
 ## Data & privacy

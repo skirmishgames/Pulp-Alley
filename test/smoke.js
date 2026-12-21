@@ -1,0 +1,95 @@
+// Smoke test for the whole site. Run with: npm test
+//
+// 1. Data: every scenario and fan card set listed in an index file exists,
+//    parses and has a unique id.
+// 2. Pages: opens every page in the top menu and every fan scenario in a
+//    real browser, and fails on any script error or page that stays empty.
+//
+// Needs the dev dependencies (npm install) and a browser
+// (npx playwright install chromium). Set PW_CHROMIUM to a Chromium
+// executable to use that one instead.
+const { chromium } = require('playwright');
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const handler = require('serve-handler');
+
+const ROOT = path.join(__dirname, '..');
+const failures = [];
+const fail = (where, msg) => failures.push(`${where}: ${msg}`);
+const readJSON = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+
+function checkData() {
+  const sc = readJSON('scenarios/index.json');
+  const ids = new Set();
+  for (const e of sc.entries) {
+    if (ids.has(e.id)) fail('scenarios/index.json', `duplicate id ${e.id}`);
+    ids.add(e.id);
+    try {
+      const s = readJSON(path.join('scenarios', e.file)).scenario;
+      if (!s || !Array.isArray(s.plotPoints) || !s.plotPoints.length) fail(e.file, 'no plot points');
+    } catch (err) { fail(e.file, err.message); }
+  }
+  const fc = readJSON('fancards/index.json');
+  for (const set of fc.sets) {
+    try {
+      const d = readJSON(set.file);
+      if (!Array.isArray(d.cards) || !d.cards.length) fail(set.file, 'no cards');
+    } catch (err) { fail(set.file, err.message); }
+  }
+  console.log(`data: ${sc.entries.length} scenarios, ${fc.sets.length} fan card sets`);
+  return { scenarios: sc.entries.map(e => e.id) };
+}
+
+async function checkPages(scenarios) {
+  const server = http.createServer((q, s) => handler(q, s, { public: ROOT }));
+  await new Promise(r => server.listen(0, r));
+  const base = `http://localhost:${server.address().port}/index.html`;
+  const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
+  try {
+    const page = await browser.newPage({ viewport: { width: 1300, height: 900 } });
+    let here = 'start';
+    page.on('pageerror', e => fail(here, String(e)));
+    page.on('console', m => {
+      // Only our own errors count. Fonts, analytics and other sites are out of scope.
+      if (m.type() !== 'error') return;
+      const url = (m.location() || {}).url || '';
+      if (url && !url.startsWith('http://localhost')) return;
+      if (/Failed to load resource/.test(m.text())) return;
+      fail(here, m.text());
+    });
+
+    await page.goto(base);
+    await page.waitForTimeout(500);
+    const tabs = await page.$$eval('.tab-btn[data-tab]', b => [...new Set(b.map(x => x.dataset.tab))]);
+    const routes = ['', ...tabs.map(t => '#' + t), ...scenarios.map(id => '#scenarios/' + id)];
+
+    for (const r of routes) {
+      here = r || '#home';
+      await page.goto(base + r);
+      await page.waitForTimeout(400);
+      const tab = r.replace(/^#/, '').split('/')[0] || 'home';
+      const shown = await page.$eval(`#tab-${tab}`, el => el.classList.contains('active') && el.innerText.trim().length > 0).catch(() => false);
+      if (!shown) fail(here, 'page did not open or is empty');
+      if (r.startsWith('#scenarios/')) {
+        const title = await page.locator(`#tab-scenarios`).innerText();
+        if (!/Peril/i.test(title)) fail(here, 'scenario page did not render its plot points');
+      }
+    }
+    console.log(`pages: ${routes.length} opened`);
+  } finally {
+    await browser.close();
+    server.close();
+  }
+}
+
+(async () => {
+  const { scenarios } = checkData();
+  await checkPages(scenarios);
+  if (failures.length) {
+    console.error(`\n${failures.length} problem(s):`);
+    failures.forEach(f => console.error('  ' + f));
+    process.exit(1);
+  }
+  console.log('all good');
+})().catch(err => { console.error(err); process.exit(1); });

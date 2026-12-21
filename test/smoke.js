@@ -25,6 +25,7 @@ function checkData() {
   for (const e of sc.entries) {
     if (ids.has(e.id)) fail('scenarios/index.json', `duplicate id ${e.id}`);
     ids.add(e.id);
+    if (!e.theme || !String(e.theme).trim()) fail('scenarios/index.json', `${e.id} has no theme (use "Original" if it is not based on a film)`);
     try {
       const s = readJSON(path.join('scenarios', e.file)).scenario;
       if (!s || !Array.isArray(s.plotPoints) || !s.plotPoints.length) fail(e.file, 'no plot points');

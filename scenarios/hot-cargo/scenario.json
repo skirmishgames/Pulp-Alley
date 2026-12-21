@@ -1,0 +1,269 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Hot Cargo",
+    "author": "Ivan and Claude",
+    "tagline": "Forty rifles, no driver, and the traffic is finally moving.",
+    "setting": "",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "version": "1.0",
+    "background": "Kessler Boulevard, Old Detroit, the third night of the police walkout. With no cops on the streets, Civitas Dynamics sent its own armoured transport across town with a load of military rifles for a private security contract. It did not get far. A car bomb took out the escort, the driver is dead at the wheel, and the transport is rolling east on autopilot through six lanes of gridlock toward the freeway ramp.\n\nThree leagues heard the blast on the scanner. The gang that planted the bomb wants its prize, a rival crew wants it more, and whoever is still wearing a badge tonight wants those rifles off the street. Any three leagues will do. Each one needs the crate in the back of the transport, and none of them can afford to let the other two have it.\n\nThe transport is crawling at walking pace, nudging stalled cars aside. A rifle case has already spilled across the lanes, the escort rider's waybill lies by his wrecked bike, and a delivery driver is trapped in a crushed sedan. A traffic control box at the roadside is still blinking. The leagues come over the barriers from three directions at once.",
+    "hooks": [
+      "The bomb was yours, and so is the crate.",
+      "Somebody bombed a convoy on your street. You want the rifles first, then the bomber."
+    ],
+    "players": "3",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Roll off. In order, each player picks a zone: within 6\" of the north edge west of the centre line, within 6\" of the south edge west of the centre line, or within 6\" of the east edge. The zone a league deploys in is its home zone."
+    },
+    "turnLimit": "7",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "Six lanes of gridlocked boulevard run west to east across the centre of the table. Rows of stalled cars (block line of sight) line both sides of the open centre lane, with gaps between them. The transport (5\" by 2.5\", blocks line of sight) starts in the centre lane near the west edge. Overpass pillars block line of sight. The burning bike and the burning bus are perilous. The pile-up and the crushed sedan are difficult, the signal box is obscuring and the freeway ramp marks the east end of the centre lane.",
+      "plotPoints": "Place the Rifle Crate at the rear of the transport and the minor plot points as shown on the map. The crate moves with the transport until someone takes it.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Rifle Crate",
+        "text": "Forty military rifles in a locked crate in the back of the transport. Until it is taken, it moves with the transport: see Gridlock. Worth 4 victory points, or 5 if its holder ends the game in their league's home zone.\n\n**Peril:** The transport lurches forward and crumples a stalled hatchback against the barrier, inches from the back doors.\n**Challenge:** Cut through the rear lock and drag the crate out while the transport keeps rolling.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Escort's Waybill",
+        "text": "The convoy's paperwork, still clipped to the dead rider's jacket beside his wrecked bike. It lists every rifle by serial number. Worth 1 victory point, or 3 to a league that also holds the Rifle Crate at the end.\n\n**Peril:** The bike's fuel line is cut and burning, and the flames are creeping toward the rider's jacket.\n**Challenge:** Pull the waybill free and smother the jacket before the serial numbers go up in smoke.",
+        "tags": [],
+        "reward": "",
+        "x": 12,
+        "y": 9
+      },
+      {
+        "kind": "minor",
+        "name": "Mel Garrity, Trapped Driver",
+        "text": "A delivery driver pinned in a crushed sedan, the only witness who saw who planted the bomb. Worth 1 victory point, or 2 if the character holding her ends the game in their league's home zone.\n\n**Peril:** Fuel is pooling under the sedan and the car behind it still has its engine running.\n**Challenge:** Pry the door off its hinges and get her out of the seat belt without crushing her leg.",
+        "tags": [],
+        "reward": "",
+        "x": 23,
+        "y": 27
+      },
+      {
+        "kind": "minor",
+        "name": "The Spilled Rifle Case",
+        "text": "One case fell from the transport when the bomb went off. While a character holds it, they have the Burst Fire ability (Action: Place the 3\" Burst). Worth 1 victory point.\n\n**Peril:** The case landed in a pile-up, and the cars around it are still grinding together as the traffic shoves forward.\n**Challenge:** Snap the case open, load a rifle and get back into cover before the next car slides through.",
+        "tags": [],
+        "reward": "",
+        "x": 12,
+        "y": 27
+      },
+      {
+        "kind": "minor",
+        "name": "The Traffic Control Box",
+        "text": "A roadside signal box still running the boulevard's lights. While a league holds it, that league chooses how far the transport moves at the end of each turn: 0\", 4\" or 8\". Worth 1 victory point.\n\n**Peril:** Bomb shrapnel tore the box open, and every exposed wire is humming.\n**Challenge:** Bypass the city lockout and reroute the lights before the system resets itself.",
+        "tags": [],
+        "reward": "",
+        "x": 23,
+        "y": 9
+      }
+    ],
+    "rules": [
+      {
+        "name": "Gridlock",
+        "text": "At the end of Turns 1 to 4, move the transport 4\" east along the centre lane. Move any character in its way aside to the nearest open space. While the Rifle Crate is aboard, it moves with the transport. A character holding the Rifle Crate moves at most 6\" and may not Shoot: forty rifles are heavy. The league holding the Traffic Control Box can change how far the transport moves."
+      },
+      {
+        "name": "Payday",
+        "text": "At the end of Turn 7, each league adds up its victory points: 4 for the Rifle Crate, or 5 if its holder is in the league's home zone, and each minor plot point as written on it. The waybill is worth 3 to the league that holds the crate too. Most victory points wins. A tie goes to the tied league holding the Rifle Crate. If none of them holds it, the tied leagues share the win."
+      },
+      {
+        "name": "Twist: Fuel Fire",
+        "text": "End of Turn 4. A stray round finds the transport's fuel tank. The transport stops for good, and everything within 3\" of it becomes a perilous area for the rest of the game. If the Rifle Crate is still aboard, it can still be attempted, but every character who reaches it has to cross the fire."
+      }
+    ],
+    "victory": "See Payday: the Rifle Crate is worth 4, or 5 in your home zone, and the waybill is worth 3 with it.",
+    "award": "",
+    "notes": "Three leagues and a moving prize keep this one loose. The transport rolls 4\" east at the end of each of the first four turns, so the east league waits for the crate to come to it while the north and south leagues chase it from behind. The Traffic Control Box is how a chasing league fights back: stop the transport dead, or send it 8\" toward the ramp to wrong-foot the east league. Once someone takes the crate, its holder is slow and cannot shoot, so it needs an escort, and the other two leagues will usually stop fighting each other to go after it. The Fuel Fire on Turn 4 turns the transport into a bonfire, so get the crate out before then. Leagues of four characters each keep the table readable.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Does the east league start too strong with the transport rolling toward it?",
+        "Is the Traffic Control Box too strong while the crate is still aboard?",
+        "Does a slow crate holder survive with two leagues hunting it?",
+        "Is 7 turns right for three leagues?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "North league",
+          "w": 18,
+          "h": 6,
+          "x": 9,
+          "y": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "South league",
+          "w": 18,
+          "h": 6,
+          "x": 9,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "East league",
+          "w": 6,
+          "h": 36,
+          "x": 33,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Transport",
+          "w": 5,
+          "h": 2.5,
+          "x": 8,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Stalled cars",
+          "w": 8,
+          "h": 2,
+          "x": 7,
+          "y": 14.5
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Stalled cars",
+          "w": 6,
+          "h": 2,
+          "x": 20,
+          "y": 14.5
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Stalled cars",
+          "w": 6,
+          "h": 2,
+          "x": 13,
+          "y": 21.5
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Stalled cars",
+          "w": 6,
+          "h": 2,
+          "x": 26,
+          "y": 21.5
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Overpass pillar",
+          "w": 2.5,
+          "h": 2.5,
+          "x": 17,
+          "y": 8
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Overpass pillar",
+          "w": 2.5,
+          "h": 2.5,
+          "x": 17,
+          "y": 28
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Burning bike",
+          "w": 3,
+          "h": 3,
+          "x": 12,
+          "y": 9
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Pile-up",
+          "w": 5,
+          "h": 3,
+          "x": 12,
+          "y": 27
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Crushed sedan",
+          "w": 4,
+          "h": 2.5,
+          "x": 23,
+          "y": 27
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Signal box",
+          "w": 2,
+          "h": 2,
+          "x": 23,
+          "y": 9
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Burning bus",
+          "w": 6,
+          "h": 2.5,
+          "x": 25,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "exit",
+          "label": "Freeway ramp",
+          "w": 3,
+          "h": 5,
+          "x": 34.5,
+          "y": 18
+        }
+      ],
+      "extras": [
+        {
+          "label": "Transport rolls east",
+          "x": 14,
+          "y": 18
+        }
+      ]
+    },
+    "cards": [],
+    "id": "hot-cargo"
+  }
+}

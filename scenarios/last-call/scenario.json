@@ -1,0 +1,191 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Last Call",
+    "author": "Ivan and Claude",
+    "tagline": "Everybody tells the bartender something. Tonight two crews want all of it.",
+    "setting": "",
+    "version": "1.0",
+    "background": "The bar is a dim box off a strip-mall car park in Inglewood, all neon beer signs, cracked vinyl booths and a jukebox stuck on the same three songs. On a Friday it is packed shoulder to shoulder: airport shift workers, off-duty guards from the downtown banks, a pool table nobody has levelled in a decade. The bartender hears everything. He writes some of it down. Behind the bar, under the register, are the notes that make this place worth fighting over.\n\nMerrimen's Crew have been drinking here for weeks, buying rounds for the bank guards and listening. They need the plans the bartender has been sketching for them, and they need nobody else to see them first. Major Crimes have the bar under watch for the same reason: somebody here is talking to the crew, and Big Nick wants the notes, the names and the man who wrote them before the crew can use any of it.\n\nHalf an hour before close, the crew's van parks in the back alley. Two unmarked sedans pull into the front car park a minute later. Nobody draws. There are sixty witnesses in this room and every one of them has a phone. The jukebox changes record, the crowd laughs at something by the pool table, and both crews walk in from opposite doors to get the plans before last call.",
+    "hooks": [
+      "You are Merrimen's Crew: take the plans from behind the bar and leave without a scene.",
+      "You are Major Crimes: get the plans, and find the regular who has been feeding the crew."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "sides",
+      "note": "Merrimen's Crew within 6\" of the north edge, through the back alley door. Major Crimes within 6\" of the south edge, through the front door."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A packed bar on a 3' x 3' table. The bar counter runs along the west wall with the packed floor filling the centre of the room. Booths line the east wall, the kitchen is in the north-east corner and the restrooms in the north-west. The pool table sits south of the floor, the jukebox north of it, and dumpsters crowd the back alley on the north edge.",
+      "plotPoints": "Place the plot points as shown on the map: the Napkin Plans behind the bar counter, the Regular in the booths, the Cash Box in the kitchen, the Tab Book at the south end of the bar and the Delivery Bag beside the pool table.",
+      "rewards": "Shuffle five random Reward cards."
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Napkin Plans",
+        "text": "A stack of bar napkins under the register, covered in the bartender's pencil sketches: floor plans, shift times, where the cameras point. Both crews came for this.\n\n**Peril:** The bartender keeps a baseball bat under the counter and a bouncer at the end of it, and both have noticed you.\n**Challenge:** Vault the counter, find the right napkins in a pile of receipts and coasters, and pocket them before the bartender turns round.",
+        "tags": [],
+        "reward": "",
+        "x": 5,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Regular",
+        "text": "A bank guard on his fourth beer in the corner booth, who has been telling the crew far too much about his job. Major Crimes score him as 2 victory points instead of 1.\n\n**Peril:** He is not drinking alone: two friends from his shift are in the booth with him and they do not like strangers.\n**Challenge:** Sit down, buy the next round and get him talking, or haul him out to the car park before his friends work out what is happening.",
+        "tags": [],
+        "reward": "",
+        "x": 31,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Cash Box",
+        "text": "The night's takings in a steel box on the kitchen shelf, waiting for the bartender to count it. Worth 2 victory points instead of 1 at the end of the game.\n\n**Peril:** The fryer is still on, the floor is slick with grease, and the cook has a cleaver in his hand.\n**Challenge:** Prise the box off its chain and get out through the swing door before the cook raises the alarm.",
+        "tags": [],
+        "reward": "",
+        "x": 30,
+        "y": 6
+      },
+      {
+        "kind": "minor",
+        "name": "The Tab Book",
+        "text": "The bartender's book of running tabs: every regular's name, where they work, how much they owe. When claimed, the opposing player discards one Fortune card.\n\n**Peril:** The book sits next to the register in full view of the whole bar, and the bouncer is watching that end of the counter.\n**Challenge:** Lift it under a coat and walk away slowly enough that nobody in the room notices it has gone.",
+        "tags": [],
+        "reward": "",
+        "x": 7,
+        "y": 30
+      },
+      {
+        "kind": "minor",
+        "name": "The Delivery Bag",
+        "text": "A food delivery driver's insulated bag, left by the pool table, holding something heavier than takeout. While it is unclaimed, at the end of each turn move it 3\" towards the south edge: the driver is heading out. If it leaves the table, nobody scores it.\n\n**Peril:** The pool game next to it has turned into an argument, and somebody is swinging a cue.\n**Challenge:** Grab the bag off the driver's shoulder or talk him out of it before he reaches the door.",
+        "tags": [],
+        "reward": "",
+        "x": 26,
+        "y": 28
+      }
+    ],
+    "rules": [
+      {
+        "name": "Witnesses",
+        "text": "The Packed Floor and the Booths are difficult areas. Until the Twist, no character may shoot while standing in either area, and no character may shoot at a target standing in either area. Brawls are allowed: it is a bar."
+      },
+      {
+        "name": "Closing Time",
+        "text": "At the end of Turn 6, score victory points as normal: 3 for the Napkin Plans and 1 for each minor plot point, except the Cash Box, worth 2, and the Regular, worth 2 to Major Crimes. The league with the most victory points wins."
+      },
+      {
+        "name": "Twist: Lights Up",
+        "text": "End of Turn 3. The bartender hits the house lights and the crowd bolts for the doors. Witnesses ends. The Packed Floor is no longer a difficult area. Every character standing in the Packed Floor when the lights come up immediately encounters a peril as the stampede goes through them."
+      }
+    ],
+    "victory": "See Closing Time: victory points as normal, with the Cash Box worth 2 and the Regular worth 2 to Major Crimes.",
+    "award": "",
+    "notes": "For three turns this is a bar fight with nobody allowed to shoot inside, so the game starts as a shoving match through the crowd. Both leagues should feel boxed in. The Delivery Bag is on a clock and the Tab Book costs the other side cards, which gives a league losing the race for the bar something else to do. Major Crimes care more about the Regular than the crew does, so expect the booths to matter. At the end of Turn 3 the lights come up and the room empties, and the pistols come out. Anyone still standing in the middle of the floor gets trampled first. Play the crew as quiet and patient, and Major Crimes as the ones most tempted to start something.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Does Witnesses make Turns 1 to 3 fun, or just slow?",
+        "Does the Delivery Bag leave the table before anyone claims it?",
+        "Is the Regular worth 2 enough to pull Major Crimes away from the bar?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Bar Counter",
+          "w": 3,
+          "h": 16,
+          "x": 6,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Packed Floor",
+          "w": 14,
+          "h": 12,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Booths",
+          "w": 4,
+          "h": 10,
+          "x": 31,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Kitchen",
+          "w": 8,
+          "h": 6,
+          "x": 30,
+          "y": 6
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Restrooms",
+          "w": 6,
+          "h": 5,
+          "x": 6,
+          "y": 5
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Pool Table",
+          "w": 5,
+          "h": 3,
+          "x": 18,
+          "y": 28
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Jukebox",
+          "w": 2,
+          "h": 2,
+          "x": 22,
+          "y": 10
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Dumpsters",
+          "w": 5,
+          "h": 2,
+          "x": 17,
+          "y": 2
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "last-call",
+    "genres": [
+      "Crime",
+      "Heist",
+      "Action"
+    ]
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Level Three",
+    "author": "Ivan and Claude",
+    "tagline": "There is a bomb under the courthouse garage, a tape in a dead man's trunk and nobody wants to cut the wrong wire.",
+    "setting": "",
+    "version": "1.0",
+    "background": "Level three of the county courthouse garage, eight in the morning, with the strip lights buzzing and water dripping off every pipe. In a dusty sedan parked in bay 3-14 sits the trunk of a murdered informant, and in the trunk sits a cassette tape. On it he names every officer a drug ring paid for five years. The trial starts upstairs in an hour. Someone has wired a bomb to a concrete pillar three bays away.\n\nThe Law is any police league that got the anonymous call. Half of them think it is a hoax, and the other half know better. The Crew is the ring's clean-up team. They planted the device to bury the tape under ten tons of concrete, and now they are back because the bomber dropped the detonator pager in the stairwell on the way out. The Crew wants the tape destroyed or in their hands. The Law wants it upstairs in one piece.\n\nThe bomb squad's first tech went in alone and is lying wounded behind a van. The getaway money is still in the Crew's van at the far wall, and the bomb's timer is counting down in red. Both leagues hit level three at once, one down the ramp and one up the stairs. The timer says six minutes. Nobody trusts the timer.",
+    "hooks": [
+      "You are the Law: defuse the bomb and get the tape upstairs to the trial in one piece.",
+      "You are the Crew: bury the tape under ten tons of concrete, or take it and run."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "sides",
+      "note": "Sides, 6\". The Law deploys from the entry ramp on the north edge. The Crew deploys from the stairwell exit on the south edge."
+    },
+    "turnLimit": "6",
+    "turnNote": "Or until the Device goes off: see Countdown.",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "Underground parking garage, 3x3 mat. Put the bomb pillar at the dead centre and the sedan 8\" from it, so the blast covers the sedan only if the Device stays put. That puts the Crew's choice on the table: leave the bomb where it is to destroy the tape, or claim it and carry it somewhere it hurts the Law more. The Law has to decide between defusing and grabbing the tape, because it rarely has time for both. Terrain: Sedan in bay 3-14: Difficult. 8\" from the bomb pillar. The Informant's Tape placed in the trunk.; Bomb pillar: Blocks line of sight. Centre of the table. The Device placed against it.; Entry ramp: North edge. Difficult after the twist. The Law's deployment zone.; Stairwell exit: Blocks line of sight. South edge. The Detonator Pager placed on the landing.; Crew van: Blocks line of sight. East wall. The Getaway Bag placed in the back.; Delivery van: Blocks line of sight. West of centre. The Wounded Bomb Tech placed behind it.; Concrete pillars: Block line of sight. Six, in two rows across the garage.; Parked cars: Difficult. Eight, in bays along the east and west walls.; Leaking water main: Perilous. A 3\" puddle beside one pillar, live wires in the water.; Ticket booth and barrier: Obscuring. At the foot of the entry ramp.",
+      "plotPoints": "Place the plot points as shown on the map.",
+      "rewards": "Shuffle five random Reward cards."
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Informant's Tape",
+        "text": "A cassette in the trunk of the sedan in bay 3-14. Whoever holds it at the end decides how the trial goes. If the Device goes off while the tape is still in the trunk, it is destroyed: see Verdict. Worth 3 victory points.\n\n**Peril:** The sedan's trunk is wired with a second, smaller charge, and the trip wire is fishing line you can barely see.\n**Challenge:** Pop the trunk without snapping the line, then find one cassette among a dead man's boxes of junk.",
+        "tags": [],
+        "reward": "",
+        "x": 26,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Detonator Pager",
+        "text": "The bomber's pager, dropped on the stairwell landing. It can bring the blast forward: see Countdown. Worth 1 victory point.\n\n**Peril:** The stairwell light is out, and the pager is buzzing on the edge of a landing with no railing.\n**Challenge:** Work out which button does what on a pager wired into something you cannot see.",
+        "tags": [
+          "Information"
+        ],
+        "reward": "",
+        "x": 18,
+        "y": 32
+      },
+      {
+        "kind": "minor",
+        "name": "The Wounded Bomb Tech",
+        "text": "The squad's first tech, bleeding behind a van with his tools still in his hand. A character holding him adds one Fortune die when attempting the Device. Worth 1 victory point.\n\n**Peril:** He is behind a van in the crossfire, and every bullet that misses hits the van.\n**Challenge:** Get pressure on his wound and get him talking about wires before he passes out.",
+        "tags": [
+          "Encounter"
+        ],
+        "reward": "",
+        "x": 7,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Getaway Bag",
+        "text": "A sports bag stuffed with the bomber's fee, in the back of the Crew's van. Worth 2 victory points.\n\n**Peril:** The van's back doors are booby-trapped with a shotgun shell on a string.\n**Challenge:** Unload the van in a hurry and find the right bag among the toolboxes and spare wire.",
+        "tags": [
+          "Contraband"
+        ],
+        "reward": "",
+        "x": 33,
+        "y": 8
+      },
+      {
+        "kind": "minor",
+        "name": "The Device",
+        "text": "The bomb, strapped to a pillar. When the Law claims it, it is defused and can no longer go off. When the Crew claims it, the timer keeps running and the Crew can carry it. Worth 1 victory point.\n\n**Peril:** A mercury switch sits on top of the bomb. One bump to the pillar and it might all be over.\n**Challenge:** Red wire or blue wire. Get it right, or at least get your hands steady.",
+        "tags": [
+          "Wildcard"
+        ],
+        "reward": "",
+        "x": 18,
+        "y": 20
+      }
+    ],
+    "rules": [
+      {
+        "name": "Countdown",
+        "text": "Unless the Law has claimed the Device, it explodes at the end of Turn 6. If a Crew character holds the Detonator Pager at the end of any turn from Turn 3 onward, the Crew may announce that the Device explodes at the end of the next turn instead. When it explodes, every character within 6\" of it takes one hit and rolls a Health check. If the sedan is within 6\" and the Informant's Tape is still in it, the tape is destroyed. The game ends at the end of that turn."
+      },
+      {
+        "name": "Verdict",
+        "text": "When the game ends, each league scores 3 victory points for the Informant's Tape, 2 for the Getaway Bag and 1 for each other minor plot point it holds. If the tape was destroyed in the blast, the Crew scores its 3 victory points. A Crew character holding the Device when it explodes scores nothing for it. The league with the most victory points wins. Ties go to the Law if the Device was defused, and to the Crew if it went off."
+      },
+      {
+        "name": "Twist: Sprinklers (End of Turn 2)",
+        "text": "The trunk's smaller charge is not the only surprise: a smoke canister the bomber left in the ventilation goes off, and the sprinkler system opens up. For the rest of the game, line of sight is limited to 12\" everywhere on the table, and the whole floor is slick with water. The ramp and the stairwell become difficult. Long shots across the garage are over."
+      }
+    ],
+    "victory": "See Verdict: victory points, with the Getaway Bag worth 2. The Crew scores the tape if it is destroyed in the blast. The game ends early if the Device goes off.",
+    "award": "",
+    "notes": "Read Countdown and Verdict aloud before deployment, since the two leagues want almost opposite things. The Law wins by defusing the Device or by getting the tape out of the trunk. The Crew wins by blowing the tape up, or by grabbing it and running. The pager is the Crew's best tool and the Law's best denial: whoever holds it controls when the game ends. The twist pulls every fight close, so stack the leagues with brawlers. Tell both players the sprinklers are coming at the end of Turn 1.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Does the Crew carry the Device, or leave it on the pillar?",
+        "Is the Detonator Pager too strong for the Crew?",
+        "Does the twist on Turn 2 come too early?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Bomb pillar",
+          "w": 2,
+          "h": 2,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Sedan, bay 3-14",
+          "w": 3,
+          "h": 6,
+          "x": 26,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Entry ramp",
+          "w": 10,
+          "h": 4,
+          "x": 18,
+          "y": 2
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Stairwell exit",
+          "w": 6,
+          "h": 3,
+          "x": 18,
+          "y": 34.5
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Crew van",
+          "w": 3,
+          "h": 7,
+          "x": 33,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Delivery van",
+          "w": 3,
+          "h": 7,
+          "x": 10,
+          "y": 18
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 10,
+          "y": 10
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 18,
+          "y": 10
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 26,
+          "y": 10
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 10,
+          "y": 26
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 18,
+          "y": 26
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 26,
+          "y": 26
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Parked cars",
+          "w": 3,
+          "h": 10,
+          "x": 2,
+          "y": 10
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Parked cars",
+          "w": 3,
+          "h": 10,
+          "x": 2,
+          "y": 27
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Parked cars",
+          "w": 3,
+          "h": 10,
+          "x": 34,
+          "y": 26
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Leaking water main",
+          "w": 3,
+          "h": 3,
+          "x": 23,
+          "y": 27
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Ticket booth",
+          "w": 3,
+          "h": 2,
+          "x": 25,
+          "y": 5
+        }
+      ]
+    },
+    "cards": [],
+    "id": "level-three",
+    "genres": [
+      "Crime",
+      "Action"
+    ]
+  }
+}

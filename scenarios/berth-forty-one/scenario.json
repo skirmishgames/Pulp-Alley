@@ -1,0 +1,271 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Berth Forty-One",
+    "author": "Ivan and Claude",
+    "tagline": "Twenty million in frozen tuna, one robot crane and a ship that sails at seven. Three crews, one box.",
+    "setting": "",
+    "version": "1.0",
+    "background": "Berth Forty-One, San Pedro, ten minutes to dawn. Container stacks rise four high in every direction, gulls scream over the quay and a rust-red freighter idles alongside with its gangway down. An automated straddle carrier is creeping across the yard toward the ship with one refrigerated container slung under it. Inside, packed between pallets of frozen tuna, is twenty million dollars in shrink-wrapped cartel cash on its way to be washed overseas.\n\nThree leagues know about that container. The police got the tip from a dock snitch and came in without a warrant. The cartel that packed the money wants it on the ship and out of the country before customs wakes up. A third crew, hijackers or a rival outfit, heard the same rumour and plans to take the cash for themselves. Nobody here has backup coming, and everybody saw the other two cars pull in.\n\nThe carrier is on autopilot, running from the terminal's control tower. The harbourmaster's office holds a customs hold order that could keep the ship tied up. The snitch is hiding in an empty container, and the night shift's pay packets are sitting in a lock box on the quay. At seven the freighter casts off, whatever is aboard. The three leagues come round the stacks at once, and the carrier keeps rolling.",
+    "hooks": [
+      "You are the police: you came in on a snitch's tip and without a warrant.",
+      "You are the cartel: get the container on the ship before customs wakes up.",
+      "You are the hijackers: the cash is yours if you can take it."
+    ],
+    "players": "3",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Sides, 6\". The south edge is the quayside and the ship: nobody deploys there. Roll off. Highest picks the north, west or east edge first, then the next highest."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "Container port at dawn, 3x3 mat. Start the carrier dead centre, 15\" from the ship's hold marker, so it reaches the ship at the end of Turn 4 if nobody touches the tower. That matches the twist exactly. A league that wants the cash has to catch a moving target, and a league that grabs the tower can drive the box toward its own edge or park it in the middle of a crossfire. Terrain: Straddle carrier and container: Starts at the centre of the table. Blocks line of sight. Moves each turn: see The Carrier.; Freighter deck: Difficult. Along the south edge. The ship's hold marker is at its centre.; Gangway: Perilous. 2\" wide, linking the quay to the deck. Removed at the twist.; Harbourmaster's office: Blocks line of sight. North-west corner. The Customs Hold Order placed inside.; Control tower: Obscuring. North-east corner. The Control Tower placed here.; Empty container: Blocks line of sight. West of centre. The Dock Snitch placed inside.; Quay edge: Perilous. A 2\" strip along the south edge beside the ship. The Night Shift Payroll placed here.; Container stacks: Block line of sight. Six stacks, two in front of each deployment edge.; Mooring bollards and cable: Difficult. Along the quay.; Forklift and pallets: Difficult. East of centre.",
+      "plotPoints": "Place the plot points as shown on the map.",
+      "rewards": "Shuffle five random Reward cards."
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Reefer Container",
+        "text": "The refrigerated box hanging under the straddle carrier, full of tuna and cartel cash. It moves on its own: see The Carrier. Once claimed, the holder carries the cash and the container stays put. Worth 3 victory points.\n\n**Peril:** The carrier's wheels are taller than a man and it does not stop for anyone standing in its path.\n**Challenge:** Climb in among the frozen pallets, find the right ones and cut the cash loose before the cold gets into your hands.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Customs Hold Order",
+        "text": "A signed hold order in the harbourmaster's office that could keep the freighter tied up. If a league holds it at the end of Turn 4, that league decides whether the ship casts off: see the twist. Worth 1 victory point.\n\n**Peril:** The office is on stilts over the water, and somebody has already shot out the windows. Broken glass covers the stairs.\n**Challenge:** Find the right form in a drawer full of paperwork and get a stamp on it before the phone stops ringing.",
+        "tags": [
+          "Information"
+        ],
+        "reward": "",
+        "x": 5,
+        "y": 5
+      },
+      {
+        "kind": "minor",
+        "name": "The Dock Snitch",
+        "text": "The longshoreman who sold the tip, hiding in an empty container. He knows which pallets hold the money. A character holding him adds one Fortune die when attempting the Reefer Container. Worth 1 victory point.\n\n**Peril:** He has wedged the container door with a crowbar and he swings it at the first face he sees.\n**Challenge:** Convince him you are not the people he sold out, then keep him moving through the gunfire.",
+        "tags": [
+          "Encounter"
+        ],
+        "reward": "",
+        "x": 9,
+        "y": 21
+      },
+      {
+        "kind": "minor",
+        "name": "The Night Shift Payroll",
+        "text": "Cash pay packets for a hundred dockworkers in a lock box on the quay. Small, heavy and worth taking. Worth 2 victory points.\n\n**Peril:** The lock box sits on the very edge of the quay, and the wet concrete slopes toward the water.\n**Challenge:** Bust the padlock and stuff the envelopes in your jacket before the gulls and the rain get them.",
+        "tags": [
+          "Contraband"
+        ],
+        "reward": "",
+        "x": 28,
+        "y": 29
+      },
+      {
+        "kind": "minor",
+        "name": "The Control Tower",
+        "text": "The terminal's control booth, running the straddle carrier. The league holding it chooses where the carrier goes each turn: see The Carrier. Worth 1 victory point.\n\n**Peril:** The booth sits on a spindly steel tower, and the ladder up is slick with sea spray.\n**Challenge:** Override the autopilot on a keyboard you have never seen before, while the carrier keeps rolling.",
+        "tags": [
+          "Wildcard"
+        ],
+        "reward": "",
+        "x": 31,
+        "y": 5
+      }
+    ],
+    "rules": [
+      {
+        "name": "The Carrier",
+        "text": "Until the Reefer Container is claimed, the carrier moves at the end of every turn. Move it 4\" straight toward the ship's hold marker on the south edge. A league holding the Control Tower may instead move it 4\" in any direction or leave it where it is. Characters in its path are pushed aside. If the carrier reaches the hold marker, the Reefer Container is loaded: it may still be attempted, but only by a character standing on the ship's deck."
+      },
+      {
+        "name": "Settle at Sunrise",
+        "text": "At the end of Turn 6, each league scores 3 victory points for the Reefer Container, 2 for the Night Shift Payroll and 1 for each other minor plot point it holds. The league with the most victory points wins. If two leagues tie, the one holding the Reefer Container wins. If nobody holds it, the tied leagues share the win and the cash sails."
+      },
+      {
+        "name": "Twist: Casting Off (End of Turn 4)",
+        "text": "The freighter's horn sounds and the deckhands pull the gangway. Unless the league holding the Customs Hold Order chooses to keep the ship in, remove the gangway: the ship's deck can no longer be reached or left. Any character still on deck is out of the game, along with anything it holds. If the Reefer Container is aboard and unclaimed, it sails and nobody scores it."
+      }
+    ],
+    "victory": "See Settle at Sunrise: victory points, with the Night Shift Payroll worth 2. Ties go to the league holding the Reefer Container.",
+    "award": "",
+    "notes": "With three leagues, the Control Tower is the big decision. It turns the carrier into a weapon. The cartel can let it roll toward the ship and defend the gangway. The police and the hijackers have to stop it first, then fight each other over the cash. Expect the snitch to go early, since his Fortune die makes a hard grab much easier. The Customs Hold Order matters only if the container is still unclaimed at Turn 4, so it is a gamble for the league that holds it: keep the ship in and keep fighting, or let it sail and take a guaranteed share of the minor points. Use leagues of similar size. Announce the freighter's horn at the end of Turn 3 so everyone gets one turn to get off the deck.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Does the Control Tower decide the game too often?",
+        "Is 4\" a turn the right speed for the carrier?",
+        "Does anyone use the Customs Hold Order to keep the ship in?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "North",
+          "w": 24,
+          "h": 6,
+          "x": 18,
+          "y": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "West",
+          "w": 6,
+          "h": 20,
+          "x": 3,
+          "y": 16
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "East",
+          "w": 6,
+          "h": 20,
+          "x": 33,
+          "y": 16
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Straddle carrier",
+          "w": 4,
+          "h": 6,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Freighter deck",
+          "w": 30,
+          "h": 5,
+          "x": 18,
+          "y": 33.5
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Gangway",
+          "w": 2,
+          "h": 2,
+          "x": 18,
+          "y": 30
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Quay edge",
+          "w": 14,
+          "h": 1.5,
+          "x": 28,
+          "y": 29.5
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Harbourmaster's office",
+          "w": 6,
+          "h": 5,
+          "x": 5,
+          "y": 5
+        },
+        {
+          "shape": "circle",
+          "kind": "obscuring",
+          "label": "Control tower",
+          "w": 3,
+          "h": 3,
+          "x": 31,
+          "y": 5
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Empty container",
+          "w": 7,
+          "h": 3,
+          "x": 9,
+          "y": 21
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Container stack",
+          "w": 6,
+          "h": 3,
+          "x": 11,
+          "y": 10
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Container stack",
+          "w": 6,
+          "h": 3,
+          "x": 25,
+          "y": 10
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Container stack",
+          "w": 6,
+          "h": 3,
+          "x": 9,
+          "y": 27
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Container stack",
+          "w": 6,
+          "h": 3,
+          "x": 27,
+          "y": 24
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Forklift and pallets",
+          "w": 4,
+          "h": 3,
+          "x": 26,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Bollards",
+          "w": 5,
+          "h": 1.5,
+          "x": 8,
+          "y": 30
+        }
+      ]
+    },
+    "cards": [],
+    "id": "berth-forty-one",
+    "genres": [
+      "Crime",
+      "Heist",
+      "Action"
+    ]
+  }
+}

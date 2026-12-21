@@ -1,0 +1,237 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Far East National",
+    "author": "Ivan and Claude",
+    "tagline": "The money is in the bags, the bags are on your backs, and every cop downtown is between you and the car.",
+    "setting": "Heat (1995)",
+    "genres": [
+      "Crime",
+      "Heist",
+      "Action"
+    ],
+    "version": "1.0",
+    "background": "Far East National Bank, downtown Los Angeles, a weekday lunch hour. The vault gave up twelve million dollars in a few minutes, exactly as planned. The duffel bags went over the crew's shoulders, they walked out through the front doors into the sunshine, and the getaway car was idling at the end of the block. For one long second it looked like the best day of their lives.\n\nSomebody talked. The LAPD has had the street since before the crew went in: detectives behind parked cars, patrol units at the corners and rifles on the crew's only way out. Their orders are simple. Nobody leaves the block with that money. The crew's are simpler. Get to the car. If the car is gone, get anywhere that isn't here, and take the bags.\n\nA detective shouts from behind a cruiser. The crew stops on the bank steps, weighs it for half a heartbeat and brings up their rifles. Glass sprays across the sidewalk. Shoppers dive behind mailboxes, a city bus stalls in the middle of the street, and at the end of the block the getaway driver keeps the engine running. Downtown is about to find out what a firefight sounds like at noon.",
+    "hooks": [
+      "You are the crew: the money is already yours. You only have to carry it a few hundred feet.",
+      "You are the LAPD: you had the tip and the time to set this up. Nobody gets off this street."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Crew first: every character in contact with the bank front. Then LAPD: anywhere 8\"+ from the bank front. One Crew character holds the duffels from the start."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A downtown street at noon. The bank (building) fills the middle of the south edge, doors facing north onto an east-west street. The getaway car (an exit until the twist) waits at the east end of the block. A shot-up cruiser (obscuring) sits at the west kerb, a stalled city bus (blocks line of sight) stands mid-street, and parked cars (obscuring) line the kerbs. Mailboxes (difficult) stand on the south sidewalk, and a ruptured hydrant (perilous, 3\" across) floods the pavement west of the bank steps. North of the street, an office block (building) fills the north-west corner, construction barricades (difficult) block the middle and the supermarket parking lot (difficult) fills the north-east.",
+      "plotPoints": "Place the plot points as shown on the map: the duffels at the bank doors (already held), the Torn Bag on the bank steps, the Bystander at the mailboxes, the Cruiser Radio in the shot-up cruiser and the Station Wagon Keys in the supermarket lot.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "Twelve Million in Duffels",
+        "text": "The take, in four heavy bags. Before Turn 1, one Crew character claims it with no attempt. If it is dropped, either league may attempt it as normal. Worth 5 victory points to the Crew if carried off the table, or 3 to the LAPD if an LAPD character holds it at the end: see Off the Street.\n\n**Peril:** Rounds skip off the pavement around the dropped bags, and there is no cover between you and them.\n**Challenge:** Get four heavy duffels back onto your shoulders while the whole street is aiming at the spot.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 28
+      },
+      {
+        "kind": "minor",
+        "name": "The Cruiser Radio",
+        "text": "A shot-up patrol car at the kerb, with dispatch still calling units in. When it is claimed, the opposing player discards two random Fortune cards: their radio net is in chaos. Worth 1 victory point.\n\n**Peril:** The cruiser's windshield is gone, and the officer pinned behind its wheel is firing at anything that moves.\n**Challenge:** Grab the handset and take over the channel before dispatch works out who is talking.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 19
+      },
+      {
+        "kind": "minor",
+        "name": "The Bystander",
+        "text": "A shopper frozen behind a mailbox since the first shot. While a Crew character holds the Bystander, only the LAPD Leader may shoot that character: every other cop holds fire. If an LAPD character holds the Bystander at the end, a civilian got out alive: worth 2 victory points to the LAPD.\n\n**Peril:** Rounds are chewing through the mailbox the bystander is crouched behind, and the cover is shrinking.\n**Challenge:** Pull them out of cover and keep them moving through a street full of gunfire.",
+        "tags": [],
+        "reward": "",
+        "x": 26,
+        "y": 25
+      },
+      {
+        "kind": "minor",
+        "name": "The Torn Bag",
+        "text": "A fifth duffel that split open on the bank steps, bundles of cash blowing across the sidewalk. Worth 2 victory points to the Crew if carried off the table, or 1 to the LAPD if an LAPD character holds it at the end.\n\n**Peril:** Glass from the bank's shot-out doors carpets the steps, and the alarm bell drowns out everything.\n**Challenge:** Stuff the loose bundles back into a torn bag while the bills scatter in the wind.",
+        "tags": [],
+        "reward": "",
+        "x": 11,
+        "y": 26
+      },
+      {
+        "kind": "minor",
+        "name": "Station Wagon Keys",
+        "text": "Left in the ignition of a car in the supermarket lot. While a Crew character holds the keys, Crew characters may also leave the table from any point of the east edge. Worth 1 victory point to the league that holds them at the end, or to the Crew if carried off.\n\n**Peril:** The lot is wide open, and the store roof gives a cop a clear line on every parked car.\n**Challenge:** Find the right wagon in a row of identical ones, with the keys in one hand and nothing in the other.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 9
+      }
+    ],
+    "rules": [
+      {
+        "name": "Off the Street",
+        "text": "Until the twist, a Crew character that ends its activation in contact with the getaway car may leave the table. After the twist, Crew characters may leave from any point of the north edge, or the east edge with the Station Wagon Keys. A character that leaves cannot return. At the end of Turn 6, the Crew scores every plot point carried off: 5 for the duffels, 2 for the Torn Bag and 1 for each other minor except the Bystander, who scores nothing for the Crew. The LAPD scores the points on plot points its characters hold, plus 1 for each Crew character knocked out. Most victory points wins."
+      },
+      {
+        "name": "Fire and Movement",
+        "text": "A Crew character that does not move during its activation may lay down covering fire for one Crew colleague within 6\": until the end of the turn, that colleague adds one Fortune die to Dodge rolls. A character can receive covering fire once per turn. Bounding from car to car is how professionals cross open ground."
+      },
+      {
+        "name": "Twist: The Wheelman Is Down",
+        "text": "End of Turn 2. A burst comes through the getaway car's windshield and it rolls into a lamppost. It is no longer an exit: it becomes a perilous area 3\" across, leaking fuel and glass. From Turn 3 the way out is the north edge, or the east edge for a Crew holding the Station Wagon Keys. Any Crew character still near the bank now has a long walk under fire."
+      }
+    ],
+    "victory": "See Off the Street: the Crew scores what it carries off the table (5 for the duffels), the LAPD scores what it holds plus 1 for each Crew character knocked out.",
+    "award": "",
+    "notes": "This is a heist run backwards: the Crew starts with the money and the LAPD has to take it off them. Before deployment, point at the getaway car and say it leaves at the end of Turn 2. The Crew needs two full moves to reach it, so the LAPD's first job is to stand in the way, and the Crew's first choice is whether to make that run or start the long walk north straight away. Fire and Movement is how the Crew crosses the street, so expect it to move in pairs: one character shoots, the other runs. The Bystander is the cruellest card on the table. A Crew character holding them can only be shot by the LAPD Leader, so the Leader has to be in the right place to take the shot. Give the Crew three or four strong characters and the LAPD five or six, with at least one Gang of patrol officers.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Can the Crew reach the getaway car before the twist, and should it be able to?",
+        "Does Fire and Movement get used, or is it simpler to just run?",
+        "Is the Bystander rule worth the LAPD's attention?",
+        "Is 5 points for the duffels the right size against the LAPD's scoring?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Crew",
+          "w": 12,
+          "h": 3,
+          "x": 18,
+          "y": 27
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Far East National",
+          "w": 12,
+          "h": 7,
+          "x": 18,
+          "y": 32
+        },
+        {
+          "shape": "rect",
+          "kind": "exit",
+          "label": "Getaway car",
+          "w": 3,
+          "h": 5,
+          "x": 33.5,
+          "y": 21
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Shot-up cruiser",
+          "w": 5,
+          "h": 3,
+          "x": 8,
+          "y": 19
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "City bus",
+          "w": 10,
+          "h": 3,
+          "x": 19,
+          "y": 19
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Parked car",
+          "w": 5,
+          "h": 2.5,
+          "x": 27,
+          "y": 16
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Parked car",
+          "w": 5,
+          "h": 2.5,
+          "x": 5,
+          "y": 24.5
+        },
+        {
+          "shape": "circle",
+          "kind": "difficult",
+          "label": "Mailboxes",
+          "w": 2,
+          "h": 2,
+          "x": 26,
+          "y": 25
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Hydrant",
+          "w": 3,
+          "h": 3,
+          "x": 13.5,
+          "y": 23.5
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Office block",
+          "w": 10,
+          "h": 10,
+          "x": 6,
+          "y": 6
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Barricades",
+          "w": 6,
+          "h": 1.5,
+          "x": 17,
+          "y": 11
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Supermarket lot",
+          "w": 12,
+          "h": 10,
+          "x": 29,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "exit",
+          "label": "North edge (after twist)",
+          "w": 36,
+          "h": 2,
+          "x": 18,
+          "y": 1
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "far-east-national"
+  }
+}

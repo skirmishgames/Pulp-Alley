@@ -1,0 +1,241 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "The Red Circle",
+    "author": "Ivan and Claude",
+    "tagline": "Viggo's son is in the spa, the music is loud and the man coming through the front door is not here to dance.",
+    "setting": "",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "version": "1.0",
+    "background": "The Red Circle is a nightclub and bathhouse in lower Manhattan, owned through three shell companies by Viggo Tarasov. Under the strobe lights there is a dance floor packed wall to wall, a long bar, a VIP lounge and, behind a curtain of steam, a spa with heated pools where the Bratva do business. Tonight Viggo's son Iosef is in those pools, drinking, laughing and telling anyone who will listen about the car he stole.\n\nHe should have checked whose car it was. John Wick has found out where Iosef spends his nights, and he is not here to talk. Viggo's men have their orders: get Iosef out alive, whatever it costs. They cannot drag the boss's son anywhere he does not want to go. They can only clear his path, steer him from the camera room and stand between him and the man hunting him.\n\nThe first shot goes off at the coat check. Iosef hears it over the music, grabs a towel and runs barefoot for the back of the club. Francis the bouncer is still at the VIP door, the manager's safe is open for the night's count and the DJ has no idea anything is wrong. Somewhere across town, Kirill is already on his way.",
+    "hooks": [
+      "They stole the car and killed the dog. Iosef Tarasov is in the spa, and you are done talking.",
+      "Viggo's orders: Iosef leaves the Red Circle alive. Nobody wants to explain a failure to Viggo."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Wick's Circle deploys within 6\" of the south edge (the club entrance). The Bratva deploy anywhere in the north half of the table, more than 6\" from Iosef. Before deploying, the Bratva set aside one Sidekick or Ally for the twist."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "The Red Circle on a 3' x 3' table. The bathhouse pools sit at the centre (difficult) with a steam room to the north-east (obscuring). The dance floor (difficult, see the DJ Booth) lies south-west with the DJ booth beside it, and the main bar (blocks line of sight) runs south-east. The VIP lounge (difficult) is east, the security booth and the manager's office (both block line of sight) are west and north. Two exits sit in the north corners: the Back Door (north-west) and the Garage Ramp (north-east). Pillars block line of sight either side of the dance floor.",
+      "plotPoints": "Place Iosef in the bathhouse pools and the minor plot points as shown on the map.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "Iosef Tarasov",
+        "text": "Viggo's son, half drunk and running barefoot for the exits. He moves on his own and no Bratva character may claim him: see Run, Iosef. If Wick's Circle claims him, it wins.\n\n**Peril:** Wet tiles, scalding steam and Iosef's friends who think they are tough. Every pool edge is a place to slip.\n**Challenge:** Corner him before he reaches a door, and keep him there while he screams for his father's men.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Security Booth",
+        "text": "The club's camera room, every corridor on one wall of screens. The league holding it may steer Iosef: see Run, Iosef.\n\n**Peril:** The booth door is reinforced and the guard inside has a shotgun across his knees.\n**Challenge:** Get to the panel, find Iosef on the right screen and take over the door locks before the guard's friends arrive.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 14
+      },
+      {
+        "kind": "minor",
+        "name": "Francis, the Bouncer",
+        "text": "Twenty years on the door and no wish to die for Iosef. While Wick's Circle holds Francis, the Back Door is closed and Iosef can only run for the Garage Ramp.\n\n**Peril:** Francis is very large, and the VIP crowd behind him is panicking straight into you.\n**Challenge:** Talk him into taking the night off, or make him understand that walking away is the smart choice.",
+        "tags": [],
+        "reward": "",
+        "x": 29,
+        "y": 15
+      },
+      {
+        "kind": "minor",
+        "name": "The House Safe",
+        "text": "The night's takings, stacked for the count in the manager's office. When a league claims it, that league draws two Fortune cards.\n\n**Peril:** The manager has a pistol in the drawer and nothing left to lose.\n**Challenge:** Clear the shelves before the doors lock. Bricks of cash, bearer bonds and a ledger nobody should read.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 8
+      },
+      {
+        "kind": "minor",
+        "name": "The DJ Booth",
+        "text": "Lights, music and a crowd of a few hundred. At the start of each turn, the league holding the DJ Booth decides whether the dance floor is perilous or difficult that turn. Unheld, it is difficult.\n\n**Peril:** The crowd surges every time the bass drops, and a raised booth over a dance floor is the easiest target in the club.\n**Challenge:** Take the decks before the DJ panics, then decide whether this crowd dances or stampedes.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 23
+      }
+    ],
+    "rules": [
+      {
+        "name": "Run, Iosef",
+        "text": "Iosef answers only to his father, so no Bratva character may claim him. At the end of each turn, unless a Wick's Circle character is in contact with him, move Iosef 4\" toward the nearest open exit by the shortest clear path, around terrain and never into contact with a character. If a league holds the Security Booth, it may move him instead: 0\" to 6\" in any direction, under the same limits. If he reaches an open exit, remove him: he is gone."
+      },
+      {
+        "name": "The Boss's Son",
+        "text": "Wick's Circle wins the moment one of its characters claims Iosef. The Bratva win if Iosef leaves through an open exit, or if he is still unclaimed at the end of Turn 6. Iosef counts only once: there is no victory point count."
+      },
+      {
+        "name": "Twist: Kirill Arrives",
+        "text": "End of Turn 3. The character the Bratva set aside walks in through the club entrance. Place it touching the south edge within 6\" of the centre. It is ready to activate from Turn 4. If the Bratva league has no Sidekick or Ally, set aside any one character instead."
+      }
+    ],
+    "victory": "See The Boss's Son: Wick's Circle wins by claiming Iosef. The Bratva win if he escapes or is still free at the end of Turn 6.",
+    "award": "",
+    "notes": "Read Run, Iosef aloud before deployment, because it decides the game. Iosef starts about 22\" from either exit and runs 4\" a turn, so left alone he slips out around the end of Turn 6. The Security Booth is the swing piece: in Bratva hands it moves him 6\" toward a door, and in Wick's hands it can stop him dead. Francis closes the Back Door for Wick, which is worth a lot when Iosef is already heading north-west. The Bratva cannot touch Iosef, so their whole game is bodies in the way. Engage, block and slow the hunters while he runs. Kirill on Turn 4 lands behind Wick's league, so the Wick player has to choose between finishing the chase and turning to fight. Suggested leagues: Wick's Circle with John Wick against the Tarasov Bratva with Viggo, Kirill set aside.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Does Iosef escape too often, or get caught too early?",
+        "Is the Security Booth too strong for either side?",
+        "Does Kirill on Turn 4 change the Wick player's plan?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Wick's Circle",
+          "w": 24,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Bathhouse pools",
+          "w": 10,
+          "h": 6,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Steam room",
+          "w": 4,
+          "h": 4,
+          "x": 25,
+          "y": 10
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Dance floor",
+          "w": 9,
+          "h": 6,
+          "x": 14,
+          "y": 26
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "DJ booth",
+          "w": 3,
+          "h": 3,
+          "x": 8,
+          "y": 23
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Main bar",
+          "w": 10,
+          "h": 2.5,
+          "x": 27,
+          "y": 26
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "VIP lounge",
+          "w": 6,
+          "h": 6,
+          "x": 29,
+          "y": 15
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Security booth",
+          "w": 5,
+          "h": 4,
+          "x": 8,
+          "y": 11
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Manager's office",
+          "w": 6,
+          "h": 4,
+          "x": 18,
+          "y": 5
+        },
+        {
+          "shape": "rect",
+          "kind": "exit",
+          "label": "Back Door",
+          "w": 6,
+          "h": 2,
+          "x": 4,
+          "y": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "exit",
+          "label": "Garage Ramp",
+          "w": 6,
+          "h": 2,
+          "x": 32,
+          "y": 1
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 9,
+          "y": 30
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 21,
+          "y": 22
+        }
+      ],
+      "extras": [
+        {
+          "label": "Kirill (turn 3)",
+          "x": 18,
+          "y": 35
+        }
+      ]
+    },
+    "cards": [],
+    "id": "the-red-circle"
+  }
+}

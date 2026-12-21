@@ -1,0 +1,260 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Low Water",
+    "author": "Ivan and Claude",
+    "tagline": "An evidence truck at the bottom of the river channel, a river of diesel and about forty minutes before the news choppers find it.",
+    "setting": "",
+    "version": "1.0",
+    "background": "Two in the morning in the concrete bed of the LA River, under the arc lights of a rail bridge. An LAPD evidence transport went through the guard rail above and landed on its side in the dry channel, wheels still turning. In its cargo bay sits a chained strongbox: a cartel paymaster's bearer bonds and his signed statement, due in front of a grand jury at nine. Diesel is pouring out of the split tank and running along the trickle of water toward a line of burning road flares.\n\nTwo leagues are racing for that strongbox. The Law is any police league that heard the call, a pair of detectives who were never meant to be on this case. The Crew is whoever the paymaster's bosses could reach at short notice. They ran the truck off the bridge, and they need the bonds and the statement gone before sunrise.\n\nThe truck's guard is still pinned in the crushed cab, a patrol car has skidded down the bank with its radio squawking, and a city works crew has fled, leaving their truck on the access ramp. Loose bonds are snagged along the chain-link at the channel lip. Both leagues come down the access ramps with their lights off. Nobody has called the fire department yet.",
+    "hooks": [
+      "You are the Law: get the strongbox and the guard to the grand jury by nine.",
+      "You are the Crew: the bonds and the statement must be gone before sunrise."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "sides",
+      "note": "Sides, 6\". The Law deploys on the north access ramp, the Crew on the south access ramp. If neither league is police, roll off and the winner picks."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "Concrete river channel at night, 3x3 mat. Lay the truck across the middle of the channel, east to west, with the cab at the north end and the spill marker under it. Everything worth having is within 12\" of it, and the spill keeps eating the channel floor around it. Both leagues can reach the strongbox by Turn 2, but the longer anybody fights over it, the more of the riverbed catches fire. Terrain: Overturned evidence truck: Centre of the table. Blocks line of sight. The Evidence Strongbox placed in its cargo bay.; Crushed truck cab: Difficult. Attached to the truck's north end. The Trapped Guard placed here.; Diesel spill: Starts 6\" across under the truck and grows each turn. See Spreading Diesel.; Sloping channel banks: Difficult. A 6\" strip along the east and west edges.; Crashed patrol car: Difficult. Halfway down the west bank. The Dispatch Radio placed here.; City works truck: Blocks line of sight. On the east bank near the south ramp. The Works Truck Extinguisher placed in its cab.; Chain-link at the channel lip: Obscuring. Along the top of the east bank. Bonds on the Fence placed on it.; Road flares: Perilous. A 3\" line just south-west of the truck, where the fire starts.; Rail bridge piers: Block line of sight. Two, one north-west and one south-east of the truck.; Storm drain outfall: Perilous. A 3\" culvert mouth in the west bank.; Shopping carts and debris: Difficult. Three piles washed up in the channel bed.",
+      "plotPoints": "Place the plot points as shown on the map.",
+      "rewards": "Shuffle five random Reward cards."
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Evidence Strongbox",
+        "text": "Bearer bonds and a signed statement, chained to the floor of the truck's cargo bay. The Law wants it held, the Crew wants it gone: see Case Closed. Worth 3 victory points.\n\n**Peril:** The truck rocks every time somebody climbs it, and sparks spit from the twisted axle straight into the diesel underneath.\n**Challenge:** Cut the strongbox loose from its floor chains while the whole cargo bay groans and tilts under your boots.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Dispatch Radio",
+        "text": "The patrol car's radio, still tuned to the transport's channel and the code for the strongbox's padlock. A character holding it adds one Fortune die when attempting the Evidence Strongbox.\n\n**Peril:** The patrol car is nose-down on the sloping bank, and it slides another foot every time somebody leans on it.\n**Challenge:** Get dispatch to read back the padlock code over static before somebody on the other end works out who is asking.",
+        "tags": [
+          "Information"
+        ],
+        "reward": "",
+        "x": 5,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Trapped Guard",
+        "text": "The transport guard, pinned in the cab with a broken arm and a very good memory for faces. Worth 2 victory points to the Law, 1 to the Crew.\n\n**Peril:** He still has his service pistol and he is firing at anything that moves near the windscreen.\n**Challenge:** Pry the buckled door off its hinges and talk him down before the cab fills with fumes.",
+        "tags": [
+          "Encounter"
+        ],
+        "reward": "",
+        "x": 18,
+        "y": 14
+      },
+      {
+        "kind": "minor",
+        "name": "Bonds on the Fence",
+        "text": "A fistful of bearer bonds blown clear of the wreck and caught in the chain-link along the channel lip. Worth 1 victory point, and the league holding it at the end wins any tie.\n\n**Peril:** The chain-link leans out over a twenty-foot drop to the concrete, and the posts are rusted through.\n**Challenge:** Snatch the bonds off the fence one by one before the next gust takes them down into the channel.",
+        "tags": [
+          "Contraband"
+        ],
+        "reward": "",
+        "x": 35,
+        "y": 10
+      },
+      {
+        "kind": "minor",
+        "name": "The Works Truck Extinguisher",
+        "text": "A big red extinguisher bolted inside the city works truck. The character holding it treats the burning spill as difficult rather than perilous. Worth 1 victory point.\n\n**Peril:** The works truck's handbrake is shot, and it creaks forward down the ramp whenever somebody opens a door.\n**Challenge:** Wrench the extinguisher from its bracket and check it still has pressure before you bet your life on it.",
+        "tags": [
+          "Wildcard"
+        ],
+        "reward": "",
+        "x": 31,
+        "y": 28
+      }
+    ],
+    "rules": [
+      {
+        "name": "Spreading Diesel",
+        "text": "Mark a diesel spill 6\" across, centred on the truck. It is difficult. At the end of every turn, the spill grows 2\" wider, spreading evenly from its centre. From the twist onward the spill is burning: it becomes perilous, and any character who ends its activation inside it draws a Peril card."
+      },
+      {
+        "name": "Case Closed",
+        "text": "At the end of Turn 6, score victory points: 3 for the Evidence Strongbox, 2 or 1 for the Trapped Guard, and 1 for each other minor plot point held. Burn it: after the twist, a Crew character holding the Strongbox who ends its activation inside the burning spill may destroy it. Remove it from play. The Crew scores its 3 victory points and nobody can take them back. The league with the most victory points wins. Ties go to the league holding Bonds on the Fence."
+      },
+      {
+        "name": "Twist: Ignition (End of Turn 3)",
+        "text": "The diesel reaches the road flares and the whole spill goes up with a roar. From now on it is burning: see Spreading Diesel. Every character inside the spill at this moment takes one hit and rolls a Health check. The fire also blocks line of sight through the spill's centre 3\", so long shots across the wreck stop working."
+      }
+    ],
+    "victory": "See Case Closed: victory points, with the Trapped Guard worth 2 to the Law and Burn It letting the Crew score the strongbox by destroying it.",
+    "award": "",
+    "notes": "Measure the spill openly at the end of each turn. A piece of string or a stack of 2\" rings works well. Both leagues should feel the clock: on Turn 1 the spill is a puddle, by Turn 4 it is on fire and licking at the patrol car on the bank. The asymmetry is Burn It. The Crew can win by destroying the strongbox, so a Crew player holding it may walk straight back into the flames, which the Law has to stop at close range. The Works Truck Extinguisher looks minor until the twist, then it is the only way to stand in the fire safely. Give the Law a reason to grab the Trapped Guard early, because 2 victory points from a witness often decides a close game.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Does the spill grow too fast or too slow?",
+        "Does the Crew go for Burn It, and is it too easy?",
+        "Is the Works Truck Extinguisher worth the trip up the bank?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Overturned truck",
+          "x": 18,
+          "y": 18,
+          "w": 12,
+          "h": 4
+        },
+        {
+          "shape": "circle",
+          "kind": "difficult",
+          "label": "Diesel spill",
+          "x": 18,
+          "y": 18,
+          "w": 6,
+          "h": 6
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Truck cab",
+          "x": 18,
+          "y": 14,
+          "w": 4,
+          "h": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "West bank",
+          "x": 3,
+          "y": 18,
+          "w": 6,
+          "h": 36
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "East bank",
+          "x": 33,
+          "y": 18,
+          "w": 6,
+          "h": 36
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Patrol car",
+          "x": 5,
+          "y": 18,
+          "w": 5,
+          "h": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Works truck",
+          "x": 31,
+          "y": 28,
+          "w": 3,
+          "h": 7
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Chain-link",
+          "x": 35.5,
+          "y": 12,
+          "w": 1,
+          "h": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Road flares",
+          "x": 13,
+          "y": 22,
+          "w": 4,
+          "h": 1
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Bridge pier",
+          "x": 11,
+          "y": 11,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Bridge pier",
+          "x": 25,
+          "y": 25,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Storm drain",
+          "x": 4,
+          "y": 28,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Debris",
+          "x": 13,
+          "y": 29,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Debris",
+          "x": 23,
+          "y": 8,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Debris",
+          "x": 26,
+          "y": 14,
+          "w": 3,
+          "h": 3
+        }
+      ]
+    },
+    "cards": [],
+    "id": "low-water",
+    "genres": [
+      "Crime",
+      "Action"
+    ]
+  }
+}

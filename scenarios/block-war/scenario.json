@@ -1,0 +1,264 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Block War",
+    "author": "Ivan and Claude",
+    "tagline": "Two blocks, one crashed armoury truck and the sound of a Lawmaster getting closer.",
+    "setting": "",
+    "genres": [
+      "Sci-Fi",
+      "Action",
+      "Crime"
+    ],
+    "version": "1.0",
+    "background": "In Mega-City One a grudge between neighbours gets settled with rocket launchers. Pinewood Block and Haldane Block have hated each other for three generations, over parking, over noise, over a wedding nobody will talk about. Tonight it went past insults. A Justice Department armoury truck clipped a skywalk above the plaza between the two blocks and came down hard, its rear doors hanging open on a cargo of riot guns.\n\nEvery gang in the sector can see that truck from its windows. Pinewood's juves want the guns to finish the feud for good. Haldane's crew want them so Pinewood can't have them. In a three-player game, an outfit from across the sector has come to rob both. None of them cares about the law. All of them know it is coming, and whoever is holding the hardware when it lands goes to the iso-cubes for twenty years.\n\nThe plaza is already burning. Residents are throwing furniture off the balconies, a city servo-robot is staggering through the crossfire with a hacker hiding inside it, and the block chairman is bellowing orders through a megaphone that nobody obeys. Overhead, a siren is getting louder. The gangs pour out of the stairwells at once.",
+    "hooks": [
+      "You are Pinewood: take the guns and end the feud for good.",
+      "You are Haldane: take the guns before Pinewood does, and make them pay for the wedding.",
+      "In a three-player game, you are the Outsiders: rob both blocks and be gone before the Judges land."
+    ],
+    "players": "2 to 3",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "corners",
+      "note": "Roll off, then each league deploys within 12\" of a different corner. In a two-player game take opposite corners. The Judges arrive at an empty corner: see The Law Arrives."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "The plaza between two mega-blocks on a 3' x 3' mat. Pinewood Block's entrance stands against the middle of the west edge and Haldane Block's against the middle of the east edge. The crashed Armoury Truck lies at the centre under the fallen skywalk. Place a 3\" circle for the Residents' Mob just south of the truck.",
+      "plotPoints": "The Armoury Truck at the centre, the Pirate Broadcast on the dish north-east of it, Fergie's servo-robot south-west, the sugar crate in the collapsed food stall north-west and the Chairman's Megaphone on the burning car south-east, as shown on the map.",
+      "rewards": "Shuffle 5 Reward cards."
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Armoury Truck",
+        "text": "A crashed Justice Department truck at the centre of the plaza, its cargo of riot guns spilling across the road. Whoever drags the gun crates clear owns the sector by morning. Worth 3 victory points.\n\n**Peril:** The truck's fuel cell is cracked and venting, and every ricochet off the hull throws sparks toward it.\n**Challenge:** Haul the gun crates out of the twisted cargo bay while the truck's alarm screams for every Judge in the sector.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Pirate Broadcast",
+        "text": "A hacked dish on a rooftop stall, patched into the Justice Department's own call system. Its holder fed Justice Central a fake call, so as far as the Judges know, that gang is the victim. While a league holds it, the Judges ignore that league's characters unless one of them holds the Armoury Truck. Worth 1 victory point.\n\n**Peril:** The dish stands on a sagging roof over a three-storey drop, and the whole stall groans in the wind.\n**Challenge:** Talk your way past the Judges' call screener in a calm, convincing voice while gunfire rattles behind you.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 10
+      },
+      {
+        "kind": "minor",
+        "name": "Fergie, Inside the Robot",
+        "text": "A freshly paroled hacker hiding inside a city servo-robot. While unclaimed, the robot wanders: at the end of each turn, move it 3\" in a random direction. A league holding Fergie at the end of a turn draws one Fortune card, because he empties the block's credit machines for them. Worth 1 victory point.\n\n**Peril:** The robot's circuits are fried, and its hydraulic arm swings at anything that comes close.\n**Challenge:** Pry open the chest panel and persuade the terrified hacker inside that you are the lesser evil.",
+        "tags": [
+          "Wandering"
+        ],
+        "reward": "",
+        "x": 9,
+        "y": 26
+      },
+      {
+        "kind": "minor",
+        "name": "The Sugar Crate",
+        "text": "A smuggler's crate of illegal sugar, worth more on the street than the guns. Worth 2 victory points, but the Judges always go for this crate's holder first.\n\n**Peril:** The crate is wedged under a collapsed food stall, and the stall's owner is still guarding it with a cleaver.\n**Challenge:** Prise the crate free and hide the sugar before a Judge's scanner picks it up from across the plaza.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 10
+      },
+      {
+        "kind": "minor",
+        "name": "The Chairman's Megaphone",
+        "text": "The block chairman's loud-hailer, the only voice the rioters might listen to. At the end of each turn, the league holding it may move the Residents' Mob up to 6\". Worth 1 victory point.\n\n**Peril:** The chairman is shouting from the roof of a burning car, and his residents are throwing bottles back.\n**Challenge:** Take the megaphone and convince a hundred furious residents that you are giving the orders now.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 26
+      }
+    ],
+    "rules": [
+      {
+        "name": "The Law Arrives",
+        "text": "At the end of Turn 2, Judge Dredd and Judge Hershey arrive touching the empty corner (roll for it in a two-player game). They are non-player characters: use the Judge Dredd (1995) and Judge Hershey cards from the Judge Dredd set. They activate after all leagues: each moves 12\" toward the closest character holding a plot point, the Sugar Crate's holder first, or toward the closest character if none does, and attacks if able. Arrested: a character the Judges knock down is removed from play instead, and any plot point it held is placed in contact. A knocked-out Judge returns at that corner at the end of the next turn."
+      },
+      {
+        "name": "Residents' Mob",
+        "text": "The Residents' Mob is a 3\" circle of furious residents. It is a perilous area for every character, and it blocks line of sight. Unless a league holds the Chairman's Megaphone, the Mob moves 3\" toward the closest character at the end of each turn."
+      },
+      {
+        "name": "Twenty Years in the Cubes",
+        "text": "At the end of Turn 6, score victory points: 3 for the Armoury Truck, 2 for the Sugar Crate and 1 for each other minor plot point. Each league loses 1 victory point for every time one of its characters knocked a Judge down or out: assaulting a Judge is the worst crime in Mega-City One. Most victory points wins. If leagues tie, the one with fewer characters arrested wins."
+      },
+      {
+        "name": "Twist: Riot Foam",
+        "text": "End of Turn 4. A Justice Department H-wagon sweeps over the plaza and drops riot foam. Place a 6\" circle centred on the Armoury Truck, or on its holder if it has been claimed. For the rest of the game that area is difficult, and a character that starts its activation inside it cannot run. The guns are now stuck in the most crowded spot on the table."
+      }
+    ],
+    "victory": "See Twenty Years in the Cubes: victory points, with the Armoury Truck worth 3 and the Sugar Crate 2, minus 1 for every time a league's character knocked a Judge down or out.",
+    "award": "",
+    "notes": "The Judges are the scenario's clock, not a third side. From Turn 3 they walk toward whoever is winning, so grabbing the Armoury Truck early means spending four turns as the Judges' favourite target. The Sugar Crate is bait in the same way: 2 points that drag the law onto your head. Fighting back costs points, so a good player runs, hides behind the Mob or hands the problem to a rival rather than shooting Dredd. The Pirate Broadcast is the cleverest pick, since it makes the Judges ignore you until you touch the truck. Mark the empty corner at deployment so nobody forgets where the law comes in, and drop the riot foam with a little ceremony on Turn 4: it often catches the truck's holder, who then has to fight a crawling retreat. Gangs suit this table: the Block War Rioters, street perps and juves, three to five characters a league. The Fergie plot point is Fergie himself, so leave his card out of leagues for this one.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Do the Judges keep the game moving, or do they wreck whoever grabs the truck first?",
+        "Is losing a point for hitting a Judge enough to stop leagues fighting them?",
+        "Is the Pirate Broadcast too strong for the league that takes it?",
+        "Does the game work as well with two players as with three?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Corner",
+          "w": 12,
+          "h": 12,
+          "x": 6,
+          "y": 6
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Corner",
+          "w": 12,
+          "h": 12,
+          "x": 30,
+          "y": 6
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Corner",
+          "w": 12,
+          "h": 12,
+          "x": 6,
+          "y": 30
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Corner",
+          "w": 12,
+          "h": 12,
+          "x": 30,
+          "y": 30
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Pinewood Block",
+          "w": 4,
+          "h": 10,
+          "x": 2,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Haldane Block",
+          "w": 4,
+          "h": 10,
+          "x": 34,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Armoury Truck",
+          "w": 8,
+          "h": 4,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Fallen skywalk",
+          "w": 12,
+          "h": 2,
+          "x": 18,
+          "y": 13
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Collapsed food stall",
+          "w": 5,
+          "h": 4,
+          "x": 9,
+          "y": 10
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Broadcast dish",
+          "w": 4,
+          "h": 4,
+          "x": 28,
+          "y": 10
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Burning car",
+          "w": 4,
+          "h": 3,
+          "x": 27,
+          "y": 26
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Residents' Mob",
+          "w": 3,
+          "h": 3,
+          "x": 18,
+          "y": 24
+        },
+        {
+          "shape": "circle",
+          "kind": "difficult",
+          "label": "Thrown furniture",
+          "w": 3,
+          "h": 3,
+          "x": 12,
+          "y": 20
+        },
+        {
+          "shape": "circle",
+          "kind": "difficult",
+          "label": "Thrown furniture",
+          "w": 3,
+          "h": 3,
+          "x": 24,
+          "y": 16
+        }
+      ],
+      "extras": [
+        {
+          "label": "Servo-robot (Fergie)",
+          "x": 9,
+          "y": 27
+        },
+        {
+          "label": "Judges arrive (turn 2)",
+          "x": 18,
+          "y": 34
+        }
+      ]
+    },
+    "cards": [],
+    "id": "block-war"
+  }
+}

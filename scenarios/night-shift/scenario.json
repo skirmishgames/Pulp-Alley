@@ -1,0 +1,298 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Night Shift",
+    "author": "Ivan and Claude",
+    "tagline": "Half the precinct is on strike. The other half is about to have a very long night.",
+    "setting": "",
+    "genres": [
+      "Action",
+      "Crime",
+      "Noir"
+    ],
+    "version": "1.0",
+    "background": "Metro West precinct, Old Detroit, the first night of the police walkout. Most of the force is on the picket line outside City Hall, and the building is running on a skeleton crew, a dead switchboard and a generator that coughs every time it rains. Down in the holding cells sits Gus Vey, the man who runs every chop shop and card game south of the river. He was booked three hours ago, and he is due in court at nine.\n\nOne league is the night shift: whoever is still inside, holding a building made for forty officers with a handful. The other is Vey's crew, or anyone he has promised enough money, and they mean to walk him out of the front door before dawn. The night shift only has to keep him. The crew has to get him out and gone.\n\nVey's ledger is in the evidence locker. The bookkeeper who gave him up is sweating in the interview room. The riot gear is in the armoury, and the door controls at the front desk still run on battery. At ten past two, three cars pull up across the street with their lights off.",
+    "hooks": [
+      "Gus Vey owes you money, and he cannot pay it from a cell.",
+      "Vey's men burned your partner's car last spring. You are not handing him over."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "One league is the night shift, the other is Vey's crew. The night shift deploys first, anywhere inside the precinct more than 6\" from the north wall. Vey's crew deploys within 6\" of the north edge."
+    },
+    "turnLimit": "7",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "The precinct fills the middle of the table, 20\" square, with walls that block line of sight and cannot be crossed. It has three doors, each 4\" wide: the front door in the middle of the north wall, the side door in the west wall and the garage door in the east wall. Inside are the front desk, the evidence locker and the holding cells (difficult), and the interview room and armoury (obscuring). Outside are parked cruisers (block line of sight), a burning car (perilous) and a street barricade (difficult).",
+      "plotPoints": "Place the plot points as shown on the map: Vey in the holding cells, the ledger in the evidence locker, the informant in the interview room, the riot gear in the armoury and the door controls at the front desk.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "Gus Vey, in Holding",
+        "text": "The prisoner, cuffed to the bench in the last cell. He will go quietly with whoever has him. See Breakout for escape and scoring.\n\n**Peril:** The cell block lights strobe as the generator stutters, and every other prisoner is screaming and grabbing through the bars.\n**Challenge:** Find the right key on a ring of sixty and get Vey moving before the block wakes the whole street.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 25
+      },
+      {
+        "kind": "minor",
+        "name": "Vey's Ledger",
+        "text": "Two years of payoffs in Vey's own handwriting, bagged in the evidence locker. Worth 2 victory points to the night shift, who need it for the trial, or 1 to Vey's crew, who only need it gone.\n\n**Peril:** The locker cage is padlocked, and the shelves are stacked with seized guns, half of them still loaded.\n**Challenge:** Find the right evidence bag among hundreds before the cage alarm's battery wakes up.",
+        "tags": [],
+        "reward": "",
+        "x": 12,
+        "y": 14
+      },
+      {
+        "kind": "minor",
+        "name": "Wendell Pike, the Informant",
+        "text": "The bookkeeper who gave Vey up, cuffed in the interview room and sure he will not see morning. The league holding Pike at the end of each turn draws one Fortune card. Worth 1 victory point.\n\n**Peril:** Pike has smashed the interview room mirror and is holding a shard of it, shaking.\n**Challenge:** Get the cuffs off the table rail and keep him quiet while you hustle him out of the room.",
+        "tags": [],
+        "reward": "",
+        "x": 24,
+        "y": 14
+      },
+      {
+        "kind": "minor",
+        "name": "Armoury Riot Gear",
+        "text": "Body armour and helmets on the armoury rack. While a character holds it, they have the Armored ability: they cannot move over 6\" except to rush, and roll one bonus die for all Health checks. Worth 1 victory point.\n\n**Peril:** The armoury door jammed half-open when the power dropped, and the frame is grinding shut on its spring.\n**Challenge:** Strip a suit off the rack and buckle it on before the door finishes closing.",
+        "tags": [],
+        "reward": "",
+        "x": 11,
+        "y": 24
+      },
+      {
+        "kind": "minor",
+        "name": "The Door Controls",
+        "text": "The panel at the front desk that locks the precinct's three doors on battery power. All doors start unlocked. Once per turn, the league holding the panel may lock or unlock one door. A locked door is impassable. Worth 1 victory point.\n\n**Peril:** The desk sits square in the lobby windows, lit up like a stage for anyone across the street.\n**Challenge:** Pry the panel open and work out which of forty unlabelled switches runs which door.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 16
+      }
+    ],
+    "rules": [
+      {
+        "name": "Four Walls",
+        "text": "The precinct walls are impassable and block line of sight. Characters may enter or leave only through the three doors, which the Door Controls can lock. A character holding Gus Vey moves at most 8\" a turn: he is cuffed and in no hurry."
+      },
+      {
+        "name": "Breakout",
+        "text": "A crew character holding Gus Vey who moves off the north edge escapes with him: remove both, and the crew scores 5 victory points. At the end of Turn 7, if the night shift holds Vey or nobody does, the night shift scores 3. If the crew holds him but has not escaped, the crew scores 2. Score each minor plot point as written on it. Most victory points wins. A tie goes to the night shift."
+      },
+      {
+        "name": "Twist: Blackout",
+        "text": "End of Turn 3. Vey's crew cuts the generator line. For the rest of the game, line of sight inside the precinct is limited to 12\", and outside to 18\" under the street lights. The door locks run on battery and still work."
+      }
+    ],
+    "victory": "See Breakout: the crew scores 5 for getting Vey off the north edge, and the night shift scores 3 for keeping him.",
+    "award": "",
+    "notes": "This is a siege, so the two sides play differently. The night shift does not need to take Vey to score him: if nobody holds him at the end, it still scores 3. Its job is to slow the crew down, and the Door Controls are its best tool. Lock the front door and the crew has to go round to the side or garage door, which costs a turn. The crew has to get in, get Vey and walk him over 20\" back to the north edge at 8\" a turn, so it should move hard on Turn 1. The informant's Fortune cards help whoever is losing the card battle. The Blackout on Turn 3 favours the crew: short sight lines inside let it close in without being shot all the way. Leagues of four or five characters each work best. If the crew keeps losing, give the night shift one character fewer.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Can the crew get Vey out in 7 turns, or does the night shift win too often?",
+        "Is locking doors with the Door Controls too strong for the night shift?",
+        "Does the Blackout on Turn 3 swing the game too far toward the crew?",
+        "Does anyone bother with the informant's Fortune cards?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Vey's crew",
+          "w": 36,
+          "h": 6,
+          "x": 18,
+          "y": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Night shift",
+          "w": 20,
+          "h": 14,
+          "x": 18,
+          "y": 23
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Precinct wall",
+          "w": 8,
+          "h": 1,
+          "x": 12,
+          "y": 10
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Precinct wall",
+          "w": 8,
+          "h": 1,
+          "x": 24,
+          "y": 10
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Precinct wall",
+          "w": 21,
+          "h": 1,
+          "x": 18,
+          "y": 30
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Precinct wall",
+          "w": 1,
+          "h": 8,
+          "x": 8,
+          "y": 14
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Precinct wall",
+          "w": 1,
+          "h": 8,
+          "x": 8,
+          "y": 26
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Precinct wall",
+          "w": 1,
+          "h": 8,
+          "x": 28,
+          "y": 14
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Precinct wall",
+          "w": 1,
+          "h": 8,
+          "x": 28,
+          "y": 26
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Front desk",
+          "w": 5,
+          "h": 2,
+          "x": 18,
+          "y": 16
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Evidence locker",
+          "w": 4,
+          "h": 3,
+          "x": 12,
+          "y": 14
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Interview room",
+          "w": 4,
+          "h": 3,
+          "x": 24,
+          "y": 14
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Armoury",
+          "w": 4,
+          "h": 4,
+          "x": 11,
+          "y": 24
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Holding cells",
+          "w": 8,
+          "h": 5,
+          "x": 18,
+          "y": 26
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Cruiser",
+          "w": 4,
+          "h": 2,
+          "x": 10,
+          "y": 7.5
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Cruiser",
+          "w": 4,
+          "h": 2,
+          "x": 27,
+          "y": 7.5
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Burning car",
+          "w": 3,
+          "h": 3,
+          "x": 32,
+          "y": 12
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Barricade",
+          "w": 6,
+          "h": 1.5,
+          "x": 18,
+          "y": 7.5
+        }
+      ],
+      "extras": [
+        {
+          "label": "Front door",
+          "x": 18,
+          "y": 11.5
+        },
+        {
+          "label": "Side door",
+          "x": 5.5,
+          "y": 20
+        },
+        {
+          "label": "Garage door",
+          "x": 31,
+          "y": 20
+        }
+      ]
+    },
+    "cards": [],
+    "id": "night-shift"
+  }
+}

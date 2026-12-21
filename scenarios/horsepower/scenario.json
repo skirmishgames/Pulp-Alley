@@ -1,0 +1,226 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Horsepower",
+    "author": "Ivan and Claude",
+    "tagline": "He has a motorbike and a head start. You have a horse.",
+    "setting": "",
+    "version": "1.0",
+    "background": "Washington on a bright afternoon. A shopping mall on one side of the park, a grand hotel on the other, and between them lawns, hedges, joggers and a mounted police patrol. Salim Abu Aziz, leader of the Crimson Jihad, has just walked out of a meeting that went very badly for the men he brought with him. Now he is on a motorbike, and he knows exactly where he is going: up.\n\nOmega Sector has chased Aziz for weeks, and this is the first time anyone has seen his face. Harry Tasker's team wants him in cuffs before he vanishes again. Aziz's own cell has orders to cover his escape, keep the hunters off him and leave nothing behind that points to the Florida Keys. Both sides are one wrong turn away from losing him in a city of a million people.\n\nThe fight in the mall restroom left two men down, a bag of guns on the wet tiles and a pager skidding across the floor. Aziz's bike is already bouncing down the steps into the park. The hotel's lobby doors stand wide open, the express elevator is running all the way to the rooftop pool, and nobody has told the horse what is about to happen.",
+    "hooks": [
+      "You are Omega Sector, and the man on the motorbike is the reason you have not slept in a month.",
+      "You are Aziz's cell, and your only job today is to make sure he reaches the roof."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "sides",
+      "note": "Omega Sector within 6\" of the west edge, by the mall. Crimson Jihad within 6\" of the east edge, by the hotel."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A city park between a mall and a hotel, 3' x 3'. The mall restroom near the north-west corner is difficult. Hedges are obscuring, the fountain blocks line-of-sight and the steps are difficult. The roadworks by the south edge are perilous. The hotel lobby is a walk-in difficult area. The hotel tower (a building) has a rooftop pool on top, reached by the elevator door on its south face or by the fire stairs (difficult) on its east face. Trees in the south-west are obscuring.",
+      "plotPoints": "Place Aziz at the foot of the mall steps, the Gym Bag in the restroom, the Pager on the lawn, the Mounted Officer on the bridle path and the Elevator Key at the lobby's front desk, as shown on the map. Mark the elevator door: Aziz is heading for it.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "Salim Abu Aziz",
+        "text": "The leader of the Crimson Jihad, gunning a motorbike across the park. See On the Run for how he moves and how he is carried.\n\n**Peril:** He is riding straight at you, engine screaming, with a pistol in his free hand.\n**Challenge:** Drag him off the bike and keep hold of him while he fights like a cornered cat.",
+        "tags": [],
+        "reward": "",
+        "x": 10,
+        "y": 20
+      },
+      {
+        "kind": "minor",
+        "name": "Aziz's Pager",
+        "text": "It fell out of his jacket in the restroom fight, and every message on it says where he is heading next. At the end of each turn, the league holding the Pager chooses how far Aziz moves, anything up to 6\", instead of the usual 6\".\n\n**Peril:** It skidded under the lawn sprinklers, and a park maintenance cart is reversing straight over the spot.\n**Challenge:** Snatch it up and read the last message before the battery dies.",
+        "tags": [],
+        "reward": "",
+        "x": 12,
+        "y": 29
+      },
+      {
+        "kind": "minor",
+        "name": "The Mounted Officer",
+        "text": "A park police officer on a big bay horse, with no idea why a stranger with a gun is running at him. A character holding him has borrowed the horse: it may move up to 16\" instead of 12\", and On the Run does not limit its move while it holds Aziz.\n\n**Peril:** The horse is spooked by the gunfire and kicking at anyone who comes near.\n**Challenge:** Talk your way into the saddle, or simply take it, before he gets to his radio.",
+        "tags": [],
+        "reward": "",
+        "x": 20,
+        "y": 26
+      },
+      {
+        "kind": "minor",
+        "name": "The Gym Bag",
+        "text": "Left on the restroom floor, full of compact automatic weapons. A character holding it may take this action: place the 3\" Burst (see Burst rules), whatever abilities its card has.\n\n**Peril:** The floor is flooded from a shattered basin, and live wiring hangs from a smashed hand dryer.\n**Challenge:** Haul the bag clear and check the guns are loaded before somebody comes back for it.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 9
+      },
+      {
+        "kind": "minor",
+        "name": "The Elevator Key",
+        "text": "The hotel's master key for the express elevator, on a ring behind the front desk. See the Twist: while a league holds it, enemy characters cannot ride the elevator.\n\n**Peril:** The lobby is full of screaming guests and a loaded luggage trolley is careering across the marble.\n**Challenge:** Vault the front desk and find the right key on a ring of dozens before the manager finds you.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 27
+      }
+    ],
+    "rules": [
+      {
+        "name": "On the Run",
+        "text": "While unclaimed, Aziz moves 6\" at the end of each turn, straight toward the elevator door on the hotel's south face and around anything in his way. When he reaches it, place him on the rooftop beside the pool. A character holding Aziz moves no more than 6\" and cannot run. If that character goes down, place Aziz in contact with them: he is unclaimed again and back on the run."
+      },
+      {
+        "name": "Into the Pool",
+        "text": "At the end of Turn 6, score victory points: 4 for Aziz and 1 for each minor plot point. If Aziz is still unclaimed, he leaps off the roof into the pool and is gone: Crimson Jihad scores his 4 points. The league with the most victory points wins. A tie goes to Crimson Jihad."
+      },
+      {
+        "name": "Twist: Up the Elevator",
+        "text": "End of Turn 3. If Aziz is unclaimed, place him on the rooftop beside the pool now, wherever he is. From now on, a character in contact with the elevator door may spend its whole move riding up: place it in contact with the elevator housing on the roof. Riding down works the same way. While a league holds the Elevator Key, enemy characters cannot ride. The fire stairs are the only other way up."
+      }
+    ],
+    "victory": "See Into the Pool: Aziz is worth 4 to whoever holds him, and to Crimson Jihad if nobody does.",
+    "award": "",
+    "notes": "Show both players the route Aziz will take before anyone deploys, and the elevator door at the end of it. This is a chase, so the first two turns decide most games: Omega Sector has to catch a man who moves on his own, and Crimson Jihad has to make the catching expensive. The Pager changes the pace of the whole table. In Omega Sector's hands it stalls Aziz in the park, and in Crimson Jihad's hands it lets him wait for an escort. The Mounted Officer is the scenario's namesake and should feel like it: a 16\" move with Aziz in tow is the only way to drag him a long distance. Announce the elevator at the end of Turn 2. Once Aziz is on the roof, the Elevator Key decides who gets up there quickly, and the fire stairs are a long, slow climb. Give Omega Sector at least one fast character, or the chase is over before it starts.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Does Omega Sector catch Aziz in the park, or does he usually reach the roof?",
+        "Is the Pager's control of Aziz's move too strong for whoever holds it?",
+        "Once the Elevator Key is held, is the roof still reachable for the other league?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Omega Sector",
+          "w": 6,
+          "h": 36,
+          "x": 3,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Crimson Jihad",
+          "w": 6,
+          "h": 36,
+          "x": 33,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Mall restroom",
+          "w": 7,
+          "h": 5,
+          "x": 9,
+          "y": 9
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Mall steps",
+          "w": 5,
+          "h": 2,
+          "x": 12,
+          "y": 15
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Hedges",
+          "w": 8,
+          "h": 2,
+          "x": 18,
+          "y": 13
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Fountain",
+          "w": 4,
+          "h": 4,
+          "x": 17,
+          "y": 20
+        },
+        {
+          "shape": "circle",
+          "kind": "obscuring",
+          "label": "Trees",
+          "w": 5,
+          "h": 5,
+          "x": 7,
+          "y": 31
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Roadworks",
+          "w": 6,
+          "h": 2.5,
+          "x": 19,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Hotel lobby",
+          "w": 8,
+          "h": 8,
+          "x": 26.5,
+          "y": 26
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Hotel tower (rooftop pool)",
+          "w": 10,
+          "h": 10,
+          "x": 25,
+          "y": 10
+        },
+        {
+          "shape": "rect",
+          "kind": "exit",
+          "label": "Elevator door",
+          "w": 3,
+          "h": 1.5,
+          "x": 23,
+          "y": 16
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Fire stairs",
+          "w": 2,
+          "h": 6,
+          "x": 34.5,
+          "y": 10
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "horsepower",
+    "genres": [
+      "Action",
+      "Espionage"
+    ]
+  }
+}

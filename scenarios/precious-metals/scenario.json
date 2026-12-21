@@ -1,0 +1,246 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Precious Metals",
+    "author": "Ivan and Claude",
+    "tagline": "The vault is open, the yard is quiet, and somebody out there is holding their breath.",
+    "setting": "Heat (1995)",
+    "genres": [
+      "Crime",
+      "Heist",
+      "Noir"
+    ],
+    "version": "1.0",
+    "background": "The depository sits at the dead end of an industrial road: a squat concrete building, a guard shack, a loading dock and a chain-link fence with a fresh cut in it. Behind the vault door are pallets of platinum, gold and silver waiting for the morning armoured truck. The night guard is asleep in front of a portable TV. On paper, it is the cleanest score the crew has ever cased.\n\nThe crew are professionals. Go in, take what was planned, get out, and never get attached to anything you cannot leave behind the moment the street feels wrong. The LAPD Robbery-Homicide team has been on them for a week. Wiretaps, tails and a hunch have put detectives in a box truck across the street and behind every container in the yard. They have one problem. Until the crew touches the metal, nobody has committed a crime.\n\nTonight the fence comes down at the agreed minute. The crew slips through the cut and the drill starts biting into the vault door. Across the yard, rifles stay pointed at the ground and radios stay silent. The detectives need the crew holding the goods. The crew needs one good reason to leave. Both sides are waiting for the other to make a mistake.",
+    "hooks": [
+      "You are the crew: the metal is worth more than every score you did this year, and the inside man swears the yard is clean.",
+      "You are the LAPD: catch them holding the goods, or watch them walk away and start the week over."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Crew first, within 6\" of the south edge. Then LAPD, each character 12\"+ from every Crew character and touching terrain. Every LAPD character starts hidden."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A fenced industrial yard at night. The depository (building) stands north of centre, with the break room annex (difficult) on its west side and the loading dock (difficult) on its east. A chain-link fence (obscuring) crosses the table 6\" in from the south edge, with a 6\" cut at its centre: the Crew's way in and out. The guard shack (building) stands inside the fence to the south-east. Two container stacks block line of sight mid-table. A box truck (blocks line of sight) sits in the north-east corner, rail cars (block line of sight) run along the north edge, a scrap heap (perilous, 4\" across) lies to the east, and a side street with parked cars (obscuring) runs down the west edge.",
+      "plotPoints": "Place the plot points as shown on the map: the Vault inside the depository, the Night Guard in the break room annex, the Silver Pallet on the loading dock, the Police Scanner in the guard shack and the Stolen Van on the side street.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Depository Vault",
+        "text": "Pallets of platinum and gold bars behind a drilled vault door in the depository's back room. LAPD characters may not attempt it: see Probable Cause. Worth 3 victory points to the Crew, but only once carried off the table: see Walk Away Clean.\n\n**Peril:** The drill is still spinning down, and the floor by the vault door is slick with cutting oil and hot steel shavings.\n**Challenge:** Stack the bars onto a hand truck one at a time, while the clock on the wall keeps ticking.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 12
+      },
+      {
+        "kind": "minor",
+        "name": "The Police Scanner",
+        "text": "Tuned to the LAPD tactical band, sitting on the desk in the guard shack. At the start of each turn, its holder's league may pick one enemy character within 12\" of the holder: that character is no longer hidden. Worth 1 victory point.\n\n**Peril:** The shack door sticks, and its hinges shriek loud enough to carry across the whole yard.\n**Challenge:** Find the right channel in a wall of static, before whoever is talking finishes saying where they are.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 25
+      },
+      {
+        "kind": "minor",
+        "name": "The Night Guard",
+        "text": "The depository's only guard, dozing in the break room. If a Crew character claims him, Probable Cause stops protecting every Crew character. If an LAPD character claims him, he has been walked to safety: worth 2 victory points to the LAPD.\n\n**Peril:** He sleeps with a revolver in his lap and wakes up shooting at shadows.\n**Challenge:** Get him on his feet and keep him quiet before the TV laugh track stops covering the noise.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 13
+      },
+      {
+        "kind": "minor",
+        "name": "The Silver Pallet",
+        "text": "A short stack of silver ingots, shrink-wrapped on the loading dock for the morning truck. Worth 2 victory points to the Crew if carried off the table, or 1 to the LAPD if an LAPD character holds it at the end: evidence.\n\n**Peril:** The forklift's brake is shot, and the pallet creeps toward the dock edge every time someone leans on it.\n**Challenge:** Cut the wrap and get the ingots into a duffel without dropping one on bare concrete.",
+        "tags": [],
+        "reward": "",
+        "x": 29,
+        "y": 15
+      },
+      {
+        "kind": "minor",
+        "name": "The Stolen Van",
+        "text": "Boosted that afternoon and parked on the side street with the engine ticking. While a Crew character holds it, Crew characters may leave the table from any point of the south or west edge. If an LAPD character holds it at the end, the plates are evidence: worth 1 victory point to the LAPD.\n\n**Peril:** A patrol car's spotlight sweeps the side street every few minutes, and the van sits right in its path.\n**Challenge:** Get behind the wheel and keep the idling engine steady, or pull the keys and pocket them before anyone sees.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 26
+      }
+    ],
+    "rules": [
+      {
+        "name": "Probable Cause",
+        "text": "Until a Crew character holds a plot point or attacks an LAPD character, LAPD characters may not attack, shoot or rush it. Once either happens, that Crew character is fair game for the rest of the game, and every Crew character is fair game once the Crew claims the Night Guard. LAPD characters may move, hide and attempt plot points as normal, except the Depository Vault. Crew characters may attack whenever they like."
+      },
+      {
+        "name": "Walk Away Clean",
+        "text": "A Crew character may leave the table through the cut in the fence: any point of the south edge within 3\" of its centre. A character that leaves cannot return. At the end of Turn 6, the Crew scores every plot point carried off the table: 3 for the Vault, 2 for the Silver Pallet and 1 for each other minor. The LAPD scores the points on plot points its characters hold, plus 2 for each Crew character knocked out while holding a plot point and 1 for each other Crew character knocked out. Most victory points wins. A 0 to 0 game is a draw: the crew walked and the cops have nothing."
+      },
+      {
+        "name": "Twist: Rifle on Sheet Metal",
+        "text": "End of Turn 2. Somewhere in the dark, a cop shifts his weight and his rifle bangs against the inside of a truck. Every hidden LAPD character is no longer hidden, and LAPD characters cannot hide again for the rest of the game. The Crew player may immediately move each Crew character up to 3\" in any direction. The Crew now knows exactly where the trap is. Walking away is still allowed, and it still scores nothing."
+      }
+    ],
+    "victory": "See Walk Away Clean: the Crew scores only what it carries off the table, the LAPD scores what it holds plus the Crew characters it knocks out. 0 to 0 is a draw.",
+    "award": "",
+    "notes": "Read Probable Cause aloud before deployment, because it is the whole scenario. For two turns the cops can see everything and touch nothing, and the Crew decides when the shooting starts by grabbing the first plot point. The best Crew play is often the Scanner or the Van first, then the Vault once the twist has shown where everyone is hiding. The Night Guard is a trap for the Crew: claiming him ends Probable Cause for everyone. The LAPD should hide close to the exits, not the vault, because a Crew character knocked out holding loot is worth double. Announce the noise in character at the end of Turn 2. A crew that walks away with nothing has not lost, and that should feel like a real choice. Leagues of four or five characters each, at similar levels, work best.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Does the Crew ever walk away, or is the vault always worth the risk?",
+        "Is Probable Cause too restrictive for the LAPD in turns 1 and 2?",
+        "Does the Rifle on Sheet Metal twist change the Crew's plan?",
+        "Does anyone on the Crew claim the Night Guard, given it ends Probable Cause?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Crew",
+          "w": 36,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "exit",
+          "label": "Cut in the fence",
+          "w": 6,
+          "h": 2,
+          "x": 18,
+          "y": 35
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Fence",
+          "w": 15,
+          "h": 1,
+          "x": 7.5,
+          "y": 29.6
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Fence",
+          "w": 15,
+          "h": 1,
+          "x": 28.5,
+          "y": 29.6
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Depository",
+          "w": 14,
+          "h": 8,
+          "x": 18,
+          "y": 12
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Break room",
+          "w": 5,
+          "h": 5,
+          "x": 8,
+          "y": 13
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Loading dock",
+          "w": 5,
+          "h": 6,
+          "x": 29,
+          "y": 15
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Guard shack",
+          "w": 4,
+          "h": 3,
+          "x": 28,
+          "y": 25
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Containers",
+          "w": 3,
+          "h": 6,
+          "x": 13,
+          "y": 22
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Containers",
+          "w": 6,
+          "h": 3,
+          "x": 22,
+          "y": 21
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Box truck",
+          "w": 3,
+          "h": 7,
+          "x": 31,
+          "y": 5
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Rail cars",
+          "w": 16,
+          "h": 3,
+          "x": 10,
+          "y": 2
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Scrap heap",
+          "w": 4,
+          "h": 4,
+          "x": 33,
+          "y": 21
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Side street",
+          "w": 3,
+          "h": 14,
+          "x": 2.5,
+          "y": 21
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "precious-metals"
+  }
+}

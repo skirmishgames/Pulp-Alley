@@ -1,0 +1,256 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Janus Rising",
+    "author": "Ivan and Claude",
+    "tagline": "Under the Statue of Liberty, a madman is growing an army in his own image. It hatches tonight.",
+    "setting": "",
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ],
+    "version": "1.0",
+    "background": "Beneath the Statue of Liberty, in a laboratory the Council swore was closed twenty years ago, the Janus Project is running again. Rows of gestation vats glow across the floor, each holding a man grown from a single template. Janus was built to breed perfect Judges. Tonight it is breeding Rico, and every clone that climbs out of a vat will have his face, his hands and his idea of justice.\n\nRico is Dredd's brother, grown from the same template and sentenced once already for a massacre he still calls justice. He has the lab, Dr. Ilsa Hayden's science and an ABC Warrior with no off switch. Dredd, framed for murder and supposed to be in a prison colony, has Judge Hershey, a hacker who would rather be anywhere else, and one chance. If the clones hatch, the city has a new Council by morning.\n\nThe Judges come in through a flooded service tunnel at the bottom of the island. Rico watches them on the lab monitors and does not bother to sound an alarm. He walks to the master console and starts the hatching cycle early. The first vat drains with a hiss, and something inside it opens its eyes.",
+    "hooks": [
+      "You are the Judges: shut Janus down, smash the vats and prove who framed Dredd.",
+      "You are the Janus Conspiracy: hold the lab until the clones are born, and give Mega-City One a new law."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "sides",
+      "note": "The Judges deploy within 6\" of the south edge, at the mouth of the flooded service tunnel. The Janus Conspiracy deploys within 6\" of the north edge, at the lift up into the statue."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "The Janus laboratory on a 3' x 3' mat. The master console stands on a raised platform at the centre. Six gestation vats, each a 3\" circle, stand in two rows of three: one row 6\" north of the console and one 6\" south of it, with the outer vats 8\" either side of the centre line. The incubator room is against the west side, the cold store against the east side, the records station in the north-east and the open clone pod in the south-west.",
+      "plotPoints": "The Master Console at the centre, the Janus Schematics at the records station, Technician Voss in the incubator room, the Dredd Sample in the cold store and the First Clone in its pod, as shown on the map.",
+      "rewards": "Shuffle 5 Reward cards."
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Janus Master Console",
+        "text": "The control desk that runs every vat in the lab, keyed to Rico's DNA. While a character of the Judges' league holds it, no vat hatches: see Clone Cycle and the twist. Worth 3 victory points.\n\n**Peril:** Coolant lines have burst around the platform, and the floor is slick with gestation fluid that eats through boot leather.\n**Challenge:** Override Rico's DNA lock and wrestle the hatching cycle to a halt while the console counts down to the next birth.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Janus Schematics",
+        "text": "The original plans for the project, sealed in the records station since the Council shut it down. A character holding them may smash a vat without encountering a peril. Worth 1 victory point.\n\n**Peril:** The records station sits behind a laser grid that flickers back to life every few seconds.\n**Challenge:** Pull the right file out of twenty years of sealed archives before the station purges itself.",
+        "tags": [],
+        "reward": "",
+        "x": 29,
+        "y": 8
+      },
+      {
+        "kind": "minor",
+        "name": "Technician Voss",
+        "text": "A lab technician who has fed the vats for Rico at gunpoint. While the Judges' league holds him, it chooses which vat hatches each turn, and no vat hatches at the end of the turn he was claimed. While the Janus Conspiracy holds him, two vats hatch each turn instead of one. Worth 1 victory point.\n\n**Peril:** Voss has locked himself in with the life-support pumps running at full pressure, and the seals are screaming.\n**Challenge:** Get the shaking technician to open the door and tell you which vats are closest to waking.",
+        "tags": [],
+        "reward": "",
+        "x": 6,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Dredd Sample",
+        "text": "The vial of Dredd's DNA that Rico used to frame his brother for murder. Proof of everything. Worth 2 victory points to the Judges' league, 1 to the Janus Conspiracy.\n\n**Peril:** The cold store's cryo vents fire without warning, and the frost burns as badly as fire.\n**Challenge:** Find the right vial among hundreds of identical samples before the cold store's seals give out.",
+        "tags": [],
+        "reward": "",
+        "x": 30,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The First Clone",
+        "text": "A finished clone standing in an open pod, awake but not yet thinking. While unclaimed, it wanders: at the end of each turn, move it 3\" in a random direction. A character holding it cannot run, because the clone walks at its own pace. Worth 1 victory point.\n\n**Peril:** The clone is stronger than any man in the room and does not yet understand that it can hurt people.\n**Challenge:** Take the clone by the hand and lead it away before it decides which of you is its brother.",
+        "tags": [
+          "Wandering"
+        ],
+        "reward": "",
+        "x": 8,
+        "y": 29
+      }
+    ],
+    "rules": [
+      {
+        "name": "Clone Cycle",
+        "text": "At the end of each turn, the Janus Conspiracy picks one vat that is neither broken nor hatched, and it hatches: place one Janus Clone in contact with it. Janus Clones join the Janus Conspiracy's league as temporary characters with Level 1 Brawler Backup stats and act from the next turn. A knocked-out clone does not return. Smash a vat: as an action, a character of the Judges' league in contact with an unhatched vat encounters a peril, then the vat is broken whether or not the peril is passed. Broken and hatched vats never hatch again."
+      },
+      {
+        "name": "Shut Janus Down",
+        "text": "At the end of Turn 6, score victory points: 3 for the Master Console and 1 for each minor plot point, with the Dredd Sample worth 2 to the Judges' league. The Judges' league also scores 1 for each broken vat. The Janus Conspiracy also scores 1 for each Janus Clone on the table. Most victory points wins. If the leagues tie, the league holding the Master Console wins."
+      },
+      {
+        "name": "Twist: Premature Activation",
+        "text": "End of Turn 4. Rico hits the master override. Every vat that is neither broken nor hatched hatches at once, unless a character of the Judges' league holds the Master Console. These clones are half-formed: they can never run. The lab starts to tear itself apart: from now on, every broken or hatched vat is a perilous area."
+      }
+    ],
+    "victory": "See Shut Janus Down: victory points, with the Master Console worth 3, a point to the Judges for each broken vat and a point to the Janus Conspiracy for each clone on the table.",
+    "award": "",
+    "notes": "The two sides score differently, and the clock favours Rico: every turn the Judges spend fighting is another clone on the table and another point for him. The Judges' best line is a fast pair on the vats and a tough character on the console, because a Judge holding the console stops the cycle and the twist at once. Rico's answer is to sit on the console himself and let the ABC Warrior and the clones screen the vats. Technician Voss is the swing pick: in Judge hands he controls the cycle, and in Rico's he doubles it. Telegraph Premature Activation at the end of Turn 3 with alarms and red lights, because it can drop three or four clones on the table at once if nobody is on the console. Use Rico, Dr. Ilsa Hayden, the ABC Warrior and Judge Griffin from the Judge Dredd set against Dredd, Hershey, Fergie and a Street Judge. Rico's own Janus Clones ability summons the same clones.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Can the Judges keep up with one clone a turn, or does Rico snowball?",
+        "Is a Judge on the console too strong a counter to the twist?",
+        "Does Technician Voss swing the game too much either way?",
+        "Is smashing a vat worth an action next to fighting?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Statue lift",
+          "w": 24,
+          "h": 6,
+          "x": 18,
+          "y": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Flooded tunnel",
+          "w": 24,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Console platform",
+          "w": 5,
+          "h": 5,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "circle",
+          "kind": "difficult",
+          "label": "Vat",
+          "w": 3,
+          "h": 3,
+          "x": 10,
+          "y": 12
+        },
+        {
+          "shape": "circle",
+          "kind": "difficult",
+          "label": "Vat",
+          "w": 3,
+          "h": 3,
+          "x": 18,
+          "y": 12
+        },
+        {
+          "shape": "circle",
+          "kind": "difficult",
+          "label": "Vat",
+          "w": 3,
+          "h": 3,
+          "x": 26,
+          "y": 12
+        },
+        {
+          "shape": "circle",
+          "kind": "difficult",
+          "label": "Vat",
+          "w": 3,
+          "h": 3,
+          "x": 10,
+          "y": 24
+        },
+        {
+          "shape": "circle",
+          "kind": "difficult",
+          "label": "Vat",
+          "w": 3,
+          "h": 3,
+          "x": 18,
+          "y": 24
+        },
+        {
+          "shape": "circle",
+          "kind": "difficult",
+          "label": "Vat",
+          "w": 3,
+          "h": 3,
+          "x": 26,
+          "y": 24
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Incubator room",
+          "w": 6,
+          "h": 7,
+          "x": 4,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Cold store",
+          "w": 6,
+          "h": 7,
+          "x": 32,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Records station",
+          "w": 5,
+          "h": 4,
+          "x": 29,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Clone pod",
+          "w": 4,
+          "h": 3,
+          "x": 8,
+          "y": 29
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Statue footing",
+          "w": 4,
+          "h": 4,
+          "x": 4,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Statue footing",
+          "w": 4,
+          "h": 4,
+          "x": 32,
+          "y": 28
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "janus-rising"
+  }
+}

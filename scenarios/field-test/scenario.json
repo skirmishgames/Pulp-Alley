@@ -1,0 +1,252 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Field Test",
+    "author": "Ivan and Claude",
+    "tagline": "The droid passed every test but one. The proof is still in the trailer, and so is the droid.",
+    "setting": "",
+    "genres": [
+      "Sci-Fi",
+      "Action",
+      "Crime"
+    ],
+    "version": "1.0",
+    "background": "Cass Park Towers in Old Detroit was condemned a year ago and never knocked down. Last night Civitas Dynamics used its courtyard for an unannounced field test of the Warden-9, a two-tonne enforcement droid the company plans to sell to every police force in the country. Something in its threat logic went wrong. The squatter camp in the courtyard is ash, and the Warden-9 is still out there, walking patrol and shooting at anything that moves.\n\nEvery second of the test sits in the telemetry core inside the control trailer. One league wants it as evidence: cops who are sick of the company writing the law, or anyone who knows what that proof is worth. The other league has been paid by the company to make sure it never leaves the courtyard, and the site incinerator is the cleanest way to do that.\n\nThe test crew ran at the first shot. Their engineer is still hiding in a stairwell, a camcorder lies in the ashes of the camp and the demolition crew left its remote in the shack. Both leagues reach the courtyard fence at the same moment, and the Warden-9 turns to face the noise.",
+    "hooks": [
+      "A friend lived in the squatter camp, and you want the people who burned it to pay.",
+      "Civitas Dynamics owes you a favour, and a clean courtyard is how you collect it."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "sides",
+      "note": "Roll off. The winner chooses to play the Law or the Fixers. The Law deploys within 6\" of the south edge, the Fixers within 6\" of the north edge."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "The courtyard of a condemned tower block. The control trailer sits dead centre and blocks line of sight. Three rubble-choked alleys (difficult) run north, south and west from the trailer. The site incinerator (perilous, 3\" across) stands near the east edge. The east tower block and the demolition shack block line of sight, and the tower's stairwell is obscuring. The burned squatter camp and the wrecked company van are difficult, with burning barrels (perilous) beside the camp. Burned-out cars block line of sight, and a 3\" test pad lies near the west edge.",
+      "plotPoints": "Place the plot points as shown on the map: the Telemetry Core in the trailer, the camcorder in the squatter camp, the engineer in the stairwell, the envelope in the wrecked van and the remote in the demolition shack. Place the Warden-9 on the test pad at the end of Turn 1.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Telemetry Core",
+        "text": "A ruggedised drive holding every second of the Warden-9's test, bolted into the rack of the control trailer. The Law wants it out. The Fixers want it burned. See Burn It or Book It.\n\n**Peril:** The trailer is shot through and smouldering. Every rack is sparking, and the droid's last burst tore the floor open under the door.\n**Challenge:** Unbolt the core from a rack that is still writing to it, before the company's remote wipe finishes the job.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Squatter's Camcorder",
+        "text": "A camcorder dropped in the ashes with the whole test on tape. Worth 2 victory points to the Law, or 1 to the Fixers, who only want it gone.\n\n**Peril:** The camp is still burning. Tents collapse in showers of sparks and a propane bottle hisses somewhere in the smoke.\n**Challenge:** Dig it out of the hot ash and pull the tape before the casing melts shut.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 27
+      },
+      {
+        "kind": "minor",
+        "name": "Dr. Imani Okafor, Test Engineer",
+        "text": "The Warden-9's lead engineer, hiding in the stairwell with her control tablet. Once per turn, before the Warden-9 activates, the league holding her may move it up to 6\" in any direction instead of its normal move. Worth 1 victory point.\n\n**Peril:** She has the stairwell door wedged shut with a fire extinguisher and will swing it at the first face she does not know.\n**Challenge:** Get her down the stairs and out with her tablet before the droid hears the two of you.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 26
+      },
+      {
+        "kind": "minor",
+        "name": "The Severance Envelope",
+        "text": "Cash the company was handing to squatters who agreed to forget the test, still in the glovebox of a wrecked company van. When a character takes it, the other league discards one Fortune card of their choice. Worth 1 victory point.\n\n**Peril:** The van is on its side and leaking fuel, and one of the Warden-9's rounds is still smoking in the engine block.\n**Challenge:** Pry the buckled glovebox open and get the cash clear before the fuel finds the heat.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 9
+      },
+      {
+        "kind": "minor",
+        "name": "The Demolition Remote",
+        "text": "The demolition crew's detonator, left on the shack's workbench with charges still wired along the alleys. When a character takes it, their league chooses one of the three alleys. It collapses and becomes impassable terrain that blocks line of sight for the rest of the game. Worth 1 victory point.\n\n**Peril:** The shack is stacked with blasting caps, and a stray round has set the tarpaper roof smouldering.\n**Challenge:** Find the right remote among the crew's junk and arm it without bringing the roof down on you.",
+        "tags": [],
+        "reward": "",
+        "x": 26,
+        "y": 9
+      }
+    ],
+    "rules": [
+      {
+        "name": "The Warden-9",
+        "text": "The Warden-9 is a non-player character with Health d10, Brawl 2d8, Shoot 3d10, Dodge 1d6, Might 3d10, Finesse 1d6 and Cunning 1d6. Place it on the test pad at the end of Turn 1. It activates after both leagues. Unless engaged, it moves 6\" toward the closest character in line of sight, or toward the trailer if it sees none, then attacks if able. If it is knocked out, place it on the test pad again at the end of the next turn."
+      },
+      {
+        "name": "Burn It or Book It",
+        "text": "A Fixer holding the Telemetry Core in contact with the incinerator may destroy it as an action: the Fixers score 4 victory points and the core is removed. At the end of Turn 6, the Law scores 4 if its holder is within 6\" of the south edge, or 2 if the Law holds the core anywhere else. Fixers holding an unburned core score 2. Score each minor plot point as written on it. Most victory points wins. A tie is a draw."
+      },
+      {
+        "name": "Twist: Target Lock",
+        "text": "End of Turn 3. The Warden-9 locks on to the core's signal. From Turn 4 it ignores line of sight: unless engaged, it moves 6\" toward the character holding the Telemetry Core and attacks them if able. If nobody holds the core, or it has been burned, the Warden-9 hunts the closest character as before."
+      }
+    ],
+    "victory": "See Burn It or Book It: the Fixers score 4 for burning the core, the Law scores 4 for carrying it to the south edge.",
+    "award": "",
+    "notes": "Read the Warden-9 rule aloud before deployment. The droid belongs to nobody and shoots whoever it sees first, so a league that rushes the trailer in the open pays for it. The engineer is the hinge of the game: the league holding her can walk the droid into the other side, or away from its own carrier. That matters most after Target Lock on Turn 3, when the droid follows the core everywhere. The Fixers have the shorter trip but need an action at the incinerator. The Law has further to run but only has to arrive. The Demolition Remote can close the Law's south alley or the Fixers' north alley, so expect a fight for it in the middle turns. Leagues of four or five characters at similar levels work best.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Is the incinerator too far for the Fixers, or too close?",
+        "Does anyone go for the engineer, and is moving the Warden-9 too strong?",
+        "Does Target Lock on Turn 3 make carrying the core too dangerous?",
+        "Are the Warden-9's stats right for a 6-turn game?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Control trailer",
+          "w": 6,
+          "h": 4,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "North alley",
+          "w": 3,
+          "h": 5,
+          "x": 18,
+          "y": 11.5
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "South alley",
+          "w": 3,
+          "h": 5,
+          "x": 18,
+          "y": 24.5
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "West alley",
+          "w": 5,
+          "h": 3,
+          "x": 11.5,
+          "y": 18
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Incinerator",
+          "w": 3,
+          "h": 3,
+          "x": 31,
+          "y": 14
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Tower block",
+          "w": 4,
+          "h": 10,
+          "x": 32,
+          "y": 26
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Stairwell",
+          "w": 4,
+          "h": 4,
+          "x": 27,
+          "y": 26
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Demolition shack",
+          "w": 5,
+          "h": 4,
+          "x": 26,
+          "y": 9
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Squatter camp",
+          "w": 7,
+          "h": 5,
+          "x": 9,
+          "y": 27
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Burning barrels",
+          "w": 2.5,
+          "h": 2.5,
+          "x": 14,
+          "y": 30
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Wrecked van",
+          "w": 5,
+          "h": 3,
+          "x": 9,
+          "y": 9
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Burned car",
+          "w": 4,
+          "h": 2,
+          "x": 24,
+          "y": 31
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Burned car",
+          "w": 2,
+          "h": 4,
+          "x": 5,
+          "y": 23
+        },
+        {
+          "shape": "rect",
+          "kind": "exit",
+          "label": "Test pad",
+          "w": 3,
+          "h": 3,
+          "x": 5,
+          "y": 17
+        }
+      ],
+      "extras": [
+        {
+          "label": "Warden-9 (turn 1)",
+          "x": 5,
+          "y": 13.5
+        }
+      ]
+    },
+    "cards": [],
+    "id": "field-test"
+  }
+}

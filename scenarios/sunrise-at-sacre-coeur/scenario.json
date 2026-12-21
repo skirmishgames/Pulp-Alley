@@ -1,0 +1,248 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Sunrise at Sacre-Coeur",
+    "author": "Ivan and Claude",
+    "tagline": "Be at the top of the stairs by sunrise. Every killer in Paris has heard the price.",
+    "setting": "",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "version": "1.0",
+    "background": "The duel is set for sunrise at Sacre-Coeur, at the top of the long stone stairs of Montmartre. If the man who called it is not standing at the church doors when the sun comes up, he forfeits, and the High Table settles the matter its own way. Between him and the church are the stairs, the landings, the cafes and every street of the hill.\n\nSomeone has put a contract on his head and a pirate radio station is reading it out across Paris, the price rising every hour. Two crews of hunters have come for it, and they hate each other almost as much as they want the money. The runner and his friends only need to reach the church in time. The hunters only need to put him down, again and again, and collect.\n\nThe radio van is parked on a rooftop, a cab driver is idling at the foot of the hill and somebody has left a ballistic suit at a cafe table for a friend. A tracker's hound is loose on the steps, nose to the ground. Dawn is an hour away.",
+    "hooks": [
+      "The duel is at sunrise at the top of the stairs. Be there, or lose everything.",
+      "The contract pays more every hour and every gun in Paris wants it. Get there first.",
+      "Another crew is after the same bounty. Make sure they go home with nothing."
+    ],
+    "players": "3",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "The Runner deploys within 6\" of the south edge, within 6\" of its centre (the foot of the stairs). The two Hunter leagues roll off: the winner picks the west or east edge and deploys within 6\" of it, more than 12\" from the south edge. The other takes the opposite edge."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "Montmartre on a 3' x 3' table. The church (blocks line of sight) stands on the north edge, its doors facing south. The stairs (difficult) climb from the south edge to the church, with three landings marked on the map and stone balustrades (obscuring) on both sides. The funicular track (difficult) runs up the east side. Houses (block line of sight) stand north-west and south-east, a cafe terrace (difficult) sits south-west and parked cars (block line of sight) line the road east of the stairs.",
+      "plotPoints": "Place The Appointed Hour at the church doors and the minor plot points as shown on the map.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Appointed Hour",
+        "text": "The church doors, where the duel waits. Only the Runner's Leader may attempt it, and not before Turn 5: see Sunrise. If it claims it, the Runner wins.\n\n**Peril:** The last flight is open ground. Every hunter on the hill can see you, and the sun is coming up behind the dome.\n**Challenge:** Climb the last step, straighten your tie and walk through the doors before the bell finishes ringing.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 8
+      },
+      {
+        "kind": "minor",
+        "name": "The Pirate Radio",
+        "text": "A van on a rooftop, reading the contract to every killer in Paris. If a Hunter holds it, that league gains 1 extra Bounty each time it sends the Runner's Leader down. If the Runner holds it, each Bounty gain is 1 less (minimum 1).\n\n**Peril:** The roof edge is slick with dew and the DJ's minders are armed.\n**Challenge:** Take the microphone and change what the city hears, before the station cuts you off.",
+        "tags": [],
+        "reward": "",
+        "x": 10,
+        "y": 14
+      },
+      {
+        "kind": "minor",
+        "name": "A Night Cab",
+        "text": "A cab driver idling at the kerb who will go anywhere for cash. Once per game, the character holding the cab may move up to 24\" in one activation instead of 12\", but not up or down the stairs.\n\n**Peril:** The driver keeps a revolver under the seat, and traffic does not stop for anyone.\n**Challenge:** Get in, pay him enough and convince him to drive through whatever is in the way.",
+        "tags": [],
+        "reward": "",
+        "x": 26,
+        "y": 29
+      },
+      {
+        "kind": "minor",
+        "name": "The Ballistic Suit",
+        "text": "A tailored suit with armoured lining, left at a cafe table for a friend. The character holding it adds one Fortune die to every Health check.\n\n**Peril:** The cafe is full of early drinkers who all turn out to have guns.\n**Challenge:** Get the jacket on while bullets break the windows around you.",
+        "tags": [],
+        "reward": "",
+        "x": 11,
+        "y": 27
+      },
+      {
+        "kind": "minor",
+        "name": "The Tracker's Hound",
+        "text": "A tracker's dog loose on the hill, following one scent. While unclaimed, at the end of each turn move it 4\" toward the Runner's Leader, stopping if it touches a character. A Hunter character holding it adds one Fortune die to Brawl and Shoot rolls against the Runner's Leader.\n\n**Peril:** A very large dog with very sharp teeth, and it decides who it likes.\n**Challenge:** Win the dog over with the right words and the right hand, then keep it from running off.",
+        "tags": [],
+        "reward": "",
+        "x": 26,
+        "y": 12
+      }
+    ],
+    "rules": [
+      {
+        "name": "Open Contract",
+        "text": "One league is the Runner (the league with John Wick, or roll off). The other two are Hunters, and they may fight each other. Each time a Hunter's attack sends the Runner's Leader down, that league gains Bounty equal to the turn number: 1 on Turn 1, up to 6 on Turn 6. If a Hunter knocks the Runner's Leader out, it gains 6 Bounty and the game ends at once."
+      },
+      {
+        "name": "The Long Stairs",
+        "text": "The stair flights are difficult. A character that goes down while on the stairs tumbles: move it 1d6\" straight down the stairs toward the south edge, stopping at the first landing or character in its path."
+      },
+      {
+        "name": "Sunrise",
+        "text": "The church doors open at sunrise. Only the Runner's Leader may attempt The Appointed Hour, from Turn 5. If it claims it, the game ends and the Runner wins. Otherwise the game ends at the end of Turn 6, or when the Runner's Leader is knocked out. The Hunter league with the most Bounty wins, adding 1 Bounty for each minor plot point it holds. If Hunters tie, the one holding more plot points wins."
+      },
+      {
+        "name": "Twist: Change of Heart",
+        "text": "End of Turn 3. The Hunter league with less Bounty changes sides (roll off if tied). From now on its characters and the Runner's are friendly: they cannot attack or rush each other, and plot points may pass between them as if they were colleagues. It gains no more Bounty, and it wins if the Runner wins. The other Hunter now faces both."
+      }
+    ],
+    "victory": "See Sunrise: the Runner wins by claiming The Appointed Hour from Turn 5. Otherwise the Hunter with the most Bounty wins. A league that changed sides wins with the Runner.",
+    "award": "",
+    "notes": "Read Open Contract and the twist aloud before deployment. Bounty grows every turn, so a hit on Turn 6 is worth six times a hit on Turn 1, and both Hunters will want to save their big attacks for late in the game. The Runner can reach the top long before sunrise, but then has to hold the open last flight for a turn or two, or hang back on the landings and make a late climb. The Long Stairs turns every knock-down into a fall back toward the start. Change of Heart is the scenario's big moment: the Hunter that falls behind early becomes the Runner's escort, so leading at the end of Turn 3 is a trap as much as a prize. Suggested leagues: Wick's Circle as the Runner with the Bowery King as Sidekick, against the High Table (the Marquis, Caine, Chidi) and the Freelance Assassins (Mr. Nobody, his Malinois and the Bounty Hunters).",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Does the Runner make it to the doors, and how often?",
+        "Is Bounty equal to the turn number too strong late in the game?",
+        "Does Change of Heart make the trailing Hunter's game fun, or does it feel like losing?",
+        "Does the tumble rule come up often enough to matter?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Runner",
+          "w": 12,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Hunter (west)",
+          "w": 6,
+          "h": 18,
+          "x": 3,
+          "y": 15
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Hunter (east)",
+          "w": 6,
+          "h": 18,
+          "x": 33,
+          "y": 15
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Sacre-Coeur",
+          "w": 16,
+          "h": 5,
+          "x": 18,
+          "y": 2.5
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "The stairs",
+          "w": 6,
+          "h": 22,
+          "x": 18,
+          "y": 20
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Balustrade",
+          "w": 1,
+          "h": 22,
+          "x": 14.5,
+          "y": 20
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Balustrade",
+          "w": 1,
+          "h": 22,
+          "x": 21.5,
+          "y": 20
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Funicular track",
+          "w": 2,
+          "h": 20,
+          "x": 30,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Houses",
+          "w": 8,
+          "h": 5,
+          "x": 9,
+          "y": 7
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Houses",
+          "w": 6,
+          "h": 5,
+          "x": 31,
+          "y": 31
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Cafe terrace",
+          "w": 6,
+          "h": 4,
+          "x": 11,
+          "y": 27
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Parked cars",
+          "w": 4,
+          "h": 2,
+          "x": 25,
+          "y": 24
+        }
+      ],
+      "extras": [
+        {
+          "label": "Landing",
+          "x": 18,
+          "y": 13
+        },
+        {
+          "label": "Landing",
+          "x": 18,
+          "y": 20
+        },
+        {
+          "label": "Landing",
+          "x": 18,
+          "y": 27
+        }
+      ]
+    },
+    "cards": [],
+    "id": "sunrise-at-sacre-coeur"
+  }
+}

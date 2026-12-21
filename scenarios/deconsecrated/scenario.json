@@ -1,0 +1,243 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Deconsecrated",
+    "author": "Ivan and Claude",
+    "tagline": "No business on Continental grounds. Until midnight, anyway.",
+    "setting": "",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "version": "1.0",
+    "background": "The Osaka Continental is a tower of glass, neon and old rules. Its manager keeps a vault behind the front desk, and in that vault is a ledger of every blood-oath marker owed in Asia: who owes whom a life, and when it can be called in. While the hotel stands as sanctuary, nobody may conduct business on its grounds. Break that rule and you are excommunicado, cut off from every service the underworld offers, with a price on your head by morning.\n\nTonight two groups are guests under the same roof. The House is the hotel's own people and the friends they shelter, and they want the ledger kept out of the High Table's hands. The High Table's delegation has come to take it, along with anything else worth taking. Both sides smile at the concierge. Both sides have checked their weapons at the desk and kept a few they did not declare.\n\nAt midnight the High Table will deconsecrate the hotel, and every rule that kept the peace will be gone. Until then, both sides can only move, take and position. The doctor is making his rounds, the concierge's master key is on its hook, the weapons gallery's glass cases are locked and the gold for the night's services is still being counted in the kitchen.",
+    "hooks": [
+      "This is your hotel, and the ledger in the vault protects people you love. It does not leave the building.",
+      "The Marquis wants the Osaka ledger by dawn. Be polite until midnight. After that, be thorough."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "The House deploys within 9\" of the north edge (the staff floors). The High Table deploys within 6\" of the south edge (the lobby doors)."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "The Osaka Continental's ground floor on a 3' x 3' table. The manager's vault (blocks line of sight) is at the centre, with the concierge desk south of it. The doctor's suite (blocks line of sight) is west, the kitchen and counting room (difficult) south-west, the weapons gallery of glass cases (obscuring) east and the Zen garden (difficult) north-east. The lobby (difficult: furniture, fountains and staff) runs along the south. Pillars block line of sight around the vault. Mark five guest-room doors as shown for the Master Key Card.",
+      "plotPoints": "Place the ledger in the vault and the minor plot points as shown on the map.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Marker Ledger",
+        "text": "Every blood-oath marker owed in Asia, bound in leather in the manager's vault. Worth 3 victory points.\n\n**Peril:** The vault's floor is a pressure grid, and the security shutters drop on anyone who steps where the manager would not.\n**Challenge:** Turn the manager's combination, pull the ledger from its case and get out before the shutters seal you in.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 14
+      },
+      {
+        "kind": "minor",
+        "name": "The Master Key Card",
+        "text": "The concierge's card that opens every door in the hotel. The character holding it may end its move in contact with any guest-room door and be placed in contact with any other door. Its move then ends, but it may still take its action. Worth 1 victory point.\n\n**Peril:** Every member of staff is watching the desk, and each of them was trained to stop exactly this.\n**Challenge:** Lift the card from its hook and walk away as if you had every right to.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 22
+      },
+      {
+        "kind": "minor",
+        "name": "The Hotel Doctor",
+        "text": "The Continental's doctor, who treats anyone with a gold coin and asks nothing. While a league holds him, once per turn one of its characters may re-roll a failed Recovery check. Worth 1 victory point.\n\n**Peril:** His suite is full of scalpels, sedatives and a nurse who does not like strangers.\n**Challenge:** Persuade him that your people will need him most tonight, and keep him calm when the shooting starts.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 12
+      },
+      {
+        "kind": "minor",
+        "name": "Continental Gold",
+        "text": "The night's gold coins, the hotel's own currency, being counted in the kitchen. When a league claims it, that league draws two Fortune cards. Worth 1 victory point.\n\n**Peril:** Boiling stock pots, flashing knives and sumo cooks who take the count very seriously.\n**Challenge:** Sweep the coins into a bag before the cooks notice the tray is lighter.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 24
+      },
+      {
+        "kind": "minor",
+        "name": "The Weapons Gallery",
+        "text": "Glass cases of antique blades and modern pistols, displayed for guests. The character holding it adds one Fortune die to every Brawl and Shoot roll. Worth 1 victory point.\n\n**Peril:** One wrong touch and the case alarms scream. Glass is everywhere, and every case has something sharp in it.\n**Challenge:** Pick the right lock, choose the right weapon and close the case as if nothing happened.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 20
+      }
+    ],
+    "rules": [
+      {
+        "name": "Continental Grounds",
+        "text": "Until the hotel is deconsecrated, no business on hotel grounds: no character may shoot, start a brawl or rush. Plot points are attempted and claimed as normal. A character may break this rule. If it does, it is Excommunicado for the rest of the game: it drops any plot point it holds, can never claim or hold one again, may be attacked by enemies at any time, and the other league scores 1 victory point at the end of the game."
+      },
+      {
+        "name": "Settling Accounts",
+        "text": "At the end of Turn 6, each league scores 3 victory points for the Marker Ledger, 1 for each minor plot point it holds and 1 for each enemy character that went Excommunicado. Most victory points wins. If the leagues tie, the league holding the ledger wins. If nobody holds it, the game is a draw."
+      },
+      {
+        "name": "Twist: Deconsecrated",
+        "text": "End of Turn 2. The High Table's adjudication arrives and the hotel loses its sanctuary. Continental Grounds no longer applies: from Turn 3, fights are resolved as normal. As the lights go out, each league draws one Fortune card. Characters that went Excommunicado stay that way."
+      }
+    ],
+    "victory": "See Settling Accounts: victory points at the end of Turn 6, with the Marker Ledger worth 3.",
+    "award": "",
+    "notes": "The first two turns are a different game. Nobody can fight, so it is a race for plot points and position, and a quiet look at where you want each character standing when the lights go out. Read Continental Grounds aloud. Breaking it is legal and sometimes right: an early shot that stops the ledger leaving the vault may be worth the point it gives away, but that character is out of the plot point game for good. Expect the House to grab the ledger early and the High Table to spend Turns 1 and 2 setting up an ambush around the vault. The Master Key doors turn the hotel into a maze for one character, which matters most after midnight. Suggested leagues: Wick's Circle with Shimazu Koji and Akira as the House, against the High Table with the Marquis or the Adjudicator, Caine and High Table Enforcers.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Does anyone break Continental Grounds, and is 1 victory point the right price?",
+        "Do the first two turns feel tense, or just slow?",
+        "Is the Master Key Card worth taking?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "The House",
+          "w": 36,
+          "h": 9,
+          "x": 18,
+          "y": 4.5
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "High Table",
+          "w": 36,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Manager's vault",
+          "w": 6,
+          "h": 5,
+          "x": 18,
+          "y": 14
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Concierge desk",
+          "w": 6,
+          "h": 2,
+          "x": 18,
+          "y": 22
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Doctor's suite",
+          "w": 6,
+          "h": 5,
+          "x": 8,
+          "y": 12
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Kitchen",
+          "w": 7,
+          "h": 5,
+          "x": 8,
+          "y": 24
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Weapons gallery",
+          "w": 6,
+          "h": 6,
+          "x": 28,
+          "y": 20
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Zen garden",
+          "w": 7,
+          "h": 5,
+          "x": 28,
+          "y": 10
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Lobby",
+          "w": 20,
+          "h": 3,
+          "x": 18,
+          "y": 28
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 13,
+          "y": 18
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 23,
+          "y": 18
+        }
+      ],
+      "extras": [
+        {
+          "label": "Door",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "label": "Door",
+          "x": 32,
+          "y": 15
+        },
+        {
+          "label": "Door",
+          "x": 4,
+          "y": 18
+        },
+        {
+          "label": "Door",
+          "x": 31,
+          "y": 26
+        },
+        {
+          "label": "Door",
+          "x": 12,
+          "y": 29
+        }
+      ]
+    },
+    "cards": [],
+    "id": "deconsecrated"
+  }
+}

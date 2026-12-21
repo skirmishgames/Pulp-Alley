@@ -1,10 +1,11 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "entries": [
     {
       "id": "ghost-in-the-vault",
       "title": "Ghost in the Vault",
       "author": "Ivan and Claude",
+      "theme": "Star Wars",
       "genres": [
         "Sci-Fi",
         "Heist",
@@ -156,6 +157,7 @@
       "id": "prisoner-zero",
       "title": "Prisoner Zero",
       "author": "Ivan and Claude",
+      "theme": "Original",
       "genres": [
         "Sci-Fi",
         "Espionage"
@@ -290,6 +292,7 @@
       "id": "the-last-cut",
       "title": "The Last Cut",
       "author": "Ivan and Claude",
+      "theme": "Original",
       "genres": [
         "Crime",
         "Heist"
@@ -416,6 +419,7 @@
       "id": "the-wreck-of-the-velvet-tusk",
       "title": "The Wreck of the Velvet Tusk",
       "author": "Ivan and Claude",
+      "theme": "Star Wars",
       "genres": [
         "Sci-Fi",
         "Crime",
@@ -600,6 +604,7 @@
       "id": "frozen-asset",
       "title": "Frozen Asset",
       "author": "Ivan and Claude",
+      "theme": "Star Wars",
       "genres": [
         "Sci-Fi",
         "Crime",
@@ -824,6 +829,3582 @@
             "y": 20.8,
             "w": 3,
             "h": 1.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-red-circle",
+      "title": "The Red Circle",
+      "author": "Ivan and Claude",
+      "theme": "John Wick",
+      "genres": [
+        "Action",
+        "Crime"
+      ],
+      "summary": "Viggo's son is in the spa, the music is loud and the man coming through the front door is not here to dance.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-21",
+      "updated": "2026-12-21",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does Iosef escape too often, or get caught too early?",
+        "Is the Security Booth too strong for either side?",
+        "Does Kirill on Turn 4 change the Wick player's plan?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "the-red-circle/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 14
+          },
+          {
+            "kind": "minor",
+            "x": 29,
+            "y": 15
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 8
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 23
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 24,
+            "h": 6,
+            "x": 18,
+            "y": 33
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 10,
+            "h": 6,
+            "x": 18,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 4,
+            "h": 4,
+            "x": 25,
+            "y": 10
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 9,
+            "h": 6,
+            "x": 14,
+            "y": 26
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 3,
+            "h": 3,
+            "x": 8,
+            "y": 23
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 10,
+            "h": 2.5,
+            "x": 27,
+            "y": 26
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 6,
+            "h": 6,
+            "x": 29,
+            "y": 15
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 5,
+            "h": 4,
+            "x": 8,
+            "y": 11
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 6,
+            "h": 4,
+            "x": 18,
+            "y": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "w": 6,
+            "h": 2,
+            "x": 4,
+            "y": 1
+          },
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "w": 6,
+            "h": 2,
+            "x": 32,
+            "y": 1
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 2,
+            "h": 2,
+            "x": 9,
+            "y": 30
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 2,
+            "h": 2,
+            "x": 21,
+            "y": 22
+          }
+        ]
+      }
+    },
+    {
+      "id": "deconsecrated",
+      "title": "Deconsecrated",
+      "author": "Ivan and Claude",
+      "theme": "John Wick",
+      "genres": [
+        "Action",
+        "Crime"
+      ],
+      "summary": "No business on Continental grounds. Until midnight, anyway.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-21",
+      "updated": "2026-12-21",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does anyone break Continental Grounds, and is 1 victory point the right price?",
+        "Do the first two turns feel tense, or just slow?",
+        "Is the Master Key Card worth taking?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "deconsecrated/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 14
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 22
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 12
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 24
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 20
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 36,
+            "h": 9,
+            "x": 18,
+            "y": 4.5
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 36,
+            "h": 6,
+            "x": 18,
+            "y": 33
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 6,
+            "h": 5,
+            "x": 18,
+            "y": 14
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 6,
+            "h": 2,
+            "x": 18,
+            "y": 22
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 6,
+            "h": 5,
+            "x": 8,
+            "y": 12
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 7,
+            "h": 5,
+            "x": 8,
+            "y": 24
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 6,
+            "h": 6,
+            "x": 28,
+            "y": 20
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 7,
+            "h": 5,
+            "x": 28,
+            "y": 10
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 20,
+            "h": 3,
+            "x": 18,
+            "y": 28
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 2,
+            "h": 2,
+            "x": 13,
+            "y": 18
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 2,
+            "h": 2,
+            "x": 23,
+            "y": 18
+          }
+        ]
+      }
+    },
+    {
+      "id": "sunrise-at-sacre-coeur",
+      "title": "Sunrise at Sacre-Coeur",
+      "author": "Ivan and Claude",
+      "theme": "John Wick",
+      "genres": [
+        "Action",
+        "Crime"
+      ],
+      "summary": "Be at the top of the stairs by sunrise. Every killer in Paris has heard the price.",
+      "players": "3",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-21",
+      "updated": "2026-12-21",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does the Runner make it to the doors, and how often?",
+        "Is Bounty equal to the turn number too strong late in the game?",
+        "Does Change of Heart make the trailing Hunter's game fun, or does it feel like losing?",
+        "Does the tumble rule come up often enough to matter?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "sunrise-at-sacre-coeur/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 8
+          },
+          {
+            "kind": "minor",
+            "x": 10,
+            "y": 14
+          },
+          {
+            "kind": "minor",
+            "x": 26,
+            "y": 29
+          },
+          {
+            "kind": "minor",
+            "x": 11,
+            "y": 27
+          },
+          {
+            "kind": "minor",
+            "x": 26,
+            "y": 12
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 12,
+            "h": 6,
+            "x": 18,
+            "y": 33
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 6,
+            "h": 18,
+            "x": 3,
+            "y": 15
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 6,
+            "h": 18,
+            "x": 33,
+            "y": 15
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 16,
+            "h": 5,
+            "x": 18,
+            "y": 2.5
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 6,
+            "h": 22,
+            "x": 18,
+            "y": 20
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 1,
+            "h": 22,
+            "x": 14.5,
+            "y": 20
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 1,
+            "h": 22,
+            "x": 21.5,
+            "y": 20
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 2,
+            "h": 20,
+            "x": 30,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 8,
+            "h": 5,
+            "x": 9,
+            "y": 7
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 6,
+            "h": 5,
+            "x": 31,
+            "y": 31
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 6,
+            "h": 4,
+            "x": 11,
+            "y": 27
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 4,
+            "h": 2,
+            "x": 25,
+            "y": 24
+          }
+        ]
+      }
+    },
+    {
+      "id": "field-test",
+      "title": "Field Test",
+      "author": "Ivan and Claude",
+      "theme": "RoboCop",
+      "genres": [
+        "Sci-Fi",
+        "Action",
+        "Crime"
+      ],
+      "summary": "The droid passed every test but one. The proof is still in the trailer, and so is the droid.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Sides: 6\"",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-21",
+      "updated": "2026-12-21",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Is the incinerator too far for the Fixers, or too close?",
+        "Does anyone go for the engineer, and is moving the Warden-9 too strong?",
+        "Does Target Lock on Turn 3 make carrying the core too dangerous?",
+        "Are the Warden-9's stats right for a 6-turn game?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "field-test/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "sides",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 27
+          },
+          {
+            "kind": "minor",
+            "x": 27,
+            "y": 26
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 9
+          },
+          {
+            "kind": "minor",
+            "x": 26,
+            "y": 9
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 6,
+            "h": 4,
+            "x": 18,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 3,
+            "h": 5,
+            "x": 18,
+            "y": 11.5
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 3,
+            "h": 5,
+            "x": 18,
+            "y": 24.5
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 5,
+            "h": 3,
+            "x": 11.5,
+            "y": 18
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "w": 3,
+            "h": 3,
+            "x": 31,
+            "y": 14
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 4,
+            "h": 10,
+            "x": 32,
+            "y": 26
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 4,
+            "h": 4,
+            "x": 27,
+            "y": 26
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 5,
+            "h": 4,
+            "x": 26,
+            "y": 9
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 7,
+            "h": 5,
+            "x": 9,
+            "y": 27
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "w": 2.5,
+            "h": 2.5,
+            "x": 14,
+            "y": 30
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 5,
+            "h": 3,
+            "x": 9,
+            "y": 9
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 4,
+            "h": 2,
+            "x": 24,
+            "y": 31
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 2,
+            "h": 4,
+            "x": 5,
+            "y": 23
+          },
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "w": 3,
+            "h": 3,
+            "x": 5,
+            "y": 17
+          }
+        ]
+      }
+    },
+    {
+      "id": "hot-cargo",
+      "title": "Hot Cargo",
+      "author": "Ivan and Claude",
+      "theme": "RoboCop",
+      "genres": [
+        "Action",
+        "Crime"
+      ],
+      "summary": "Forty rifles, no driver, and the traffic is finally moving.",
+      "players": "3",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "7 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-21",
+      "updated": "2026-12-21",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does the east league start too strong with the transport rolling toward it?",
+        "Is the Traffic Control Box too strong while the crate is still aboard?",
+        "Does a slow crate holder survive with two leagues hunting it?",
+        "Is 7 turns right for three leagues?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "hot-cargo/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 8,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 12,
+            "y": 9
+          },
+          {
+            "kind": "minor",
+            "x": 23,
+            "y": 27
+          },
+          {
+            "kind": "minor",
+            "x": 12,
+            "y": 27
+          },
+          {
+            "kind": "minor",
+            "x": 23,
+            "y": 9
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 18,
+            "h": 6,
+            "x": 9,
+            "y": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 18,
+            "h": 6,
+            "x": 9,
+            "y": 33
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 6,
+            "h": 36,
+            "x": 33,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 5,
+            "h": 2.5,
+            "x": 8,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 8,
+            "h": 2,
+            "x": 7,
+            "y": 14.5
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 6,
+            "h": 2,
+            "x": 20,
+            "y": 14.5
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 6,
+            "h": 2,
+            "x": 13,
+            "y": 21.5
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 6,
+            "h": 2,
+            "x": 26,
+            "y": 21.5
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 2.5,
+            "h": 2.5,
+            "x": 17,
+            "y": 8
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 2.5,
+            "h": 2.5,
+            "x": 17,
+            "y": 28
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "w": 3,
+            "h": 3,
+            "x": 12,
+            "y": 9
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 5,
+            "h": 3,
+            "x": 12,
+            "y": 27
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 4,
+            "h": 2.5,
+            "x": 23,
+            "y": 27
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 2,
+            "h": 2,
+            "x": 23,
+            "y": 9
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "w": 6,
+            "h": 2.5,
+            "x": 25,
+            "y": 33
+          },
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "w": 3,
+            "h": 5,
+            "x": 34.5,
+            "y": 18
+          }
+        ]
+      }
+    },
+    {
+      "id": "night-shift",
+      "title": "Night Shift",
+      "author": "Ivan and Claude",
+      "theme": "RoboCop",
+      "genres": [
+        "Action",
+        "Crime",
+        "Noir"
+      ],
+      "summary": "Half the precinct is on strike. The other half is about to have a very long night.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "7 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-21",
+      "updated": "2026-12-21",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Can the crew get Vey out in 7 turns, or does the night shift win too often?",
+        "Is locking doors with the Door Controls too strong for the night shift?",
+        "Does the Blackout on Turn 3 swing the game too far toward the crew?",
+        "Does anyone bother with the informant's Fortune cards?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "night-shift/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 25
+          },
+          {
+            "kind": "minor",
+            "x": 12,
+            "y": 14
+          },
+          {
+            "kind": "minor",
+            "x": 24,
+            "y": 14
+          },
+          {
+            "kind": "minor",
+            "x": 11,
+            "y": 24
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 16
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 36,
+            "h": 6,
+            "x": 18,
+            "y": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 20,
+            "h": 14,
+            "x": 18,
+            "y": 23
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 8,
+            "h": 1,
+            "x": 12,
+            "y": 10
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 8,
+            "h": 1,
+            "x": 24,
+            "y": 10
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 21,
+            "h": 1,
+            "x": 18,
+            "y": 30
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 1,
+            "h": 8,
+            "x": 8,
+            "y": 14
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 1,
+            "h": 8,
+            "x": 8,
+            "y": 26
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 1,
+            "h": 8,
+            "x": 28,
+            "y": 14
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 1,
+            "h": 8,
+            "x": 28,
+            "y": 26
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 5,
+            "h": 2,
+            "x": 18,
+            "y": 16
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 4,
+            "h": 3,
+            "x": 12,
+            "y": 14
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 4,
+            "h": 3,
+            "x": 24,
+            "y": 14
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 4,
+            "h": 4,
+            "x": 11,
+            "y": 24
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 8,
+            "h": 5,
+            "x": 18,
+            "y": 26
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 4,
+            "h": 2,
+            "x": 10,
+            "y": 7.5
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 4,
+            "h": 2,
+            "x": 27,
+            "y": 7.5
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "w": 3,
+            "h": 3,
+            "x": 32,
+            "y": 12
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 6,
+            "h": 1.5,
+            "x": 18,
+            "y": 7.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "precious-metals",
+      "title": "Precious Metals",
+      "author": "Ivan and Claude",
+      "theme": "Heat",
+      "genres": [
+        "Crime",
+        "Heist",
+        "Noir"
+      ],
+      "summary": "The vault is open, the yard is quiet, and somebody out there is holding their breath.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-21",
+      "updated": "2026-12-21",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does the Crew ever walk away, or is the vault always worth the risk?",
+        "Is Probable Cause too restrictive for the LAPD in turns 1 and 2?",
+        "Does the Rifle on Sheet Metal twist change the Crew's plan?",
+        "Does anyone on the Crew claim the Night Guard, given it ends Probable Cause?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "precious-metals/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 12
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 25
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 13
+          },
+          {
+            "kind": "minor",
+            "x": 29,
+            "y": 15
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 26
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 33,
+            "w": 36,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "x": 18,
+            "y": 35,
+            "w": 6,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 7.5,
+            "y": 29.6,
+            "w": 15,
+            "h": 1
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 28.5,
+            "y": 29.6,
+            "w": 15,
+            "h": 1
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 18,
+            "y": 12,
+            "w": 14,
+            "h": 8
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 8,
+            "y": 13,
+            "w": 5,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 29,
+            "y": 15,
+            "w": 5,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 28,
+            "y": 25,
+            "w": 4,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 13,
+            "y": 22,
+            "w": 3,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 22,
+            "y": 21,
+            "w": 6,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 31,
+            "y": 5,
+            "w": 3,
+            "h": 7
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 10,
+            "y": 2,
+            "w": 16,
+            "h": 3
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 33,
+            "y": 21,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 2.5,
+            "y": 21,
+            "w": 3,
+            "h": 14
+          }
+        ]
+      }
+    },
+    {
+      "id": "payoff-at-the-drive-in",
+      "title": "Payoff at the Drive-In",
+      "author": "Ivan and Claude",
+      "theme": "Heat",
+      "genres": [
+        "Crime",
+        "Action",
+        "Noir"
+      ],
+      "summary": "Van Zant agreed to pay. He never said what with.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-21",
+      "updated": "2026-12-21",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does Counter-Ambush give the Crew too big a start?",
+        "Does anyone take the Lot Lights, and does it change who hides?",
+        "Do the patrol officers on turn 3 break up the fight over the Payoff Bag?",
+        "Is the bounty on the Crew's Leader worth chasing for Van Zant's league?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "payoff-at-the-drive-in/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 17
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 10
+          },
+          {
+            "kind": "minor",
+            "x": 12,
+            "y": 26
+          },
+          {
+            "kind": "minor",
+            "x": 20,
+            "y": 25
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 8
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 33,
+            "w": 36,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 12,
+            "w": 36,
+            "h": 24
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 18,
+            "y": 2.5,
+            "w": 20,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 18,
+            "y": 17,
+            "w": 3,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 13,
+            "w": 24,
+            "h": 1
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 21,
+            "w": 24,
+            "h": 1
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 20,
+            "y": 25,
+            "w": 5,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 12,
+            "y": 26,
+            "w": 5,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 8,
+            "y": 10,
+            "w": 3,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 30,
+            "y": 27,
+            "w": 3,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 31,
+            "y": 8,
+            "w": 3,
+            "h": 6
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 27,
+            "y": 17,
+            "w": 2.5,
+            "h": 2.5
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 2.5,
+            "y": 20,
+            "w": 5,
+            "h": 14
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 35.4,
+            "y": 20,
+            "w": 1,
+            "h": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 26,
+            "y": 34.5,
+            "w": 3,
+            "h": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "far-east-national",
+      "title": "Far East National",
+      "author": "Ivan and Claude",
+      "theme": "Heat",
+      "genres": [
+        "Crime",
+        "Heist",
+        "Action"
+      ],
+      "summary": "The money is in the bags, the bags are on your backs, and every cop downtown is between you and the car.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-21",
+      "updated": "2026-12-21",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Can the Crew reach the getaway car before the twist, and should it be able to?",
+        "Does Fire and Movement get used, or is it simpler to just run?",
+        "Is the Bystander rule worth the LAPD's attention?",
+        "Is 5 points for the duffels the right size against the LAPD's scoring?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "far-east-national/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 28
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 19
+          },
+          {
+            "kind": "minor",
+            "x": 26,
+            "y": 25
+          },
+          {
+            "kind": "minor",
+            "x": 11,
+            "y": 26
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 9
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 27,
+            "w": 12,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 18,
+            "y": 32,
+            "w": 12,
+            "h": 7
+          },
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "x": 33.5,
+            "y": 21,
+            "w": 3,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 8,
+            "y": 19,
+            "w": 5,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 19,
+            "y": 19,
+            "w": 10,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 27,
+            "y": 16,
+            "w": 5,
+            "h": 2.5
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 5,
+            "y": 24.5,
+            "w": 5,
+            "h": 2.5
+          },
+          {
+            "shape": "circle",
+            "kind": "difficult",
+            "x": 26,
+            "y": 25,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 13.5,
+            "y": 23.5,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 6,
+            "y": 6,
+            "w": 10,
+            "h": 10
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 17,
+            "y": 11,
+            "w": 6,
+            "h": 1.5
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 29,
+            "y": 8,
+            "w": 12,
+            "h": 10
+          },
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "x": 18,
+            "y": 1,
+            "w": 36,
+            "h": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "level-76",
+      "title": "Level 76",
+      "author": "Ivan and Claude",
+      "theme": "Judge Dredd",
+      "genres": [
+        "Sci-Fi",
+        "Action",
+        "Crime"
+      ],
+      "summary": "Two Judges, one prisoner and a whole floor of people Ma-Ma has told to kill them.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Sides: 6\"",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-21",
+      "updated": "2026-12-21",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Can the Judges cross the floor at all when the clan picks the lanes, or is it too punishing?",
+        "Is the Camera Relay too strong for whoever takes it first?",
+        "Do the corrupt Judges arriving behind the Judges feel fair with one turn of warning?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "level-76/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "sides",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 30,
+            "y": 25
+          },
+          {
+            "kind": "minor",
+            "x": 6,
+            "y": 25
+          },
+          {
+            "kind": "minor",
+            "x": 7,
+            "y": 9
+          },
+          {
+            "kind": "minor",
+            "x": 29,
+            "y": 9
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 3,
+            "w": 36,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 33,
+            "w": 24,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 4,
+            "y": 33,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 32,
+            "y": 33,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 18,
+            "y": 18,
+            "w": 8,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "x": 7,
+            "y": 9,
+            "w": 7,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 29,
+            "y": 9,
+            "w": 6,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 6,
+            "y": 25,
+            "w": 7,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 30,
+            "y": 25,
+            "w": 6,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 12,
+            "y": 15,
+            "w": 2,
+            "h": 7
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 24,
+            "y": 21,
+            "w": 2,
+            "h": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-war",
+      "title": "Block War",
+      "author": "Ivan and Claude",
+      "theme": "Judge Dredd",
+      "genres": [
+        "Sci-Fi",
+        "Action",
+        "Crime"
+      ],
+      "summary": "Two blocks, one crashed armoury truck and the sound of a Lawmaster getting closer.",
+      "players": "2 to 3",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Corners: 12\"",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-21",
+      "updated": "2026-12-21",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Do the Judges keep the game moving, or do they wreck whoever grabs the truck first?",
+        "Is losing a point for hitting a Judge enough to stop leagues fighting them?",
+        "Is the Pirate Broadcast too strong for the league that takes it?",
+        "Does the game work as well with two players as with three?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "block-war/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "corners",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 10
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 26
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 10
+          },
+          {
+            "kind": "minor",
+            "x": 27,
+            "y": 26
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 6,
+            "y": 6,
+            "w": 12,
+            "h": 12
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 30,
+            "y": 6,
+            "w": 12,
+            "h": 12
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 6,
+            "y": 30,
+            "w": 12,
+            "h": 12
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 30,
+            "y": 30,
+            "w": 12,
+            "h": 12
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 2,
+            "y": 18,
+            "w": 4,
+            "h": 10
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 34,
+            "y": 18,
+            "w": 4,
+            "h": 10
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 18,
+            "y": 18,
+            "w": 8,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 18,
+            "y": 13,
+            "w": 12,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 9,
+            "y": 10,
+            "w": 5,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 28,
+            "y": 10,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 27,
+            "y": 26,
+            "w": 4,
+            "h": 3
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 18,
+            "y": 24,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "circle",
+            "kind": "difficult",
+            "x": 12,
+            "y": 20,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "circle",
+            "kind": "difficult",
+            "x": 24,
+            "y": 16,
+            "w": 3,
+            "h": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "janus-rising",
+      "title": "Janus Rising",
+      "author": "Ivan and Claude",
+      "theme": "Judge Dredd",
+      "genres": [
+        "Sci-Fi",
+        "Action"
+      ],
+      "summary": "Under the Statue of Liberty, a madman is growing an army in his own image. It hatches tonight.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Sides: 6\"",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-21",
+      "updated": "2026-12-21",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Can the Judges keep up with one clone a turn, or does Rico snowball?",
+        "Is a Judge on the console too strong a counter to the twist?",
+        "Does Technician Voss swing the game too much either way?",
+        "Is smashing a vat worth an action next to fighting?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "janus-rising/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "sides",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 29,
+            "y": 8
+          },
+          {
+            "kind": "minor",
+            "x": 6,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 30,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 29
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 3,
+            "w": 24,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 33,
+            "w": 24,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 18,
+            "y": 18,
+            "w": 5,
+            "h": 5
+          },
+          {
+            "shape": "circle",
+            "kind": "difficult",
+            "x": 10,
+            "y": 12,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "circle",
+            "kind": "difficult",
+            "x": 18,
+            "y": 12,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "circle",
+            "kind": "difficult",
+            "x": 26,
+            "y": 12,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "circle",
+            "kind": "difficult",
+            "x": 10,
+            "y": 24,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "circle",
+            "kind": "difficult",
+            "x": 18,
+            "y": 24,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "circle",
+            "kind": "difficult",
+            "x": 26,
+            "y": 24,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 4,
+            "y": 18,
+            "w": 6,
+            "h": 7
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 32,
+            "y": 18,
+            "w": 6,
+            "h": 7
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "x": 29,
+            "y": 8,
+            "w": 5,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 8,
+            "y": 29,
+            "w": 4,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 4,
+            "y": 8,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 32,
+            "y": 28,
+            "w": 4,
+            "h": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "brownout",
+      "title": "Brownout",
+      "author": "Ivan and Claude",
+      "theme": "Den of Thieves",
+      "genres": [
+        "Crime",
+        "Heist",
+        "Action"
+      ],
+      "summary": "Somebody wants the lights off downtown tonight. The switch is right here.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Sides: 6\"",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-20",
+      "updated": "2026-12-20",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does Live Yard push characters off the bays, or do they risk it?",
+        "Is the Night Operator worth claiming before Turn 4?",
+        "Does the Protection Trip at 12\" line-of-sight favour the side that holds the control house?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "brownout/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "sides",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 5,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 31,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 8
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 28
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 8,
+            "h": 6,
+            "x": 18,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "w": 6,
+            "h": 5,
+            "x": 9,
+            "y": 11
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "w": 6,
+            "h": 5,
+            "x": 27,
+            "y": 11
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "w": 6,
+            "h": 5,
+            "x": 9,
+            "y": 25
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "w": 6,
+            "h": 5,
+            "x": 27,
+            "y": 25
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 4,
+            "h": 4,
+            "x": 5,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 5,
+            "h": 5,
+            "x": 31,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 10,
+            "h": 2,
+            "x": 18,
+            "y": 8
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 5,
+            "h": 2.5,
+            "x": 18,
+            "y": 29
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 3,
+            "h": 3,
+            "x": 3,
+            "y": 31
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 3,
+            "h": 3,
+            "x": 33,
+            "y": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "gridlock",
+      "title": "Gridlock",
+      "author": "Ivan and Claude",
+      "theme": "Den of Thieves",
+      "genres": [
+        "Crime",
+        "Heist",
+        "Action"
+      ],
+      "summary": "Three crews, one garbage truck and four lanes of cars that are not going anywhere.",
+      "players": "3",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "7 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-20",
+      "updated": "2026-12-20",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does Donnie's Crew have enough to do before the Twist?",
+        "Is the Real Load on the off-ramp too close to Donnie's Crew?",
+        "Does Panic in the Lanes keep characters hugging the cars, or is it ignored?",
+        "Is 7 turns right for three leagues on a 3x3 table?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "gridlock/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 23
+          },
+          {
+            "kind": "minor",
+            "x": 10,
+            "y": 10
+          },
+          {
+            "kind": "minor",
+            "x": 12,
+            "y": 21
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 23
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 36,
+            "h": 4,
+            "x": 18,
+            "y": 12
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 3,
+            "h": 7,
+            "x": 18,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 2.5,
+            "h": 4.5,
+            "x": 10,
+            "y": 10
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 2.5,
+            "h": 4.5,
+            "x": 26,
+            "y": 8
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 2.5,
+            "h": 4.5,
+            "x": 7,
+            "y": 24
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 2.5,
+            "h": 4.5,
+            "x": 25,
+            "y": 23
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 2.5,
+            "h": 4.5,
+            "x": 13,
+            "y": 29
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 2.5,
+            "h": 4.5,
+            "x": 23,
+            "y": 30
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "w": 3,
+            "h": 3,
+            "x": 22,
+            "y": 25
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 6,
+            "h": 30,
+            "x": 33,
+            "y": 21
+          }
+        ]
+      }
+    },
+    {
+      "id": "last-call",
+      "title": "Last Call",
+      "author": "Ivan and Claude",
+      "theme": "Den of Thieves",
+      "genres": [
+        "Crime",
+        "Heist",
+        "Action"
+      ],
+      "summary": "Everybody tells the bartender something. Tonight two crews want all of it.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Sides: 6\"",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-20",
+      "updated": "2026-12-20",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does Witnesses make Turns 1 to 3 fun, or just slow?",
+        "Does the Delivery Bag leave the table before anyone claims it?",
+        "Is the Regular worth 2 enough to pull Major Crimes away from the bar?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "last-call/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "sides",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 5,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 31,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 30,
+            "y": 6
+          },
+          {
+            "kind": "minor",
+            "x": 7,
+            "y": 30
+          },
+          {
+            "kind": "minor",
+            "x": 26,
+            "y": 28
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 3,
+            "h": 16,
+            "x": 6,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 14,
+            "h": 12,
+            "x": 18,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 4,
+            "h": 10,
+            "x": 31,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 8,
+            "h": 6,
+            "x": 30,
+            "y": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 6,
+            "h": 5,
+            "x": 6,
+            "y": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 5,
+            "h": 3,
+            "x": 18,
+            "y": 28
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 2,
+            "h": 2,
+            "x": 22,
+            "y": 10
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 5,
+            "h": 2,
+            "x": 17,
+            "y": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-khaled-reception",
+      "title": "The Khaled Reception",
+      "author": "Ivan and Claude",
+      "theme": "True Lies",
+      "genres": [
+        "Espionage",
+        "Action"
+      ],
+      "summary": "Black tie, a borrowed name and a computer in the study. Try not to get noticed.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-21",
+      "updated": "2026-12-21",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does Cover Identity give Omega Sector too easy a start, or does Security find them in time?",
+        "Is the Snowfield too dangerous once the dogs are out, or is the walk to the van still possible?",
+        "Does anyone go for the Kennel Keys before Turn 3?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "the-khaled-reception/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 28,
+            "y": 10
+          },
+          {
+            "kind": "minor",
+            "x": 22,
+            "y": 29
+          },
+          {
+            "kind": "minor",
+            "x": 12,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 9
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 27
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 36,
+            "h": 6,
+            "x": 18,
+            "y": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 10,
+            "h": 8,
+            "x": 18,
+            "y": 10
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 8,
+            "h": 8,
+            "x": 7,
+            "y": 11
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 8,
+            "h": 8,
+            "x": 29,
+            "y": 11
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 22,
+            "h": 3,
+            "x": 18,
+            "y": 18
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 4,
+            "h": 4,
+            "x": 13,
+            "y": 26
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "w": 5,
+            "h": 3,
+            "x": 21,
+            "y": 22.5
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 10,
+            "h": 1,
+            "x": 24,
+            "y": 33
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 8,
+            "h": 6,
+            "x": 6,
+            "y": 30
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 5,
+            "h": 6,
+            "x": 32.5,
+            "y": 19
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 5,
+            "h": 5,
+            "x": 32,
+            "y": 28
+          },
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "w": 36,
+            "h": 2,
+            "x": 18,
+            "y": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "horsepower",
+      "title": "Horsepower",
+      "author": "Ivan and Claude",
+      "theme": "True Lies",
+      "genres": [
+        "Action",
+        "Espionage"
+      ],
+      "summary": "He has a motorbike and a head start. You have a horse.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Sides: 6\"",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-21",
+      "updated": "2026-12-21",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does Omega Sector catch Aziz in the park, or does he usually reach the roof?",
+        "Is the Pager's control of Aziz's move too strong for whoever holds it?",
+        "Once the Elevator Key is held, is the roof still reachable for the other league?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "horsepower/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "sides",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 10,
+            "y": 20
+          },
+          {
+            "kind": "minor",
+            "x": 12,
+            "y": 29
+          },
+          {
+            "kind": "minor",
+            "x": 20,
+            "y": 26
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 9
+          },
+          {
+            "kind": "minor",
+            "x": 27,
+            "y": 27
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 6,
+            "h": 36,
+            "x": 3,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 6,
+            "h": 36,
+            "x": 33,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 7,
+            "h": 5,
+            "x": 9,
+            "y": 9
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 5,
+            "h": 2,
+            "x": 12,
+            "y": 15
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 8,
+            "h": 2,
+            "x": 18,
+            "y": 13
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 4,
+            "h": 4,
+            "x": 17,
+            "y": 20
+          },
+          {
+            "shape": "circle",
+            "kind": "obscuring",
+            "w": 5,
+            "h": 5,
+            "x": 7,
+            "y": 31
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "w": 6,
+            "h": 2.5,
+            "x": 19,
+            "y": 33
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 8,
+            "h": 8,
+            "x": 26.5,
+            "y": 26
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 10,
+            "h": 10,
+            "x": 25,
+            "y": 10
+          },
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "w": 3,
+            "h": 1.5,
+            "x": 23,
+            "y": 16
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 2,
+            "h": 6,
+            "x": 34.5,
+            "y": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "top-of-the-crane",
+      "title": "Top of the Crane",
+      "author": "Ivan and Claude",
+      "theme": "True Lies",
+      "genres": [
+        "Action",
+        "Espionage"
+      ],
+      "summary": "One key, one crane, and a Harrier hovering far too close to the building.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Sides: 6\"",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-21",
+      "updated": "2026-12-21",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does Crimson Jihad win with Armed and Ready too early, before Omega Sector can react?",
+        "Is the Harrier strong enough to matter, or too strong around the edges?",
+        "Does the helicopter corner choice change who wins after Turn 3?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "top-of-the-crane/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "sides",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 9
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 26
+          },
+          {
+            "kind": "minor",
+            "x": 22,
+            "y": 24
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 25
+          },
+          {
+            "kind": "minor",
+            "x": 27,
+            "y": 12
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 6,
+            "h": 36,
+            "x": 3,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 6,
+            "h": 36,
+            "x": 33,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "w": 2.5,
+            "h": 11,
+            "x": 18,
+            "y": 11.5
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 3,
+            "h": 3,
+            "x": 18,
+            "y": 19.5
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 3,
+            "h": 3,
+            "x": 22,
+            "y": 24
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 6,
+            "h": 6,
+            "x": 11,
+            "y": 15
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 6,
+            "h": 3,
+            "x": 11,
+            "y": 30
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 6,
+            "h": 6,
+            "x": 27,
+            "y": 9
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 6,
+            "h": 2.5,
+            "x": 27,
+            "y": 32
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 2,
+            "h": 7,
+            "x": 26,
+            "y": 19
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 2,
+            "h": 4,
+            "x": 34.5,
+            "y": 24
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "w": 16,
+            "h": 2,
+            "x": 18,
+            "y": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "low-water",
+      "title": "Low Water",
+      "author": "Ivan and Claude",
+      "theme": "Lethal Weapon",
+      "genres": [
+        "Crime",
+        "Action"
+      ],
+      "summary": "An evidence truck at the bottom of the river channel, a river of diesel and about forty minutes before the news choppers find it.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Sides: 6\"",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-21",
+      "updated": "2026-12-21",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does the spill grow too fast or too slow?",
+        "Does the Crew go for Burn It, and is it too easy?",
+        "Is the Works Truck Extinguisher worth the trip up the bank?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "low-water/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "sides",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 5,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 14
+          },
+          {
+            "kind": "minor",
+            "x": 35,
+            "y": 10
+          },
+          {
+            "kind": "minor",
+            "x": 31,
+            "y": 28
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 18,
+            "y": 18,
+            "w": 12,
+            "h": 4
+          },
+          {
+            "shape": "circle",
+            "kind": "difficult",
+            "x": 18,
+            "y": 18,
+            "w": 6,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 14,
+            "w": 4,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 3,
+            "y": 18,
+            "w": 6,
+            "h": 36
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 33,
+            "y": 18,
+            "w": 6,
+            "h": 36
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 5,
+            "y": 18,
+            "w": 5,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 31,
+            "y": 28,
+            "w": 3,
+            "h": 7
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 35.5,
+            "y": 12,
+            "w": 1,
+            "h": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "x": 13,
+            "y": 22,
+            "w": 4,
+            "h": 1
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 11,
+            "y": 11,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 25,
+            "y": 25,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 4,
+            "y": 28,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 13,
+            "y": 29,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 23,
+            "y": 8,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 26,
+            "y": 14,
+            "w": 3,
+            "h": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "berth-forty-one",
+      "title": "Berth Forty-One",
+      "author": "Ivan and Claude",
+      "theme": "Lethal Weapon",
+      "genres": [
+        "Crime",
+        "Heist",
+        "Action"
+      ],
+      "summary": "Twenty million in frozen tuna, one robot crane and a ship that sails at seven. Three crews, one box.",
+      "players": "3",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-21",
+      "updated": "2026-12-21",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does the Control Tower decide the game too often?",
+        "Is 4\" a turn the right speed for the carrier?",
+        "Does anyone use the Customs Hold Order to keep the ship in?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "berth-forty-one/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 5,
+            "y": 5
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 21
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 29
+          },
+          {
+            "kind": "minor",
+            "x": 31,
+            "y": 5
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 3,
+            "w": 24,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 3,
+            "y": 16,
+            "w": 6,
+            "h": 20
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 33,
+            "y": 16,
+            "w": 6,
+            "h": 20
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 18,
+            "y": 18,
+            "w": 4,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 33.5,
+            "w": 30,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "x": 18,
+            "y": 30,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "x": 28,
+            "y": 29.5,
+            "w": 14,
+            "h": 1.5
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 5,
+            "y": 5,
+            "w": 6,
+            "h": 5
+          },
+          {
+            "shape": "circle",
+            "kind": "obscuring",
+            "x": 31,
+            "y": 5,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 9,
+            "y": 21,
+            "w": 7,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 11,
+            "y": 10,
+            "w": 6,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 25,
+            "y": 10,
+            "w": 6,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 9,
+            "y": 27,
+            "w": 6,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 27,
+            "y": 24,
+            "w": 6,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 26,
+            "y": 18,
+            "w": 4,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 8,
+            "y": 30,
+            "w": 5,
+            "h": 1.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "level-three",
+      "title": "Level Three",
+      "author": "Ivan and Claude",
+      "theme": "Lethal Weapon",
+      "genres": [
+        "Crime",
+        "Action"
+      ],
+      "summary": "There is a bomb under the courthouse garage, a tape in a dead man's trunk and nobody wants to cut the wrong wire.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Sides: 6\"",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-21",
+      "updated": "2026-12-21",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does the Crew carry the Device, or leave it on the pillar?",
+        "Is the Detonator Pager too strong for the Crew?",
+        "Does the twist on Turn 2 come too early?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "level-three/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "sides",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 26,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 32
+          },
+          {
+            "kind": "minor",
+            "x": 7,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 33,
+            "y": 8
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 20
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 18,
+            "y": 18,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 26,
+            "y": 18,
+            "w": 3,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 2,
+            "w": 10,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 18,
+            "y": 34.5,
+            "w": 6,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 33,
+            "y": 8,
+            "w": 3,
+            "h": 7
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 10,
+            "y": 18,
+            "w": 3,
+            "h": 7
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 10,
+            "y": 10,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 18,
+            "y": 10,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 26,
+            "y": 10,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 10,
+            "y": 26,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 18,
+            "y": 26,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 26,
+            "y": 26,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 2,
+            "y": 10,
+            "w": 3,
+            "h": 10
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 2,
+            "y": 27,
+            "w": 3,
+            "h": 10
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 34,
+            "y": 26,
+            "w": 3,
+            "h": 10
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 23,
+            "y": 27,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 25,
+            "y": 5,
+            "w": 3,
+            "h": 2
           }
         ]
       }

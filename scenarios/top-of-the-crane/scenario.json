@@ -1,0 +1,226 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Top of the Crane",
+    "author": "Ivan and Claude",
+    "tagline": "One key, one crane, and a Harrier hovering far too close to the building.",
+    "setting": "",
+    "version": "1.0",
+    "background": "Miami, the top of a tower still under construction. Bare concrete floors open to the wind, stacks of rebar, a stair core and a tower crane reaching out over the drop. Somewhere below, Salim Abu Aziz has the last of his stolen warheads and a television crew broadcasting his demands to the world. Up here is the one thing he needs to set it off: the missile control key.\n\nAziz's men hold the top floors. Faisil got in with the news crew, carrying a camera instead of a gun, and the rest of Omega Sector is coming up the construction hoist. Off the corner of the building hovers a Marine Harrier, and the man at the controls is Harry Tasker. Crimson Jihad wants the key and the detonator in the same hands. Omega Sector cannot let that happen.\n\nDana Tasker snatched the key off a table and ran. She did not stop until she was out on the crane's jib, high above the street, holding the one object everyone on this roof would kill for. Aziz has called for his helicopter. The jet's engines are loud enough to shake the girders, and the jib is swaying in the wind off the bay.",
+    "hooks": [
+      "You are Omega Sector, coming up the hoist with a jet on your side and a girl on a crane to bring back.",
+      "You are Aziz's men, and the warhead downstairs is useless until the key and the detonator meet."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "sides",
+      "note": "Crimson Jihad within 6\" of the west edge, by the stair core. Omega Sector within 6\" of the east edge, at the top of the hoist."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "The open top floor of a tower under construction, 3' x 3'. The tower crane's mast (blocks line-of-sight) stands near the centre, with its jib (perilous) reaching north. The operator's cab beside the mast is difficult. The stair core is a building. Rebar and pallets, the helipad and the news crew's corner are difficult. Scaffolding is obscuring and the hoist tower on the east edge blocks line-of-sight. The open slab edge along the south side is perilous.",
+      "plotPoints": "Place Dana at the far end of the crane jib and the minor plot points as shown on the map. Place the Harrier marker touching the centre of the south edge.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "Dana and the Control Key",
+        "text": "Dana Tasker, clinging to the end of the crane's jib with the missile control key in her fist. A character holding her has the key. If that character goes down, place Dana in contact with them: she is unclaimed again.\n\n**Peril:** The jib sways in the wind off the bay, and the only footing is a narrow lattice of steel over a very long drop.\n**Challenge:** Inch out along the jib, get a hand on hers and bring her and the key back to the mast.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 9
+      },
+      {
+        "kind": "minor",
+        "name": "The News Camera",
+        "text": "The broadcast camera Faisil carried in, still on its tripod and still sending pictures to every television in Miami. When a league claims it, that league draws two Fortune cards.\n\n**Peril:** A gunman stands over the crew, and the camera cables snake across a floor of loose rebar.\n**Challenge:** Swing the lens toward the crane and keep the feed live while the signal drops in and out.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 26
+      },
+      {
+        "kind": "minor",
+        "name": "The Crane Operator",
+        "text": "A construction worker locked in his cab, the only person on the roof who knows how the crane moves. While a league holds him, the Crane Jib is not a perilous area for that league's characters: he holds it steady for them.\n\n**Peril:** Stray rounds have starred the cab's glass, and he has a heavy wrench ready for the next face at the door.\n**Challenge:** Convince him you are the good guys, or that it no longer matters, and get his hands back on the levers.",
+        "tags": [],
+        "reward": "",
+        "x": 22,
+        "y": 24
+      },
+      {
+        "kind": "minor",
+        "name": "The Detonator Case",
+        "text": "A steel case holding the warhead's arming circuit. See Armed and Ready.\n\n**Peril:** It sits on a pallet at the slab's edge, and the pallet is already tipping toward the drop.\n**Challenge:** Haul it back from the edge and snap the latches shut on a case that is wired to bite.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 25
+      },
+      {
+        "kind": "minor",
+        "name": "The Helicopter Radio",
+        "text": "Dropped by Aziz's lookout at the helipad and still tuned to the pilot. The league holding it at the end of Turn 3 chooses the corner where the helicopter comes in. See the Twist.\n\n**Peril:** The lookout who dropped it is only winded, and his rifle is lying within reach.\n**Challenge:** Find the pilot's frequency and talk like a man he will believe.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 12
+      }
+    ],
+    "rules": [
+      {
+        "name": "Harrier on Station",
+        "text": "The Harrier marker starts touching the centre of the south edge. At the end of each turn, the Omega Sector player may move it up to 12\" along the table edges. Then every character of either league within 6\" of the marker, except those inside the stair core, encounters a peril: jet wash and cannon fire. Harry is flying, not aiming. Keep your own people clear."
+      },
+      {
+        "name": "Armed and Ready",
+        "text": "If Crimson Jihad characters hold both Dana and the Control Key and the Detonator Case at the end of any turn, the warhead is armed and Crimson Jihad wins at once. Otherwise, at the end of Turn 6, score victory points: 4 for Dana and the Control Key, 2 for the Detonator Case and 1 for each other minor plot point. The league with the most victory points wins. A tie goes to Omega Sector."
+      },
+      {
+        "name": "Twist: Aziz's Helicopter",
+        "text": "End of Turn 3. A helicopter drops out of the sky and hovers over one corner of the roof, chosen by the league holding the Helicopter Radio (Crimson Jihad, if nobody holds it). Mark a 6\" by 6\" landing zone in that corner. From Turn 4, a Crimson Jihad character holding Dana and the Control Key that ends its activation in the landing zone climbs aboard. Remove it from the table: it still counts as holding her for scoring and for Armed and Ready."
+      }
+    ],
+    "victory": "See Armed and Ready: Crimson Jihad wins at once with the key and the detonator together. Otherwise Dana and the Control Key are worth 4.",
+    "award": "",
+    "notes": "Read Armed and Ready aloud first, because it decides how both players spend the game. Crimson Jihad has two jobs, the jib and the case, and the case starts on their side of the roof. Omega Sector only has to stop one of them, but has to stop it every turn. The Harrier is Omega Sector's answer, and it is a blunt one: it punishes anyone standing near the edges, including Omega's own climbers. Encourage the Omega player to use it to herd enemies off the jib rather than to chase kills. The Crane Operator is worth more than he looks, since without him every trip out along the jib draws a peril. Announce the helicopter at the end of Turn 2 so both players can fight over the radio before it matters. If Crimson Jihad keeps winning in the first three turns, start the Detonator Case nearer the centre.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Does Crimson Jihad win with Armed and Ready too early, before Omega Sector can react?",
+        "Is the Harrier strong enough to matter, or too strong around the edges?",
+        "Does the helicopter corner choice change who wins after Turn 3?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Crimson Jihad",
+          "w": 6,
+          "h": 36,
+          "x": 3,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Omega Sector",
+          "w": 6,
+          "h": 36,
+          "x": 33,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Crane jib",
+          "w": 2.5,
+          "h": 11,
+          "x": 18,
+          "y": 11.5
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Crane mast",
+          "w": 3,
+          "h": 3,
+          "x": 18,
+          "y": 19.5
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Operator's cab",
+          "w": 3,
+          "h": 3,
+          "x": 22,
+          "y": 24
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Stair core",
+          "w": 6,
+          "h": 6,
+          "x": 11,
+          "y": 15
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Rebar and pallets",
+          "w": 6,
+          "h": 3,
+          "x": 11,
+          "y": 30
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Helipad",
+          "w": 6,
+          "h": 6,
+          "x": 27,
+          "y": 9
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "News crew",
+          "w": 6,
+          "h": 2.5,
+          "x": 27,
+          "y": 32
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Scaffolding",
+          "w": 2,
+          "h": 7,
+          "x": 26,
+          "y": 19
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Hoist tower",
+          "w": 2,
+          "h": 4,
+          "x": 34.5,
+          "y": 24
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Open slab edge",
+          "w": 16,
+          "h": 2,
+          "x": 18,
+          "y": 35
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "top-of-the-crane",
+    "genres": [
+      "Action",
+      "Espionage"
+    ]
+  }
+}

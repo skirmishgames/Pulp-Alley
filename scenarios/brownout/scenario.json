@@ -1,0 +1,218 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Brownout",
+    "author": "Ivan and Claude",
+    "tagline": "Somebody wants the lights off downtown tonight. The switch is right here.",
+    "setting": "",
+    "version": "1.0",
+    "background": "The substation sits behind a chain-link fence in an industrial strip east of downtown Los Angeles, four transformer bays humming around a squat brick control house. It feeds half the financial district. Nobody guards it at night except one operator, a guard shack with a dead phone line and a sign promising high voltage. At 2 a.m. the only light comes from sodium lamps and the blue flicker of a relay that has been arcing for a week.\n\nMerrimen's Crew need the grid down for a job they will not name, and they need it to look like an accident. Bosco knows the panel layout from his years with the power company. The Major Crimes Unit have been sitting on the crew for a month. Big Nick does not know what they want with a substation, but he knows they did not come for the view, and he would rather catch them with their hands on the switch than read about it tomorrow.\n\nA Major Crimes tail car follows a crew van off the freeway and watches it kill its headlights outside the fence. Bolt cutters go through the gate chain. Nick calls the unit in and tells them to come quiet. By the time the first sedan rolls up with its lights off, the crew is already inside the yard and the relay in Bay B has started to buzz louder.",
+    "hooks": [
+      "You are Merrimen's Crew: throw the master breaker and make it look like an overload.",
+      "You are Major Crimes: catch the crew in the act and hold the control house."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "sides",
+      "note": "Merrimen's Crew from the north edge, through the cut gate. Major Crimes from the south edge, where the access road comes in."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A substation yard on a 3' x 3' table. The control house sits dead centre with a transformer bay on each diagonal. The guard shack is on the west fence, the relay room on the east fence, the cable trench runs across the north side and the utility van is parked on the south access road.",
+      "plotPoints": "Place the plot points as shown on the map: the Master Breaker in the control house, the Switching Orders in the guard shack, the Night Operator in the relay room, the Thermite Charges in the cable trench and the Radio Scanner at the utility van.",
+      "rewards": "Shuffle five random Reward cards."
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Master Breaker",
+        "text": "The big copper switch that feeds downtown, behind a steel cabinet in the control house. Throw it the wrong way and the whole yard goes up. Throw it the right way and twelve city blocks go dark.\n\n**Peril:** The cabinet is sweating oil and the air smells of hot metal. One loose cable is dancing on the floor, spitting sparks at anything that moves.\n**Challenge:** Rack the breaker out of its cradle and wrench the handle over while the panel shrieks a warning and the clock runs down.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "Switching Orders",
+        "text": "The night shift's clipboard, pinned up in the guard shack: which breakers feed which blocks, in the order they are meant to be thrown. A character holding it gains a +1 bonus on the challenge for the Master Breaker.\n\n**Peril:** The shack door is jammed and the window is the only way in, framed with broken glass from an old break-in.\n**Challenge:** Find tonight's sheet in a month of grease-stained orders and work out which column means what before somebody else reads it over your shoulder.",
+        "tags": [],
+        "reward": "",
+        "x": 5,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Night Operator",
+        "text": "The only employee on site, hiding in the relay room with a flashlight and a fire extinguisher. He knows exactly which bays are about to blow. While the claiming league holds him, Live Yard does not affect its characters: they treat the Transformer Bays as difficult instead of perilous and ignore the overload perils.\n\n**Peril:** He is terrified and swinging the extinguisher at the door, and the relay racks behind him are crackling.\n**Challenge:** Talk him down, or pin him and walk him out, before he hits the alarm that wakes the whole district office.",
+        "tags": [],
+        "reward": "",
+        "x": 31,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "Thermite Charges",
+        "text": "A canvas bag of thermite the crew stashed in the cable trench the night before, in case the breaker would not cooperate. Worth 2 victory points instead of 1 at the end of the game.\n\n**Peril:** The trench is half full of runoff water, and the cables running through it are live.\n**Challenge:** Ease the bag out from under the cable bundle without letting the charges or the water touch anything they shouldn't.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 8
+      },
+      {
+        "kind": "minor",
+        "name": "Radio Scanner",
+        "text": "A scanner and a thermos in the cab of a power company van, tuned to the Sheriff's frequency by someone who should not have one. When claimed, every opposing player discards one Fortune card.\n\n**Peril:** The van's alarm is armed and the door is unlocked, which nobody trusts. A dog is barking in the yard next door.\n**Challenge:** Pull the scanner out of the dash with its wiring intact and keep it chattering while you find out who has been listening.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 28
+      }
+    ],
+    "rules": [
+      {
+        "name": "Live Yard",
+        "text": "The four Transformer Bays are perilous areas. From Turn 4 the yard starts to overload: at the end of each turn, every character within 2\" of a Transformer Bay encounters a peril. Characters in the league holding the Night Operator are not affected by either part of this rule."
+      },
+      {
+        "name": "Who Owns the Night",
+        "text": "At the end of Turn 6, score victory points as normal: 3 for the Master Breaker and 1 for each minor plot point, except the Thermite Charges, which are worth 2. The league with the most victory points wins."
+      },
+      {
+        "name": "Twist: Protection Trip",
+        "text": "End of Turn 3. A protection relay trips and the yard lamps die. For the rest of the game line-of-sight is limited to 12\", except to a character within 3\" of a Transformer Bay, who stays lit by the arcing and can be seen at any range."
+      }
+    ],
+    "victory": "See Who Owns the Night: victory points as normal, with the Thermite Charges worth 2.",
+    "award": "",
+    "notes": "Both leagues want the control house, so the first two turns are a race for the side rooms that make it easier. The Switching Orders buy a bonus on the breaker, the Operator buys safe passage through the bays, and the Scanner costs the other side cards. The Thermite is the consolation prize for whoever loses the centre. Live Yard is what makes the game: from Turn 4 standing near the bays is a gamble, and the Operator becomes worth far more than his single point. When the lamps die on Turn 3, a league that has been hiding behind the control house can close in unseen, but anyone near a bay is lit up like a target. Run the crew as a tight military unit and Major Crimes as a blunt instrument that arrives angry.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Does Live Yard push characters off the bays, or do they risk it?",
+        "Is the Night Operator worth claiming before Turn 4?",
+        "Does the Protection Trip at 12\" line-of-sight favour the side that holds the control house?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Control House",
+          "w": 8,
+          "h": 6,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Transformer Bay A",
+          "w": 6,
+          "h": 5,
+          "x": 9,
+          "y": 11
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Transformer Bay B",
+          "w": 6,
+          "h": 5,
+          "x": 27,
+          "y": 11
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Transformer Bay C",
+          "w": 6,
+          "h": 5,
+          "x": 9,
+          "y": 25
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Transformer Bay D",
+          "w": 6,
+          "h": 5,
+          "x": 27,
+          "y": 25
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Guard Shack",
+          "w": 4,
+          "h": 4,
+          "x": 5,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Relay Room",
+          "w": 5,
+          "h": 5,
+          "x": 31,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Cable Trench",
+          "w": 10,
+          "h": 2,
+          "x": 18,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Utility Van",
+          "w": 5,
+          "h": 2.5,
+          "x": 18,
+          "y": 29
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pylon",
+          "w": 3,
+          "h": 3,
+          "x": 3,
+          "y": 31
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pylon",
+          "w": 3,
+          "h": 3,
+          "x": 33,
+          "y": 5
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "brownout",
+    "genres": [
+      "Crime",
+      "Heist",
+      "Action"
+    ]
+  }
+}

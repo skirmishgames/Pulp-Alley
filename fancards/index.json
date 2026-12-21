@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-21",
   "sets": [
     {
       "id": "star-wars",
@@ -18,6 +18,69 @@
       "theme": "Die Hard",
       "summary": "Nakatomi Plaza and the streets of New York, built from the official Pulp Alley abilities with names to match. McClane, Powell, Zeus and the cops against Hans and Simon Gruber and their crews, from Die Hard and Die Hard with a Vengeance.",
       "added": "2026-12-16"
+    },
+    {
+      "id": "heat",
+      "title": "Heat Cards",
+      "file": "fancards/heat.json",
+      "author": "Ivan and Claude",
+      "theme": "Heat",
+      "summary": "Los Angeles, 1995: McCauley's crew of professional thieves against Hanna's robbery-homicide unit, built from the official Pulp Alley abilities with names to match.",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "den-of-thieves",
+      "title": "Den of Thieves Cards",
+      "file": "fancards/den-of-thieves.json",
+      "author": "Ivan and Claude",
+      "theme": "Den of Thieves",
+      "summary": "The Outlaws crew and the sheriff's Major Crimes unit fighting over the Federal Reserve in Los Angeles, built from the official Pulp Alley abilities with names to match.",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "john-wick",
+      "title": "John Wick Cards",
+      "file": "fancards/john-wick.json",
+      "author": "Ivan and Claude",
+      "theme": "John Wick",
+      "summary": "John Wick, the Continental and the High Table across all four films, built from the official Pulp Alley abilities with names to match.",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "judge-dredd",
+      "title": "Judge Dredd Cards",
+      "file": "fancards/judge-dredd.json",
+      "author": "Ivan and Claude",
+      "theme": "Judge Dredd",
+      "summary": "Judges, block gangs and perps of Mega-City One from Dredd (2012) and Judge Dredd (1995), built from the official Pulp Alley abilities with names to match.",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "lethal-weapon",
+      "title": "Lethal Weapon Cards",
+      "file": "fancards/lethal-weapon.json",
+      "author": "Ivan and Claude",
+      "theme": "Lethal Weapon",
+      "summary": "Riggs, Murtaugh and the LAPD against Shadow Company, the South African consulate, Travis's crew and the Triads, from all four films, built from the official Pulp Alley abilities with names to match.",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "robocop",
+      "title": "RoboCop Cards",
+      "file": "fancards/robocop.json",
+      "author": "Ivan and Claude",
+      "theme": "RoboCop",
+      "summary": "RoboCop, Lewis and the cops of Old Detroit against OCP, Boddicker's gang and Cain's Nuke cult, from the first two films, built from the official Pulp Alley abilities with names to match.",
+      "added": "2026-12-21"
+    },
+    {
+      "id": "true-lies",
+      "title": "True Lies Cards",
+      "file": "fancards/true-lies.json",
+      "author": "Ivan and Claude",
+      "theme": "True Lies",
+      "summary": "Harry Tasker of the Omega Sector. The rest of the set is still to come.",
+      "added": "2026-12-21"
     }
   ]
 }

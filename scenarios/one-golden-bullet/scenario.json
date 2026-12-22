@@ -1,0 +1,244 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "One Golden Bullet",
+    "author": "Ivan and Claude",
+    "tagline": "An invitation to lunch. Do not stand near the mirrors.",
+    "setting": "The Man with the Golden Gun (1974)",
+    "genres": [
+      "Espionage",
+      "Action",
+      "Mystery"
+    ],
+    "version": "1.0",
+    "background": "Off the coast of China stands an island of sheer limestone, and on it a house with every comfort. Francisco Scaramanga charges a million a shot and has never needed a second one.\n\nHe has always wanted to measure himself against 007. Lunch is served, the rules of the duel are agreed, and Nick Nack counts the paces.\n\nOn the twentieth step Bond turns, and the beach is empty. The funhouse door stands open. Somewhere inside, a man with one bullet is smiling.",
+    "hooks": [
+      "You are MI6: walk into his house and be the one who walks out.",
+      "You are Scaramanga: it is your house. Use it."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "MI6 within 4\" of the south edge (the beach). Scaramanga within 4\" of the north edge (the control booth)."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "Scaramanga's funhouse on a 3' x 3' table. Mirror walls (blocks line of sight) form a broken maze across the centre, painted backdrops (obscuring) stand in two corners, trapdoors and revolving floors (perilous) lie between them, a staircase (difficult) climbs on one side and the control booth (building) is north.",
+      "plotPoints": "Place the plot points as shown on the map: The Golden Gun, The Waxwork, The Solex, Mary Goodnight, The Funhouse Controls.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Golden Gun",
+        "text": "Scaramanga's pistol, in three harmless-looking pieces. Worth 3 victory points.\n\n**Peril:** Every mirror shows a man taking aim.\n**Challenge:** Snap the pieces together and load the single round before he steps out.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Waxwork",
+        "text": "A life-size figure of 007. Its owner may, once, make its opponent discard one Fortune card. Worth 1 victory point.\n\n**Peril:** The floor beneath it revolves without warning.\n**Challenge:** Take its place and hold perfectly still.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 25
+      },
+      {
+        "kind": "minor",
+        "name": "The Solex",
+        "text": "The solar device everyone says this is about. Worth 2 victory points to MI6 and 1 to Scaramanga.\n\n**Peril:** It sits above a tank of liquid cold enough to snap bone.\n**Challenge:** Unclip it from the plant before the temperature climbs.",
+        "tags": [],
+        "reward": "",
+        "x": 30,
+        "y": 26
+      },
+      {
+        "kind": "minor",
+        "name": "Mary Goodnight",
+        "text": "A colleague in a bikini with a gift for pressing buttons. When claimed, its owner draws one Fortune card. Worth 1 victory point.\n\n**Peril:** The guard minding her is large, bored and standing on a gantry.\n**Challenge:** Get her out from under the console without setting anything off.",
+        "tags": [],
+        "reward": "",
+        "x": 30,
+        "y": 8
+      },
+      {
+        "kind": "minor",
+        "name": "The Funhouse Controls",
+        "text": "Lights, music and moving floors. Worth 1 victory point.\n\n**Peril:** The panel is wired to the chair in front of it.\n**Challenge:** Work out which lever does what, fast.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 8
+      }
+    ],
+    "rules": [
+      {
+        "name": "His House",
+        "text": "While Scaramanga holds the Funhouse Controls, the MI6 player cannot play Fortune cards during the first MI6 activation of each turn."
+      },
+      {
+        "name": "Hall of Reflections",
+        "text": "A character more than 6\" away cannot be targeted by shooting while the shooter is between two mirror walls."
+      },
+      {
+        "name": "Twist: The Solar Plant Overheats",
+        "text": "End of Turn 4. Alarms sound. All difficult terrain becomes perilous for the rest of the game."
+      }
+    ],
+    "victory": "After Turn 6 the side with more victory points wins. It also wins at once, at any time, if the enemy Leader is knocked out. On a tie on points, the side holding the Golden Gun wins; if nobody holds it, Scaramanga wins.",
+    "award": "",
+    "notes": "A small duel. MI6 is Bond and Q. Scaramanga is Scaramanga and Nick Nack. With two models a side, each knock-down matters, so use the mirrors and never cross open floor to shoot first.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Is a two-model league enough for five plot points?",
+        "Does a Leader knock-out end it too early?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "MI6",
+          "w": 36,
+          "h": 4,
+          "x": 18,
+          "y": 34
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Scaramanga",
+          "w": 36,
+          "h": 4,
+          "x": 18,
+          "y": 2
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Mirror wall",
+          "w": 8,
+          "h": 1.5,
+          "x": 11,
+          "y": 14
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Mirror wall",
+          "w": 6,
+          "h": 1.5,
+          "x": 24,
+          "y": 13
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Mirror wall",
+          "w": 6,
+          "h": 1.5,
+          "x": 14,
+          "y": 22
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Mirror wall",
+          "w": 8,
+          "h": 1.5,
+          "x": 26,
+          "y": 21
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Mirror wall",
+          "w": 1.5,
+          "h": 6,
+          "x": 18,
+          "y": 9
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Mirror wall",
+          "w": 1.5,
+          "h": 6,
+          "x": 18,
+          "y": 28
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Trapdoor",
+          "w": 4,
+          "h": 4,
+          "x": 9,
+          "y": 19
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Revolving floor",
+          "w": 4,
+          "h": 4,
+          "x": 26,
+          "y": 28
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Staircase",
+          "w": 4,
+          "h": 8,
+          "x": 32,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Backdrop",
+          "w": 6,
+          "h": 4,
+          "x": 4,
+          "y": 29
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Backdrop",
+          "w": 6,
+          "h": 2,
+          "x": 31,
+          "y": 31
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Control booth",
+          "w": 7,
+          "h": 5,
+          "x": 8,
+          "y": 7
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "one-golden-bullet"
+  }
+}

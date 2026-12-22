@@ -1,0 +1,217 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Last Stand at Skyfall",
+    "author": "Ivan and Claude",
+    "tagline": "No backup, no gadgets and an old house full of bad memories.",
+    "setting": "Skyfall (2012)",
+    "genres": [
+      "Espionage",
+      "Action",
+      "War"
+    ],
+    "version": "1.0",
+    "background": "The road ends in an empty glen. Skyfall is a grey stone house that Bond has not seen since he was a boy, with a chapel beyond the moor and a frozen loch beside it.\n\nRaoul Silva was MI6's best until M traded him away. He has followed the trail Q laid for him, and he has brought plenty of friends.\n\nThere are shotguns, a hunting knife and whatever can be rigged from the kitchen. The light is going, and there are rotor blades on the wind.",
+    "hooks": [
+      "You are MI6: keep M alive until it is over.",
+      "You are Silva: take the house apart and get to her."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "MI6 sets up inside or within 4\" of the house, north. Silva within 4\" of the south edge (the track)."
+    },
+    "turnLimit": "7",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A Scottish estate on a 3' x 3' table. The house (building) stands north with the chapel (building) to the north-west. Stone walls (difficult) and peat bog (difficult) cross the moor, the frozen loch (perilous) lies to the east, and gorse (obscuring) and a burnt-out car (blocks line of sight) give cover on the approach.",
+      "plotPoints": "Place the plot points as shown on the map: M, The Gun Cabinet, The Priest Hole, The Old DB5, The Gas Bottles.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "M",
+        "text": "The woman Silva came for. Worth 3 victory points.\n\n**Peril:** Windows are bursting inward and the upper floor is coming down.\n**Challenge:** Get her on her feet and through the passage before the next volley.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 9
+      },
+      {
+        "kind": "minor",
+        "name": "The Gun Cabinet",
+        "text": "Old hunting guns, still oiled. Its owner draws one Fortune card. Worth 1 victory point.\n\n**Peril:** A canister has rolled under the table, hissing.\n**Challenge:** Force the lock and load with cold fingers.",
+        "tags": [],
+        "reward": "",
+        "x": 26,
+        "y": 7
+      },
+      {
+        "kind": "minor",
+        "name": "The Priest Hole",
+        "text": "A tunnel from the house to the moor. Its owner may, once, move one of their characters anywhere within 3\" of the chapel. Worth 1 victory point.\n\n**Peril:** The roof timbers are rotten and the dark is full of water.\n**Challenge:** Find the hatch and clear the fallen stones.",
+        "tags": [],
+        "reward": "",
+        "x": 12,
+        "y": 11
+      },
+      {
+        "kind": "minor",
+        "name": "The Old DB5",
+        "text": "Bond's car, with its old surprises. Its owner may, once, make one 3\" area perilous for the rest of the turn. Worth 1 victory point.\n\n**Peril:** Gunfire is stitching along the bonnet.\n**Challenge:** Get the key turned and the front guns working.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 28
+      },
+      {
+        "kind": "minor",
+        "name": "The Gas Bottles",
+        "text": "A rough and ready bomb. Its owner may, once, make its opponent discard one Fortune card. Worth 1 victory point.\n\n**Peril:** One valve is already leaking beside a burning beam.\n**Challenge:** Rig a trigger and get clear.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 22
+      }
+    ],
+    "rules": [
+      {
+        "name": "Home Ground",
+        "text": "Until the Twist, MI6 characters inside the house or the chapel add one Fortune die when they attempt a plot point there."
+      },
+      {
+        "name": "Reinforcements",
+        "text": "At the end of Turn 2, the Silva player may return one defeated gang model or restore one injured character by one Health step."
+      },
+      {
+        "name": "Twist: The House Burns",
+        "text": "End of Turn 4. The house is ablaze. The house becomes perilous for the rest of the game and Home Ground no longer applies to it."
+      }
+    ],
+    "victory": "Silva wins at once if he claims M. MI6 wins if Silva has not claimed M by the end of Turn 7, or at once if Silva himself is knocked out. Victory points only break a tie if both happen in the same moment.",
+    "award": "",
+    "notes": "MI6 is Bond, M, Eve Moneypenny and Q. Silva is Silva and two Silva's Mercenaries cards. M's plot point starts in the house; MI6 may claim it too, which stops Silva until he takes it from the holder. Silva should attack from two sides.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Is holding M for 7 turns too easy?",
+        "Do two gangs overwhelm the house?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Silva",
+          "w": 36,
+          "h": 4,
+          "x": 18,
+          "y": 34
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "MI6",
+          "w": 36,
+          "h": 4,
+          "x": 18,
+          "y": 2
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "House",
+          "w": 12,
+          "h": 8,
+          "x": 18,
+          "y": 9
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Chapel",
+          "w": 6,
+          "h": 5,
+          "x": 5,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Stone wall",
+          "w": 10,
+          "h": 1.5,
+          "x": 11,
+          "y": 19
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Stone wall",
+          "w": 8,
+          "h": 1.5,
+          "x": 24,
+          "y": 18
+        },
+        {
+          "shape": "circle",
+          "kind": "difficult",
+          "label": "Peat bog",
+          "w": 9,
+          "h": 5,
+          "x": 15,
+          "y": 24
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Frozen loch",
+          "w": 7,
+          "h": 12,
+          "x": 32,
+          "y": 20
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Gorse",
+          "w": 5,
+          "h": 5,
+          "x": 4,
+          "y": 19
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Gorse",
+          "w": 7,
+          "h": 3,
+          "x": 22,
+          "y": 30
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Burnt-out car",
+          "w": 5,
+          "h": 3,
+          "x": 27,
+          "y": 28
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "last-stand-at-skyfall"
+  }
+}

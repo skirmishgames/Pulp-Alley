@@ -7286,7 +7286,7 @@
       "id": "the-tiger-of-monte-carlo",
       "title": "The Tiger of Monte Carlo",
       "author": "Ivan and Claude",
-      "theme": "GoldenEye",
+      "theme": "James Bond",
       "genres": [
         "Espionage",
         "Action"
@@ -7433,7 +7433,7 @@
       "id": "the-st-petersburg-archive",
       "title": "The St Petersburg Archive",
       "author": "Ivan and Claude",
-      "theme": "GoldenEye",
+      "theme": "James Bond",
       "genres": [
         "Espionage",
         "Action"
@@ -7588,7 +7588,7 @@
       "id": "the-missile-train",
       "title": "The Missile Train",
       "author": "Ivan and Claude",
-      "theme": "GoldenEye",
+      "theme": "James Bond",
       "genres": [
         "Espionage",
         "Action"
@@ -7751,7 +7751,7 @@
       "id": "the-cradle",
       "title": "The Cradle",
       "author": "Ivan and Claude",
-      "theme": "GoldenEye",
+      "theme": "James Bond",
       "genres": [
         "Espionage",
         "Action"
@@ -7884,6 +7884,475 @@
         "name": "GoldenEye",
         "part": 4,
         "of": 4
+      }
+    },
+    {
+      "id": "operation-grand-slam",
+      "title": "Operation Grand Slam",
+      "author": "Ivan and Claude",
+      "theme": "James Bond",
+      "genres": [
+        "Espionage",
+        "Heist",
+        "Action"
+      ],
+      "summary": "A sleeping garrison, an open vault and a device ticking among the gold.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Is 6 turns enough for MI6 to reach the vault?",
+        "Is one player's holding pattern too strong?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "operation-grand-slam/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 25
+          },
+          {
+            "kind": "minor",
+            "x": 30,
+            "y": 30
+          },
+          {
+            "kind": "minor",
+            "x": 7,
+            "y": 8
+          },
+          {
+            "kind": "minor",
+            "x": 5,
+            "y": 19
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 34,
+            "w": 36,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 2,
+            "w": 36,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 18,
+            "y": 18,
+            "w": 9,
+            "h": 7
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 9,
+            "y": 17,
+            "w": 4,
+            "h": 8
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 27,
+            "y": 17,
+            "w": 4,
+            "h": 8
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 25,
+            "w": 6,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 12,
+            "y": 28,
+            "w": 10,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "x": 5,
+            "y": 23,
+            "w": 6,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "x": 31,
+            "y": 13,
+            "w": 6,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 28,
+            "y": 8,
+            "w": 8,
+            "h": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "one-golden-bullet",
+      "title": "One Golden Bullet",
+      "author": "Ivan and Claude",
+      "theme": "James Bond",
+      "genres": [
+        "Espionage",
+        "Action",
+        "Mystery"
+      ],
+      "summary": "A private island, a gentleman's duel and a funhouse that cheats.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Is a two-model league enough for five plot points?",
+        "Does a Leader knock-out end it too early?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "one-golden-bullet/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 25
+          },
+          {
+            "kind": "minor",
+            "x": 30,
+            "y": 26
+          },
+          {
+            "kind": "minor",
+            "x": 30,
+            "y": 8
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 8
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 34,
+            "w": 36,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 2,
+            "w": 36,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 11,
+            "y": 14,
+            "w": 8,
+            "h": 1.5
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 24,
+            "y": 13,
+            "w": 6,
+            "h": 1.5
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 14,
+            "y": 22,
+            "w": 6,
+            "h": 1.5
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 26,
+            "y": 21,
+            "w": 8,
+            "h": 1.5
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 18,
+            "y": 9,
+            "w": 1.5,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 18,
+            "y": 28,
+            "w": 1.5,
+            "h": 6
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 9,
+            "y": 19,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 26,
+            "y": 28,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 32,
+            "y": 18,
+            "w": 4,
+            "h": 8
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 4,
+            "y": 29,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 31,
+            "y": 31,
+            "w": 6,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 8,
+            "y": 7,
+            "w": 7,
+            "h": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "last-stand-at-skyfall",
+      "title": "Last Stand at Skyfall",
+      "author": "Ivan and Claude",
+      "theme": "James Bond",
+      "genres": [
+        "Espionage",
+        "Action",
+        "War"
+      ],
+      "summary": "Bond takes M home to Scotland and waits for Silva to follow.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "7 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Is holding M for 7 turns too easy?",
+        "Do two gangs overwhelm the house?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "last-stand-at-skyfall/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 9
+          },
+          {
+            "kind": "minor",
+            "x": 26,
+            "y": 7
+          },
+          {
+            "kind": "minor",
+            "x": 12,
+            "y": 11
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 28
+          },
+          {
+            "kind": "minor",
+            "x": 27,
+            "y": 22
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 34,
+            "w": 36,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 2,
+            "w": 36,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 18,
+            "y": 9,
+            "w": 12,
+            "h": 8
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 5,
+            "y": 8,
+            "w": 6,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 11,
+            "y": 19,
+            "w": 10,
+            "h": 1.5
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 24,
+            "y": 18,
+            "w": 8,
+            "h": 1.5
+          },
+          {
+            "shape": "circle",
+            "kind": "difficult",
+            "x": 15,
+            "y": 24,
+            "w": 9,
+            "h": 5
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 32,
+            "y": 20,
+            "w": 7,
+            "h": 12
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 4,
+            "y": 19,
+            "w": 5,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 22,
+            "y": 30,
+            "w": 7,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 27,
+            "y": 28,
+            "w": 5,
+            "h": 3
+          }
+        ]
       }
     }
   ]

@@ -1,0 +1,208 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Operation Grand Slam",
+    "author": "Ivan and Claude",
+    "tagline": "The world's safest vault has a visitor, and he brought a bomb.",
+    "setting": "Goldfinger (1964)",
+    "genres": [
+      "Espionage",
+      "Heist",
+      "Action"
+    ],
+    "version": "1.0",
+    "background": "Fort Knox holds the gold of the United States behind a great deal of steel. Auric Goldfinger has no intention of carrying it out. He plans to make it worthless to everyone except the man who already owns the rest.\n\nHis flying circus has passed overhead and the garrison lies still on the parade ground. His column is rolling through the gates, and in the middle of it is a device meant to poison the whole reserve.\n\nBond is inside the vault, handcuffed to the bomb. Help is coming, if somebody did swap the gas.",
+    "hooks": [
+      "You are MI6: get to the device and stop it.",
+      "You are Goldfinger: keep them off it until it does its work."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "MI6 within 4\" of the south edge (the fence line). Goldfinger within 4\" of the north edge (the depository steps)."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "The depository grounds on a 3' x 3' table. The vault (building) stands in the centre, stacked bullion cages (blocks line of sight) flank it, the laser cutter (difficult) sits before the door, sleeping soldiers (difficult) lie on the parade ground and electrified bars (perilous) guard the sides.",
+      "plotPoints": "Place the plot points as shown on the map: The Device, The Laser, The Changed Canisters, Goldfinger's Uniform, The Electric Bars.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Device",
+        "text": "The bomb in the vault. Worth 3 victory points.\n\n**Peril:** The vault door is grinding closed and a very large man is waiting behind it.\n**Challenge:** Get the casing open and find the right wire while the dial counts down.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Laser",
+        "text": "The cutter that opens the way. Its owner may, once, make one 3\" area perilous for the rest of the turn. Worth 1 victory point.\n\n**Peril:** The beam is loose on its mount and sweeping the floor.\n**Challenge:** Wrestle it round and lock it onto the hinge.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 25
+      },
+      {
+        "kind": "minor",
+        "name": "The Changed Canisters",
+        "text": "Proof that the gas was swapped. When MI6 claims it, the MI6 player draws one Fortune card. When Goldfinger claims it, the MI6 player discards one. Worth 1 victory point.\n\n**Peril:** A nozzle is still hissing and nobody is sure what is in it.\n**Challenge:** Read the labels and get word to the right people.",
+        "tags": [],
+        "reward": "",
+        "x": 30,
+        "y": 30
+      },
+      {
+        "kind": "minor",
+        "name": "Goldfinger's Uniform",
+        "text": "An officer's coat that fooled a great many people. Its owner may immediately move that character up to 6\". Worth 1 victory point.\n\n**Peril:** Its wearer has a golden pistol and a poor temper.\n**Challenge:** Get it off him and button it on before the next patrol.",
+        "tags": [],
+        "reward": "",
+        "x": 7,
+        "y": 8
+      },
+      {
+        "kind": "minor",
+        "name": "The Electric Bars",
+        "text": "The switch for the live barriers. While Goldfinger holds it, MI6 characters draw a second Peril card when attempting the Device. Worth 1 victory point.\n\n**Peril:** A severed cable is jumping on the wet floor.\n**Challenge:** Throw the breaker with something that does not conduct.",
+        "tags": [],
+        "reward": "",
+        "x": 5,
+        "y": 19
+      }
+    ],
+    "rules": [
+      {
+        "name": "Zero Zero Seven",
+        "text": "If MI6 claims the Device, MI6 wins at once. If Goldfinger claims it, the timer is sealed and Goldfinger wins at once."
+      },
+      {
+        "name": "Sleeping Garrison",
+        "text": "The soldiers on the parade ground are difficult terrain until the Twist."
+      },
+      {
+        "name": "Twist: They Were Only Pretending",
+        "text": "End of Turn 3. The garrison gets up shooting. The parade ground becomes perilous and stops being difficult, and the MI6 player draws one Fortune card."
+      }
+    ],
+    "victory": "See Zero Zero Seven. If nobody has claimed the Device by the end of Turn 6, Goldfinger wins.",
+    "award": "",
+    "notes": "MI6 is Bond, Pussy Galore and Q. Goldfinger is Goldfinger, Oddjob and Goldfinger's Soldiers. Goldfinger only has to delay, so give him a body in the vault doorway. MI6 should use the Twist turn to push.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Is 6 turns enough for MI6 to reach the vault?",
+        "Is one player's holding pattern too strong?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "MI6",
+          "w": 36,
+          "h": 4,
+          "x": 18,
+          "y": 34
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Goldfinger",
+          "w": 36,
+          "h": 4,
+          "x": 18,
+          "y": 2
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Vault",
+          "w": 9,
+          "h": 7,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Bullion cages",
+          "w": 4,
+          "h": 8,
+          "x": 9,
+          "y": 17
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Bullion cages",
+          "w": 4,
+          "h": 8,
+          "x": 27,
+          "y": 17
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Laser cutter",
+          "w": 6,
+          "h": 3,
+          "x": 18,
+          "y": 25
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Sleeping soldiers",
+          "w": 10,
+          "h": 4,
+          "x": 12,
+          "y": 28
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Electric bars",
+          "w": 6,
+          "h": 3,
+          "x": 5,
+          "y": 23
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Electric bars",
+          "w": 6,
+          "h": 3,
+          "x": 31,
+          "y": 13
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Trucks",
+          "w": 8,
+          "h": 4,
+          "x": 28,
+          "y": 8
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "operation-grand-slam"
+  }
+}

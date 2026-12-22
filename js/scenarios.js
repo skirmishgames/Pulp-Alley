@@ -97,6 +97,14 @@ function scChecks(sc) {
   if (!sc.plotPoints.length) out.push({ level: 'todo', msg: 'Add at least one plot point.' });
   sc.plotPoints.forEach((p, i) => { if (!p.name.trim()) out.push({ level: 'todo', msg: `Name plot point ${scPlotLabel(sc, i)}.` }); });
   if (!sc.victory.trim()) out.push({ level: 'todo', msg: 'Say how the scenario is won.' });
+  // Peril and challenge scenes. Older files write them inside the plot point text.
+  const bare = sc.plotPoints.filter(p => !(p.peril && p.challenge) && !/peril\s*:[\s\S]*challenge\s*:/i.test(p.text || '')).length;
+  if (bare) out.push({ level: 'todo', msg: `Write the peril and challenge scenes for ${bare} plot point${bare === 1 ? '' : 's'}.` });
+  sc.plotPoints.forEach((p, i) => {
+    if (/\b(Might|Finesse|Cunning|Brawl|Shoot|Dodge)\b/.test(`${p.peril || ''} ${p.challenge || ''}`)) out.push({ level: 'warn', pp: null, msg: `${name(i)}: a peril or challenge scene names a skill. The cards decide the test.` });
+  });
+  if (sc.turnLimit === 'None') out.push({ level: 'todo', msg: 'With no turn limit, say in Wrap-up what ends the game if nobody can finish it.' });
+  if (sc.rules.some(r => /non-player|\bNPC/i.test(r.text || '')) && !sc.rules.some(r => /\bmov(e|es)\b/i.test(r.text || ''))) out.push({ level: 'todo', msg: 'Say how the non-player characters move and who they go after.' });
   return out;
 }
 
@@ -192,6 +200,8 @@ function scReaderHTML(sc, opts = {}) {
         <strong class="sc-pp-name">${scEsc(p.name || 'Unnamed plot point')}</strong></div>
         ${p.tags.length ? `<span class="sc-pp-tags">${p.tags.map(t => `<span class="sc-chip">${scEsc(t)}</span>`).join('')}</span>` : ''}</div>
       ${scParas(p.text)}
+      ${p.peril ? `<p class="sc-pp-beat"><strong>Peril:</strong> ${scEsc(p.peril)}</p>` : ''}
+      ${p.challenge ? `<p class="sc-pp-beat"><strong>Challenge:</strong> ${scEsc(p.challenge)}</p>` : ''}
       ${p.reward ? `<p class="sc-pp-reward"><span>Card</span> ${scEsc(p.reward)}</p>` : ''}
     </div>`).join('');
   const rules = sc.rules.filter(r => r.name || r.text).map(r => {
@@ -399,6 +409,8 @@ async function scBuildPDF(sc, opts = {}) {
     const head = (p.name || 'Unnamed plot point') + `  (${p.kind === 'major' ? 'major' : 'minor'}${p.tags.length ? ', ' + p.tags.join(', ').toLowerCase() : ''})`;
     doc.text(head, M + 7, y + 3.6); y += 6.5;
     if (p.text) para(p.text, { indent: 7 });
+    if (p.peril) para('Peril: ' + p.peril, { indent: 7, style: 'italic', gap: 0.5 });
+    if (p.challenge) para('Challenge: ' + p.challenge, { indent: 7, style: 'italic' });
     if (p.reward) para('Reward: ' + p.reward, { indent: 7, style: 'italic', color: DIM });
     y += 1;
   });
@@ -629,6 +641,8 @@ function scRenderDesign() {
           (() => { const n = scInput(p, 'name', { placeholder: p.kind === 'major' ? 'e.g. The Councilor' : 'e.g. The Radio', max: 60, onInput: redrawMap }); n.setAttribute('aria-label', 'Plot point name'); return n; })(),
           scH('button', { type: 'button', class: 'btn-ghost sc-x', 'aria-label': 'Remove plot point', onclick: () => { sc.plotPoints.splice(i, 1); drawPP(); redrawMap(); scSaveSoon(); } }, '✕')),
         (() => { const t = scInput(p, 'text', { rows: 2, max: 1200, placeholder: 'What it is in the story, and any rules: how to claim it, what happens when you do.' }); t.setAttribute('aria-label', 'Plot point rules'); return t; })(),
+        (() => { const t = scInput(p, 'peril', { max: 200, placeholder: 'Peril: why reaching it is dangerous, e.g. The floor is giving way.' }); t.setAttribute('aria-label', 'Peril scene'); return t; })(),
+        (() => { const t = scInput(p, 'challenge', { max: 200, placeholder: 'Challenge: what the character does there, e.g. Crack the safe before the guard is back.' }); t.setAttribute('aria-label', 'Challenge scene'); return t; })(),
         tags,
         (() => { const r = scInput(p, 'reward', { placeholder: 'Reward card it gives (optional)', max: 80 }); r.setAttribute('aria-label', 'Reward card'); return r; })()));
     });
@@ -1111,7 +1125,7 @@ function scRenderGuide() {
     SC_STANDARD_RULES.map(r => `<tr><td><strong>${scEsc(r.name)}</strong></td><td>${scEsc(r.summary)}</td><td>${scEsc(r.ref)}</td></tr>`).join('') + '</tbody></table>';
   root.appendChild(scH('div', { class: 'panel' }, scH('h2', { class: 'ac-h' }, 'Scenario design guide'),
     scH('p', {}, 'How the official scenarios are built, and how to make yours play well. The rules themselves are in the Pulp Alley Core Rules and the Scenarios book; this page points to them.'),
-    scH('nav', { class: 'sc-row sc-guide-nav' }, [['g-parts', 'The parts'], ['g-pp', 'Plot points'], ['g-deploy', 'Deployment and turns'], ['g-twist', 'Twists'], ['g-npc', 'NPCs'], ['g-rules', 'Common rules'], ['g-test', 'Playtesting'], ['g-spark', 'Spark generator']]
+    scH('nav', { class: 'sc-row sc-guide-nav' }, [['g-parts', 'The parts'], ['g-pp', 'Plot points'], ['g-shape', 'Shape and pressure'], ['g-deploy', 'Deployment and turns'], ['g-twist', 'Twists'], ['g-npc', 'NPCs'], ['g-rules', 'Common rules'], ['g-test', 'Playtesting'], ['g-spark', 'Spark generator']]
       .map(([id, t]) => scH('button', { type: 'button', class: 'btn-secondary', onclick: () => document.getElementById(id).scrollIntoView({ behavior: 'smooth' }) }, t)))));
   root.appendChild(sec('g-parts', 'The parts of a scenario',
     '<p>Almost every official scenario has the same parts, in this order. Scenario Design follows it.</p><ol>' +
@@ -1128,7 +1142,15 @@ function scRenderGuide() {
     '<li><strong>Give it a story and a rule.</strong> "The Guide wanders 1d8" each turn" makes a plot point you chase, not one you walk up to.</li>' +
     '<li><strong>Make minor plot points matter.</strong> A key, a clue or a shortcut that helps with the major one gives players a choice between rushing and preparing.</li>' +
     '<li><strong>Link plot points to Reward cards.</strong> A named Reward per plot point is how the official scenarios make each one feel different.</li>' +
+    '<li><strong>Write two short scenes.</strong> The peril says why reaching it is dangerous; the challenge says what your character does there. Give each plot point a different danger, and never name a skill, because the cards decide the test.</li>' +
     '<li><strong>Space them out.</strong> The usual rule is over 6" from the table sides and from each other. The map in Scenario Design warns you when they are closer.</li></ul>'));
+  root.appendChild(sec('g-shape', 'Shape and pressure',
+    '<p>Strong scenarios have one headline idea. Pick a way to win, one thing that squeezes the players, and one moment when the game changes.</p><ul>' +
+    '<li><strong>The objective.</strong> A straight race, a major that is locked or arrives late, something to search for, a prize to carry off the table, or a position to hold.</li>' +
+    '<li><strong>The pressure.</strong> Non-player characters, a spreading hazard, moving plot points or an alarm. One is usually enough.</li>' +
+    '<li><strong>The change.</strong> A turn number, a card, or something a player does (the first plot point passed, an alarm raised).</li>' +
+    '<li><strong>Take something away.</strong> No shooting until turn 3, or no running indoors, gives a scenario its own feel.</li>' +
+    '<li><strong>Cover the dead end.</strong> Say what happens if nobody gets the prize.</li></ul>'));
   root.appendChild(sec('g-deploy', 'Deployment and turn limits',
     '<ul><li><strong>Sides (6")</strong> suits a straight race to the middle.</li><li><strong>Corners (12")</strong> stretches the table and suits four leagues.</li>' +
     '<li><strong>Scattered</strong> suits an ambush or a party where everyone is already inside.</li><li><strong>Special</strong> suits attacker and defender scenarios: draw the zones on the map as deployment areas.</li></ul>' +

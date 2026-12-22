@@ -1830,6 +1830,10 @@ button.sc-map-zoom:hover .sc-map-zoom-hint { background: #b52f28; color: #fff; }
 .sg-plot-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .sg-plot p { margin: 4px 0 0; line-height: 1.5; }
 .sg-plain { color: var(--text-dim); }
+.sg-beat { font-size: 13.5px; font-style: italic; }
+.sg-beat strong { font-style: normal; }
+.sc-pp-beat { font-style: italic; margin: 4px 0; }
+.sc-pp-beat strong { font-style: normal; }
 .sg-adv { font-size: 13px; color: var(--text-dim); }
 .sg-note { margin: 0 0 10px; color: var(--text-dim); font-size: 13.5px; line-height: 1.5; }
 .sg-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }

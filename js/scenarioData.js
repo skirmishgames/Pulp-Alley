@@ -81,6 +81,20 @@ const SC_STANDARD_RULES = [
     text: 'Place [number] bystanders [where]. They wander 1d8" at the end of each turn and can be recruited with the bystander challenge.' },
   { name: 'Horror', ref: 'Scenarios p. 83', summary: 'Adds the Horror deck. Horrific characters and encounters must be named at set-up.',
     text: 'This scenario uses the Horror deck. The [name] are horrific.' },
+  { name: 'Search sites', ref: 'Fan pattern', summary: 'The prize is not on the table. Characters search marked sites until it turns up.',
+    text: 'Place [number] search markers, each over 6" from the sides and from each other. A character in contact may search as an action by passing a challenge. The [first / second / third] successful search places [plot point] 1d8" from that marker.' },
+  { name: 'Locked objective', ref: 'Fan pattern', summary: 'The major plot point cannot be attempted until something else is done.',
+    text: '[Plot point] cannot be attempted until [a character holds a minor plot point / two clues have been passed / turn #4].' },
+  { name: 'Late arrival', ref: 'Fan pattern', summary: 'The prize turns up partway through, so the early turns are about position.',
+    text: '[Plot point] is not placed at set-up. At the end of turn #[n] it arrives [where].' },
+  { name: 'Carry it out', ref: 'Fan pattern', summary: 'Holding is not enough: the prize has to leave the table.',
+    text: 'A character holding [plot point] cannot move more than [8"] in one move. If it moves off the table at [exit], its league wins. If nobody gets out by the end of turn #[n], [who wins].' },
+  { name: 'Stealth and alarm', ref: 'Fan pattern', summary: 'Quiet until somebody slips up.',
+    text: 'The [name] stay where they are until a player character shoots, brawls or fails a peril within [12"] of one of them. From then on the alarm is raised: they move 6" toward the closest player character and attack, and [number] more arrive at [where] at the end of each turn, to a maximum of [number].' },
+  { name: 'Closing wall', ref: 'Fan pattern', summary: 'Fire, flood or fog eats the table from the edges.',
+    text: 'At the end of turn #2, everything within 3" of a table side is [perilous / obscuring]. At the end of each later turn it moves in another 3".' },
+  { name: 'Changing gloves', ref: 'Fan pattern', summary: 'One normal action is banned at first, then allowed.',
+    text: 'Until [turn #n or trigger], no character may [shoot / brawl / rush]. After that all actions are allowed.' },
   { name: 'Spoiler or twist', ref: 'Core Rules, Spoilers', summary: 'A hidden card or timed event that changes the goal partway through.',
     text: 'At the end of turn #[n], [what changes]. Announce it one turn early so both sides can react.' },
 ];
@@ -109,7 +123,7 @@ function scUid() { return 'sc-' + Date.now().toString(36) + '-' + Math.random().
 function scBlankPlotPoint(kind, i) {
   const spots = [[18, 18], [9, 9], [27, 9], [9, 27], [27, 27], [18, 8], [18, 28]];
   const [x, y] = spots[Math.min(i, spots.length - 1)];
-  return { kind, name: '', text: '', tags: [], reward: '', x, y };
+  return { kind, name: '', text: '', peril: '', challenge: '', tags: [], reward: '', x, y };
 }
 
 function scNewScenario() {

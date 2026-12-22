@@ -311,6 +311,102 @@ const SG_MAJOR_JOBS = [
   { id: 'perilheart', w: 1, uses: ['heart'], text: c => `It sits inside a 5" perilous area (${c.hazard}). Treat the whole area as perilous terrain.` },
 ];
 
+// ---------------------------------------------------------------- peril and challenge beats
+// A short scene for every plot point: why reaching it is dangerous (peril) and
+// what the character does once there (challenge). Fiction only. The cards decide
+// the test, so a beat never names a skill, a number or a result.
+// Tokens: {hazard} from the genre, {foes} the opposition group.
+const SG_BEATS = {
+  info: {
+    peril: [
+      'The only way to it runs along a ledge that is already breaking up.',
+      'Someone rigged the hiding place, and the thread is almost too fine to see.',
+      'It lies in the open, under the eyes of every one of the {foes}.',
+      'The room around it is filling with {hazard}.',
+      'A watchman sits right beside it, and he is only pretending to sleep.',
+      'The shelves above it lean further with every footstep.',
+    ],
+    challenge: [
+      'Make sense of it before the ink, the signal or your nerve gives out.',
+      'Piece the fragments together while the shouting gets closer.',
+      'Find the one line that matters in a pile of lies.',
+      'Copy what you can before someone notices it has moved.',
+      'Prise it out of its hiding place without tearing it apart.',
+      'Crack the cipher with whatever is in your pockets.',
+    ],
+  },
+  enc: {
+    peril: [
+      'Two of the {foes} are leaning on them, and neither likes company.',
+      'They are armed, frightened and ready to do something foolish.',
+      'The floor between you and them is slick, rotten or worse.',
+      'Their guard dog has already seen you.',
+      'They have backed into a corner that {hazard} is creeping toward.',
+      'A crowd presses round them, and anyone in it could be holding a blade.',
+    ],
+    challenge: [
+      'Talk them round, buy them off or drag them out. Decide fast.',
+      'Get the truth out of them before they change their story.',
+      'Convince them you are the safest choice in the room.',
+      'Cut them loose and get them on their feet.',
+      'Win their trust while someone else is calling their name.',
+      'Stop them bolting and make them say where it is.',
+    ],
+  },
+  treasure: {
+    peril: [
+      'The plinth sits on a plate that clicks when weight shifts.',
+      'Getting there means a jump nobody sensible would try.',
+      'Something that guards it has just woken up.',
+      'The ground around it is giving way, one slab at a time.',
+      'A marksman has had it in view all evening.',
+      'Its last owner is still lying beside it, and so is whatever got them.',
+    ],
+    challenge: [
+      'Lift it free without setting off what holds it.',
+      'Open the case before the lock jams for good.',
+      'Tell the real one from the very good copy.',
+      'Wrap it, strap it and get a firm grip on something that does not want to be held.',
+      'Work it loose while the whole place shakes.',
+      'Haul it out of the dark before the light dies.',
+    ],
+  },
+  contraband: {
+    peril: [
+      'One spark near these crates and nobody goes home.',
+      'The load has shifted and is one nudge from coming down.',
+      'The owners left a surprise for anyone who came looking.',
+      'Something is leaking from it, and the fumes make the room swim.',
+      'It sits in the one spot every enemy can see.',
+      'The planks under it sag over a long drop.',
+    ],
+    challenge: [
+      'Make it safe, or at least safe enough to carry.',
+      'Find the right crate among the wrong ones.',
+      'Break the seals before someone raises the alarm.',
+      'Shift the weight without waking it up.',
+      'Get it onto your shoulder and keep your footing.',
+      'Pull the right pin, peg or cord.',
+    ],
+  },
+};
+const SG_MAJOR_BEATS = {
+  peril: [
+    'Every approach is covered, and the last stretch has no cover at all.',
+    'The whole centre of the place is coming apart around it.',
+    'Whoever put it there expected you, and they were thorough.',
+    'The {foes} have saved their worst for anyone who gets this close.',
+    'A wall of {hazard} stands between you and it.',
+  ],
+  challenge: [
+    'This is what you came for. Get your hands on it and do not let go.',
+    'Beat the final lock while the clock runs down and everyone closes in.',
+    'Take charge of it before anyone else can claim they saw it first.',
+    'Free it, shoulder it and turn for home.',
+    'Do in seconds what was meant to take an hour.',
+  ],
+};
+
 // ---------------------------------------------------------------- scenario frames
 // The shape of the scenario: who deploys where, how plot points are placed and
 // how it is won. "core" frames follow Core Rules scenarios #1 to #6.
@@ -336,7 +432,7 @@ const SG_FRAMES = {
   trail: {
     name: 'The Trail of Clues', core: true, ref: 'Core Rules p. 80 (scenario #3)', players: [1, 4], modes: ['Versus', 'Co-op', 'Solo'],
     deploy: [['corners', 1]], turns: [6, 6, 7], noMajorAtSetup: true, jobExclude: ['late', 'key'],
-    noRules: ['guards', 'strict', 'heart', 'moving'],
+    noRules: ['guards', 'strict', 'heart', 'moving', 'slippery'],
     cta: 'Follow the trail. Whoever cracks the first clue finds the real prize.',
     pp: c => `Do not place the major plot point at set-up. Take turns placing one minor plot point 12" from each table corner. The first player to pass a minor plot point places the major plot point (as well as drawing ${c.dk ? 'a Scenario card' : 'a Reward'} as normal). It must be over 6" from that player's characters and over 6" from all table sides.`,
     victory: SG_STD_VP,
@@ -354,7 +450,7 @@ const SG_FRAMES = {
     name: 'Dangerous Delivery', core: true, ref: 'Core Rules p. 81 (scenario #5)', players: [1, 2], modes: ['Versus', 'Solo'], roles: ['Attackers', 'Defenders'],
     deploy: [['corners', 1]], turns: [6, 6, 7], noPPRules: true, uses: ['roles'], noSpoiler: true,
     jobOnly: ['double', 'leverage', 'tonic', 'curse', 'guide'], majorJobOnly: ['plain', 'heavy', 'hunted'],
-    noRules: ['nodrop', 'strict', 'hot', 'moving', 'heart', 'guards', 'alarm', 'shortcut', 'underdog', 'target', 'local', 'truce', 'crowd'],
+    noRules: ['nodrop', 'strict', 'hot', 'moving', 'heart', 'guards', 'alarm', 'shortcut', 'underdog', 'target', 'local', 'truce', 'crowd', 'raiders', 'closing', 'slippery'],
     ctas: ['{Place}. {Complication} {Major} is on the move, and {foe} mean to stop it before it reaches the edge of the table.', 'The goods are in hand and the way out is long. {Complication} At {place}, {foe} are waiting.'],
     cta: 'One side runs. The other side stops them.',
     pp: () => `The Director chooses to be the Attackers or the Defenders. The Attackers start the scenario holding the major plot point and minor plot points 1 and 2, each held by a different attacking character, so no Attacker starts holding more than one. The Defenders place minor plot points 3 and 4 as normal, over 6" from the table sides and from each other. The Defenders cannot attempt or pass plot points.`,
@@ -365,7 +461,7 @@ const SG_FRAMES = {
   deathtrap: {
     name: 'The Death Trap', core: true, ref: 'Core Rules p. 82 (scenario #6)', players: [1, 2], modes: ['Versus', 'Solo'], roles: ['Attackers', 'Defenders'],
     deploy: [['special', 1]], turns: [6, 6, 7], noMajor: true, noPPRules: true, uses: ['roles'], noSpoiler: true,
-    jobExclude: ['late', 'bound'], noRules: ['strict', 'hot', 'moving', 'heart', 'underdog', 'target', 'local', 'truce', 'shortcut'],
+    jobExclude: ['late', 'bound'], noRules: ['strict', 'hot', 'moving', 'heart', 'underdog', 'target', 'local', 'truce', 'shortcut', 'raiders', 'closing', 'slippery'],
     ctas: ['{Place}. {Complication} One leader is cut off, {foe} are closing in, and the rest of the league is a long way off.', 'Everything pointed to {place}. {Complication} A leader is surrounded, and the people who can save them have not arrived yet.'],
     cta: 'One leader is cut off and surrounded. Their friends have to get there in time.',
     pp: () => `There is no major plot point: the Defending Leader takes its place. The Director chooses to be the Attackers or the Defenders. Defenders deploy their Leader within 6" of one corner and all other characters within 12" of the opposite corner. The Attackers then deploy within 6" of the Defending Leader, but not closer than 1". After leagues deploy, take turns placing the four minor plot points, each over 6" from every friendly character. While the Defending Leader is down, any character may attempt to capture or rescue them as if they were a plot point. If that succeeds, the Defending Leader no longer rolls Recovery checks and from then on counts as a plot point instead of a character.`,
@@ -391,6 +487,26 @@ const SG_FRAMES = {
     blurb: 'Plot points as normal, plus a running score for whoever holds the middle.',
   },
 };
+Object.assign(SG_FRAMES, {
+  twoclues: {
+    name: 'Two Clues', core: false, ref: 'Generator original', players: [1, 4], modes: ['Versus', 'Co-op', 'Solo'],
+    deploy: [['corners', 2], ['sides', 1]], turns: [6, 7, 7], noMajorAtSetup: true, jobExclude: ['late', 'key'],
+    noRules: ['guards', 'strict', 'heart', 'moving', 'slippery'],
+    cta: 'One clue is a rumour. Two will tell you where to look.',
+    pp: () => `Do not place the major plot point at set-up. Take turns placing the four minor plot points, each over 6" from the table sides and from each other. When the second minor plot point is passed, a player whose league did not pass it places the major plot point over 6" from every character and table side, or as far as the table allows. If two have not been passed by the end of turn #3, the Director places it in the centre.`,
+    victory: SG_STD_VP,
+    blurb: 'The major plot point appears once two clues are in, and the other side chooses where.',
+  },
+  zerohour: {
+    name: 'Zero Hour', core: false, ref: 'Generator original', players: [1, 4], modes: ['Versus', 'Co-op', 'Solo'],
+    deploy: [['sides', 2], ['corners', 1]], turns: [6, 7], noMajorAtSetup: true, jobExclude: ['late', 'key'],
+    noRules: ['guards', 'strict', 'heart', 'moving', 'slippery'],
+    cta: 'The prize is not here yet. Be in the right place when it is.',
+    pp: () => `Do not place the major plot point at set-up. Take turns placing the four minor plot points, each over 6" from the table sides and from each other. At the end of turn #3 the major plot point arrives in the centre of the table. A league holding a minor plot point at that moment may move it up to 3" (if several do, the Director's league moves last).`,
+    victory: SG_STD_VP,
+    blurb: 'The major plot point arrives at the end of turn #3. The first half is about position.',
+  },
+});
 const SG_FRAME_IDS = Object.keys(SG_FRAMES);
 
 const SG_DEPLOY = {
@@ -457,7 +573,13 @@ const SG_RULES = {
     text: c => `From the start of turn #${Math.max(4, c.turns - 2)}, all characters are exhausted. A character that goes down is immediately knocked out and removed from play.` },
   commoncause: { name: 'Common Cause', cat: 'coop', uses: ['cc'], w: 0, ref: 'Scenarios p. 86',
     text: () => `Common Cause is in effect for the whole scenario: player characters cannot attack each other. The player leagues work together against the non-player characters.` },
+  closing: { name: 'Closing Wall', cat: 'escalation', uses: ['edge', 'vis'], w: 2, when: c => c.turns >= 6,
+    text: c => `${sgCap(c.cover)} closes in from every side. At the end of turn #2, everything within 3" of a table side is perilous and obscuring. At the end of each later turn the wall moves in another 3".` },
+  slippery: { name: 'Slippery Prize', cat: 'plot', uses: ['majorMove', 'wander'], w: 1, when: c => !c.frame.noMajor && !c.frame.noMajorAtSetup && !c.has('wander') && !c.has('majorMove'),
+    text: () => `At the end of each turn, if nobody holds the major plot point, it vanishes and turns up again 1d8" in a random direction from a random minor plot point still on the table (or from the centre if none is left).` },
   // ---- non-player characters. Only one of these per scenario.
+  raiders: { name: 'Raiders', cat: 'npc', npc: true, uses: ['npc'], w: 2,
+    text: c => `At the end of turn #1, place ${c.npcCount} ${c.foe.many} (${sgNpcStats(c)}), each touching a different table corner chosen at random. ${SG_NPC_BASE} Unless engaged, each moves 6" toward the closest unheld plot point, or toward the nearest table side if carrying one. A ${c.foe.one} in contact with an unheld plot point picks it up (only one each). If it leaves the table, that plot point is gone. If it is knocked down, the plot point stays where it fell.` },
   hunters: { name: 'Hunters', cat: 'npc', npc: true, uses: ['npc'], w: 3, ref: 'Scenarios p. 85',
     text: c => `At the end of turn #1, place ${c.npcCount} ${c.foe.many} (${sgNpcStats(c)}), each touching a different table corner chosen at random. ${SG_NPC_BASE} Unless engaged, each moves 6" toward the closest player character and then attacks if able.` },
   guards: { name: 'Guards', cat: 'npc', npc: true, uses: ['npc'], w: 3, ref: 'Scenarios p. 85', when: c => !c.frame.noMajorAtSetup,
@@ -504,6 +626,8 @@ const SG_TWISTS = {
     text: c => `The price just went up. From now on, ${c.majorThe} is worth 5 victory points instead of 3.` },
   cave: { name: 'Sudden Collapse', uses: ['hazard'], when: c => !c.has('hazard'),
     text: c => `Part of the place gives way (${c.hazard}). The Director places two 4" perilous areas, each touching the centre of the table and each other, then each other player in turn may move one of them up to 3".` },
+  noway: { name: 'No Way Back', uses: ['exhaust'], when: c => c.turns >= 6,
+    text: () => `The gloves come off. For the rest of the scenario, a character that goes down is immediately knocked out and removed from play.` },
   guard: { name: 'Shift Change', uses: ['npcshift'], when: c => c.has('npc'),
     text: c => `The new shift arrives. Place one extra ${c.foe.one} (${sgNpcStats(c)}) next to every ${c.foe.one} already on the table that has not been knocked out, to a maximum of 4 new ones. They follow the same rules as the others.` },
 };

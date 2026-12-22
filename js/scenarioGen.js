@@ -427,6 +427,22 @@ function sgResolve(picks) {
   };
   if (picks.mj) addPlot(picks.mj, 'M', true, 0);
   picks.mi.forEach((m, i) => addPlot(m, String(i + 1), false, i));
+  // peril and challenge beats: each plot point gets its own, with no repeats
+  const usedBeats = new Set();
+  const beatTokens = { hazard: c.hazard, foes: c.foe.group.replace(/^the /i, '') };
+  const beat = (r, pool) => {
+    const free = pool.filter(b => !usedBeats.has(b));
+    const b = r.pick(free.length ? free : pool);
+    usedBeats.add(b);
+    return sgCap(sgFill(b, beatTokens));
+  };
+  const seeds = (picks.mj ? [picks.mj] : []).concat(picks.mi);
+  plots.forEach((p, i) => {
+    const r = sgRng(seeds[i].s + 31);
+    const pool = p.major ? SG_MAJOR_BEATS : SG_BEATS[p.kind];
+    p.peril = beat(r, pool.peril);
+    p.challenge = beat(r, pool.challenge);
+  });
   // special rules
   const rules = [];
   if (frame.special) { const sp = frame.special(c); rules.push({ name: sp.name, text: sp.text, ref: frame.ref, fixed: true, from: 'shape' }); }
@@ -552,7 +568,11 @@ function sgToText(S) {
   S.setup.forEach(x => L.push(`${x.label}: ${x.text}`));
   L.push('');
   L.push('PLOT POINTS');
-  S.plots.forEach(p => L.push(`${p.major ? 'Major' : 'Minor ' + p.label}: ${p.name} (${p.kindLabel}, ${p.vp} VP).${p.text ? ' ' + p.text : ''}`));
+  S.plots.forEach(p => {
+    L.push(`${p.major ? 'Major' : 'Minor ' + p.label}: ${p.name} (${p.kindLabel}, ${p.vp} VP).${p.text ? ' ' + p.text : ''}`);
+    L.push(`  Peril: ${p.peril}`);
+    L.push(`  Challenge: ${p.challenge}`);
+  });
   L.push('');
   if (S.cards.length) {
     L.push('SCENARIO CARDS (Adventure Deck, shuffled into one stack)');
@@ -579,7 +599,7 @@ function sgToDesign(S) {
   const plotPoints = S.plots.map((p, i) => {
     const bp = scBlankPlotPoint(p.major ? 'major' : 'minor', p.major ? 0 : (S.picks.mj ? i : i + 1));
     const tags = p.tag && SC_PP_TAGS.some(t => t.id === p.tag) ? [p.tag] : [];
-    return Object.assign(bp, { name: p.name, text: `${p.kindLabel}.${p.text ? ' ' + p.text : ''}`, tags, reward: '' });
+    return Object.assign(bp, { name: p.name, text: `${p.kindLabel}.${p.text ? ' ' + p.text : ''}`, peril: p.peril, challenge: p.challenge, tags, reward: '' });
   });
   const rules = S.rules.map(r => ({ name: r.name, text: r.text }));
   if (S.twist) rules.push({ name: 'Twist: ' + S.twist.name, text: `End of turn #${S.twist.turn}. ${S.twist.text}` });
@@ -627,7 +647,7 @@ function sgBuildShell() {
     sgSelect('sg-o-cards', 'Plot point cards', [['deck', 'Adventure Deck'], ['core', 'Core rules (Reward cards)']], o.cards));
   root.appendChild(scH('div', { class: 'panel sg-head' },
     scH('h2', { class: 'ac-h' }, 'Scenario Generator'),
-    scH('p', {}, 'Roll a complete scenario in one click: a setting, a shape, five plot points that each do something different, special rules, a twist and a call to action. Lock the parts you like and re-roll the rest. When you are happy, copy it, share the link or open it in Scenario Design to edit and print.'),
+    scH('p', {}, 'Roll a complete scenario in one click: a setting, a shape, five plot points that each do something different and come with their own peril and challenge scene, special rules, a twist and a call to action. Lock the parts you like and re-roll the rest. When you are happy, copy it, share the link or open it in Scenario Design to edit and print.'),
     opts,
     scH('p', { class: 'hint', id: 'sg-opt-hint' }, ''),
     scH('div', { class: 'sc-row sg-actions' },
@@ -672,7 +692,7 @@ function sgFeedbackPanel() {
   const mail = `mailto:${SC_CONTACT}?subject=${encodeURIComponent('Scenario Generator feedback')}&body=${body}`;
   return scH('section', { class: 'panel sg-feedback' },
     scH('h3', {}, 'How it works, and how to help'),
-    scH('p', {}, `The generator draws from ${n(SG_GENRES)} genres with ${places} places, ${plotNames} plot point names (the 40 printed in the Core Rules, p. 78, plus our own), ${n(SG_FRAMES)} scenario shapes (the six Core Rules scenarios plus two of ours), ${SG_JOBS.length} plot point jobs, ${n(SG_RULES)} special rules, ${n(SG_TWISTS)} twists and ${n(SG_SPOILERS) - 1} spoiler cards. Plot point challenges and rewards come from the ${SG_DECK.length} Scenario cards of the Adventure Deck (2024), or from the core Fortune and Reward cards if you switch that option. Everything it writes is a starting point to playtest, not a finished scenario.`),
+    scH('p', {}, `The generator draws from ${n(SG_GENRES)} genres with ${places} places, ${plotNames} plot point names (the 40 printed in the Core Rules, p. 78, plus our own), ${n(SG_FRAMES)} scenario shapes (the six Core Rules scenarios plus ${n(SG_FRAMES) - 6} of ours), ${SG_JOBS.length} plot point jobs, ${n(SG_RULES)} special rules, ${n(SG_TWISTS)} twists and ${n(SG_SPOILERS) - 1} spoiler cards. Plot point challenges and rewards come from the ${SG_DECK.length} Scenario cards of the Adventure Deck (2024), or from the core Fortune and Reward cards if you switch that option. Everything it writes is a starting point to playtest, not a finished scenario.`),
     scH('p', {}, 'Each minor plot point gets a different job, so four minors do four things. Special rules and twists are checked against each other, so two things that change the same part of the game are never combined. Where a rule comes from the Scenarios book, its page is shown.'),
     scH('p', {}, 'Found something that reads wrong, plays badly, or is missing? Send the scenario code with a note, or send new content: a rule, a twist, a plot point, a place or a whole genre.'),
     scH('p', {}, scH('a', { class: 'btn-secondary sg-mail', href: mail }, '✉ Send feedback or new content')));
@@ -750,7 +770,8 @@ function sgRender() {
           p.tag ? scH('span', { class: 'sg-chip sg-chip-tag' }, p.tag) : null,
           scH('span', { class: 'sg-chip sg-chip-vp' }, `${p.vp} VP`)),
         p.text ? scH('p', {}, p.text) : scH('p', { class: 'sg-plain' }, 'A plain plot point with no extra rule.'),
-        p.adv ? scH('p', { class: 'sg-adv' }, p.adv) : null),
+        scH('p', { class: 'sg-beat' }, scH('strong', {}, 'Peril: '), p.peril),
+        scH('p', { class: 'sg-beat' }, scH('strong', {}, 'Challenge: '), p.challenge)),
       sgCtl(p.slot, p.name)));
   });
   if (!S.picks.mj) pl.insertBefore(scH('li', { class: 'sg-plot is-major' },

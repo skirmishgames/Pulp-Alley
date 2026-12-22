@@ -68,7 +68,7 @@ function sanitize(raw) {
     table,
     setup: { terrain: clean(s.setup && s.setup.terrain, 2000), plotPoints: clean(s.setup && s.setup.plotPoints, 1000), rewards: clean(s.setup && s.setup.rewards, 800) },
     plotPoints: s.plotPoints.slice(0, 12).map(p => Object.assign({
-      kind: p && p.kind === 'major' ? 'major' : 'minor', name: clean(p && p.name, 60), text: clean(p && p.text, 1500),
+      kind: p && p.kind === 'major' ? 'major' : 'minor', name: clean(p && p.name, 60), text: clean(p && p.text, 1500), peril: clean(p && p.peril, 200), challenge: clean(p && p.challenge, 200),
       tags: (Array.isArray(p && p.tags) ? p.tags : []).map(t => (t === 'Hidden' ? 'Placed later' : t)).filter(t => TAGS.includes(t)), reward: clean(p && p.reward, 80),
     }, xy(p))),
     rules: (Array.isArray(s.rules) ? s.rules : []).slice(0, 20).map(r => ({ name: clean(r && r.name, 60), text: clean(r && r.text, 2500) })).filter(r => r.name || r.text),

@@ -850,9 +850,9 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-21",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -998,6 +998,12 @@
             "y": 22
           }
         ]
+      },
+      "campaign": {
+        "name": "John Wick",
+        "part": 1,
+        "of": 3,
+        "note": "Start here. Two players, three parts."
       }
     },
     {
@@ -1009,7 +1015,7 @@
         "Action",
         "Crime"
       ],
-      "summary": "No business on Continental grounds. Until midnight, anyway.",
+      "summary": "No business on Continental grounds. Tell that to the men in the lobby.",
       "players": "2",
       "modes": [
         "Versus"
@@ -1017,15 +1023,15 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-21",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
-        "Does anyone break Continental Grounds, and is 1 victory point the right price?",
-        "Do the first two turns feel tense, or just slow?",
-        "Is the Master Key Card worth taking?"
+        "Can the High Table simply wall off the service door during the truce?",
+        "Is breaking the truce ever worth it?",
+        "Do the Master Key doors get Wick out too easily?"
       ],
       "license": "Shared for free, personal use.",
       "file": "deconsecrated/scenario.json",
@@ -1035,8 +1041,8 @@
         "plotPoints": [
           {
             "kind": "major",
-            "x": 18,
-            "y": 14
+            "x": 29,
+            "y": 24
           },
           {
             "kind": "minor",
@@ -1050,13 +1056,13 @@
           },
           {
             "kind": "minor",
-            "x": 8,
-            "y": 24
+            "x": 28,
+            "y": 14
           },
           {
             "kind": "minor",
-            "x": 28,
-            "y": 20
+            "x": 9,
+            "y": 26
           }
         ],
         "terrain": [
@@ -1113,8 +1119,8 @@
             "kind": "obscuring",
             "w": 6,
             "h": 6,
-            "x": 28,
-            "y": 20
+            "x": 29,
+            "y": 14
           },
           {
             "shape": "rect",
@@ -1122,7 +1128,7 @@
             "w": 7,
             "h": 5,
             "x": 28,
-            "y": 10
+            "y": 6
           },
           {
             "shape": "rect",
@@ -1147,8 +1153,22 @@
             "h": 2,
             "x": 23,
             "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "w": 2,
+            "h": 6,
+            "x": 35,
+            "y": 24
           }
         ]
+      },
+      "campaign": {
+        "name": "John Wick: Chapter 4",
+        "part": 1,
+        "of": 3,
+        "note": "Start here. Two players, three parts."
       }
     },
     {
@@ -4777,6 +4797,1472 @@
         "part": 1,
         "of": 4,
         "note": "Start here. Two players, four parts."
+      }
+    },
+    {
+      "id": "burn-the-vault",
+      "title": "Burn the Vault",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Action",
+        "Crime"
+      ],
+      "summary": "Viggo keeps his fortune under a church. God is not the one watching it.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Can Wick reach the vault by Turn 4?",
+        "Are the Jerry Cans worth the detour?",
+        "Is 3 victory points enough for the vault?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "burn-the-vault/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 8
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 19
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 11
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 13
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 28
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 24,
+            "h": 6,
+            "x": 18,
+            "y": 33
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 7,
+            "h": 8,
+            "x": 12,
+            "y": 22
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 7,
+            "h": 8,
+            "x": 24,
+            "y": 22
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 10,
+            "h": 1,
+            "x": 18,
+            "y": 13
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 5,
+            "h": 5,
+            "x": 8,
+            "y": 11
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 5,
+            "h": 6,
+            "x": 29,
+            "y": 20
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 5,
+            "h": 3,
+            "x": 8,
+            "y": 28
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 2,
+            "h": 2,
+            "x": 9,
+            "y": 18
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 2,
+            "h": 2,
+            "x": 27,
+            "y": 27
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 2,
+            "h": 2,
+            "x": 23,
+            "y": 13
+          }
+        ]
+      },
+      "theme": "John Wick",
+      "campaign": {
+        "name": "John Wick",
+        "part": 2,
+        "of": 3
+      }
+    },
+    {
+      "id": "rain-on-the-pier",
+      "title": "Rain on the Pier",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Action",
+        "Crime"
+      ],
+      "summary": "The helicopter is warming up. Viggo only has to live long enough to reach it.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does the Leader get away too easily with the Pilot?",
+        "Is Out of Ammunition too late to matter?",
+        "Does the SUV decide the game?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "rain-on-the-pier/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 7
+          },
+          {
+            "kind": "minor",
+            "x": 10,
+            "y": 11
+          },
+          {
+            "kind": "minor",
+            "x": 27,
+            "y": 19
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 21
+          },
+          {
+            "kind": "minor",
+            "x": 25,
+            "y": 29
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 24,
+            "h": 6,
+            "x": 18,
+            "y": 33
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 10,
+            "h": 8,
+            "x": 18,
+            "y": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 5,
+            "h": 10,
+            "x": 14,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 5,
+            "h": 6,
+            "x": 22,
+            "y": 24
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 4,
+            "h": 4,
+            "x": 28,
+            "y": 12
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 5,
+            "h": 4,
+            "x": 8,
+            "y": 29
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 6,
+            "h": 3,
+            "x": 22,
+            "y": 13
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 4,
+            "h": 4,
+            "x": 30,
+            "y": 27
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 5,
+            "h": 3,
+            "x": 25,
+            "y": 29
+          }
+        ]
+      },
+      "theme": "John Wick",
+      "campaign": {
+        "name": "John Wick",
+        "part": 3,
+        "of": 3
+      }
+    },
+    {
+      "id": "coronation-in-the-catacombs",
+      "title": "Coronation in the Catacombs",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Action",
+        "Crime"
+      ],
+      "summary": "Rome is having a party. You were not invited, and you have an appointment with the host.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Is the trip back too long after a late claim?",
+        "Does Lights Out favour the defender too much?",
+        "Do the tunnels get used?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "coronation-in-the-catacombs/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 7
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 26
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 26
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 13
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 19
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 24,
+            "h": 6,
+            "x": 18,
+            "y": 33
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 10,
+            "h": 4,
+            "x": 18,
+            "y": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 12,
+            "h": 8,
+            "x": 18,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 4,
+            "h": 20,
+            "x": 4,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 4,
+            "h": 20,
+            "x": 32,
+            "y": 18
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 2,
+            "h": 2,
+            "x": 11,
+            "y": 21
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 2,
+            "h": 2,
+            "x": 25,
+            "y": 21
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 2,
+            "h": 2,
+            "x": 13,
+            "y": 11
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 2,
+            "h": 2,
+            "x": 23,
+            "y": 11
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 4,
+            "h": 3,
+            "x": 22,
+            "y": 29
+          }
+        ]
+      },
+      "theme": "John Wick",
+      "campaign": {
+        "name": "John Wick: Chapter 2",
+        "part": 1,
+        "of": 3,
+        "note": "Start here. Two players, three parts."
+      }
+    },
+    {
+      "id": "the-last-train",
+      "title": "The Last Train",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Action",
+        "Crime"
+      ],
+      "summary": "Seven million dollars says you never reach the other platform.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Are two Contract Takers per turn too many?",
+        "Can the doors simply be blocked by bodies?",
+        "Do players use the Turn 4 window?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "the-last-train/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 8
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 26,
+            "y": 17
+          },
+          {
+            "kind": "minor",
+            "x": 27,
+            "y": 28
+          },
+          {
+            "kind": "minor",
+            "x": 12,
+            "y": 28
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 6,
+            "h": 20,
+            "x": 3,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 36,
+            "h": 4,
+            "x": 18,
+            "y": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 4,
+            "h": 4,
+            "x": 13,
+            "y": 13
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 4,
+            "h": 4,
+            "x": 25,
+            "y": 22
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 6,
+            "h": 5,
+            "x": 18,
+            "y": 21
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 5,
+            "h": 5,
+            "x": 30,
+            "y": 12
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 5,
+            "h": 4,
+            "x": 30,
+            "y": 30
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 10,
+            "h": 2,
+            "x": 18,
+            "y": 31
+          }
+        ]
+      },
+      "theme": "John Wick",
+      "campaign": {
+        "name": "John Wick: Chapter 2",
+        "part": 2,
+        "of": 3
+      }
+    },
+    {
+      "id": "hall-of-mirrors",
+      "title": "Reflections of the Soul",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Action",
+        "Crime"
+      ],
+      "summary": "He is right there. And there. And there.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does Santino reach the doors on Turn 3 too often?",
+        "Is the extra Dodge die enough to feel like mirrors?",
+        "Does anyone go for the Marker?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "hall-of-mirrors/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 7
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 19
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 22
+          },
+          {
+            "kind": "minor",
+            "x": 10,
+            "y": 27
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 24,
+            "h": 6,
+            "x": 18,
+            "y": 33
+          },
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "w": 8,
+            "h": 2,
+            "x": 18,
+            "y": 1
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 7,
+            "h": 1,
+            "x": 12,
+            "y": 12
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 7,
+            "h": 1,
+            "x": 24,
+            "y": 12
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 7,
+            "h": 1,
+            "x": 6,
+            "y": 25
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 7,
+            "h": 1,
+            "x": 18,
+            "y": 23
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 7,
+            "h": 1,
+            "x": 30,
+            "y": 17
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 1,
+            "h": 6,
+            "x": 13,
+            "y": 17
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 1,
+            "h": 6,
+            "x": 23,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 7,
+            "h": 1,
+            "x": 22,
+            "y": 29
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 6,
+            "h": 6,
+            "x": 18,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 4,
+            "h": 4,
+            "x": 5,
+            "y": 15
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 3,
+            "h": 3,
+            "x": 29,
+            "y": 28
+          }
+        ]
+      },
+      "theme": "John Wick",
+      "campaign": {
+        "name": "John Wick: Chapter 2",
+        "part": 3,
+        "of": 3
+      }
+    },
+    {
+      "id": "shelf-life",
+      "title": "Shelf Life",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Action",
+        "Crime"
+      ],
+      "summary": "You have one hour before you are excommunicado. The library closes sooner.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Is Ernest worth claiming?",
+        "Does the High Table win too often by default?",
+        "Is Turn 1 protection enough?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "shelf-life/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 8
+          },
+          {
+            "kind": "minor",
+            "x": 27,
+            "y": 13
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 20
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 13
+          },
+          {
+            "kind": "minor",
+            "x": 26,
+            "y": 28
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 24,
+            "h": 6,
+            "x": 18,
+            "y": 33
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 2,
+            "h": 9,
+            "x": 12,
+            "y": 9
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 2,
+            "h": 9,
+            "x": 22,
+            "y": 9
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 9,
+            "h": 2,
+            "x": 7,
+            "y": 20
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 9,
+            "h": 2,
+            "x": 29,
+            "y": 20
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 10,
+            "h": 3,
+            "x": 12,
+            "y": 26
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 8,
+            "h": 3,
+            "x": 23,
+            "y": 23
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 4,
+            "h": 3,
+            "x": 18,
+            "y": 20
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 6,
+            "h": 6,
+            "x": 30,
+            "y": 5
+          }
+        ]
+      },
+      "theme": "John Wick",
+      "campaign": {
+        "name": "John Wick: Chapter 3",
+        "part": 1,
+        "of": 3,
+        "note": "Start here. Two players, three parts."
+      }
+    },
+    {
+      "id": "two-dogs-in-casablanca",
+      "title": "Two Dogs in Casablanca",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Action",
+        "Crime"
+      ],
+      "summary": "Berrada wants a souvenir. Sofia does not share her dogs.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Is the walk to the west gate fair?",
+        "Is Berrada's shield too strong early?",
+        "When does the High Table use its reserve?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "two-dogs-in-casablanca/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 9
+          },
+          {
+            "kind": "minor",
+            "x": 10,
+            "y": 13
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 10
+          },
+          {
+            "kind": "minor",
+            "x": 13,
+            "y": 24
+          },
+          {
+            "kind": "minor",
+            "x": 27,
+            "y": 27
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "w": 2,
+            "h": 8,
+            "x": 1,
+            "y": 18
+          },
+          {
+            "shape": "circle",
+            "kind": "difficult",
+            "w": 6,
+            "h": 6,
+            "x": 18,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 8,
+            "h": 4,
+            "x": 18,
+            "y": 25
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 8,
+            "h": 3,
+            "x": 18,
+            "y": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 5,
+            "h": 5,
+            "x": 31,
+            "y": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 6,
+            "h": 1.5,
+            "x": 9,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 6,
+            "h": 1.5,
+            "x": 27,
+            "y": 19
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 10,
+            "h": 1.5,
+            "x": 18,
+            "y": 31
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 7,
+            "h": 5,
+            "x": 27,
+            "y": 28
+          }
+        ]
+      },
+      "theme": "John Wick",
+      "campaign": {
+        "name": "John Wick: Chapter 3",
+        "part": 2,
+        "of": 3
+      }
+    },
+    {
+      "id": "the-glass-room",
+      "title": "The Glass Room",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Action",
+        "Crime"
+      ],
+      "summary": "The Continental has lost its sanctuary. The manager has not lost his temper.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Are the armoured High Table characters too tough?",
+        "Do the Rounds get claimed every game?",
+        "Is the Service Lift too swingy?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "the-glass-room/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 9
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 10
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 9
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 21
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 23
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 24,
+            "h": 6,
+            "x": 18,
+            "y": 33
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 9,
+            "h": 7,
+            "x": 18,
+            "y": 9
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 5,
+            "h": 4,
+            "x": 7,
+            "y": 7
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 2,
+            "h": 2,
+            "x": 12,
+            "y": 18
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 2,
+            "h": 2,
+            "x": 24,
+            "y": 18
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 2,
+            "h": 2,
+            "x": 12,
+            "y": 27
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 2,
+            "h": 2,
+            "x": 22,
+            "y": 28
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 6,
+            "h": 2,
+            "x": 18,
+            "y": 21
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 5,
+            "h": 10,
+            "x": 32,
+            "y": 16
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "w": 4,
+            "h": 4,
+            "x": 9,
+            "y": 22
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "w": 3,
+            "h": 3,
+            "x": 24,
+            "y": 13
+          }
+        ]
+      },
+      "theme": "John Wick",
+      "campaign": {
+        "name": "John Wick: Chapter 3",
+        "part": 3,
+        "of": 3
+      }
+    },
+    {
+      "id": "heaven-and-hell",
+      "title": "Heaven and Hell",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Action",
+        "Crime"
+      ],
+      "summary": "The family will take you back. It only wants one man's tooth.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Can Wick claim Killa before the guards arrive?",
+        "Is the dance floor rule too protective?",
+        "Does the High Table just sit on the stairs?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "heaven-and-hell/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 7
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 11
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 24
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 14
+          },
+          {
+            "kind": "minor",
+            "x": 26,
+            "y": 26
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 24,
+            "h": 6,
+            "x": 18,
+            "y": 33
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 14,
+            "h": 6,
+            "x": 18,
+            "y": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 6,
+            "h": 3,
+            "x": 18,
+            "y": 13
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 12,
+            "h": 12,
+            "x": 18,
+            "y": 21
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 2,
+            "h": 10,
+            "x": 9,
+            "y": 20
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 2,
+            "h": 10,
+            "x": 27,
+            "y": 20
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 7,
+            "h": 2,
+            "x": 5,
+            "y": 29
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 2,
+            "h": 2,
+            "x": 12,
+            "y": 11
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "w": 2,
+            "h": 2,
+            "x": 24,
+            "y": 11
+          }
+        ]
+      },
+      "theme": "John Wick",
+      "campaign": {
+        "name": "John Wick: Chapter 4",
+        "part": 2,
+        "of": 3
+      }
+    },
+    {
+      "id": "round-the-arc",
+      "title": "Round the Arc",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Action",
+        "Crime"
+      ],
+      "summary": "Twelve roads meet here. None of the drivers intend to stop.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Is the roadway too deadly?",
+        "Does the Radio Voice decide the game?",
+        "Is Turn 4 the right opening turn?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "round-the-arc/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 7
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 21
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 12
+          },
+          {
+            "kind": "minor",
+            "x": 27,
+            "y": 27
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 24,
+            "h": 6,
+            "x": 18,
+            "y": 33
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 7,
+            "h": 4,
+            "x": 18,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "w": 22,
+            "h": 3,
+            "x": 18,
+            "y": 12
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "w": 22,
+            "h": 3,
+            "x": 18,
+            "y": 26
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "w": 3,
+            "h": 10,
+            "x": 10,
+            "y": 19
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "w": 3,
+            "h": 10,
+            "x": 26,
+            "y": 19
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 5,
+            "h": 3,
+            "x": 12,
+            "y": 7
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 4,
+            "h": 5,
+            "x": 5,
+            "y": 13
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "w": 4,
+            "h": 5,
+            "x": 31,
+            "y": 22
+          },
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "w": 10,
+            "h": 2,
+            "x": 18,
+            "y": 1
+          }
+        ]
+      },
+      "theme": "John Wick",
+      "campaign": {
+        "name": "John Wick: Chapter 4",
+        "part": 3,
+        "of": 3
       }
     }
   ]

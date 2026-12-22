@@ -1,0 +1,203 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Rain on the Pier",
+    "author": "Ivan and Claude",
+    "tagline": "The helicopter is warming up. Viggo only has to live long enough to reach it.",
+    "setting": "",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "version": "1.0",
+    "background": "A working pier on the Brooklyn side, well after midnight, rain coming sideways off the harbour. At the far end a helicopter sits with its rotors turning. Between it and the street are stacked containers, a crane, a line of black SUVs and every gunman Viggo Tarasov has left.\n\nViggo has given up his son, lost his vault and run out of favours. He intends to be in the air before anyone can ask him for anything else. John Wick has lost a friend tonight and is bleeding, and he is coming down the pier anyway.\n\nThe pilot checks his watch. Headlights swing round the last container. Somebody shouts in Russian, and the floodlights come on.",
+    "hooks": [
+      "End it tonight. He does not get on that helicopter.",
+      "Get the boss in the air. Nothing else matters."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Wick's Circle deploys within 6\" of the south edge. The Bratva deploy within 14\" of the north edge. The Bratva Leader starts more than 6\" from the Helicopter."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A pier on a 3' x 3' table. The helicopter pad (open) is at the north end. Container stacks (block line of sight) make two lanes down the middle. A crane base (blocks line of sight) stands east, parked SUVs (obscuring) west and coils of line and pallets (difficult) scattered between. The water lies beyond the east and west edges.",
+      "plotPoints": "Place all five plot points openly, as shown on the map.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Helicopter",
+        "text": "Viggo's way out. Only the Bratva Leader may attempt it, and not before Turn 4: see Lift-Off.\n\n**Peril:** The downdraught throws grit and spray, and the deck is as slick as ice.\n**Challenge:** Haul yourself aboard and scream at the pilot to go.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 7
+      },
+      {
+        "kind": "minor",
+        "name": "The Pilot",
+        "text": "Paid by the hour and very nervous. If the Bratva hold him, their Leader may attempt the Helicopter from Turn 3. If Wick's Circle holds him, not until Turn 5.\n\n**Peril:** He has a flare pistol in his lap and no idea who is on which side.\n**Challenge:** Convince him which passengers he is flying, and when.",
+        "tags": [],
+        "reward": "",
+        "x": 10,
+        "y": 11
+      },
+      {
+        "kind": "minor",
+        "name": "A Friend's Rifle",
+        "text": "A scoped rifle left on a container roof. The character holding it adds one Fortune die to Shoot rolls.\n\n**Peril:** The only way up is a wet ladder in full view of the pier.\n**Challenge:** Find the rifle in the dark and get it sighted.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 19
+      },
+      {
+        "kind": "minor",
+        "name": "The Floodlights",
+        "text": "The switch box for the whole pier. The characters of the league holding it add one Fortune die to Dodge rolls.\n\n**Peril:** Water is pooling round the box, and the cable is bare.\n**Challenge:** Trip the right breakers without cooking yourself.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 21
+      },
+      {
+        "kind": "minor",
+        "name": "The Black SUV",
+        "text": "Keys in, engine warm. Once per game, the character holding it may move up to 24\" in one activation.\n\n**Peril:** The driver is still in his seat and objects to sharing.\n**Challenge:** Take the wheel and line it up down the pier.",
+        "tags": [],
+        "reward": "",
+        "x": 25,
+        "y": 29
+      }
+    ],
+    "rules": [
+      {
+        "name": "Lift-Off",
+        "text": "If the Bratva Leader claims the Helicopter, the Bratva win at once."
+      },
+      {
+        "name": "No Way Back",
+        "text": "Wick's Circle wins the moment the Bratva Leader is knocked out. The Bratva win the moment the Wick Leader is knocked out. If Turn 6 ends and neither has happened, the league holding more plot points wins. A tie goes to Wick's Circle."
+      },
+      {
+        "name": "Twist: Out of Ammunition",
+        "text": "End of Turn 4. The guns run dry. No character may shoot for the rest of the game. Whatever is left is settled by hand."
+      },
+      {
+        "name": "Campaign: Part 3 of 3",
+        "text": "John Wick is a three-part campaign for two players: one plays Wick's Circle in every part, the other the Tarasov Bratva. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. Carry-over: the winner of Part 2 draws one extra Fortune card before the first turn. Played on its own, ignore this rule."
+      }
+    ],
+    "victory": "See Lift-Off and No Way Back.",
+    "award": "",
+    "notes": "This is a race with a trapdoor under it. The Bratva Leader cannot board before Turn 4 unless they win the Pilot, so Wick has time, but only just. After the twist nobody can shoot, so position matters more than firepower from Turn 4. The Bratva should screen their Leader with bodies, and Wick should go round rather than through. Suggested leagues: John Wick against Viggo with Avi and Bratva Gunmen.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Does the Leader get away too easily with the Pilot?",
+        "Is Out of Ammunition too late to matter?",
+        "Does the SUV decide the game?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Wick's Circle",
+          "w": 24,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Helicopter pad",
+          "w": 10,
+          "h": 8,
+          "x": 18,
+          "y": 6
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Containers",
+          "w": 5,
+          "h": 10,
+          "x": 14,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Containers",
+          "w": 5,
+          "h": 6,
+          "x": 22,
+          "y": 24
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Crane base",
+          "w": 4,
+          "h": 4,
+          "x": 28,
+          "y": 12
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "SUVs",
+          "w": 5,
+          "h": 4,
+          "x": 8,
+          "y": 29
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Pallets",
+          "w": 6,
+          "h": 3,
+          "x": 22,
+          "y": 13
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Coiled line",
+          "w": 4,
+          "h": 4,
+          "x": 30,
+          "y": 27
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "SUV",
+          "w": 5,
+          "h": 3,
+          "x": 25,
+          "y": 29
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "rain-on-the-pier"
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Shelf Life",
+    "author": "Ivan and Claude",
+    "tagline": "You have one hour before you are excommunicado. The library closes sooner.",
+    "setting": "",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "version": "1.0",
+    "background": "The New York Public Library after hours: green lamps, long oak tables and stacks that go back further than anyone has checked. In one of those stacks is a hollowed book, and in the book are a crucifix and a marker. They are the last favours John Wick has.\n\nWick broke the first rule of the Continental. In one hour he is excommunicado and fourteen million dollars richer for anyone who catches him. Some people have decided not to wait.\n\nThe tallest man anyone has ever seen closes his own book, stands up and keeps standing.",
+    "hooks": [
+      "Get the book and get out of the building.",
+      "The hour is almost up. Be first in the queue."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Wick's Circle deploys within 6\" of the south edge. The High Table deploys within 6\" of the east or west edge, more than 12\" from the south edge."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A reading room and stacks on a 3' x 3' table. Four bookstacks (block line of sight) fill the north half. Reading tables (difficult) run across the south half, the circulation desk (obscuring) is central and a marble stair (difficult) rises in the north-east.",
+      "plotPoints": "Place all five plot points openly, as shown on the map.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Hollow Book",
+        "text": "Wick's last favours, filed where nobody reads. A Wick character may carry it off the south edge.\n\n**Peril:** The stack leans as you pull at the shelves, and it is very heavy.\n**Challenge:** Find the right spine among thousands before someone finds you.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 8
+      },
+      {
+        "kind": "minor",
+        "name": "Ernest",
+        "text": "A giant with a contract and a quotation for every occasion. While unclaimed, at the end of each turn move him 4\" toward the Wick Leader. A league that claims him has talked him into helping: its characters add one Fortune die to Brawl rolls.\n\n**Peril:** His reach is longer than you think, and he is already swinging.\n**Challenge:** Put him down, or persuade him that the price is not worth it.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 13
+      },
+      {
+        "kind": "minor",
+        "name": "The Librarian",
+        "text": "She knows every shelf. While a league holds her, its characters add one Fortune die to attempts on the Hollow Book.\n\n**Peril:** She has a letter opener and strong views on noise.\n**Challenge:** Ask nicely, quickly and in the right order.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 20
+      },
+      {
+        "kind": "minor",
+        "name": "The Antique Arms Case",
+        "text": "A display of old revolvers. The character holding it adds one Fortune die to Shoot rolls.\n\n**Peril:** The case is alarmed, and the alarm brings friends.\n**Challenge:** Build one working pistol out of the parts on show.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 13
+      },
+      {
+        "kind": "minor",
+        "name": "The Cab Outside",
+        "text": "The character holding it may, once per game, move up to 24\" in one activation.\n\n**Peril:** The driver has seen the price on his phone.\n**Challenge:** Get in and convince him to take the coin instead.",
+        "tags": [],
+        "reward": "",
+        "x": 26,
+        "y": 28
+      }
+    ],
+    "rules": [
+      {
+        "name": "One Hour",
+        "text": "In Turn 1 no High Table character may attack the Wick Leader."
+      },
+      {
+        "name": "Overdue",
+        "text": "At the end of Turn 6, Wick's Circle wins if a Wick character holds the Hollow Book or has carried it off the table, and the Wick Leader has not been knocked out. Otherwise the High Table wins."
+      },
+      {
+        "name": "Twist: Excommunicado",
+        "text": "End of Turn 2. The clock strikes. At the end of this and every later turn, place one Level 1 Brawler Backup character at a random table edge. It moves and attacks the Wick Leader. The High Table treats it as a friend."
+      },
+      {
+        "name": "Campaign: Part 1 of 3",
+        "text": "John Wick: Chapter 3 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the High Table. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. Played on its own, ignore this rule."
+      }
+    ],
+    "victory": "See Overdue: Wick's Circle needs both the book and a standing Leader.",
+    "award": "",
+    "notes": "Turn 1 is free for the Wick Leader, so spend it. Ernest is a clock of his own: ignore him and he arrives, claim him and he works for you. The High Table wins by default, so they can defend the stack or simply hunt the man. Suggested leagues: John Wick against the Adjudicator with Bounty Hunters.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Is Ernest worth claiming?",
+        "Does the High Table win too often by default?",
+        "Is Turn 1 protection enough?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Wick's Circle",
+          "w": 24,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Bookstack",
+          "w": 2,
+          "h": 9,
+          "x": 12,
+          "y": 9
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Bookstack",
+          "w": 2,
+          "h": 9,
+          "x": 22,
+          "y": 9
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Bookstack",
+          "w": 9,
+          "h": 2,
+          "x": 7,
+          "y": 20
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Bookstack",
+          "w": 9,
+          "h": 2,
+          "x": 29,
+          "y": 20
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Reading tables",
+          "w": 10,
+          "h": 3,
+          "x": 12,
+          "y": 26
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Reading tables",
+          "w": 8,
+          "h": 3,
+          "x": 23,
+          "y": 23
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Desk",
+          "w": 4,
+          "h": 3,
+          "x": 18,
+          "y": 20
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Marble stair",
+          "w": 6,
+          "h": 6,
+          "x": 30,
+          "y": 5
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "shelf-life"
+  }
+}

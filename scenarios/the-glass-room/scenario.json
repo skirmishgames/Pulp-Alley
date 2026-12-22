@@ -1,0 +1,217 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "The Glass Room",
+    "author": "Ivan and Claude",
+    "tagline": "The Continental has lost its sanctuary. The manager has not lost his temper.",
+    "setting": "",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "version": "1.0",
+    "background": "The Adjudicator gave Winston one chance to step down, and he declined over a drink. The New York Continental is now deconsecrated. Armoured High Table teams are pulling up outside in unmarked vans, and Zero's shinobi are already somewhere in the building.\n\nCharon has opened the armoury. John Wick, who was supposed to be a guest, is checking a shotgun. Winston is upstairs behind the doors of his vault with a bottle and a telephone.\n\nAt the top of the building is a room made of glass, where everything can be seen and nothing can be heard. That is where this ends.",
+    "hooks": [
+      "Hold the hotel until the Table is ready to talk.",
+      "Take the building. Bring the manager's ring."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Wick's Circle deploys within 14\" of the north edge. The High Table deploys within 6\" of the south edge."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "The hotel on a 3' x 3' table. The glass room (obscuring) is north-centre with glass cases around it. The lobby columns (block line of sight) and front desk (obscuring) fill the middle, the armoury (blocks line of sight) is north-west, the stairs (difficult) east and broken glass (perilous) lies in two patches.",
+      "plotPoints": "Place all five plot points openly, as shown on the map.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Glass Room",
+        "text": "Whoever holds it owns the hotel's last word. Worth 3 victory points at the end.\n\n**Peril:** Every pane is a hiding place, and the floor shows the drop beneath you.\n**Challenge:** Take the centre of the room and hold it while glass falls around you.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 9
+      },
+      {
+        "kind": "minor",
+        "name": "The Armour-Piercing Rounds",
+        "text": "Heavier shells from Charon's cabinet. Attacks by the holder ignore the extra die from New Suits.\n\n**Peril:** The armoury door sticks, and someone is already inside.\n**Challenge:** Find the right calibre and load while men in armour climb the stairs.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 10
+      },
+      {
+        "kind": "minor",
+        "name": "Winston's Telephone",
+        "text": "A line to the Adjudicator. When a league claims it, that league draws two Fortune cards.\n\n**Peril:** The line is at the end of a corridor full of shadows.\n**Challenge:** Say the one thing that makes the other end listen.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 9
+      },
+      {
+        "kind": "minor",
+        "name": "The Front Desk",
+        "text": "The concierge's post. The league holding it may move one of its characters up to 4\" at the end of each turn.\n\n**Peril:** The desk is the first thing everyone shoots at.\n**Challenge:** Get behind it and bring the hotel's locks under your hand.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 21
+      },
+      {
+        "kind": "minor",
+        "name": "The Service Lift",
+        "text": "Once per game, the character holding it may be placed anywhere within 6\" of the north edge or the south edge.\n\n**Peril:** The cables groan, and the doors open onto whoever is waiting.\n**Challenge:** Force the gate, work the lever and ride it blind.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 23
+      }
+    ],
+    "rules": [
+      {
+        "name": "Hostile Takeover",
+        "text": "At the end of Turn 6, each league scores 3 victory points for the Glass Room, 1 for each minor plot point it holds and 1 for each enemy character knocked out. Most victory points wins. A tie goes to Wick's Circle."
+      },
+      {
+        "name": "Twist: New Suits",
+        "text": "End of Turn 2. The High Table's armour arrives. For the rest of the game High Table characters add one Fortune die to Health checks."
+      },
+      {
+        "name": "Campaign: Part 3 of 3",
+        "text": "John Wick: Chapter 3 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the High Table. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. Carry-over: the winner of Part 2 draws one extra Fortune card before the first turn. Played on its own, ignore this rule."
+      }
+    ],
+    "victory": "See Hostile Takeover.",
+    "award": "",
+    "notes": "Wick's side starts closer to the Glass Room and should take it early. The High Table gets much harder to hurt from Turn 3, so the Armour-Piercing Rounds are the answer and both players know it. Suggested leagues: Wick's Circle with John Wick, Winston and Charon against Zero, Zero's Shinobi and High Table Enforcers.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Are the armoured High Table characters too tough?",
+        "Do the Rounds get claimed every game?",
+        "Is the Service Lift too swingy?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "High Table",
+          "w": 24,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Glass room",
+          "w": 9,
+          "h": 7,
+          "x": 18,
+          "y": 9
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Armoury",
+          "w": 5,
+          "h": 4,
+          "x": 7,
+          "y": 7
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Column",
+          "w": 2,
+          "h": 2,
+          "x": 12,
+          "y": 18
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Column",
+          "w": 2,
+          "h": 2,
+          "x": 24,
+          "y": 18
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Column",
+          "w": 2,
+          "h": 2,
+          "x": 12,
+          "y": 27
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Column",
+          "w": 2,
+          "h": 2,
+          "x": 22,
+          "y": 28
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Front desk",
+          "w": 6,
+          "h": 2,
+          "x": 18,
+          "y": 21
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Stairs",
+          "w": 5,
+          "h": 10,
+          "x": 32,
+          "y": 16
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Broken glass",
+          "w": 4,
+          "h": 4,
+          "x": 9,
+          "y": 22
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Broken glass",
+          "w": 3,
+          "h": 3,
+          "x": 24,
+          "y": 13
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "the-glass-room"
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "The Last Train",
+    "author": "Ivan and Claude",
+    "tagline": "Seven million dollars says you never reach the other platform.",
+    "setting": "",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "version": "1.0",
+    "background": "Santino has repaid the favour by putting a seven million dollar contract on John Wick. Every phone in Manhattan's underworld buzzes at once. The violinist, the man with the broom and the woman with the pram all turn out to be working tonight.\n\nWick needs to get underground and across town, where a king who rules from the rooftops might still help him. Santino's people and a very angry bodyguard need to stop him before the doors close.\n\nThe station is packed with commuters who see nothing. The board says the next train is two minutes out.",
+    "hooks": [
+      "Get on the train. Every face in the station wants to be paid.",
+      "Seven million, and a debt on top. He does not board."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Wick's Circle deploys within 6\" of the west edge. The Camorra deploy within 6\" of the east edge, or on the north platform more than 12\" from any Wick character."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A subway station on a 3' x 3' table. The track and train (difficult) run along the north edge with the platform below it. Kiosks and stairwells (block line of sight) break up the concourse, commuter crowds (obscuring) stand in two knots and turnstiles (difficult) cross the south.",
+      "plotPoints": "Place all five plot points openly, as shown on the map.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Train Doors",
+        "text": "Only the Wick Leader may claim them, and only in Turn 4 or Turn 6, when the train is in the station.\n\n**Peril:** The platform edge is crowded, and one shove puts you on the rails.\n**Challenge:** Get inside and keep the doors shut until the carriage moves.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 8
+      },
+      {
+        "kind": "minor",
+        "name": "The Street Violinist",
+        "text": "A killer between movements. The league holding the violin draws one Fortune card when it claims it and chooses where the next Contract Taker appears.\n\n**Peril:** The bow hides something long and sharp.\n**Challenge:** Get the list of who else is in the station out of them.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Pencil",
+        "text": "Something small and sharp from a newsstand. The character holding it adds one Fortune die to Brawl rolls.\n\n**Peril:** The newsagent keeps more than magazines under the counter.\n**Challenge:** Grab it and turn round in time.",
+        "tags": [],
+        "reward": "",
+        "x": 26,
+        "y": 17
+      },
+      {
+        "kind": "minor",
+        "name": "The Transit Office",
+        "text": "Speakers and signals for the whole station. The league holding it may move one commuter crowd up to 6\" at the start of each turn.\n\n**Peril:** A transit cop is inside, and he has locked the door.\n**Challenge:** Get on the public address and send the crowd where you want it.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 28
+      },
+      {
+        "kind": "minor",
+        "name": "A Street Surgeon's Kit",
+        "text": "Stitches and worse. While a league holds it, once per turn one of its characters may re-roll a failed Recovery check.\n\n**Peril:** The kit's owner is halfway through a patient and will not be hurried.\n**Challenge:** Patch yourself up with shaking hands while the board counts down.",
+        "tags": [],
+        "reward": "",
+        "x": 12,
+        "y": 28
+      }
+    ],
+    "rules": [
+      {
+        "name": "Contract Takers",
+        "text": "At the end of each turn, place one Level 1 Brawler Backup character at a random table edge. It moves and attacks the Wick Leader and never claims plot points. The Camorra treat it as a friend."
+      },
+      {
+        "name": "Mind the Doors",
+        "text": "Wick's Circle wins the moment its Leader claims the Train Doors. The Camorra win if the Wick Leader is knocked out, or if the doors are unclaimed at the end of Turn 6."
+      },
+      {
+        "name": "Twist: Bounty Doubled",
+        "text": "End of Turn 3. Place two Contract Takers at the end of each turn instead of one."
+      },
+      {
+        "name": "Campaign: Part 2 of 3",
+        "text": "John Wick: Chapter 2 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the Camorra. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. Carry-over: the winner of Part 1 draws one extra Fortune card before the first turn. Played on its own, ignore this rule."
+      }
+    ],
+    "victory": "See Mind the Doors.",
+    "award": "",
+    "notes": "Wick has two windows. Turn 4 is the tight one, so a player who is nearly there should think about holding back and keeping the Leader healthy for Turn 6. The Camorra should stand near the doors early and let the Contract Takers do the chasing. Use Cassian as the Camorra's blade. Suggested leagues: John Wick with a Bowery Sidekick against Cassian and Camorra Security.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Are two Contract Takers per turn too many?",
+        "Can the doors simply be blocked by bodies?",
+        "Do players use the Turn 4 window?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Wick's Circle",
+          "w": 6,
+          "h": 20,
+          "x": 3,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Track",
+          "w": 36,
+          "h": 4,
+          "x": 18,
+          "y": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Stairwell",
+          "w": 4,
+          "h": 4,
+          "x": 13,
+          "y": 13
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Stairwell",
+          "w": 4,
+          "h": 4,
+          "x": 25,
+          "y": 22
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Commuters",
+          "w": 6,
+          "h": 5,
+          "x": 18,
+          "y": 21
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Commuters",
+          "w": 5,
+          "h": 5,
+          "x": 30,
+          "y": 12
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Transit office",
+          "w": 5,
+          "h": 4,
+          "x": 30,
+          "y": 30
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Turnstiles",
+          "w": 10,
+          "h": 2,
+          "x": 18,
+          "y": 31
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "the-last-train"
+  }
+}

@@ -11,7 +11,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "The Red Circle is a nightclub and bathhouse in lower Manhattan, owned through three shell companies by Viggo Tarasov. Under the strobe lights there is a dance floor packed wall to wall, a long bar, a VIP lounge and, behind a curtain of steam, a spa with heated pools where the Bratva do business. Tonight Viggo's son Iosef is in those pools, drinking, laughing and telling anyone who will listen about the car he stole.\n\nHe should have checked whose car it was. John Wick has found out where Iosef spends his nights, and he is not here to talk. Viggo's men have their orders: get Iosef out alive, whatever it costs. They cannot drag the boss's son anywhere he does not want to go. They can only clear his path, steer him from the camera room and stand between him and the man hunting him.\n\nThe first shot goes off at the coat check. Iosef hears it over the music, grabs a towel and runs barefoot for the back of the club. Francis the bouncer is still at the VIP door, the manager's safe is open for the night's count and the DJ has no idea anything is wrong. Somewhere across town, Kirill is already on his way.",
     "hooks": [
       "They stole the car and killed the dog. Iosef Tarasov is in the spa, and you are done talking.",
@@ -93,6 +93,10 @@
       {
         "name": "Twist: Kirill Arrives",
         "text": "End of Turn 3. The character the Bratva set aside walks in through the club entrance. Place it touching the south edge within 6\" of the centre. It is ready to activate from Turn 4. If the Bratva league has no Sidekick or Ally, set aside any one character instead."
+      },
+      {
+        "name": "Campaign: Part 1 of 3",
+        "text": "John Wick is a three-part campaign for two players: one plays Wick's Circle in every part, the other the Tarasov Bratva. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. Played on its own, ignore this rule."
       }
     ],
     "victory": "See The Boss's Son: Wick's Circle wins by claiming Iosef. The Bratva win if he escapes or is still free at the end of Turn 6.",

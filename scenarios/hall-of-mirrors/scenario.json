@@ -1,0 +1,239 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Reflections of the Soul",
+    "author": "Ivan and Claude",
+    "tagline": "He is right there. And there. And there.",
+    "setting": "",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "version": "1.0",
+    "background": "The new exhibition at a Manhattan museum is a maze of mirrors, coloured light and recorded voices telling visitors to reflect on themselves. Tonight the galleries are full of black suits, and Santino D'Antonio is somewhere in the middle of them.\n\nSantino knows a simple rule: if he can reach the Continental, nobody can touch him there. All he has to do is walk out of the north doors. Ares, who speaks with her hands and fights with a knife, will buy him the time.\n\nThe narrator welcomes you to the installation. The lights turn red. A hundred John Wicks raise their pistols.",
+    "hooks": [
+      "He does not get to sanctuary.",
+      "Get the boss to the north doors. Use the glass."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Wick's Circle deploys within 6\" of the south edge. The Camorra deploy anywhere more than 12\" from the south edge, and their Leader starts more than 10\" from the north edge."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A mirror gallery on a 3' x 3' table. Eight mirror walls (block line of sight) form a staggered maze across the middle. The lit plinths (obscuring) sit between them and the reflecting pool (difficult) is central. The north doors are the Camorra's exit.",
+      "plotPoints": "Place all five plot points openly, as shown on the map.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The North Doors",
+        "text": "The way to sanctuary. Only the Camorra Leader may claim them, from Turn 3.\n\n**Peril:** The last gallery is long, bright and offers nowhere to stand unseen.\n**Challenge:** Force the fire bar and get through before the alarm seals them.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 7
+      },
+      {
+        "kind": "minor",
+        "name": "The Control Room",
+        "text": "Lights and mirrors answer to this desk. The league holding it may move one mirror wall up to 4\" at the start of each turn, never onto a character.\n\n**Peril:** The guard has barricaded himself in and shoots at shadows.\n**Challenge:** Work the desk until the maze does what you want.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 19
+      },
+      {
+        "kind": "minor",
+        "name": "The Contract Phone",
+        "text": "Santino's line to the contract on Wick. Worth it at game end: see Sanctuary.\n\n**Peril:** It sits in a lit case with pressure plates on every side.\n**Challenge:** Lift it out without setting the case screaming.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Blade",
+        "text": "A long knife from an exhibit case. The character holding it adds one Fortune die to Brawl rolls.\n\n**Peril:** Broken glass carpets the floor around the case.\n**Challenge:** Draw it clean and get your guard up.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 22
+      },
+      {
+        "kind": "minor",
+        "name": "The Narrator's Booth",
+        "text": "The recorded voice, live. When a league claims it, that league draws two Fortune cards.\n\n**Peril:** The speakers are deafening, and you cannot hear who is behind you.\n**Challenge:** Cut the recording and put your own voice out to confuse the other side.",
+        "tags": [],
+        "reward": "",
+        "x": 10,
+        "y": 27
+      }
+    ],
+    "rules": [
+      {
+        "name": "Which One Is Real",
+        "text": "A character targeted by a shooting attack adds one Fortune die to its Dodge roll."
+      },
+      {
+        "name": "Sanctuary",
+        "text": "The Camorra win the moment their Leader claims the North Doors. Wick's Circle wins the moment the Camorra Leader is knocked out. If Turn 6 ends and neither has happened, the league holding the Contract Phone wins. If nobody holds it, the Camorra win."
+      },
+      {
+        "name": "Twist: The Lights Change",
+        "text": "End of Turn 3. Every reflection moves. Each player, starting with Wick's, moves one enemy character up to 4\" in any direction, not into contact with anyone."
+      },
+      {
+        "name": "Campaign: Part 3 of 3",
+        "text": "John Wick: Chapter 2 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the Camorra. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. Carry-over: the winner of Part 2 draws one extra Fortune card before the first turn. Played on its own, ignore this rule."
+      }
+    ],
+    "victory": "See Sanctuary.",
+    "award": "",
+    "notes": "Guns are weak here, so bring people who can fight up close. The Camorra Leader should not sprint: the doors open for him from Turn 3, and a Leader alone at the far end is a Leader caught. The Control Room can seal a lane or open one. Suggested leagues: John Wick against Santino as Leader with Ares and Camorra Security.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Does Santino reach the doors on Turn 3 too often?",
+        "Is the extra Dodge die enough to feel like mirrors?",
+        "Does anyone go for the Contract Phone?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Wick's Circle",
+          "w": 24,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "exit",
+          "label": "North doors",
+          "w": 8,
+          "h": 2,
+          "x": 18,
+          "y": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Mirror",
+          "w": 7,
+          "h": 1,
+          "x": 12,
+          "y": 12
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Mirror",
+          "w": 7,
+          "h": 1,
+          "x": 24,
+          "y": 12
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Mirror",
+          "w": 7,
+          "h": 1,
+          "x": 6,
+          "y": 25
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Mirror",
+          "w": 7,
+          "h": 1,
+          "x": 18,
+          "y": 23
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Mirror",
+          "w": 7,
+          "h": 1,
+          "x": 30,
+          "y": 17
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Mirror",
+          "w": 1,
+          "h": 6,
+          "x": 13,
+          "y": 17
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Mirror",
+          "w": 1,
+          "h": 6,
+          "x": 23,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Mirror",
+          "w": 7,
+          "h": 1,
+          "x": 22,
+          "y": 29
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Reflecting pool",
+          "w": 6,
+          "h": 6,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Control room",
+          "w": 4,
+          "h": 4,
+          "x": 5,
+          "y": 15
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Plinth",
+          "w": 3,
+          "h": 3,
+          "x": 29,
+          "y": 28
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "hall-of-mirrors"
+  }
+}

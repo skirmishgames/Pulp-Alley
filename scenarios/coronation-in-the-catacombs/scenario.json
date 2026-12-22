@@ -1,0 +1,212 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Coronation in the Catacombs",
+    "author": "Ivan and Claude",
+    "tagline": "Rome is having a party. You were not invited, and you have an appointment with the host.",
+    "setting": "",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "version": "1.0",
+    "background": "Under the ruins of old Rome, Gianna D'Antonio is taking her family's seat at the High Table. There is a band, a crowd, a private bathing chamber and, winding under all of it, miles of tunnels that have not seen daylight in two thousand years.\n\nSantino D'Antonio holds John Wick's blood marker, and he has called it in: his sister must not keep the seat. Wick has no choice about the job. Gianna's bodyguard Cassian has no intention of letting anyone near her.\n\nThe tailor has delivered the suit, the sommelier has delivered the weapons, and they are waiting in the dark where Wick asked for them. The music starts.",
+    "hooks": [
+      "Honour the marker. Then get out of Rome alive.",
+      "Nobody touches her. And if somebody does, nobody leaves."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Wick's Circle deploys within 6\" of the south edge (the tunnel mouth). The Camorra deploy anywhere more than 14\" from the south edge."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "Roman ruins and catacombs on a 3' x 3' table. Gianna's chamber (blocks line of sight) is north. The party floor with its stage (difficult) fills the centre. Broken columns (block line of sight) and two tunnel runs (obscuring) flank it east and west. A rubble fall (difficult) lies south-east.",
+      "plotPoints": "Place all five plot points openly, as shown on the map.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "Gianna D'Antonio",
+        "text": "Alone in her chamber. Only Wick's Circle may claim her. The character that claims her is the Marked Man: see Get Out of Rome.\n\n**Peril:** Her guards stand in the doorway, and the floor is wet marble.\n**Challenge:** Get the door shut behind you and finish what the marker demands.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 7
+      },
+      {
+        "kind": "minor",
+        "name": "The Sommelier's Stash",
+        "text": "Weapons laid down in the dark. The character holding it adds one Fortune die to Shoot rolls.\n\n**Peril:** The alcove is rigged by a man who expects the wrong visitor.\n**Challenge:** Find the case by touch and load before the light reaches you.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 26
+      },
+      {
+        "kind": "minor",
+        "name": "The Tailored Suit",
+        "text": "A jacket lined to stop bullets. The character holding it adds one Fortune die to Health checks.\n\n**Peril:** The fitting room is full of guests who carry guns under their silk.\n**Challenge:** Get the jacket on and button it while the room turns on you.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 26
+      },
+      {
+        "kind": "minor",
+        "name": "The Tunnel Map",
+        "text": "Every passage under the party. While a league holds it, its characters may move from one tunnel run into the other by ending a move inside either.\n\n**Peril:** The ceiling is coming down a handful at a time.\n**Challenge:** Read the old markings and work out which passage still goes through.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 13
+      },
+      {
+        "kind": "minor",
+        "name": "The Band",
+        "text": "When a league claims it, that league draws two Fortune cards.\n\n**Peril:** The stage is high, lit and in everyone's view.\n**Challenge:** Make the music loud enough to cover whatever comes next.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 19
+      }
+    ],
+    "rules": [
+      {
+        "name": "Get Out of Rome",
+        "text": "The Marked Man escapes by ending a move touching the south edge. Wick's Circle scores 2 victory points for claiming Gianna and 3 more if the Marked Man escapes. The Camorra score 3 if Gianna is never claimed, or 3 if the Marked Man is knocked out before escaping."
+      },
+      {
+        "name": "Family Business",
+        "text": "At the end of Turn 6, or when the Marked Man escapes or is knocked out, each league also scores 1 victory point for each minor plot point it holds. Most victory points wins. A tie is a draw."
+      },
+      {
+        "name": "Twist: Lights Out",
+        "text": "End of Turn 3. The party's power fails. For the rest of the game no character may shoot at a target more than 8\" away."
+      },
+      {
+        "name": "Campaign: Part 1 of 3",
+        "text": "John Wick: Chapter 2 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the Camorra. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. Played on its own, ignore this rule."
+      }
+    ],
+    "victory": "See Get Out of Rome and Family Business.",
+    "award": "",
+    "notes": "Wick has to go all the way in and all the way out. The Camorra should not crowd the chamber door with everyone, because the walk home is where Wick is weakest. Lights Out helps whoever is closer, which is usually the defender. Gianna is a plot point only, not a figure. Suggested leagues: John Wick against the Camorra with Cassian and Camorra Security.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Is the trip back too long after a late claim?",
+        "Does Lights Out favour the defender too much?",
+        "Do the tunnels get used?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Wick's Circle",
+          "w": 24,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Gianna's chamber",
+          "w": 10,
+          "h": 4,
+          "x": 18,
+          "y": 4
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Party floor",
+          "w": 12,
+          "h": 8,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "West tunnel",
+          "w": 4,
+          "h": 20,
+          "x": 4,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "East tunnel",
+          "w": 4,
+          "h": 20,
+          "x": 32,
+          "y": 18
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Column",
+          "w": 2,
+          "h": 2,
+          "x": 11,
+          "y": 21
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Column",
+          "w": 2,
+          "h": 2,
+          "x": 25,
+          "y": 21
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Column",
+          "w": 2,
+          "h": 2,
+          "x": 13,
+          "y": 11
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Column",
+          "w": 2,
+          "h": 2,
+          "x": 23,
+          "y": 11
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Rubble",
+          "w": 4,
+          "h": 3,
+          "x": 22,
+          "y": 29
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "coronation-in-the-catacombs"
+  }
+}

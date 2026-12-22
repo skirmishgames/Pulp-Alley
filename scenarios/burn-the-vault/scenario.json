@@ -1,0 +1,212 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Burn the Vault",
+    "author": "Ivan and Claude",
+    "tagline": "Viggo keeps his fortune under a church. God is not the one watching it.",
+    "setting": "",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "version": "1.0",
+    "background": "On a quiet street in Little Russia stands a church with a very busy basement. Behind the altar, past a priest who never looks up, is the Tarasov vault: stacked cash, gold, and the files Viggo uses to keep judges and police captains polite. It is the real source of his power in New York.\n\nJohn Wick has missed Iosef once, and he does not intend to chase him across the city. He means to make Viggo give up his son, and the fastest way is to set fire to everything Viggo owns. The Bratva have the doors, the pews and the numbers.\n\nEvening service has just ended. The last of the faithful are leaving by the front steps when the priest sees who is walking up them, and reaches under his cassock.",
+    "hooks": [
+      "Burn it all, and Viggo will come to you.",
+      "The Boogeyman is on the church steps. If that vault burns, so do you."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Wick's Circle deploys within 6\" of the south edge. The Bratva deploy in the north half, more than 8\" from any Wick character. The Bratva set aside one Sidekick or Ally for the twist."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A church on a 3' x 3' table. The nave runs north from the doors with two blocks of pews (difficult) and pillars (block line of sight). The altar screen (obscuring) stands before the vault stairs in the north. The choir loft (difficult) is north-west, the vestry (blocks line of sight) east and the car park (obscuring cars) south-west.",
+      "plotPoints": "Place all five plot points openly, as shown on the map.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "Viggo's Vault",
+        "text": "The strongroom behind the altar. Only Wick's Circle may claim it, and claiming it sets it alight: see Light It Up.\n\n**Peril:** The stair down is narrow, and the vault door has a man with a shotgun behind it.\n**Challenge:** Get the door open and get a flame to the money before anyone can drag it out.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 8
+      },
+      {
+        "kind": "minor",
+        "name": "The Priest",
+        "text": "He has blessed every bag that went downstairs. While Wick's Circle holds him, its characters add one Fortune die to attempts on the vault.\n\n**Peril:** The holy man carries a pistol and prays with his eyes open.\n**Challenge:** Persuade him that this is a very good night to remember which key is which.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 19
+      },
+      {
+        "kind": "minor",
+        "name": "The Choir Loft",
+        "text": "A rifle position over the whole nave. The character holding it adds one Fortune die to Shoot rolls.\n\n**Peril:** The loft stair creaks, and the rail is rotten where you most want to lean on it.\n**Challenge:** Get up, clear the organ pipes and set up a firing line.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 11
+      },
+      {
+        "kind": "minor",
+        "name": "The Blackmail Files",
+        "text": "Photographs and ledgers on half the officials in the city. Worth 2 victory points.\n\n**Peril:** A guard dog is chained beside the filing cabinet, and the chain is long.\n**Challenge:** Stuff the right folders inside your coat and leave the rest to burn.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 13
+      },
+      {
+        "kind": "minor",
+        "name": "The Jerry Cans",
+        "text": "Fuel in the boot of a parked car. Wick's Circle may not attempt the vault in Turn 1 unless it holds the cans.\n\n**Peril:** The car has a driver asleep inside, and fumes all round him.\n**Challenge:** Haul the fuel out quietly and get the lids to seal.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 28
+      }
+    ],
+    "rules": [
+      {
+        "name": "Light It Up",
+        "text": "When Wick's Circle claims the vault it burns. Remove the plot point. The altar area within 6\" of where it stood counts as perilous for the rest of the game."
+      },
+      {
+        "name": "Ashes or Empire",
+        "text": "At the end of Turn 6, Wick's Circle scores 3 victory points if the vault burned. The Bratva score 3 if it did not. Each league also scores 1 for each minor plot point it holds (2 for the Blackmail Files). The Bratva score 1 for each Wick character knocked out. Most victory points wins. A tie goes to whoever won the vault."
+      },
+      {
+        "name": "Twist: Viggo Is Calling",
+        "text": "End of Turn 3. Every phone in the church rings. The set-aside Bratva character arrives touching the south edge and may activate from Turn 4. The Bratva draw one Fortune card."
+      },
+      {
+        "name": "Campaign: Part 2 of 3",
+        "text": "John Wick is a three-part campaign for two players: one plays Wick's Circle in every part, the other the Tarasov Bratva. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. Carry-over: the winner of Part 1 draws one extra Fortune card before the first turn. Played on its own, ignore this rule."
+      }
+    ],
+    "victory": "See Ashes or Empire: victory points at the end of Turn 6, with 3 for the fate of the vault.",
+    "award": "",
+    "notes": "The Bratva start on the vault and Wick starts at the doors, so the first two turns are about getting up the nave. The Jerry Cans are a choice: a detour that buys a Turn 1 attempt. The twist arrives behind Wick's league, as trouble should. Suggested leagues: John Wick (with Marcus if you have the roster room) against Viggo and Avi with Bratva Gunmen.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Can Wick reach the vault by Turn 4?",
+        "Are the Jerry Cans worth the detour?",
+        "Is 3 victory points enough for the vault?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Wick's Circle",
+          "w": 24,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Pews",
+          "w": 7,
+          "h": 8,
+          "x": 12,
+          "y": 22
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Pews",
+          "w": 7,
+          "h": 8,
+          "x": 24,
+          "y": 22
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Altar screen",
+          "w": 10,
+          "h": 1,
+          "x": 18,
+          "y": 13
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Choir loft",
+          "w": 5,
+          "h": 5,
+          "x": 8,
+          "y": 11
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Vestry",
+          "w": 5,
+          "h": 6,
+          "x": 29,
+          "y": 20
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Car",
+          "w": 5,
+          "h": 3,
+          "x": 8,
+          "y": 28
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 9,
+          "y": 18
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 27,
+          "y": 27
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 23,
+          "y": 13
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "burn-the-vault"
+  }
+}

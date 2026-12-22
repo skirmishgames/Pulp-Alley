@@ -1,0 +1,216 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Round the Arc",
+    "author": "Ivan and Claude",
+    "tagline": "Twelve roads meet here. None of the drivers intend to stop.",
+    "setting": "",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "version": "1.0",
+    "background": "Paris, the last dark hour. The duel is at Sacre-Coeur at sunrise, and the Marquis would much prefer that John Wick missed it. The price on Wick's head has been raised again, and a radio voice reads it out with obvious enjoyment.\n\nBetween Wick and the hill stands the Arc de Triomphe and the widest, fastest roundabout in Europe. The traffic does not care who is shooting at whom.\n\nA horn blares. Headlights sweep the arch. Somebody opens a car door at speed.",
+    "hooks": [
+      "Get across and get to the hill. Dawn will not wait.",
+      "He does not leave this roundabout."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Wick's Circle deploys within 6\" of the south edge. The High Table deploys within 12\" of the north edge, and may place one character under the arch. Wick's Circle sets aside one Ally for the twist (any one character if it has no Ally)."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "The Place de l'Etoile on a 3' x 3' table. The arch (obscuring) stands in the centre on a traffic island. Around it the roadway is perilous in four broad bands. Stalled cars and a delivery van (obscuring) and lamp posts give cover, and the avenue to Montmartre leaves by the north edge.",
+      "plotPoints": "Place all five plot points openly, as shown on the map.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Road North",
+        "text": "Only the Wick Leader may claim it, from Turn 4.\n\n**Peril:** Six lanes of headlights, and the last one has a gunman hanging out of the window.\n**Challenge:** Flag down or take a car and point it at the hill.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 7
+      },
+      {
+        "kind": "minor",
+        "name": "Under the Arch",
+        "text": "The character holding it adds one Fortune die to Shoot rolls.\n\n**Peril:** The guardians of the flame are armed tonight.\n**Challenge:** Climb to a firing step and command the circle.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Armoury Car",
+        "text": "A boot full of weapons. When a league claims it, that league draws two Fortune cards.\n\n**Peril:** The car is still rolling with nobody at the wheel.\n**Challenge:** Get the boot open and take what you can carry.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 21
+      },
+      {
+        "kind": "minor",
+        "name": "The Radio Voice",
+        "text": "The broadcast that tells every hunter where to look. If Wick's Circle holds it, no more Hunters appear. If the High Table holds it, two appear each turn.\n\n**Peril:** The transmitter is in a van with its engine running and its doors locked.\n**Challenge:** Get on air and send them somewhere else.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 12
+      },
+      {
+        "kind": "minor",
+        "name": "The Motorbike",
+        "text": "The character holding it may, once per game, move up to 24\" in one activation.\n\n**Peril:** The rider is not finished with it.\n**Challenge:** Get on, find the clutch and thread the traffic.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 27
+      }
+    ],
+    "rules": [
+      {
+        "name": "Traffic",
+        "text": "The roadway bands are perilous. A character that goes down on the roadway is hit by traffic: move it 1d6\" around the circle, clockwise."
+      },
+      {
+        "name": "Hunters",
+        "text": "At the end of each turn, place one Level 1 Brawler Backup character at a random table edge. It attacks the Wick Leader. The High Table treats it as a friend."
+      },
+      {
+        "name": "Before Sunrise",
+        "text": "Wick's Circle wins the moment its Leader claims the Road North. The High Table wins if the Wick Leader is knocked out, or if the road is unclaimed at the end of Turn 6."
+      },
+      {
+        "name": "Twist: A Man and His Dog",
+        "text": "End of Turn 3. The set-aside Wick character arrives touching any table edge and may activate from Turn 4."
+      },
+      {
+        "name": "Campaign: Part 3 of 3",
+        "text": "John Wick: Chapter 4 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the High Table. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. Carry-over: the winner of Part 2 draws one extra Fortune card before the first turn. Played on its own, ignore this rule."
+      }
+    ],
+    "victory": "See Before Sunrise.",
+    "award": "",
+    "notes": "The Road North opens at Turn 4, so arriving early only draws fire. Cross in pairs and keep the Leader off the roadway when you can. The Radio Voice is the swing: it either stops the Hunters or doubles them. To finish the story with a third player, play Sunrise at Sacre-Coeur next. Suggested leagues: John Wick with Mr. Nobody set aside against Chidi and High Table Enforcers.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Is the roadway too deadly?",
+        "Does the Radio Voice decide the game?",
+        "Is Turn 4 the right opening turn?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Wick's Circle",
+          "w": 24,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "The arch",
+          "w": 7,
+          "h": 4,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Roadway",
+          "w": 22,
+          "h": 3,
+          "x": 18,
+          "y": 12
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Roadway",
+          "w": 22,
+          "h": 3,
+          "x": 18,
+          "y": 26
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Roadway",
+          "w": 3,
+          "h": 10,
+          "x": 10,
+          "y": 19
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Roadway",
+          "w": 3,
+          "h": 10,
+          "x": 26,
+          "y": 19
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Van",
+          "w": 5,
+          "h": 3,
+          "x": 12,
+          "y": 7
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Stalled cars",
+          "w": 4,
+          "h": 5,
+          "x": 5,
+          "y": 13
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Stalled cars",
+          "w": 4,
+          "h": 5,
+          "x": 31,
+          "y": 22
+        },
+        {
+          "shape": "rect",
+          "kind": "exit",
+          "label": "North avenue",
+          "w": 10,
+          "h": 2,
+          "x": 18,
+          "y": 1
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "round-the-arc"
+  }
+}

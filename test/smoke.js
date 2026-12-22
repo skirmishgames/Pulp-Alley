@@ -35,10 +35,11 @@ function checkData() {
   for (const set of fc.sets) {
     try {
       const d = readJSON(set.file);
-      if (!Array.isArray(d.cards) || !d.cards.length) fail(set.file, 'no cards');
+      const items = set.kind === 'vehicles' ? d.vehicles : d.cards;
+      if (!Array.isArray(items) || !items.length) fail(set.file, 'nothing in the set');
     } catch (err) { fail(set.file, err.message); }
   }
-  console.log(`data: ${sc.entries.length} scenarios, ${fc.sets.length} fan card sets`);
+  console.log(`data: ${sc.entries.length} scenarios, ${fc.sets.length} fan sets`);
   const themes = [...new Set(sc.entries.map(e => String(e.theme).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')))];
   const about = readJSON('scenarios/themes.json').themes;
   for (const t of new Set(sc.entries.map(e => e.theme))) if (!about[t]) fail('scenarios/themes.json', `no description for ${t}`);

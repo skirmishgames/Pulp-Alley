@@ -1,5 +1,6 @@
-// fanCards.js: the Fan Made Cards page. Ready-made sets of character cards
-// (fancards/index.json lists them) that can be previewed and added to My Cards.
+// fanCards.js: the Fan Made Cards, Vehicles and Gadgets pages. Ready-made sets
+// (fancards/index.json lists them; "kind" picks the page) that can be previewed
+// and added to My Cards or My Vehicles.
 //
 // Adding a set never changes or removes anything already in My Cards. Each
 // card in a set has a fixed id, so a card that is already in My Cards
@@ -9,6 +10,17 @@
 // browser, as it is added.
 
 const FC_TYPE_ORDER = ['Leader', 'Sidekick', 'Ally', 'Follower', 'Gang', 'Creature', 'Villain', 'Associate', 'Custom', 'Gear'];
+const FC_KINDS = {
+  cards: { tab: 'fan-cards', root: 'fc-root', title: 'Fan Made Cards', one: 'card', mine: 'My Cards',
+    intro: 'Ready-made card sets for themes and settings. Preview a set to see every card, then add it to My Cards to edit, print or build a league with the cards like any of your own. Adding a set only adds cards: nothing already in My Cards is changed or removed. The cards come without portraits, so add your own art in the designer.' },
+  gadgets: { tab: 'fan-gadgets', root: 'fg-root', title: 'Fan Made Gadgets', one: 'card', mine: 'My Cards',
+    intro: 'Themed Gear cards: official Gear and Gadgets (Core Rules p. 95-96) with new names. Add a set to My Cards to print it or hand it out in a league. Nothing you already have is changed or removed.' },
+  vehicles: { tab: 'fan-vehicles', root: 'fv-root', title: 'Fan Made Vehicles', one: 'vehicle', mine: 'My Vehicles',
+    intro: 'Vehicle cards for the Gadgets, Guns & Vehicles rules. Add a set to My Vehicles to edit it, add your own picture or print it. Nothing you already have is changed or removed.' },
+};
+const fcKind = (entry) => FC_KINDS[entry.kind] || FC_KINDS.cards;
+const fcItems = (set) => set.vehicles || set.cards;
+const fcSaved = (entry) => entry.kind === 'vehicles' ? getAllVehicles() : getAllCards();
 let fcIndexCache = null;
 const fcSetCache = {};
 // Card images drawn for the preview, reused when the set is added.
@@ -27,7 +39,7 @@ async function fcLoadSet(entry) {
   const r = await fetch(entry.file, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`"${entry.title}" could not be loaded right now.`);
   const data = await r.json();
-  if (!data || !Array.isArray(data.cards)) throw new Error(`"${entry.title}" is not a card set.`);
+  if (!data || !Array.isArray(fcItems(data))) throw new Error(`"${entry.title}" is not a card set.`);
   fcSetCache[entry.id] = data;
   return data;
 }
@@ -51,9 +63,10 @@ async function fcDrawCard(formData) {
   return cv.toDataURL('image/png');
 }
 
+// { dataURL, sizeKey }. sizeKey is only set for vehicles, which come in three sizes.
 async function fcDrawCached(entry, c) {
   const m = fcPngCache[entry.id] || (fcPngCache[entry.id] = {});
-  if (!m[c.id]) m[c.id] = await fcDrawCard(c.formData);
+  if (!m[c.id]) m[c.id] = entry.kind === 'vehicles' ? await vehRenderPNG(c.formData, null) : { dataURL: await fcDrawCard(c.formData) };
   return m[c.id];
 }
 
@@ -69,20 +82,22 @@ async function fcFontsReady() {
 // Adds every card of the set that is not in My Cards yet. Returns counts.
 async function fcAddSet(entry, onProgress) {
   const set = await fcLoadSet(entry);
-  const have = new Set((await getAllCards()).map(c => c.id));
-  const missing = set.cards.filter(c => c && c.id && !have.has(c.id));
+  const have = new Set((await fcSaved(entry)).map(c => c.id));
+  const missing = fcItems(set).filter(c => c && c.id && !have.has(c.id));
   await fcFontsReady();
   const now = Date.now();
   for (let i = 0; i < missing.length; i++) {
     const c = missing[i];
     if (onProgress) onProgress(i + 1, missing.length);
-    const pngDataURL = await fcDrawCached(entry, c);
-    await saveCard({
+    const png = await fcDrawCached(entry, c);
+    if (entry.kind === 'vehicles') {
+      await saveVehicle({ id: c.id, formData: { ...c.formData }, sizeKey: png.sizeKey, pngDataURL: png.dataURL, fanSet: entry.id, createdAt: now, updatedAt: now });
+    } else await saveCard({
       id: c.id,
       formData: { ...c.formData },
       portraitDataURL: null,
       portraitView: { scale: 1, offsetX: 0, offsetY: 0 },
-      pngDataURL,
+      pngDataURL: png.dataURL,
       fanSet: entry.id,
       createdAt: now,
       updatedAt: now,
@@ -90,10 +105,17 @@ async function fcAddSet(entry, onProgress) {
     // Let the page breathe so the progress text updates on slow devices.
     if (i % 8 === 7) await new Promise(r => setTimeout(r, 0));
   }
-  return { added: missing.length, already: set.cards.length - missing.length, total: set.cards.length };
+  return { added: missing.length, already: fcItems(set).length - missing.length, total: fcItems(set).length };
 }
 
-function fcShowInMyCards(theme) {
+function fcShowMine(entry) {
+  if (entry.kind === 'vehicles') {
+    activateTab('vehicles');
+    document.getElementById('vc-list')?.scrollIntoView();
+    return;
+  }
+  const theme = entry.theme;
+  setGallerySection(entry.kind === 'gadgets' ? 'assets' : 'characters');
   activateTab('gallery');
   const sel = document.getElementById('gallery-theme-filter');
   if (!sel) return;
@@ -105,26 +127,28 @@ function fcShowInMyCards(theme) {
   });
 }
 
-// The Add to My Cards button, Show in My Cards button and status line for one set.
+// The Add button, Show button and status line for one set.
 // Used by the set tile and by the preview page. onChange gets the ids now in My Cards.
 function fcAddControls(entry, set, onChange) {
-  const status = scH('p', { class: 'fc-status hint' }, 'Checking My Cards…');
-  const addBtn = scH('button', { type: 'button', class: 'btn-primary' }, '＋ Add to My Cards');
-  const showBtn = scH('button', { type: 'button', class: 'btn-secondary', hidden: true, onclick: () => fcShowInMyCards(entry.theme) }, 'Show in My Cards');
+  const { mine, one } = fcKind(entry);
+  const many = (n) => `${n} ${one}${n === 1 ? '' : 's'}`;
+  const status = scH('p', { class: 'fc-status hint' }, `Checking ${mine}…`);
+  const addBtn = scH('button', { type: 'button', class: 'btn-primary' }, `＋ Add to ${mine}`);
+  const showBtn = scH('button', { type: 'button', class: 'btn-secondary', hidden: true, onclick: () => fcShowMine(entry) }, `Show in ${mine}`);
 
   const refresh = async () => {
-    const ids = new Set((await getAllCards()).map(c => c.id));
-    const inMine = set.cards.filter(c => ids.has(c.id)).length;
-    const total = set.cards.length;
+    const ids = new Set((await fcSaved(entry)).map(c => c.id));
+    const inMine = fcItems(set).filter(c => ids.has(c.id)).length;
+    const total = fcItems(set).length;
     showBtn.hidden = inMine === 0;
     if (inMine === total) {
-      addBtn.disabled = true; addBtn.textContent = '✓ All in My Cards';
-      status.textContent = `All ${total} cards are in My Cards.`;
+      addBtn.disabled = true; addBtn.textContent = `✓ All in ${mine}`;
+      status.textContent = `All ${total} ${one}s are in ${mine}.`;
     } else {
-      addBtn.disabled = false; addBtn.textContent = inMine ? `＋ Add the other ${total - inMine}` : '＋ Add to My Cards';
+      addBtn.disabled = false; addBtn.textContent = inMine ? `＋ Add the other ${total - inMine}` : `＋ Add to ${mine}`;
       status.textContent = inMine
-        ? `${inMine} of ${total} cards are already in My Cards. Adding brings in the other ${total - inMine} and leaves yours as they are.`
-        : `Adds ${total} cards to My Cards. Nothing you already have is changed or removed.`;
+        ? `${inMine} of ${total} ${one}s are already in ${mine}. Adding brings in the other ${total - inMine} and leaves yours as they are.`
+        : `Adds ${many(total)} to ${mine}. Nothing you already have is changed or removed.`;
     }
     if (onChange) onChange(ids);
   };
@@ -132,11 +156,11 @@ function fcAddControls(entry, set, onChange) {
   addBtn.addEventListener('click', async () => {
     addBtn.disabled = true;
     try {
-      const res = await fcAddSet(entry, (i, n) => { status.textContent = `Drawing card ${i} of ${n}…`; });
+      const res = await fcAddSet(entry, (i, n) => { status.textContent = `Drawing ${one} ${i} of ${n}…`; });
       await refresh();
       status.textContent = res.added
-        ? `Added ${res.added} card${res.added === 1 ? '' : 's'} to My Cards.` + (res.already ? (res.already === 1 ? ' 1 was already there and was left as it is.' : ` ${res.already} were already there and were left as they are.`) : '')
-        : 'Every card in this set is already in My Cards.';
+        ? `Added ${many(res.added)} to ${mine}.` + (res.already ? (res.already === 1 ? ' 1 was already there and was left as it is.' : ` ${res.already} were already there and were left as they are.`) : '')
+        : `Every ${one} in this set is already in ${mine}.`;
       if (typeof refreshBackupBanner === 'function') refreshBackupBanner();
       if (typeof homeRefreshCounts === 'function') homeRefreshCounts();
     } catch (e) {
@@ -152,7 +176,7 @@ function fcSetTile(entry) {
   const meta = scH('p', { class: 'sc-fan-meta' }, entry.author ? 'by ' + entry.author : '');
   const counts = scH('p', { class: 'fc-counts' });
   const status = scH('p', { class: 'fc-status hint' }, 'Loading…');
-  const previewBtn = scH('button', { type: 'button', class: 'btn-ghost fc-list-btn', disabled: true, onclick: () => fcShowPreview(entry) }, 'Preview cards');
+  const previewBtn = scH('button', { type: 'button', class: 'btn-ghost fc-list-btn', disabled: true, onclick: () => fcShowPreview(entry) }, `Preview ${fcKind(entry).one}s`);
   const actions = scH('div', { class: 'fc-actions' }, previewBtn);
 
   const tile = scH('article', { class: 'panel fc-set', 'data-set': entry.id },
@@ -161,16 +185,24 @@ function fcSetTile(entry) {
     counts, actions, status);
 
   fcLoadSet(entry).then(set => {
+    const done = () => {
+      previewBtn.disabled = false;
+      const ctl = fcAddControls(entry, set);
+      actions.insertBefore(ctl.addBtn, previewBtn);
+      actions.insertBefore(ctl.showBtn, previewBtn);
+      status.replaceWith(ctl.status);
+    };
+    if (entry.kind === 'vehicles') {
+      counts.textContent = `${set.vehicles.length} vehicles: ${set.vehicles.map(v => v.formData.name).join(', ')}.`;
+      done();
+      return;
+    }
     const types = fcCount(set.cards, 'cardType');
     const typeText = FC_TYPE_ORDER.filter(t => types[t]).map(t => fcPlural(types[t], t)).join(', ');
     const affs = fcCount(set.cards, 'affiliation');
     const affText = Object.keys(affs).sort().map(a => `${a} ${affs[a]}`).join(' · ');
     counts.textContent = `${set.cards.length} cards: ${typeText}. ${affText}.`;
-    previewBtn.disabled = false;
-    const ctl = fcAddControls(entry, set);
-    actions.insertBefore(ctl.addBtn, previewBtn);
-    actions.insertBefore(ctl.showBtn, previewBtn);
-    status.replaceWith(ctl.status);
+    done();
   }).catch(e => { status.textContent = e.message; });
 
   return tile;
@@ -190,16 +222,17 @@ function fcOpenLightbox(src, name) {
 // Affiliation then Card Type. Nothing is saved to My Cards from here unless the
 // user presses Add to My Cards.
 async function fcShowPreview(entry) {
-  const root = document.getElementById('fc-root');
+  const kind = fcKind(entry);
+  const root = document.getElementById(kind.root);
   if (!root) return;
   root.innerHTML = '';
-  const back = scH('button', { type: 'button', class: 'btn-ghost', onclick: () => fcRenderPage() }, '← All sets');
+  const back = scH('button', { type: 'button', class: 'btn-ghost', onclick: () => fcRenderPage(entry.kind) }, '← All sets');
   const actions = scH('div', { class: 'fc-actions' });
-  const progress = scH('p', { class: 'hint fc-progress' }, 'Loading cards…');
+  const progress = scH('p', { class: 'hint fc-progress' }, `Loading ${kind.one}s…`);
   const body = scH('div', { class: 'fc-preview-body' });
   const panel = scH('div', { class: 'panel fc-preview' },
     scH('div', { class: 'gallery-toolbar' }, scH('h2', {}, entry.title), back),
-    scH('p', { class: 'hint' }, 'Preview only: these cards are not in My Cards unless you add them. Click a card to enlarge it. The cards come without portraits.'),
+    scH('p', { class: 'hint' }, `Preview only: these are not in ${kind.mine} unless you add them. Click a card to enlarge it. The cards come without pictures.`),
     actions, progress, body);
   root.appendChild(panel);
   window.scrollTo(0, 0);
@@ -214,17 +247,18 @@ async function fcShowPreview(entry) {
   actions.after(ctl.status);
 
   const queue = [];
-  const affs = [...new Set(set.cards.map(c => c.formData?.affiliation || 'Other'))].sort();
+  const groupOf = (c) => c.group || c.formData?.affiliation || 'Other';
+  const affs = [...new Set(fcItems(set).map(groupOf))].sort();
   affs.forEach(aff => {
-    const group = set.cards.filter(c => (c.formData?.affiliation || 'Other') === aff)
+    const group = fcItems(set).filter(c => groupOf(c) === aff)
       .sort((a, b) => (FC_TYPE_ORDER.indexOf(a.formData.cardType) - FC_TYPE_ORDER.indexOf(b.formData.cardType)) || a.formData.name.localeCompare(b.formData.name));
     const grid = scH('div', { class: 'gallery-grid fc-grid' });
     group.forEach(c => {
       const img = scH('img', { alt: c.formData.name, width: '750', height: '1050', class: 'fc-img' });
       const card = scH('div', { class: 'gallery-card fc-card', 'data-id': c.id },
         img,
-        scH('div', { class: 'gc-name' }, c.formData.name, scH('span', { class: 'fc-type' }, ' ' + c.formData.cardType)),
-        scH('span', { class: 'fc-owned' }, 'In My Cards'));
+        scH('div', { class: 'gc-name' }, c.formData.name, scH('span', { class: 'fc-type' }, ' ' + (c.formData.cardType || c.formData.typeName))),
+        scH('span', { class: 'fc-owned' }, `In ${kind.mine}`));
       card.addEventListener('click', () => { if (img.src) fcOpenLightbox(img.src, c.formData.name); });
       grid.appendChild(card);
       queue.push({ c, img });
@@ -237,9 +271,12 @@ async function fcShowPreview(entry) {
   await fcFontsReady();
   for (let i = 0; i < queue.length; i++) {
     if (!panel.isConnected) return; // the user went back or left the page
-    progress.textContent = `Drawing card ${i + 1} of ${queue.length}…`;
+    progress.textContent = `Drawing ${kind.one} ${i + 1} of ${queue.length}…`;
     try {
-      queue[i].img.src = await fcDrawCached(entry, queue[i].c);
+      const png = await fcDrawCached(entry, queue[i].c);
+      const size = png.sizeKey && VEH_CARD_SIZES[png.sizeKey];
+      if (size) Object.assign(queue[i].img, { width: size.w, height: size.h }), queue[i].img.style.aspectRatio = `${size.w} / ${size.h}`;
+      queue[i].img.src = png.dataURL;
       queue[i].img.classList.add('loaded');
     } catch (e) { /* leave this one blank and carry on */ }
     if (i % 3 === 2) await new Promise(r => setTimeout(r, 0));
@@ -247,22 +284,24 @@ async function fcShowPreview(entry) {
   progress.remove();
 }
 
-async function fcRenderPage() {
-  const root = document.getElementById('fc-root');
+async function fcRenderPage(kindId = 'cards') {
+  const kind = FC_KINDS[kindId] || FC_KINDS.cards;
+  const root = document.getElementById(kind.root);
   if (!root) return;
   root.innerHTML = '';
   const list = scH('div', { class: 'fc-sets' }, scH('p', { class: 'hint' }, 'Loading…'));
   root.appendChild(scH('div', { class: 'panel' },
-    scH('div', { class: 'gallery-toolbar' }, scH('h2', {}, 'Fan Made Cards')),
-    scH('p', { class: 'hint' }, 'Ready-made card sets for themes and settings. Preview a set to see every card, then add it to My Cards to edit, print or build a league with the cards like any of your own. Adding a set only adds cards: nothing already in My Cards is changed or removed. The cards come without portraits, so add your own art in the designer.'),
+    scH('div', { class: 'gallery-toolbar' }, scH('h2', {}, kind.title)),
+    scH('p', { class: 'hint' }, kind.intro),
     list));
   let idx;
   try { idx = await fcLoadIndex(); } catch (e) { list.innerHTML = ''; list.appendChild(scH('p', {}, e.message)); return; }
   list.innerHTML = '';
-  const sets = idx.sets || [];
-  if (!sets.length) { list.appendChild(scH('p', { class: 'library-empty' }, 'No card sets yet.')); return; }
+  const sets = (idx.sets || []).filter(s => fcKind(s) === kind);
+  if (!sets.length) { list.appendChild(scH('p', { class: 'library-empty' }, 'No sets yet.')); return; }
   sets.forEach(entry => list.appendChild(fcSetTile(entry)));
 }
 
-document.addEventListener('tabchange', (e) => { if (e.detail === 'fan-cards') fcRenderPage(); });
-if (location.hash === '#fan-cards') fcRenderPage();
+const fcKindOfTab = (tab) => Object.keys(FC_KINDS).find(k => FC_KINDS[k].tab === tab);
+document.addEventListener('tabchange', (e) => { const k = fcKindOfTab(e.detail); if (k) fcRenderPage(k); });
+if (fcKindOfTab(location.hash.slice(1))) fcRenderPage(fcKindOfTab(location.hash.slice(1)));

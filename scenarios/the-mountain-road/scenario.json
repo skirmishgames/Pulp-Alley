@@ -84,7 +84,7 @@
     "rules": [
       {
         "name": "Company Cars",
-        "text": "Vehicles are issued free (Gadgets, Guns and Vehicles rules). MI6 has the DB5: Coupe, Light Armor, Smokescreen, Spike-Dropper, Light Gun with Fixed Forward and Rapid Fire. Janus has a Sports Car (Roadster, Racer, Reinforced) and an SUV (Sedan). Every character starts aboard. A character must leave a vehicle to claim a plot point."
+        "text": "Vehicles are issued free (Gadgets, Guns and Vehicles rules). MI6 has the DB5: Coupe, Light Armor, Smokescreen, Spike-Dropper, Light Gun with Fixed Forward and Rapid Fire. Janus has a Sports Car (Roadster, Racer, Reinforced) and an SUV (Sedan). These cards are in the James Bond Vehicles set under Fan Made, Vehicles. Every character starts aboard. A character must leave a vehicle to claim a plot point."
       },
       {
         "name": "Twist: The Roadblock",
@@ -92,7 +92,7 @@
       },
       {
         "name": "Optional: Q Branch",
-        "text": "Before deployment, each league receives 3 Gear points to spend on Gear and Gadgets (Core Rules p. 95-96, with James Bond names in the James Bond Cards set under Fan Made Cards). Assign each to one character. A league cannot pick the same item twice, Gadget X cannot be used on the Major plot point, and unspent points are lost."
+        "text": "Before deployment, each league receives 3 Gear points to spend on Gear and Gadgets (Core Rules p. 95-96, with James Bond names in the James Bond Gadgets set under Fan Made, Gadgets). Assign each to one character. A league cannot pick the same item twice, Gadget X cannot be used on the Major plot point, and unspent points are lost."
       }
     ],
     "victory": "A league wins at once if a character holding the Access Card ends a turn aboard a vehicle that touches its own deployment edge. Otherwise the side with more victory points after Turn 6 wins. On a tie, the side holding the card wins; if nobody holds it, Janus wins.",

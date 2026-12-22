@@ -97,7 +97,27 @@
       "file": "fancards/james-bond.json",
       "author": "Ivan and Claude",
       "theme": "James Bond",
-      "summary": "007, his allies and the villains from GoldenEye and the classic films, plus 30 gadget cards for Q Branch and the Villain Arsenal. Built from the official Pulp Alley abilities, Gear and Gadgets with names to match.",
+      "summary": "007, his allies and the villains from GoldenEye and the classic films, built from the official Pulp Alley abilities with names to match. His gadgets and vehicles have their own sets under Fan Made.",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "james-bond-gadgets",
+      "kind": "gadgets",
+      "title": "James Bond Gadgets",
+      "file": "fancards/james-bond-gadgets.json",
+      "author": "Ivan and Claude",
+      "theme": "James Bond",
+      "summary": "30 Gear cards for Q Branch and the Villain Arsenal: official Pulp Alley Gear and Gadgets with James Bond names.",
+      "added": "2026-12-22"
+    },
+    {
+      "id": "james-bond-vehicles",
+      "kind": "vehicles",
+      "title": "James Bond Vehicles",
+      "file": "fancards/james-bond-vehicles.json",
+      "author": "Ivan and Claude",
+      "theme": "James Bond",
+      "summary": "Eight vehicles under the Gadgets, Guns and Vehicles rules, from the DB5 and Little Nellie to the villains' cars and helicopter.",
       "added": "2026-12-22"
     }
   ]

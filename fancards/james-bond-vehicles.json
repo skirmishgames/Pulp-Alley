@@ -1,0 +1,299 @@
+{
+ "app": "pulp-alley-card-maker",
+ "schemaVersion": 1,
+ "set": {
+  "id": "james-bond-vehicles",
+  "title": "James Bond Vehicles"
+ },
+ "vehicles": [
+  {
+   "id": "vc-bond-db5",
+   "group": "Q Branch",
+   "formData": {
+    "style": "modern",
+    "presetId": "coupe",
+    "cat": "ground",
+    "name": "Aston Martin DB5",
+    "typeName": "Spy Coupe",
+    "size": 2,
+    "pass": 4,
+    "rel": "d8",
+    "defense": 0,
+    "points": 2,
+    "special": [],
+    "armor": "lightArmor",
+    "mods": {
+     "smokescreen": 1,
+     "spikeDropper": 1
+    },
+    "guns": [
+     {
+      "size": "Light",
+      "mods": [
+       "fixedForward",
+       "rapidFire"
+      ]
+     }
+    ],
+    "notes": "",
+    "quote": "",
+    "cardSize": "auto",
+    "accent": "#e0601b",
+    "showRules": true,
+    "imgZoom": 1,
+    "imgX": 0,
+    "imgY": 0,
+    "sepia": false,
+    "image": null
+   }
+  },
+  {
+   "id": "vc-bond-xenia",
+   "group": "Villains",
+   "formData": {
+    "style": "modern",
+    "presetId": "roadster",
+    "cat": "ground",
+    "name": "Xenia's Sports Car",
+    "typeName": "Sports Car",
+    "size": 2,
+    "pass": 2,
+    "rel": "d8",
+    "defense": 0,
+    "points": 2,
+    "special": [],
+    "armor": "none",
+    "mods": {
+     "racer": 1,
+     "reinforced": 1
+    },
+    "guns": [],
+    "notes": "",
+    "quote": "",
+    "cardSize": "auto",
+    "accent": "#e0601b",
+    "showRules": true,
+    "imgZoom": 1,
+    "imgX": 0,
+    "imgY": 0,
+    "sepia": false,
+    "image": null
+   }
+  },
+  {
+   "id": "vc-bond-pajero",
+   "group": "Villains",
+   "formData": {
+    "style": "modern",
+    "presetId": "sedan",
+    "cat": "ground",
+    "name": "Janus SUV",
+    "typeName": "Off-road SUV",
+    "size": 2,
+    "pass": 5,
+    "rel": "d8",
+    "defense": 0,
+    "points": 2,
+    "special": [],
+    "armor": "none",
+    "mods": {},
+    "guns": [],
+    "notes": "",
+    "quote": "",
+    "cardSize": "auto",
+    "accent": "#e0601b",
+    "showRules": true,
+    "imgZoom": 1,
+    "imgX": 0,
+    "imgY": 0,
+    "sepia": false,
+    "image": null
+   }
+  },
+  {
+   "id": "vc-bond-jltv",
+   "group": "Villains",
+   "formData": {
+    "style": "modern",
+    "presetId": "pickup",
+    "cat": "ground",
+    "name": "Janus Armoured Car",
+    "typeName": "Armoured Truck",
+    "size": 2,
+    "pass": 6,
+    "rel": "d8",
+    "defense": 0,
+    "points": 2,
+    "special": [
+     "Lumbering"
+    ],
+    "armor": "mediumArmor",
+    "mods": {
+     "reinforced": 1
+    },
+    "guns": [
+     {
+      "size": "Light",
+      "mods": []
+     }
+    ],
+    "notes": "",
+    "quote": "",
+    "cardSize": "auto",
+    "accent": "#e0601b",
+    "showRules": true,
+    "imgZoom": 1,
+    "imgX": 0,
+    "imgY": 0,
+    "sepia": false,
+    "image": null
+   }
+  },
+  {
+   "id": "vc-bond-heli",
+   "group": "Villains",
+   "formData": {
+    "style": "modern",
+    "presetId": "rotorcraft",
+    "cat": "airship",
+    "name": "Janus Helicopter",
+    "typeName": "Helicopter",
+    "size": 2,
+    "pass": 4,
+    "rel": "d6",
+    "defense": 0,
+    "points": 3,
+    "special": [],
+    "armor": "lightArmor",
+    "mods": {},
+    "guns": [
+     {
+      "size": "Light",
+      "mods": []
+     }
+    ],
+    "notes": "",
+    "quote": "",
+    "cardSize": "auto",
+    "accent": "#e0601b",
+    "showRules": true,
+    "imgZoom": 1,
+    "imgX": 0,
+    "imgY": 0,
+    "sepia": false,
+    "image": null
+   }
+  },
+  {
+   "id": "vc-bond-lotus",
+   "group": "Q Branch",
+   "formData": {
+    "style": "modern",
+    "presetId": "coupe",
+    "cat": "ground",
+    "name": "Lotus Esprit",
+    "typeName": "Submarine Car",
+    "size": 2,
+    "pass": 4,
+    "rel": "d8",
+    "defense": 0,
+    "points": 2,
+    "special": [],
+    "armor": "none",
+    "mods": {
+     "amphibious": 1,
+     "mineDropper": 1
+    },
+    "guns": [],
+    "notes": "",
+    "quote": "",
+    "cardSize": "auto",
+    "accent": "#e0601b",
+    "showRules": true,
+    "imgZoom": 1,
+    "imgX": 0,
+    "imgY": 0,
+    "sepia": false,
+    "image": null
+   }
+  },
+  {
+   "id": "vc-bond-nellie",
+   "group": "Q Branch",
+   "formData": {
+    "style": "modern",
+    "presetId": "rotorcraft",
+    "cat": "airship",
+    "name": "Little Nellie",
+    "typeName": "Autogyro",
+    "size": 2,
+    "pass": 4,
+    "rel": "d6",
+    "defense": 0,
+    "points": 3,
+    "special": [],
+    "armor": "lightArmor",
+    "mods": {},
+    "guns": [
+     {
+      "size": "Light",
+      "mods": [
+       "fixedForward",
+       "rapidFire"
+      ]
+     }
+    ],
+    "notes": "",
+    "quote": "",
+    "cardSize": "auto",
+    "accent": "#e0601b",
+    "showRules": true,
+    "imgZoom": 1,
+    "imgX": 0,
+    "imgY": 0,
+    "sepia": false,
+    "image": null
+   }
+  },
+  {
+   "id": "vc-bond-qboat",
+   "group": "Q Branch",
+   "formData": {
+    "style": "modern",
+    "presetId": "runabout",
+    "cat": "boat",
+    "name": "Q-Boat",
+    "typeName": "Jet Boat",
+    "size": 2,
+    "pass": 5,
+    "rel": "d8",
+    "defense": 0,
+    "points": 3,
+    "special": [],
+    "armor": "none",
+    "mods": {
+     "smokescreen": 1
+    },
+    "guns": [
+     {
+      "size": "Light",
+      "mods": [
+       "fixedForward",
+       "rapidFire"
+      ]
+     }
+    ],
+    "notes": "",
+    "quote": "",
+    "cardSize": "auto",
+    "accent": "#e0601b",
+    "showRules": true,
+    "imgZoom": 1,
+    "imgX": 0,
+    "imgY": 0,
+    "sepia": false,
+    "image": null
+   }
+  }
+ ]
+}

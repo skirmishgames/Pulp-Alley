@@ -1,0 +1,1120 @@
+{
+ "app": "pulp-alley-card-maker",
+ "schemaVersion": 1,
+ "set": {
+  "id": "james-bond-gadgets",
+  "title": "James Bond Gadgets"
+ },
+ "cards": [
+  {
+   "id": "6b48366b-4621-4f50-91e7-3ea471ee0c04",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Q Branch",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Rebreather",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 1,
+    "assetDescription": "You gain the Aquatic ability.\n\nThunderball. Official: Diving Suit."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969865993,
+   "updatedAt": 1797969865993
+  },
+  {
+   "id": "de47ee70-a47e-43be-87b5-3394ace3103c",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Q Branch",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Safe-cracker",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 1,
+    "assetDescription": "(one use) You automatically pass one Plot Point — instead of rolling.\n\nHouse rule: cannot be used on a Major Plot Point.\n\nOn Her Majesty's Secret Service. Official: Gadget X."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969865994,
+   "updatedAt": 1797969865994
+  },
+  {
+   "id": "2de60803-647d-4fb6-8844-e01c985f7df0",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Q Branch",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "DB5 Smoke Screen",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 1,
+    "assetDescription": "(one use) As an action, place a 3\" (dia.) area within 6\". This area blocks line-of-sight until the end of the turn.\n\nGoldfinger. Official: Smoke Grenades."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969865995,
+   "updatedAt": 1797969865995
+  },
+  {
+   "id": "60c22a6f-3ec3-4121-a5b6-9fe12cfe8236",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Q Branch",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Piton Belt",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 1,
+    "assetDescription": "(one use) You automatically pass one Peril — instead of rolling.\n\nGoldenEye. Official: Utility Belt."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969865996,
+   "updatedAt": 1797969865996
+  },
+  {
+   "id": "e34a32be-40de-4923-85d8-4875c2ab53bc",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Q Branch",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Armoured Tailoring",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 2,
+    "assetDescription": "You always count as in cover.\n\nCasino Royale. Official: Bulletproof Vest."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969865997,
+   "updatedAt": 1797969865997
+  },
+  {
+   "id": "9c39dc9f-0331-462a-8d40-a836f4b5f14e",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Q Branch",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Exploding Pen",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 2,
+    "assetDescription": "You gain the following actions:\n\nPlant Charge: Place a charge counter next to your base.\n\nDetonate: Place a 3\" burst centered on each of your charges, resolve as normal then remove your charges.\n\nGoldenEye. Official: Explosives."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969865998,
+   "updatedAt": 1797969865998
+  },
+  {
+   "id": "3957189b-ef10-4d57-97e1-499a78c8e7bc",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Q Branch",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Rocket Belt",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 2,
+    "assetDescription": "You gain the Winged ability.\n\nThunderball. Official: Flight Pack."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969865999,
+   "updatedAt": 1797969865999
+  },
+  {
+   "id": "f570f455-857f-4280-ac06-db7c9b12d421",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Q Branch",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Cello Case Sled",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 2,
+    "assetDescription": "You gain the Agile ability.\n\nThe Living Daylights. Official: Deflector."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969866000,
+   "updatedAt": 1797969866000
+  },
+  {
+   "id": "6342d787-7ddb-4ede-8c79-0025f671dfcf",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Q Branch",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Sky Hook",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 4,
+    "assetDescription": "(one use) Instead of moving normally, you may move anywhere on the table, ignoring intervening terrain and characters. You encounter a peril at the end of this move.\n\nThunderball. Official: Experimental Jetpack."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969866001,
+   "updatedAt": 1797969866001
+  },
+  {
+   "id": "00e0ac3c-346c-4ae2-a73b-6f296eabab23",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Q Branch",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Laser Watch",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 1,
+    "assetDescription": "Gadget. Instead of rolling for a challenge, you may automatically score X successes.\n\nMishap: Each time you draw to determine the X number for this Gadget, check the story-icon in the bottom-right corner of the card. An Alarm icon means a mishap — the Gadget does not function and is removed from play, and you must immediately roll for the peril challenge on the same card.\n\nGoldenEye. Official: Sonic Spanner."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969866002,
+   "updatedAt": 1797969866002
+  },
+  {
+   "id": "3d579254-823b-4c2b-b9f5-088851f8cd91",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Q Branch",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Palm-print PPK",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 1,
+    "assetDescription": "Gadget. Once per turn, gain a +X Shoot bonus.\n\nMishap: Each time you draw to determine the X number for this Gadget, check the story-icon in the bottom-right corner of the card. An Alarm icon means a mishap — the Gadget does not function and is removed from play, and you must immediately roll for the peril challenge on the same card.\n\nSkyfall. Official: Ray Projector."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969866003,
+   "updatedAt": 1797969866003
+  },
+  {
+   "id": "a70a20c1-d58d-42d6-b3b6-69364da9ba2e",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Q Branch",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Q's Field Manual",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 3,
+    "assetDescription": "Gadget. After you draw a card to determine the X value for one of this character's other gadgets, you may choose to re-draw — if you do, you must keep the results of the second card. Note: a Pif Gadget does not check for failure itself, but may make your other gadgets more prone to failure if used carelessly.\n\nQ Branch standard issue. Official: Pif Gadget."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969866004,
+   "updatedAt": 1797969866004
+  },
+  {
+   "id": "fb7da9d8-43aa-4deb-819d-93a7baa74d55",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Q Branch",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Q's Snooper",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 1,
+    "assetDescription": "Gadget. Add one Boom-Bot Backup to your league: Boom-Bot (Level 1) — 1d6 in all skills. Boom-Bot is automatically knocked out if it activates over 12\" from its assigned character.\n\nBOOM: When Boom-Bot is knocked out, all characters within X\" must roll for the peril on the X card. Note, if a mishap occurs, then there is no BOOM (no peril).\n\nMishap: Each time you draw to determine the X number for this Gadget, check the story-icon in the bottom-right corner of the card. An Alarm icon means a mishap — the Gadget does not function and is removed from play, and you must immediately roll for the peril challenge on the same card.\n\nA View to a Kill. Official: Boom-Bot."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969866005,
+   "updatedAt": 1797969866005
+  },
+  {
+   "id": "ea8ab342-92ab-421a-817c-a00288ef3b46",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Q Branch",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Snowboard Runner",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 1,
+    "assetDescription": "Gadget. During your activation, you may move an extra X\" + 3\".\n\nMishap: Each time you draw to determine the X number for this Gadget, check the story-icon in the bottom-right corner of the card. An Alarm icon means a mishap — the Gadget does not function and is removed from play, and you must immediately roll for the peril challenge on the same card.\n\nA View to a Kill. Official: 7-League Boots."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969866006,
+   "updatedAt": 1797969866006
+  },
+  {
+   "id": "6a84daca-fc02-405f-82f5-4c87a6b6988b",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Q Branch",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Magnet Watch",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 2,
+    "assetDescription": "Gadget. When you take two or more hits, you may cancel X hits.\n\nMishap: Each time you draw to determine the X number for this Gadget, check the story-icon in the bottom-right corner of the card. An Alarm icon means a mishap — the Gadget does not function and is removed from play, and you must immediately roll for the peril challenge on the same card.\n\nLive and Let Die. Official: Tesla Shield."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969866007,
+   "updatedAt": 1797969866007
+  },
+  {
+   "id": "fc769cfb-fea2-4e9e-a38d-7377b3d369f3",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Q Branch",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Invisible Vanquish",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 2,
+    "assetDescription": "Gadget. Instead of moving as normal, remove your character from the table and place a phase counter where the model was removed. On the next turn, when you have the option to activate a character, move the counter up to 16\" in any direction and then return the character to the table X\" away from their phase counter. Continue their activation as normal — unless a mishap occurs. If there is a mishap, roll for the peril as normal, then your activation ends automatically.\n\nMishap: Each time you draw to determine the X number for this Gadget, check the story-icon in the bottom-right corner of the card. An Alarm icon means a mishap — the Gadget does not function and is removed from play, and you must immediately roll for the peril challenge on the same card.\n\nDie Another Day. Official: Phase Vest."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969866008,
+   "updatedAt": 1797969866008
+  },
+  {
+   "id": "164e23c4-984b-44df-bb65-535542ebf1de",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Q Branch",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Fake Fingerprint",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 1,
+    "assetDescription": "Gadget. (one use) You gain a +X bonus to Might, Finesse, or Cunning.\n\nMishap: Each time you draw to determine the X number for this Gadget, check the story-icon in the bottom-right corner of the card. An Alarm icon means a mishap — the Gadget does not function and is removed from play, and you must immediately roll for the peril challenge on the same card.\n\nDiamonds Are Forever. Official: Lotus-O-Delta."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969866009,
+   "updatedAt": 1797969866009
+  },
+  {
+   "id": "9ee8ea31-c0d5-49f3-bda5-f01565ea9909",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Q Branch",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Wrist Dart Gun",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 1,
+    "assetDescription": "Gadget. (one use) You gain a +X bonus to Shoot or Dodge.\n\nMishap: Each time you draw to determine the X number for this Gadget, check the story-icon in the bottom-right corner of the card. An Alarm icon means a mishap — the Gadget does not function and is removed from play, and you must immediately roll for the peril challenge on the same card.\n\nMoonraker. Official: Sinusoidal Stator."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969866010,
+   "updatedAt": 1797969866010
+  },
+  {
+   "id": "21afe252-3ac9-436a-a2ae-a1385dd44b83",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Q Branch",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "X-ray Glasses",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 2,
+    "assetDescription": "Gadget. (one use) Draw X+1 Fortune cards.\n\nMishap: Each time you draw to determine the X number for this Gadget, check the story-icon in the bottom-right corner of the card. An Alarm icon means a mishap — the Gadget does not function and is removed from play, and you must immediately roll for the peril challenge on the same card.\n\nThe World Is Not Enough. Official: Cardinal Grammeter."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969866011,
+   "updatedAt": 1797969866011
+  },
+  {
+   "id": "9ff21b9b-488c-4804-9735-e41ece18bcf4",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Q Branch",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Defibrillator Kit",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 2,
+    "assetDescription": "(one use) Instead of rolling a Recovery check for this character, the check is automatically passed.\n\nCasino Royale. Official: Panendermic Boloid."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969866012,
+   "updatedAt": 1797969866012
+  },
+  {
+   "id": "0d5e2e06-cf0c-4eb4-a98b-473866a323fd",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Q Branch",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Bug Detector",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 3,
+    "assetDescription": "When an opponent plays a Fortune card effect, you may discard one card from your hand to cancel the effect before it is resolved.\n\nLive and Let Die. Official: Turbo Encabulator."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969866013,
+   "updatedAt": 1797969866013
+  },
+  {
+   "id": "249aa440-8588-4737-a6dd-6c94f13f0875",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Q Branch",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Inflating Ski Jacket",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 3,
+    "assetDescription": "Gadget. Whenever you suffer 1 or more hits, you may reduce the number of hits by X.\n\nMishap: Each time you draw to determine the X number for this Gadget, check the story-icon in the bottom-right corner of the card. An Alarm icon means a mishap — the Gadget does not function and is removed from play, and you must immediately roll for the peril challenge on the same card.\n\nThe World Is Not Enough. Official: Fabulated Amulite."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969866014,
+   "updatedAt": 1797969866014
+  },
+  {
+   "id": "2cf1bef3-65a2-482e-ad10-e56f4076d5d5",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Q Branch",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Earpiece to Q",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 3,
+    "assetDescription": "Whenever a character within 6\" of this model encounters a peril, you may subtract 1 from the challenge.\n\nSkyfall. Official: Hydrocoptic Marzlevane."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969866015,
+   "updatedAt": 1797969866015
+  },
+  {
+   "id": "7a6be4fa-55a5-440e-84f9-4e32bcee0e97",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Villain Arsenal",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Jaws' Steel Teeth",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 3,
+    "assetDescription": "You gain the Armored ability.\n\nThe Spy Who Loved Me. Official: Body Armor."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969866016,
+   "updatedAt": 1797969866016
+  },
+  {
+   "id": "497f268d-379f-4c1a-a3e4-2663dd5aa6a7",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Villain Arsenal",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Oddjob's Bowler",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 1,
+    "assetDescription": "Gadget. (one use) You gain a +X bonus to Brawl or Dodge.\n\nMishap: Each time you draw to determine the X number for this Gadget, check the story-icon in the bottom-right corner of the card. An Alarm icon means a mishap — the Gadget does not function and is removed from play, and you must immediately roll for the peril challenge on the same card.\n\nGoldfinger. Official: Nofer Trunnion."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969866017,
+   "updatedAt": 1797969866017
+  },
+  {
+   "id": "67176cb6-9089-4408-896d-22e2a1742fa1",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Villain Arsenal",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Klebb's Blade Shoe",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 2,
+    "assetDescription": "Gadget. (once per fight) When you score 1 or more hits on an enemy, you may add an additional X hits.\n\nMishap: Each time you draw to determine the X number for this Gadget, check the story-icon in the bottom-right corner of the card. An Alarm icon means a mishap — the Gadget does not function and is removed from play, and you must immediately roll for the peril challenge on the same card.\n\nFrom Russia with Love. Official: Barescent Skor."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969866018,
+   "updatedAt": 1797969866018
+  },
+  {
+   "id": "e1cb184d-8715-4cc5-add0-a3324700ecec",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Villain Arsenal",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Zorin's Serum",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 2,
+    "assetDescription": "You gain one ability: Speedy, Eagle-Eyed, or Shadowy.\n\nA View to a Kill. Official: Chemical X."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969866019,
+   "updatedAt": 1797969866019
+  },
+  {
+   "id": "9c7c5839-018d-4007-abc1-6753f08aa824",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Villain Arsenal",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Moonraker Laser Rifle",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 3,
+    "assetDescription": "You gain the Burst Fire ability.\n\nMoonraker. Official: Microgrenades."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969866020,
+   "updatedAt": 1797969866020
+  },
+  {
+   "id": "36c786a2-0970-4b68-afec-eadb6549a099",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Villain Arsenal",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "The Golden Gun",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 3,
+    "assetDescription": "You gain one ability: Marksman or Fierce.\n\nThe Man with the Golden Gun. Official: Weapon X."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969866021,
+   "updatedAt": 1797969866021
+  },
+  {
+   "id": "a162bad2-3ae5-4d27-9a4e-4257f6006532",
+   "formData": {
+    "cardType": "Gear",
+    "accentColor": "#4b6b3c",
+    "theme": "classicalNoSkull",
+    "collection": "James Bond",
+    "affiliation": "Villain Arsenal",
+    "nonUnique": false,
+    "abilityFontSize": 20,
+    "name": "Tee Hee's Claw",
+    "level": 1,
+    "stats": {},
+    "abilities": [],
+    "quote": "",
+    "health": {
+     "sequence": [
+      "6"
+     ],
+     "asterisk": false
+    },
+    "portraitFrame": false,
+    "showCardType": false,
+    "gangStyle": "Gang",
+    "backupOption": "",
+    "assetCost": 1,
+    "assetDescription": "Gadget. Once per turn, gain a +X Brawl bonus.\n\nMishap: Each time you draw to determine the X number for this Gadget, check the story-icon in the bottom-right corner of the card. An Alarm icon means a mishap — the Gadget does not function and is removed from play, and you must immediately roll for the peril challenge on the same card.\n\nLive and Let Die. Official: Shock Gauntlet."
+   },
+   "portraitDataURL": null,
+   "portraitView": {
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "createdAt": 1797969866022,
+   "updatedAt": 1797969866022
+  }
+ ]
+}

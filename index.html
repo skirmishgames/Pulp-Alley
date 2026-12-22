@@ -40,12 +40,19 @@
       </div>
     </div>
     <button class="tab-btn top-tab" data-tab="gallery">My Cards</button>
-    <button class="tab-btn top-tab" data-tab="fan-cards">Fan Made Cards</button>
+    <div class="menu" data-menu="fan">
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-fan">Fan Made</button>
+      <div class="menu-panel" id="menu-fan" hidden>
+        <button class="tab-btn" data-tab="fan-cards">Cards</button>
+        <button class="tab-btn" data-tab="scenarios">Scenarios</button>
+        <button class="tab-btn" data-tab="fan-vehicles">Vehicles</button>
+        <button class="tab-btn" data-tab="fan-gadgets">Gadgets</button>
+      </div>
+    </div>
     <button class="tab-btn top-tab" data-tab="roster">League Roster</button>
     <div class="menu" data-menu="scenarios">
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-scenarios">Scenarios</button>
       <div class="menu-panel" id="menu-scenarios" hidden>
-        <button class="tab-btn" data-tab="scenarios">Fan scenarios</button>
         <button class="tab-btn" data-tab="scenario-gen">Scenario Generator</button>
         <button class="tab-btn" data-tab="scenario-design">Scenario Design</button>
         <button class="tab-btn" data-tab="scenario-guide">Design guide</button>
@@ -120,6 +127,8 @@
         <a class="home-tile" href="#gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="5.5" width="12" height="16" rx="1.5"/><path d="M5 18.5V4a1.5 1.5 0 0 1 1.5-1.5H16"/></svg><span class="home-tile-title">My Cards</span><span class="home-tile-text">Everything you have saved, plus backups.</span></a>
         <a class="home-tile" href="#roster"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17.5" rx="1.5"/><path d="M9 4V2.5h6V4"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4.5"/></svg><span class="home-tile-title">League Roster</span><span class="home-tile-text">Build a league from your cards and check the 10 roster slots.</span></a>
         <a class="home-tile" href="#fan-cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="11" height="15" rx="1.5"/><rect x="9.5" y="3" width="11" height="15" rx="1.5"/><path d="M15 8.5l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/></svg><span class="home-tile-title">Fan Made Cards</span><span class="home-tile-text">Ready-made card sets to add to My Cards.</span></a>
+        <a class="home-tile" href="#fan-vehicles"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="11" height="15" rx="1.5"/><rect x="9.5" y="3" width="11" height="15" rx="1.5"/><path d="M15 8.5l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/></svg><span class="home-tile-title">Fan Made Vehicles</span><span class="home-tile-text">Ready-made vehicle cards to add to My Vehicles.</span></a>
+        <a class="home-tile" href="#fan-gadgets"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="11" height="15" rx="1.5"/><rect x="9.5" y="3" width="11" height="15" rx="1.5"/><path d="M15 8.5l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/></svg><span class="home-tile-title">Fan Made Gadgets</span><span class="home-tile-text">Themed Gear cards to add to My Cards.</span></a>
         <a class="home-tile" href="#dividers"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="13" height="18" rx="1.5"/><path d="M17 6h3v4h-3M17 12h3v4h-3"/></svg><span class="home-tile-title">Binder Dividers</span><span class="home-tile-text">Divider cards in four themes, as a PDF.</span></a>
         <a class="home-tile" href="#print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="1.5"/><rect x="7" y="13" width="10" height="8"/></svg><span class="home-tile-title">Print</span><span class="home-tile-text">Lay saved cards out 9 to a page.</span></a>
       </div>
@@ -850,6 +859,8 @@
 
 <!-- ===================== SCENARIOS ===================== -->
 <section id="tab-fan-cards" class="tab-panel"><div id="fc-root"></div></section>
+<section id="tab-fan-vehicles" class="tab-panel"><div id="fv-root"></div></section>
+<section id="tab-fan-gadgets" class="tab-panel"><div id="fg-root"></div></section>
 <section id="tab-dividers" class="tab-panel"><div id="dv-root"></div></section>
 <section id="tab-scenarios" class="tab-panel"><div id="sc-fan"></div></section>
 <section id="tab-scenario-gen" class="tab-panel"><div id="sg-root"></div></section>
@@ -1382,7 +1393,7 @@
 <script src="js/scenarioGenData.js?v=d499f138"></script>
 <script src="js/scenarioGen.js?v=6b50b9c1"></script>
 <script src="js/home.js?v=90058ce7"></script>
-<script src="js/fanCards.js?v=c37ebadf"></script>
+<script src="js/fanCards.js?v=1f703fe8"></script>
 <script src="js/dividerData.js?v=3e108437"></script>
 <script src="js/dividerIcons.js?v=d08a1a1e"></script>
 <script src="js/dividerRenderer.js?v=1cde068b"></script>

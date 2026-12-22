@@ -7281,6 +7281,610 @@
         "part": 4,
         "of": 4
       }
+    },
+    {
+      "id": "the-tiger-of-monte-carlo",
+      "title": "The Tiger of Monte Carlo",
+      "author": "Ivan and Claude",
+      "theme": "GoldenEye",
+      "genres": [
+        "Espionage",
+        "Action"
+      ],
+      "summary": "A prototype helicopter, a stolen admiral's pass and a demonstration about to go very wrong.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Is the Pass worth the detour?",
+        "Does the Twist punish the side holding the deck?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "the-tiger-of-monte-carlo/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 30,
+            "y": 9
+          },
+          {
+            "kind": "minor",
+            "x": 7,
+            "y": 9
+          },
+          {
+            "kind": "minor",
+            "x": 10,
+            "y": 23
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 29
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 34,
+            "w": 36,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 2,
+            "w": 36,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 18,
+            "w": 12,
+            "h": 10
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 7,
+            "y": 8,
+            "w": 8,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 29,
+            "y": 9,
+            "w": 8,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 10,
+            "y": 28,
+            "w": 4,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 26,
+            "y": 26,
+            "w": 4,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "water",
+            "x": 2,
+            "y": 19,
+            "w": 4,
+            "h": 14
+          },
+          {
+            "shape": "rect",
+            "kind": "water",
+            "x": 34,
+            "y": 19,
+            "w": 4,
+            "h": 14
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 18,
+            "y": 8,
+            "w": 4,
+            "h": 5
+          }
+        ]
+      },
+      "campaign": {
+        "name": "GoldenEye",
+        "part": 1,
+        "of": 4
+      }
+    },
+    {
+      "id": "the-st-petersburg-archive",
+      "title": "The St Petersburg Archive",
+      "author": "Ivan and Claude",
+      "theme": "GoldenEye",
+      "genres": [
+        "Espionage",
+        "Action"
+      ],
+      "summary": "A programmer who saw too much, a general who needs her silent and an archive full of soldiers.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Do the stacks leave enough firing lanes?",
+        "Is Mishkin's bonus point too much?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "the-st-petersburg-archive/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 7,
+            "y": 30
+          },
+          {
+            "kind": "minor",
+            "x": 30,
+            "y": 27
+          },
+          {
+            "kind": "minor",
+            "x": 6,
+            "y": 12
+          },
+          {
+            "kind": "minor",
+            "x": 30,
+            "y": 11
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 34,
+            "w": 36,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 2,
+            "w": 36,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 12,
+            "y": 14,
+            "w": 10,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 25,
+            "y": 14,
+            "w": 9,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 11,
+            "y": 22,
+            "w": 9,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 24,
+            "y": 22,
+            "w": 10,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 4,
+            "y": 18,
+            "w": 5,
+            "h": 12
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 32,
+            "y": 18,
+            "w": 5,
+            "h": 12
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "x": 18,
+            "y": 26,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 18,
+            "y": 9,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 8,
+            "y": 29,
+            "w": 8,
+            "h": 5
+          }
+        ]
+      },
+      "campaign": {
+        "name": "GoldenEye",
+        "part": 2,
+        "of": 4
+      }
+    },
+    {
+      "id": "the-missile-train",
+      "title": "The Missile Train",
+      "author": "Ivan and Claude",
+      "theme": "GoldenEye",
+      "genres": [
+        "Espionage",
+        "Action"
+      ],
+      "summary": "A derailed armoured train, a hostage, a traitor and a timer running.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Is the Countdown enough pressure?",
+        "Does the moving tank change the game?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "the-missile-train/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 13
+          },
+          {
+            "kind": "minor",
+            "x": 27,
+            "y": 24
+          },
+          {
+            "kind": "minor",
+            "x": 30,
+            "y": 7
+          },
+          {
+            "kind": "minor",
+            "x": 7,
+            "y": 28
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 34,
+            "w": 36,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 2,
+            "w": 36,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 9,
+            "y": 18,
+            "w": 8,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 18,
+            "y": 18,
+            "w": 8,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 27,
+            "y": 18,
+            "w": 8,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 18,
+            "y": 8,
+            "w": 10,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 18,
+            "y": 28,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 7,
+            "y": 10,
+            "w": 7,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 29,
+            "y": 26,
+            "w": 7,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "x": 18,
+            "y": 23,
+            "w": 9,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 3,
+            "y": 23,
+            "w": 5,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 33,
+            "y": 12,
+            "w": 5,
+            "h": 6
+          }
+        ]
+      },
+      "campaign": {
+        "name": "GoldenEye",
+        "part": 3,
+        "of": 4
+      }
+    },
+    {
+      "id": "the-cradle",
+      "title": "The Cradle",
+      "author": "Ivan and Claude",
+      "theme": "GoldenEye",
+      "genres": [
+        "Espionage",
+        "Action"
+      ],
+      "summary": "A hidden dish in Cuba, a satellite on its way and one antenna to jam.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "7 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Can MI6 finish two jobs by Turn 7?",
+        "Can Janus simply sit on the gantry?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "the-cradle/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 7
+          },
+          {
+            "kind": "minor",
+            "x": 27,
+            "y": 8
+          },
+          {
+            "kind": "minor",
+            "x": 6,
+            "y": 25
+          },
+          {
+            "kind": "minor",
+            "x": 30,
+            "y": 27
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 34,
+            "w": 36,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 2,
+            "w": 36,
+            "h": 4
+          },
+          {
+            "shape": "circle",
+            "kind": "difficult",
+            "x": 18,
+            "y": 19,
+            "w": 16,
+            "h": 14
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 13,
+            "w": 3,
+            "h": 8
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 9,
+            "y": 7,
+            "w": 9,
+            "h": 5
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 30,
+            "y": 13,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 8,
+            "y": 30,
+            "w": 8,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 33,
+            "y": 20,
+            "w": 4,
+            "h": 8
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 21,
+            "y": 30,
+            "w": 7,
+            "h": 3
+          }
+        ]
+      },
+      "campaign": {
+        "name": "GoldenEye",
+        "part": 4,
+        "of": 4
+      }
     }
   ]
 }

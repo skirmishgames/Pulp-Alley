@@ -1,0 +1,207 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "The Tiger of Monte Carlo",
+    "author": "Ivan and Claude",
+    "tagline": "One helicopter, built to survive anything. Somebody is about to borrow it.",
+    "setting": "GoldenEye (1995)",
+    "genres": [
+      "Espionage",
+      "Action"
+    ],
+    "version": "1.0",
+    "background": "The French navy is showing off the Tiger, a helicopter hardened against electromagnetic pulse, on the deck of a frigate in Monte Carlo harbour. Admirals, reporters and a great deal of champagne are on hand.\n\nJanus wants the one aircraft that will still fly after what they have planned. Xenia Onatopp has already relieved a Canadian admiral of his pass, and of rather more than that. MI6 has noticed her and sent 007.\n\nThe crew are climbing into their flight suits. The next pair to walk out to the Tiger may not be the pair who were meant to.",
+    "hooks": [
+      "You are MI6: keep the Tiger on the deck and find out who is flying it.",
+      "You are Janus: take the pass, take the seats, take off."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "MI6 within 4\" of the south edge (the quay). Janus within 4\" of the north edge (the stern)."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A frigate deck moored to a quay on a 3' x 3' table. The Tiger sits on the flight deck (difficult) in the centre. The hangar (building) stands north-west, the viewing stand (obscuring) north-east, gangways (difficult) lead up from the quay, and open water along the west and east is perilous. The funnel (blocks line of sight) rises north of the flight deck.",
+      "plotPoints": "Place the plot points as shown on the map: The Tiger, The Admiral's Pass, The Flight Crew, The Ejector Pin, Bond's Aston.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Tiger",
+        "text": "The prototype itself. Worth 3 victory points.\n\n**Peril:** The rotors are winding up at head height and the deck crew have scattered.\n**Challenge:** Strap in, find the start sequence and take the controls before the deck guard reaches the door.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Admiral's Pass",
+        "text": "The credential that opens the flight line. A side holding it draws one extra Fortune card when it attempts the Tiger. Worth 1 victory point.\n\n**Peril:** It is in the jacket of a man in a crowd that has just begun to panic.\n**Challenge:** Lift it and talk past the sentry without breaking stride.",
+        "tags": [],
+        "reward": "",
+        "x": 30,
+        "y": 9
+      },
+      {
+        "kind": "minor",
+        "name": "The Flight Crew",
+        "text": "Two French pilots, bound and gagged in the hangar. Worth 1 victory point.\n\n**Peril:** Someone has left them sitting beside a leaking fuel drum.\n**Challenge:** Cut them free and get the take-off checks out of them.",
+        "tags": [],
+        "reward": "",
+        "x": 7,
+        "y": 9
+      },
+      {
+        "kind": "minor",
+        "name": "The Ejector Pin",
+        "text": "A small safety pin that decides who leaves the cockpit and how. A side holding it may make its opponent discard one Fortune card, once. Worth 1 victory point.\n\n**Peril:** A loaded hoist is swinging across the only walkway.\n**Challenge:** Find one tiny part in a tool locker while the alarm sounds.",
+        "tags": [],
+        "reward": "",
+        "x": 10,
+        "y": 23
+      },
+      {
+        "kind": "minor",
+        "name": "Bond's Aston",
+        "text": "The DB5 parked on the quay, with a few things in the boot. When claimed, its owner draws one Fortune card. Worth 1 victory point.\n\n**Peril:** A red Ferrari is coming the other way far too fast.\n**Challenge:** Get the hidden drawer open and pick the right toy.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 29
+      }
+    ],
+    "rules": [
+      {
+        "name": "Black-Tie Deck",
+        "text": "The guests crowd the viewing stand. No character may shoot into or across the viewing stand until the Twist."
+      },
+      {
+        "name": "Twist: Rotors Turning",
+        "text": "End of Turn 3. The guests run and the Tiger starts to lift. The flight deck becomes perilous for the rest of the game, and Black-Tie Deck no longer applies."
+      },
+      {
+        "name": "Campaign: Part 1 of 4",
+        "text": "Part 1 is worth 1 campaign point. Its winner starts Part 2 with one extra Fortune card. Playing standalone, ignore this rule."
+      }
+    ],
+    "victory": "After Turn 6 the side with more victory points wins. On a tie, the side holding the Tiger wins; if nobody holds it, Janus wins.",
+    "award": "",
+    "notes": "Part 1. Leagues from the James Bond card set: MI6 is Bond, Jack Wade, Q, M and Moneypenny. Janus is Trevelyan, Xenia, Ourumov and the Janus Operatives. Trevelyan is supposed to be dead at this point in the film, so call him Janus until Part 2. MI6 should send someone for the Pass early.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Is the Pass worth the detour?",
+        "Does the Twist punish the side holding the deck?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "MI6",
+          "w": 36,
+          "h": 4,
+          "x": 18,
+          "y": 34
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Janus",
+          "w": 36,
+          "h": 4,
+          "x": 18,
+          "y": 2
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Flight deck",
+          "w": 12,
+          "h": 10,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Hangar",
+          "w": 8,
+          "h": 6,
+          "x": 7,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Viewing stand",
+          "w": 8,
+          "h": 4,
+          "x": 29,
+          "y": 9
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Gangway",
+          "w": 4,
+          "h": 6,
+          "x": 10,
+          "y": 28
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Gangway",
+          "w": 4,
+          "h": 5,
+          "x": 26,
+          "y": 26
+        },
+        {
+          "shape": "rect",
+          "kind": "water",
+          "label": "Harbour",
+          "w": 4,
+          "h": 14,
+          "x": 2,
+          "y": 19
+        },
+        {
+          "shape": "rect",
+          "kind": "water",
+          "label": "Harbour",
+          "w": 4,
+          "h": 14,
+          "x": 34,
+          "y": 19
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Funnel",
+          "w": 4,
+          "h": 5,
+          "x": 18,
+          "y": 8
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "the-tiger-of-monte-carlo"
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "The Missile Train",
+    "author": "Ivan and Claude",
+    "tagline": "A tank is parked on the tracks. The train has not noticed yet.",
+    "setting": "GoldenEye (1995)",
+    "genres": [
+      "Espionage",
+      "Action"
+    ],
+    "version": "1.0",
+    "background": "Janus travels in an armoured missile train, a relic of the Cold War fitted out as a gentleman's lounge. Natalya is aboard it, in Ourumov's grip.\n\nBond has parked a tank on the line at the mouth of a tunnel. The train comes off the rails in a shriek of metal, and the carriage where Trevelyan sits is sealed like a safe.\n\nTrevelyan leaves by helicopter and leaves a timer behind. There is a floor hatch, a laser watch and very little time.",
+    "hooks": [
+      "You are MI6: free Natalya, trace Boris and get out.",
+      "You are Janus: keep them shut in until the clock runs down."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "MI6 within 4\" of the south edge (the tunnel mouth). Janus within 4\" of the north edge (the engine)."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A derailed train in a winter forest on a 3' x 3' table. Three carriages (buildings) lie across the centre, the wrecked engine (blocks line of sight) is in the north, the tank (blocks line of sight) in the south, with snowdrifts (difficult), twisted rails (perilous) and pine stands (obscuring) around them.",
+      "plotPoints": "Place the plot points as shown on the map: The Sealed Carriage, The Tracking Terminal, The General's Case, The Helicopter Line, The Limpet Charge.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Sealed Carriage",
+        "text": "Trevelyan's office on wheels, with the hostage inside. Worth 3 victory points.\n\n**Peril:** The armoured shutters are slamming down and the floor is tilted toward a broken window.\n**Challenge:** Cut through the floor plate and pull her out before the charge fires.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Tracking Terminal",
+        "text": "A live connection that can trace Boris to his jungle. A side holding it draws one extra card on Turn 1 of Part 4. Worth 1 victory point.\n\n**Peril:** Sparks are jumping from a severed power line into the keyboard.\n**Challenge:** Run the trace and write down the answer before the battery dies.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 13
+      },
+      {
+        "kind": "minor",
+        "name": "The General's Case",
+        "text": "Ourumov's case of launch codes and bargaining chips. Worth 1 victory point.\n\n**Peril:** It is chained to a guard rail above a gap in the floor and the guard is still conscious.\n**Challenge:** Break the chain and force the lock before the general comes back.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 24
+      },
+      {
+        "kind": "minor",
+        "name": "The Helicopter Line",
+        "text": "Trevelyan's way out. While Janus holds it, MI6 characters are hindered within 6\" of it. Worth 1 victory point.\n\n**Peril:** The downdraft is throwing gravel like shot.\n**Challenge:** Grab the ladder, or cut it loose.",
+        "tags": [],
+        "reward": "",
+        "x": 30,
+        "y": 7
+      },
+      {
+        "kind": "minor",
+        "name": "The Limpet Charge",
+        "text": "A remote explosive dropped in the wreck. Its owner may, once, make one 3\" area perilous for the rest of the turn. Worth 1 victory point.\n\n**Peril:** It is wedged under a fuel car that is already dripping.\n**Challenge:** Pull it free and reset the trigger.",
+        "tags": [],
+        "reward": "",
+        "x": 7,
+        "y": 28
+      }
+    ],
+    "rules": [
+      {
+        "name": "Countdown",
+        "text": "At the end of Turn 4 the timer is found. From Turn 5, every character inside a carriage at the start of their activation draws a Peril card."
+      },
+      {
+        "name": "Twist: The Tank Still Runs",
+        "text": "End of Turn 3. The MI6 player may move the tank up to 8\" in any direction. It still blocks line of sight, and it may not be moved onto a character."
+      },
+      {
+        "name": "Campaign: Part 3 of 4",
+        "text": "Part 3 is worth 1 campaign point. If MI6 won Part 2, MI6 may deploy one character up to 6\" further forward. If Janus won Part 2, Janus places the Limpet Charge anywhere outside the MI6 zone. Playing standalone, ignore this rule."
+      }
+    ],
+    "victory": "After Turn 6 the side with more victory points wins. On a tie, the side holding the Sealed Carriage wins; if nobody holds it, Janus wins.",
+    "award": "",
+    "notes": "Part 3. MI6 is Bond, Natalya, Jack Wade, Zukovsky and Q. Janus is Trevelyan, Xenia, Ourumov, Boris and the Janus Operatives. MI6 should reach the carriage by Turn 4.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Is the Countdown enough pressure?",
+        "Does the moving tank change the game?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "MI6",
+          "w": 36,
+          "h": 4,
+          "x": 18,
+          "y": 34
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Janus",
+          "w": 36,
+          "h": 4,
+          "x": 18,
+          "y": 2
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Carriage",
+          "w": 8,
+          "h": 5,
+          "x": 9,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Carriage",
+          "w": 8,
+          "h": 5,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Carriage",
+          "w": 8,
+          "h": 5,
+          "x": 27,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Engine",
+          "w": 10,
+          "h": 4,
+          "x": 18,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Tank",
+          "w": 6,
+          "h": 4,
+          "x": 18,
+          "y": 28
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Snowdrift",
+          "w": 7,
+          "h": 4,
+          "x": 7,
+          "y": 10
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Snowdrift",
+          "w": 7,
+          "h": 4,
+          "x": 29,
+          "y": 26
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Twisted rails",
+          "w": 9,
+          "h": 2,
+          "x": 18,
+          "y": 23
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Pines",
+          "w": 5,
+          "h": 6,
+          "x": 3,
+          "y": 23
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Pines",
+          "w": 5,
+          "h": 6,
+          "x": 33,
+          "y": 12
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "the-missile-train"
+  }
+}

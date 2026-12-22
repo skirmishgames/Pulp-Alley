@@ -1,0 +1,198 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "The Cradle",
+    "author": "Ivan and Claude",
+    "tagline": "Under a lake in the jungle is a dish big enough to end London.",
+    "setting": "GoldenEye (1995)",
+    "genres": [
+      "Espionage",
+      "Action"
+    ],
+    "version": "1.0",
+    "background": "In the Cuban jungle a lake drains away to show a radio dish the size of a stadium. Below it, Boris types and Trevelyan watches the clock.\n\nWhen the satellite comes into range, Janus will empty the Bank of England and wipe every record that it was ever full. London goes dark behind the money.\n\nNatalya can send the satellite to burn up in the atmosphere, if she gets to a console. Bond can jam the antenna, if he can climb it. Trevelyan would like to discuss old times.",
+    "hooks": [
+      "You are MI6: reprogram the satellite, then jam the antenna.",
+      "You are Janus: hold the dish until the satellite is in range."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "MI6 within 4\" of the south edge (the jungle). Janus within 4\" of the north edge (the control room). One Janus character may start on the gantry."
+    },
+    "turnLimit": "7",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A jungle dish on a 3' x 3' table. The great dish (difficult) fills the centre with the antenna gantry (difficult) above it. The control room (building) is north, coolant tanks (perilous) stand beside it, and jungle (obscuring) and a wrecked plane (blocks line of sight) are in the south.",
+      "plotPoints": "Place the plot points as shown on the map: The Antenna, The Console, The Explosive Pen, The Limpet Mines, The Gunship.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Antenna",
+        "text": "Trevelyan's aim on the world. Worth 3 victory points. It can be attempted only after the Console has been claimed by either side.\n\n**Peril:** The catwalk is swinging high above the bare metal of the dish.\n**Challenge:** Jam the drive gears and hang on while the whole cradle shudders.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Console",
+        "text": "Where the satellite takes its orders. Worth 1 victory point.\n\n**Peril:** Boris has booby-trapped the desk and left the lid ajar.\n**Challenge:** Break his password and send the new orbit before he notices.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 7
+      },
+      {
+        "kind": "minor",
+        "name": "The Explosive Pen",
+        "text": "Three clicks and somebody has a bad day. Its owner may, once, make one 3\" area perilous for the rest of the turn. Worth 1 victory point.\n\n**Peril:** A nervous man is clicking it over and over.\n**Challenge:** Get it off him and count the clicks.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 8
+      },
+      {
+        "kind": "minor",
+        "name": "The Limpet Mines",
+        "text": "Bond's charges, dropped on the way in. When claimed, its owner draws one Fortune card. Worth 1 victory point.\n\n**Peril:** They landed in a gully where something long is moving.\n**Challenge:** Recover the case and set the timers.",
+        "tags": [],
+        "reward": "",
+        "x": 6,
+        "y": 25
+      },
+      {
+        "kind": "minor",
+        "name": "The Gunship",
+        "text": "A Janus helicopter and a pilot who can be persuaded. When claimed, its owner may immediately move one of their characters up to 6\". Worth 1 victory point.\n\n**Peril:** The pilot has other orders and a sidearm.\n**Challenge:** Change his mind and get the rotors turning.",
+        "tags": [],
+        "reward": "",
+        "x": 30,
+        "y": 27
+      }
+    ],
+    "rules": [
+      {
+        "name": "Race the Orbit",
+        "text": "If MI6 claims the Antenna, MI6 wins at once. If Janus claims it, the dish locks on and Janus wins at once. If nobody holds it at the end of Turn 7, Janus wins."
+      },
+      {
+        "name": "Twist: Charges Go Off",
+        "text": "End of Turn 4. Explosions shake the cradle. The dish becomes perilous for the rest of the game."
+      },
+      {
+        "name": "Campaign: Part 4 of 4",
+        "text": "Part 4 is worth 2 campaign points, and the most campaign points wins. The side with more points from Parts 1 to 3 starts with one extra Fortune card. Playing standalone, ignore this rule."
+      }
+    ],
+    "victory": "See Race the Orbit: the first side to claim the Antenna wins at once; Janus wins if nobody has by the end of Turn 7.",
+    "award": "",
+    "notes": "Part 4, the finale. MI6 is Bond, Natalya, Jack Wade and Q. Janus is Trevelyan, Xenia, Boris and the Janus Operatives. MI6 needs two jobs in order and Janus needs to stop one, so MI6 should split: a small team to the Console and Bond waiting under the gantry.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Can MI6 finish two jobs by Turn 7?",
+        "Can Janus simply sit on the gantry?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "MI6",
+          "w": 36,
+          "h": 4,
+          "x": 18,
+          "y": 34
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Janus",
+          "w": 36,
+          "h": 4,
+          "x": 18,
+          "y": 2
+        },
+        {
+          "shape": "circle",
+          "kind": "difficult",
+          "label": "Great dish",
+          "w": 16,
+          "h": 14,
+          "x": 18,
+          "y": 19
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Gantry",
+          "w": 3,
+          "h": 8,
+          "x": 18,
+          "y": 13
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Control room",
+          "w": 9,
+          "h": 5,
+          "x": 9,
+          "y": 7
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Coolant tanks",
+          "w": 4,
+          "h": 4,
+          "x": 30,
+          "y": 13
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Jungle",
+          "w": 8,
+          "h": 4,
+          "x": 8,
+          "y": 30
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Jungle",
+          "w": 4,
+          "h": 8,
+          "x": 33,
+          "y": 20
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Wrecked plane",
+          "w": 7,
+          "h": 3,
+          "x": 21,
+          "y": 30
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "the-cradle"
+  }
+}

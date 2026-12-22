@@ -90,6 +90,15 @@
       "theme": "They Live",
       "summary": "Nada, Frank and the resistance against the aliens, their collaborators and the police, from John Carpenter's They Live, built from the official Pulp Alley abilities with names to match.",
       "added": "2026-12-22"
+    },
+    {
+      "id": "james-bond",
+      "title": "James Bond Cards",
+      "file": "fancards/james-bond.json",
+      "author": "Ivan and Claude",
+      "theme": "James Bond",
+      "summary": "007, his allies and the villains from GoldenEye and the classic films, plus 30 gadget cards for Q Branch and the Villain Arsenal. Built from the official Pulp Alley abilities, Gear and Gadgets with names to match.",
+      "added": "2026-12-22"
     }
   ]
 }

@@ -8,7 +8,7 @@
 // Sets ship without art: each card is drawn here, on the reader's own
 // browser, as it is added.
 
-const FC_TYPE_ORDER = ['Leader', 'Sidekick', 'Ally', 'Follower', 'Gang', 'Creature', 'Villain', 'Associate', 'Custom'];
+const FC_TYPE_ORDER = ['Leader', 'Sidekick', 'Ally', 'Follower', 'Gang', 'Creature', 'Villain', 'Associate', 'Custom', 'Gear'];
 let fcIndexCache = null;
 const fcSetCache = {};
 // Card images drawn for the preview, reused when the set is added.
@@ -39,6 +39,7 @@ function fcCount(list, key) {
 }
 
 function fcPlural(n, one) {
+  if (one === 'Gear') return `${n} Gear card${n === 1 ? '' : 's'}`;
   if (n === 1) return `1 ${one}`;
   return `${n} ${one === 'Ally' ? 'Allies' : one + 's'}`;
 }

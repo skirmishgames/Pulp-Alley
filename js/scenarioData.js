@@ -117,6 +117,7 @@ function scNewScenario() {
   return {
     id: scUid(), title: '', author: '', tagline: '', setting: '', genres: [], version: '1.0',
     background: '', hooks: ['', ''],
+    art: '', // cover picture: a file beside scenario.json, or a data URL
     players: '1 to 4', modes: ['Versus', 'Co-op', 'Solo'],
     deployment: { preset: 'sides', note: '' },
     turnLimit: '6', turnNote: '', rewards: '5 random Reward cards',

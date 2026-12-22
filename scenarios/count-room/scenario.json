@@ -1,0 +1,220 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Count Room",
+    "author": "Ivan and Claude",
+    "tagline": "Every dollar in the county stops here for one night. Tonight some of it keeps going.",
+    "setting": "",
+    "version": "1.0",
+    "background": "The depot is a windowless concrete block south of downtown, where armoured trucks back up to a steel roller door every night and unload the takings from half the banks in the county. Inside, the money is sorted, counted and wrapped in a count room behind a time-locked vault door. Guards walk the floor in shifts, a supervisor holds the lock codes, and cameras cover everything that matters. Nobody has robbed it in twenty years.\n\nMerrimen's Crew have spent weeks building to this: plans from a bartender's napkins, a dark grid courtesy of a substation, a stolen garbage truck idling in the alley. Tonight they walk through the loading dock in borrowed uniforms. Major Crimes have chased the crew from a bar to a power station, and Big Nick has finally worked out where all of it leads. He is on his way with everyone he can find.\n\nThe roller door rattles up on schedule and the first armoured truck backs in. The guard at the dock checks a clipboard, waves the uniforms through and turns back to his coffee. Across the depot a phone starts ringing and nobody answers it. In the count room the vault timer ticks towards its next opening, and out on the access road the first unmarked sedan turns in with its lights off.",
+    "hooks": [
+      "You are Merrimen's Crew: get into the vault, load the money and be gone before the shutters drop.",
+      "You are Major Crimes: you are late. Get inside and stop them leaving with it."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Merrimen's Crew within 6\" of the west edge, in the Loading Dock. Major Crimes within 6\" of the south edge, in the Employee Car Park. In the campaign, Major Crimes may arrive late: see Campaign."
+    },
+    "turnLimit": "7",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A cash depot on a 3' x 3' table. The Loading Dock runs along the west edge with two armoured trucks parked in it. The Count Room sits east of centre with the Air Duct on its north wall. The Sorting Floor is between the dock and the Count Room. The Security Office is in the north-east corner, the Guard Post on the east side and the Break Room near the south edge, with the Employee Car Park beyond it.",
+      "plotPoints": "Place the plot points as shown on the map: the Vault in the Count Room, the Coin Cart on the Sorting Floor, the Camera Feeds in the Security Office, the Shift Supervisor in the Break Room and the Fire Alarm on the north wall. Place three Depot Guards at the Guard Post.",
+      "rewards": "Shuffle five random Reward cards."
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Vault",
+        "text": "The count room vault, stacked with wrapped bricks of cash waiting for the morning trucks. Time Lock: the Vault cannot be attempted before Turn 4, or before Turn 3 if the depot is dark (see Campaign), unless the attempting character's league holds the Shift Supervisor.\n\n**Peril:** The vault door is still swinging on its hinges and a pressure mat under the threshold feeds an alarm nobody has tested in years.\n**Challenge:** Load the cash into canvas bags, brick by brick, while the timer counts down to the door sealing itself again.",
+        "tags": [],
+        "reward": "",
+        "x": 22,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "Coin Cart",
+        "text": "A steel cart of bagged coin and banded notes left on the Sorting Floor between counts. Heavy, slow and worth having. Worth 2 victory points instead of 1 at the end of the game.\n\n**Peril:** The cart is parked under a conveyor that is still running, and loose coin bags keep dropping off the end of it.\n**Challenge:** Free the cart's jammed wheel and shove it clear of the conveyor before someone notices it moving.",
+        "tags": [],
+        "reward": "",
+        "x": 15,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "Camera Feeds",
+        "text": "The recorder in the Security Office, with a screen for every corner of the depot. While a character holds the Camera Feeds, their league's characters gain a +1 bonus to all opposed spotting checks.\n\n**Peril:** The office door is locked and the guard inside has heard the commotion. He is reaching for the phone.\n**Challenge:** Pull the right tape out of the recorder and get the monitors showing what you need before the system reboots.",
+        "tags": [],
+        "reward": "",
+        "x": 30,
+        "y": 6
+      },
+      {
+        "kind": "minor",
+        "name": "The Shift Supervisor",
+        "text": "The night supervisor, eating dinner in the Break Room, with the vault codes on a lanyard round his neck. While a league holds him, its characters may attempt the Vault before the Time Lock lifts.\n\n**Peril:** Two off-shift guards are playing cards at his table and none of them want to be interrupted.\n**Challenge:** Get him on his feet and walk him to the vault, with a gun in his back or a very good story.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 30
+      },
+      {
+        "kind": "minor",
+        "name": "Fire Alarm",
+        "text": "A red pull station on the north wall that sends every guard in the building to the nearest exit. When claimed, the claiming player may move each Depot Guard up to 6\" in any direction.\n\n**Peril:** The corridor to it runs past a stack of pallets that has been leaning further every week.\n**Challenge:** Smash the glass, pull the handle and keep your head down while the sprinkler heads decide whether to join in.",
+        "tags": [],
+        "reward": "",
+        "x": 20,
+        "y": 7
+      }
+    ],
+    "rules": [
+      {
+        "name": "Depot Guards",
+        "text": "Three Depot Guards start at the Guard Post: non-player characters with Level 1 Brawler Backup stats. They attack only Merrimen's Crew characters. At the end of each turn, unless engaged, each Guard moves 6\" towards the closest Crew character and attacks if able. A knocked-out Guard is removed."
+      },
+      {
+        "name": "Clean Count",
+        "text": "At the end of Turn 7, score victory points as normal: 3 for the Vault and 1 for each minor plot point, except the Coin Cart, which is worth 2. The league with the most victory points wins."
+      },
+      {
+        "name": "Twist: Lockdown",
+        "text": "End of Turn 3. The depot's security shutters drop. For the rest of the game, characters may enter or leave the Count Room only through the Air Duct on its north wall, which is a perilous area. Characters already inside stay where they are."
+      },
+      {
+        "name": "Campaign: Part 3 of 4",
+        "text": "Master Breaker from Part 2: if Merrimen's Crew hold it, the depot is dark. Line-of-sight is limited to 12\" all game, and Major Crimes do not deploy at the start: they deploy within 6\" of the south edge at the end of Turn 1. If Major Crimes hold it, or playing standalone, the power is on. Carry-over: the league holding the Vault at the end of this game gets the better start in Part 4, Gridlock."
+      }
+    ],
+    "victory": "See Clean Count: victory points as normal, with the Coin Cart worth 2.",
+    "award": "",
+    "notes": "Part 3 of the Den of Thieves campaign, after Brownout and before Gridlock. The crew starts on top of the money and Major Crimes start far away, so the cops have to choose: race for the Vault, or take the Supervisor and the Camera Feeds and make the crew come to them. The Time Lock holds the Vault shut until Turn 4 unless someone brings the Supervisor, and the Lockdown on Turn 3 turns the Count Room into a box with one door. A crew that gets in early is trapped with the money; a crew that waits has to crawl through the duct. The Depot Guards only chase the crew, which is the cops' best friend while they are still arriving. The Fire Alarm can send them anywhere, so whoever pulls it decides who the guards are bothering.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Is Major Crimes arriving at the end of Turn 1 too big a penalty?",
+        "Does the Shift Supervisor get claimed before the Time Lock lifts?",
+        "Does the Lockdown trap the crew in the Count Room, or do they leave first?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Loading Dock",
+          "w": 6,
+          "h": 24,
+          "x": 3,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Armoured Truck",
+          "w": 3,
+          "h": 6,
+          "x": 9,
+          "y": 10
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Armoured Truck",
+          "w": 3,
+          "h": 6,
+          "x": 9,
+          "y": 26
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Count Room",
+          "w": 8,
+          "h": 8,
+          "x": 22,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Air Duct",
+          "w": 6,
+          "h": 2,
+          "x": 22,
+          "y": 13
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Sorting Floor",
+          "w": 4,
+          "h": 10,
+          "x": 15,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Security Office",
+          "w": 6,
+          "h": 5,
+          "x": 30,
+          "y": 6
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Guard Post",
+          "w": 4,
+          "h": 4,
+          "x": 31,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Break Room",
+          "w": 6,
+          "h": 4,
+          "x": 18,
+          "y": 30
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Employee Car Park",
+          "w": 16,
+          "h": 3,
+          "x": 18,
+          "y": 34
+        }
+      ],
+      "extras": [
+        {
+          "label": "Depot Guards",
+          "x": 31,
+          "y": 21
+        }
+      ]
+    },
+    "cards": [],
+    "id": "count-room",
+    "genres": [
+      "Crime",
+      "Heist",
+      "Action"
+    ],
+    "art": "art.jpg"
+  }
+}

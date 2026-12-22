@@ -200,6 +200,7 @@ function scReaderHTML(sc, opts = {}) {
     return `<div class="sc-rule-box${twist ? ' twist' : ''}">${twist ? '<span class="sc-rule-eye">Twist</span>' : ''}<h4>${scEsc(name)}</h4>${scParas(r.text)}</div>`;
   }).join('');
   const cards = sc.cards.length ? `<section class="sc-sec"><h3>Scenario cards</h3><div class="sc-card-grid">${sc.cards.map(c => `<figure><img src="${scEsc(/^data:/.test(c.png) ? c.png : base + c.png)}" alt="${scEsc(c.name)}" loading="lazy"><figcaption>${scEsc(c.name)}</figcaption></figure>`).join('')}</div></section>` : '';
+  const art = sc.art ? `<figure class="sc-art"><img src="${scEsc(/^data:/.test(sc.art) ? sc.art : base + sc.art)}" alt="Illustration for ${scEsc(sc.title)}"></figure>` : '';
   return `
   <article class="sc-reader">
     <header class="sc-title-block">
@@ -208,6 +209,7 @@ function scReaderHTML(sc, opts = {}) {
       <div class="sc-byline">${sc.author ? 'by ' + scEsc(sc.author) + ' · ' : ''}version ${scEsc(sc.version || '1.0')}</div>
       ${sc.tagline ? `<blockquote class="sc-tagline">“${scEsc(sc.tagline.replace(/^["“]|["”]$/g, ''))}”</blockquote>` : ''}
     </header>
+    ${art}
     <div class="sc-layout">
       <aside class="sc-aside">
         <section class="sc-side-box"><h3>At a glance</h3><dl class="sc-glance">${glance}</dl></section>
@@ -345,6 +347,14 @@ async function scBuildPDF(sc, opts = {}) {
   // Title banner and quote
   const bh = W * SC_BANNER.h / SC_BANNER.w;
   doc.addImage(scBannerPNG(sc), 'PNG', M, y, W, bh); y += bh + 3.5;
+  if (sc.art) {
+    // A missing picture should not stop the PDF.
+    const art = /^data:/.test(sc.art) ? sc.art : await scToDataURL((opts.cardsBase || '') + sc.art).catch(() => null);
+    if (art) {
+      const p = doc.getImageProperties(art), aw = Math.min(150, 90 * p.width / p.height), ah = aw * p.height / p.width;
+      doc.addImage(art, p.fileType, M + (W - aw) / 2, y, aw, ah); y += ah + 3;
+    }
+  }
   if (sc.tagline) para('“' + sc.tagline.replace(/^["“]|["”]$/g, '') + '”', { style: 'italic', size: 10, color: DIM, gap: 1.5 });
 
   // At a glance box
@@ -966,6 +976,7 @@ async function scOpenFan(id) {
   const copyBtn = scH('button', { type: 'button', class: 'btn-secondary', id: 'sc-fan-copy', onclick: async () => {
     const copy = scNormalize(JSON.parse(JSON.stringify(sc)));
     for (const c of copy.cards) if (c.png && !/^data:/.test(c.png)) c.png = await scToDataURL(base + c.png);
+    if (copy.art && !/^data:/.test(copy.art)) copy.art = await scToDataURL(base + copy.art);
     copy.id = scUid(); copy.createdAt = copy.updatedAt = Date.now(); copy.origin = { id: e.id, author: e.author || '', version: e.version || '' };
     SC.cur = copy; await scSaveNow(); SC.mine = (await getAllScenarios()).map(scNormalize); SC.cur = SC.mine.find(s => s.id === copy.id) || copy;
     activateTab('scenario-design'); scRenderDesign(); scStatus(`Copied “${copy.title}” into your scenarios.`);

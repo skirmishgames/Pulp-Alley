@@ -89,11 +89,15 @@
       {
         "name": "Twist: Protection Trip",
         "text": "End of Turn 3. A protection relay trips and the yard lamps die. For the rest of the game line-of-sight is limited to 12\", except to a character within 3\" of a Transformer Bay, who stays lit by the arcing and can be seen at any range."
+      },
+      {
+        "name": "Campaign: Part 2 of 4",
+        "text": "Napkin Plans from Part 1: if Merrimen's Crew hold them, one Crew character of their choice starts this game holding the Switching Orders. If Major Crimes hold them, Major Crimes deploy within 12\" of their edge instead of 6\". Carry-over: the league holding the Master Breaker at the end of this game decides whether the depot in Part 3 is dark. Playing standalone, ignore this rule."
       }
     ],
     "victory": "See Who Owns the Night: victory points as normal, with the Thermite Charges worth 2.",
     "award": "",
-    "notes": "Both leagues want the control house, so the first two turns are a race for the side rooms that make it easier. The Switching Orders buy a bonus on the breaker, the Operator buys safe passage through the bays, and the Scanner costs the other side cards. The Thermite is the consolation prize for whoever loses the centre. Live Yard is what makes the game: from Turn 4 standing near the bays is a gamble, and the Operator becomes worth far more than his single point. When the lamps die on Turn 3, a league that has been hiding behind the control house can close in unseen, but anyone near a bay is lit up like a target. Run the crew as a tight military unit and Major Crimes as a blunt instrument that arrives angry.",
+    "notes": "Part 2 of the Den of Thieves campaign, after Last Call and before Count Room. Both leagues want the control house, so the first two turns are a race for the side rooms that make it easier. The Switching Orders buy a bonus on the breaker, the Operator buys safe passage through the bays, and the Scanner costs the other side cards. The Thermite is the consolation prize for whoever loses the centre. Live Yard is what makes the game: from Turn 4 standing near the bays is a gamble, and the Operator becomes worth far more than his single point. When the lamps die on Turn 3, a league that has been hiding behind the control house can close in unseen, but anyone near a bay is lit up like a target. Run the crew as a tight military unit and Major Crimes as a blunt instrument that arrives angry.",
     "playtest": {
       "status": "needs",
       "feedback": 0,
@@ -213,6 +217,7 @@
       "Crime",
       "Heist",
       "Action"
-    ]
+    ],
+    "art": "art.jpg"
   }
 }

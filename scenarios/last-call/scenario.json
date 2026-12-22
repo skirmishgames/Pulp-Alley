@@ -89,11 +89,15 @@
       {
         "name": "Twist: Lights Up",
         "text": "End of Turn 3. The bartender hits the house lights and the crowd bolts for the doors. Witnesses ends. The Packed Floor is no longer a difficult area. Every character standing in the Packed Floor when the lights come up immediately encounters a peril as the stampede goes through them."
+      },
+      {
+        "name": "Campaign: Part 1 of 4",
+        "text": "Den of Thieves is a four-part campaign for two players: one plays Merrimen's Crew in every part, the other Major Crimes. The winner of each part scores 1 campaign point and Part 4 scores 2. Most campaign points wins; on a tie, most victory points across all four parts. Carry-over: the league holding the Napkin Plans at the end of this game takes them into Part 2, Brownout."
       }
     ],
     "victory": "See Closing Time: victory points as normal, with the Cash Box worth 2 and the Regular worth 2 to Major Crimes.",
     "award": "",
-    "notes": "For three turns this is a bar fight with nobody allowed to shoot inside, so the game starts as a shoving match through the crowd. Both leagues should feel boxed in. The Delivery Bag is on a clock and the Tab Book costs the other side cards, which gives a league losing the race for the bar something else to do. Major Crimes care more about the Regular than the crew does, so expect the booths to matter. At the end of Turn 3 the lights come up and the room empties, and the pistols come out. Anyone still standing in the middle of the floor gets trampled first. Play the crew as quiet and patient, and Major Crimes as the ones most tempted to start something.",
+    "notes": "Part 1 of the Den of Thieves campaign, followed by Brownout. For three turns this is a bar fight with nobody allowed to shoot inside, so the game starts as a shoving match through the crowd. Both leagues should feel boxed in. The Delivery Bag is on a clock and the Tab Book costs the other side cards, which gives a league losing the race for the bar something else to do. Major Crimes care more about the Regular than the crew does, so expect the booths to matter. At the end of Turn 3 the lights come up and the room empties, and the pistols come out. Anyone still standing in the middle of the floor gets trampled first. Play the crew as quiet and patient, and Major Crimes as the ones most tempted to start something.",
     "playtest": {
       "status": "needs",
       "feedback": 0,
@@ -186,6 +190,7 @@
       "Crime",
       "Heist",
       "Action"
-    ]
+    ],
+    "art": "art.jpg"
   }
 }

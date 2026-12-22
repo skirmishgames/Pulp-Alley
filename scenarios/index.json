@@ -2953,7 +2953,7 @@
       "plotPoints": "1 major + 4 minor",
       "version": "1.0",
       "added": "2026-12-20",
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -3086,6 +3086,150 @@
       }
     },
     {
+      "id": "count-room",
+      "title": "Count Room",
+      "author": "Ivan and Claude",
+      "theme": "Den of Thieves",
+      "genres": [
+        "Crime",
+        "Heist",
+        "Action"
+      ],
+      "summary": "Every dollar in the county stops here for one night. Tonight some of it keeps going.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "7 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-21",
+      "updated": "2026-12-21",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Is Major Crimes arriving at the end of Turn 1 too big a penalty?",
+        "Does the Shift Supervisor get claimed before the Time Lock lifts?",
+        "Does the Lockdown trap the crew in the Count Room, or do they leave first?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "count-room/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 22,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 15,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 30,
+            "y": 6
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 30
+          },
+          {
+            "kind": "minor",
+            "x": 20,
+            "y": 7
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "w": 6,
+            "h": 24,
+            "x": 3,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 3,
+            "h": 6,
+            "x": 9,
+            "y": 10
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "w": 3,
+            "h": 6,
+            "x": 9,
+            "y": 26
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 8,
+            "h": 8,
+            "x": 22,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "w": 6,
+            "h": 2,
+            "x": 22,
+            "y": 13
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 4,
+            "h": 10,
+            "x": 15,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 6,
+            "h": 5,
+            "x": 30,
+            "y": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 4,
+            "h": 4,
+            "x": 31,
+            "y": 18
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "w": 6,
+            "h": 4,
+            "x": 18,
+            "y": 30
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "w": 16,
+            "h": 3,
+            "x": 18,
+            "y": 34
+          }
+        ]
+      }
+    },
+    {
       "id": "gridlock",
       "title": "Gridlock",
       "author": "Ivan and Claude",
@@ -3095,30 +3239,29 @@
         "Heist",
         "Action"
       ],
-      "summary": "Three crews, one garbage truck and four lanes of cars that are not going anywhere.",
-      "players": "3",
+      "summary": "Four lanes of stalled cars, one garbage truck and nowhere to go.",
+      "players": "2",
       "modes": [
         "Versus"
       ],
       "turnLimit": "7 turns",
-      "deployment": "Special",
+      "deployment": "Sides: 6\"",
       "plotPoints": "1 major + 4 minor",
       "version": "1.0",
       "added": "2026-12-20",
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "playtested": false,
       "feedback": 0,
       "focus": [
-        "Does Donnie's Crew have enough to do before the Twist?",
-        "Is the Real Load on the off-ramp too close to Donnie's Crew?",
-        "Does Panic in the Lanes keep characters hugging the cars, or is it ignored?",
-        "Is 7 turns right for three leagues on a 3x3 table?"
+        "Do both leagues switch to the Real Load in time, or does it drive off?",
+        "Are two Inside Men enough to make the sedan dangerous?",
+        "Does Panic in the Lanes keep characters hugging the cars, or is it ignored?"
       ],
       "license": "Shared for free, personal use.",
       "file": "gridlock/scenario.json",
       "map": {
         "table": "3x3",
-        "deployment": "special",
+        "deployment": "sides",
         "plotPoints": [
           {
             "kind": "major",
@@ -3128,7 +3271,7 @@
           {
             "kind": "minor",
             "x": 18,
-            "y": 23
+            "y": 25
           },
           {
             "kind": "minor",
@@ -3221,8 +3364,8 @@
           },
           {
             "shape": "rect",
-            "kind": "zone",
-            "w": 6,
+            "kind": "difficult",
+            "w": 5,
             "h": 30,
             "x": 33,
             "y": 21
@@ -3250,7 +3393,7 @@
       "plotPoints": "1 major + 4 minor",
       "version": "1.0",
       "added": "2026-12-20",
-      "updated": "2026-12-20",
+      "updated": "2026-12-21",
       "playtested": false,
       "feedback": 0,
       "focus": [

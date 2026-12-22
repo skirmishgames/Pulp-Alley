@@ -5,22 +5,21 @@
   "scenario": {
     "title": "Gridlock",
     "author": "Ivan and Claude",
-    "tagline": "Three crews, one garbage truck and four lanes of cars that are not going anywhere.",
+    "tagline": "Four lanes of stalled cars, one garbage truck and nowhere to go.",
     "setting": "",
     "version": "1.0",
-    "background": "Rush hour has turned the freeway under the overpass into a car park. Four lanes are locked solid for a mile in each direction, horns going, drivers out of their cars to see what the hold-up is. A city garbage truck sits stalled in the middle lane with its hopper full and its driver crouched behind the cab. Above, a news helicopter has already started to circle. Nobody down here is going anywhere fast, and that includes the money.\n\nMerrimen's Crew hijacked the truck because the money rides in its hopper, bagged and buried under the trash. Major Crimes followed the truck onto the freeway and now have it boxed in. A third crew is working the jam as well: Donnie's people, who arrived on the off-ramp in a battered sedan, know something about those bags the other two do not, and they intend to leave with whatever is actually worth taking.\n\nA tow truck blocks the last open lane and the jam closes completely. The crew bail out of their car with rifles. Major Crimes come up the lanes on foot, badges on chains, using the stalled cars for cover. On the off-ramp a sedan door opens quietly. Somewhere a driver screams, and the first shot echoes off the underside of the overpass.",
+    "background": "Rush hour has turned the freeway under the overpass into a car park. Four lanes are locked solid for a mile in each direction, horns going, drivers out of their cars to see what the hold-up is. A city garbage truck sits stalled in the middle lane with its hopper full and its driver crouched behind the cab. Above, a news helicopter has already started to circle. Nobody down here is going anywhere fast, and that includes the money.\n\nMerrimen's Crew loaded the money into a stolen city garbage truck because nobody looks twice at one. Major Crimes picked the truck up on the freeway and now have it boxed in. Both sides think the only thing that matters out here is in that hopper. Neither has noticed the battered sedan idling on the off-ramp, or the two men in it who have not looked at the truck once.\n\nA tow truck blocks the last open lane and the jam closes completely. The crew bail out with rifles. Major Crimes come up the lanes on foot, badges on chains, using the stalled cars for cover. On the off-ramp the sedan's engine keeps running. Somewhere a driver screams, and the first shot echoes off the underside of the overpass.",
     "hooks": [
       "You are Merrimen's Crew: get the bags out of the truck and walk out of this jam.",
-      "You are Major Crimes: you have them boxed in. Take the truck and everyone near it.",
-      "You are Donnie's Crew: let the other two fight over the truck. You know where the real money is."
+      "You are Major Crimes: you have them boxed in. Take the truck and everyone near it."
     ],
-    "players": "3",
+    "players": "2",
     "modes": [
       "Versus"
     ],
     "deployment": {
-      "preset": "special",
-      "note": "Merrimen's Crew within 6\" of the north edge. Major Crimes within 6\" of the south edge. Donnie's Crew within 6\" of the east edge, on the off-ramp. Major Crimes deploy first, then Merrimen's Crew, then Donnie's Crew."
+      "preset": "sides",
+      "note": "Merrimen's Crew within 6\" of the north edge. Major Crimes within 6\" of the south edge."
     },
     "turnLimit": "7",
     "turnNote": "",
@@ -28,14 +27,14 @@
     "table": "3x3",
     "setup": {
       "terrain": "A jammed freeway on a 3' x 3' table, lanes running north to south. The overpass shadow crosses the table 12\" from the north edge. The garbage truck sits dead centre with stalled cars scattered across the lanes and a burning sedan south-east of the truck. The off-ramp runs along the east edge.",
-      "plotPoints": "Place the plot points as shown on the map: the Garbage Truck at the centre, the Driver at the truck's south end, the Dashboard Scanner at the north-west car, the Spilled Bag in the west lane and the Lane Splitter between the cars on the east side. Do not place The Real Load until the Twist.",
+      "plotPoints": "Place the plot points as shown on the map: the Garbage Truck at the centre, the Driver at the truck's south end, the Dashboard Scanner at the north-west car, the Spilled Bag in the west lane and the Lane Splitter between the cars on the east side. Place the getaway sedan on the off-ramp, but not The Real Load: it appears at the Twist. The Real Load. Peril: the sedan's trunk is wired shut and the car is creeping down the ramp. Challenge: pop the trunk and haul out the real bags before the driver floors it.",
       "rewards": "Shuffle five random Reward cards."
     },
     "plotPoints": [
       {
         "kind": "major",
         "name": "The Garbage Truck",
-        "text": "A city garbage truck with its hopper packed full and the money bagged somewhere under the trash. Everyone on this freeway came for what is inside it. See the Twist: it may not be what it seems.\n\n**Peril:** The hopper hydraulics are still live and the compactor blade groans every time somebody climbs the side.\n**Challenge:** Dig through a tonne of rotting trash for the bags and heave them over the lip while rounds ping off the steel.",
+        "text": "A city garbage truck with its hopper packed full and the money bagged somewhere under the trash. Both sides came for what is inside it. See the Twist: it may not be what it seems.\n\n**Peril:** The hopper hydraulics are still live and the compactor blade groans every time somebody climbs the side.\n**Challenge:** Dig through a tonne of rotting trash for the bags and heave them over the lip while rounds ping off the steel.",
         "tags": [],
         "reward": "",
         "x": 18,
@@ -48,7 +47,7 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 23
+        "y": 25
       },
       {
         "kind": "minor",
@@ -89,20 +88,23 @@
       },
       {
         "name": "Twist: Shredded",
-        "text": "End of Turn 3. A bag tears open in somebody's hands and it is full of shredded paper. The Garbage Truck is now worth 1 victory point. Place a new major plot point, The Real Load, on the off-ramp as shown on the map. It is worth 3 victory points. Peril: the sedan's trunk is wired shut and the car is rolling backwards down the ramp. Challenge: pop the trunk and haul out the real bags before the sedan hits the barrier."
+        "text": "End of Turn 3. A bag tears open and it is full of shredded paper. The Garbage Truck is now worth 1 victory point. Place The Real Load, a major plot point worth 3, at the sedan, with two Inside Men beside it: non-player characters with Level 1 Brawler Backup stats who attack the closest character from either league within 6\". At the end of Turns 4 and 5, if it is unclaimed, move the sedan and the Real Load 6\" south. At the end of Turn 6 it drives off and nobody scores it."
+      },
+      {
+        "name": "Campaign: Part 4 of 4",
+        "text": "This part scores 2 campaign points. Vault from Part 3: if Merrimen's Crew hold it, they loaded the truck, and before deployment they may move the Garbage Truck up to 4\" towards the north edge. If Major Crimes hold it, they followed the money and deploy within 12\" of their edge. If the Crew includes Donnie Wilson, remove him at the Twist. He is not knocked out. He was never on your side."
       }
     ],
     "victory": "See Last Crew Standing: victory points as normal, with the Spilled Bag worth 2 and the Garbage Truck dropping to 1 after the Twist.",
     "award": "",
-    "notes": "Three leagues, one obvious target. For three turns the truck is the only thing that matters, and the minors are tools for getting at it: the Driver can roll it 3\" towards your side, the Scanner keeps one character safe in the open, and the motorbike gets a carrier out fast. Donnie's Crew start furthest from the truck and should feel cheated for three turns. The Twist is their reward: the Real Load appears on their side of the table, and whoever spent the game holding the truck learns they held a bin full of paper. Expect at least one league to switch targets in the middle of Turn 4. Telegraph nothing; the point of the Twist is that the crew who ignored the truck were right.",
+    "notes": "Part 4 and the finale of the Den of Thieves campaign. For three turns both leagues fight over the truck, and the minors are tools for getting at it: the Driver can roll it 3\", the Scanner keeps one character safe in the open and the motorbike gets a carrier out fast. Then the bags turn out to be paper. The Real Load sits in a sedan on the off-ramp with two hired guns beside it, and it leaves at the end of Turn 6, so both leagues get three turns to switch targets. The Lane Splitter becomes the most valuable minor on the table the moment the Twist lands. In the campaign, the crew player loses Donnie at the worst possible moment. Do not warn them.",
     "playtest": {
       "status": "needs",
       "feedback": 0,
       "focus": [
-        "Does Donnie's Crew have enough to do before the Twist?",
-        "Is the Real Load on the off-ramp too close to Donnie's Crew?",
-        "Does Panic in the Lanes keep characters hugging the cars, or is it ignored?",
-        "Is 7 turns right for three leagues on a 3x3 table?"
+        "Do both leagues switch to the Real Load in time, or does it drive off?",
+        "Are two Inside Men enough to make the sedan dangerous?",
+        "Does Panic in the Lanes keep characters hugging the cars, or is it ignored?"
       ]
     },
     "map": {
@@ -190,9 +192,9 @@
         },
         {
           "shape": "rect",
-          "kind": "zone",
+          "kind": "difficult",
           "label": "Off-ramp",
-          "w": 6,
+          "w": 5,
           "h": 30,
           "x": 33,
           "y": 21
@@ -200,9 +202,9 @@
       ],
       "extras": [
         {
-          "label": "The Real Load (turn 3)",
+          "label": "Getaway sedan (Real Load, turn 3)",
           "x": 33,
-          "y": 30
+          "y": 14
         }
       ]
     },
@@ -212,6 +214,7 @@
       "Crime",
       "Heist",
       "Action"
-    ]
+    ],
+    "art": "art.jpg"
   }
 }

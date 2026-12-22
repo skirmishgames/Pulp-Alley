@@ -1538,15 +1538,13 @@ a.sc-linkbtn { display: inline-flex; align-items: center; text-decoration: none;
 .sc-fan-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
 .sc-fan-item { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel-2); color: inherit; text-decoration: none; transition: border-color .15s; }
 .sc-fan-item:hover, .sc-fan-item:focus-visible { border-color: var(--accent); }
-.sc-fan-index { margin: 0 0 12px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel-2); }
-.sc-fan-index > summary { cursor: pointer; font-weight: 600; }
-.sc-fan-index-cols { columns: 3 200px; column-gap: 24px; margin-top: 8px; }
-.sc-fan-index-group { break-inside: avoid; margin: 0 0 10px; }
-.sc-fan-index-theme { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; }
-.sc-fan-index-theme:hover, .sc-fan-index-theme:focus-visible { text-decoration: underline; }
-.sc-fan-index-group ul { list-style: none; margin: 4px 0 0; padding: 0; }
-.sc-fan-index-group li { margin: 2px 0; }
-.sc-fan-index-group a { color: inherit; }
+.sc-theme-card { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel-2); color: inherit; text-decoration: none; transition: border-color .15s; }
+.sc-theme-card:hover, .sc-theme-card:focus-visible { border-color: var(--accent); }
+.sc-theme-card h3 { margin: 0; font-family: var(--font-display); font-size: 20px; letter-spacing: .02em; }
+.sc-theme-card .sc-fan-sum { flex: 1; margin: 0; }
+.sc-theme-sec { margin: 16px 0 8px; font-family: var(--font-display); letter-spacing: .02em; }
+.sc-badge.sc-campaign { border: 1px solid var(--accent); color: var(--accent); }
+.sc-fan-note { margin: 4px 0 6px; font-size: 13.5px; font-weight: 600; }
 .sc-fan-thumb svg { width: 110px; height: auto; display: block; border-radius: 3px; }
 .sc-fan-body h3 { margin: 0 0 4px; font-family: var(--font-display); font-size: 18px; letter-spacing: .02em; }
 .sc-fan-meta { margin: 0 0 6px; font-size: 12.5px; color: var(--text-dim); }

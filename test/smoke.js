@@ -39,10 +39,13 @@ function checkData() {
     } catch (err) { fail(set.file, err.message); }
   }
   console.log(`data: ${sc.entries.length} scenarios, ${fc.sets.length} fan card sets`);
-  return { scenarios: sc.entries.map(e => e.id) };
+  const themes = [...new Set(sc.entries.map(e => String(e.theme).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')))];
+  const about = readJSON('scenarios/themes.json').themes;
+  for (const t of new Set(sc.entries.map(e => e.theme))) if (!about[t]) fail('scenarios/themes.json', `no description for ${t}`);
+  return { scenarios: sc.entries.map(e => e.id), themes };
 }
 
-async function checkPages(scenarios) {
+async function checkPages(scenarios, themes) {
   const server = http.createServer((q, s) => handler(q, s, { public: ROOT }));
   await new Promise(r => server.listen(0, r));
   const base = `http://localhost:${server.address().port}/index.html`;
@@ -63,7 +66,7 @@ async function checkPages(scenarios) {
     await page.goto(base);
     await page.waitForTimeout(500);
     const tabs = await page.$$eval('.tab-btn[data-tab]', b => [...new Set(b.map(x => x.dataset.tab))]);
-    const routes = ['', ...tabs.map(t => '#' + t), ...scenarios.map(id => '#scenarios/' + id)];
+    const routes = ['', ...tabs.map(t => '#' + t), ...themes.map(t => '#scenarios/theme/' + t), ...scenarios.map(id => '#scenarios/' + id)];
 
     for (const r of routes) {
       here = r || '#home';
@@ -72,7 +75,9 @@ async function checkPages(scenarios) {
       const tab = r.replace(/^#/, '').split('/')[0] || 'home';
       const shown = await page.$eval(`#tab-${tab}`, el => el.classList.contains('active') && el.innerText.trim().length > 0).catch(() => false);
       if (!shown) fail(here, 'page did not open or is empty');
-      if (r.startsWith('#scenarios/')) {
+      if (r.startsWith('#scenarios/theme/')) {
+        if (!await page.locator('#tab-scenarios .sc-fan-item').count()) fail(here, 'movie page lists no scenarios');
+      } else if (r.startsWith('#scenarios/')) {
         const title = await page.locator(`#tab-scenarios`).innerText();
         if (!/Peril/i.test(title)) fail(here, 'scenario page did not render its plot points');
       }
@@ -85,8 +90,8 @@ async function checkPages(scenarios) {
 }
 
 (async () => {
-  const { scenarios } = checkData();
-  await checkPages(scenarios);
+  const { scenarios, themes } = checkData();
+  await checkPages(scenarios, themes);
   if (failures.length) {
     console.error(`\n${failures.length} problem(s):`);
     failures.forEach(f => console.error('  ' + f));

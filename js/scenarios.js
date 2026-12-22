@@ -892,39 +892,84 @@ function scPlayerCounts(text) {
 // film are "Original", which sorts last in the filter and the index.
 function scThemeOf(e) { return String((e && e.theme) || 'Original').trim() || 'Original'; }
 function scThemeSort(a, b) { return (a === 'Original') - (b === 'Original') || a.localeCompare(b); }
-async function scRenderFanList() {
+// One card per movie theme, with its own page at #scenarios/theme/<slug>.
+function scThemeSlug(t) { return String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+function scThemeHref(t) { return '#scenarios/theme/' + scThemeSlug(t); }
+async function scLoadThemes() {
+  if (SC.fanThemes) return SC.fanThemes;
+  // Descriptions are a nicety: without them the cards still work.
+  try { const r = await fetch('scenarios/themes.json', { cache: 'no-cache' }); if (r.ok) SC.fanThemes = (await r.json()).themes || {}; } catch (e) { /* offline */ }
+  return SC.fanThemes || {};
+}
+// Campaign scenarios first and in play order, the rest by title.
+function scPlayOrder(a, b) {
+  const ca = a.campaign, cb = b.campaign;
+  if (!ca !== !cb) return ca ? -1 : 1;
+  return (ca ? ca.name.localeCompare(cb.name) || ca.part - cb.part : 0) || a.title.localeCompare(b.title);
+}
+function scCampaignBadge(c) { return scH('span', { class: 'sc-badge sc-campaign' }, `Campaign · Part ${c.part} of ${c.of}`); }
+function scFanItem(e) {
+  return scH('a', { class: 'sc-fan-item', href: '#scenarios/' + encodeURIComponent(e.id) },
+    scH('div', { class: 'sc-fan-thumb', html: scFanThumb(e) }),
+    scH('div', { class: 'sc-fan-body' },
+      scH('h3', {}, e.title),
+      e.campaign ? scH('div', { class: 'sc-row' }, scCampaignBadge(e.campaign)) : null,
+      e.campaign && e.campaign.note ? scH('p', { class: 'sc-fan-note' }, e.campaign.note) : null,
+      scH('p', { class: 'sc-fan-meta' }, [scThemeOf(e), e.author ? 'by ' + e.author : null, e.players ? e.players + ' players' : null, e.turnLimit ? e.turnLimit : null].filter(Boolean).join(' · ')),
+      e.summary ? scH('p', { class: 'sc-fan-sum' }, e.summary) : null,
+      scGenresOf(e).length ? scH('div', { class: 'sc-genre-tags' }, scGenresOf(e).map(g => scH('span', { class: 'sc-chip' }, g))) : null,
+      scFanBadges(e)));
+}
+function scThemeCard(t, ents, about) {
+  const campaigns = [...new Set(ents.filter(e => e.campaign).map(e => e.campaign.name))];
+  return scH('a', { class: 'sc-theme-card', href: scThemeHref(t) },
+    scH('h3', {}, t),
+    about ? scH('p', { class: 'sc-fan-sum' }, about) : null,
+    scH('div', { class: 'sc-row' },
+      scH('span', { class: 'sc-badge grey' }, ents.length === 1 ? '1 scenario' : ents.length + ' scenarios'),
+      campaigns.length ? scH('span', { class: 'sc-badge sc-campaign' }, campaigns.length === 1 ? 'Campaign' : campaigns.length + ' campaigns') : null));
+}
+function scRenderThemePage(root, idx, about, slug) {
+  const back = scH('div', { class: 'sc-row sc-crumbs' }, scH('a', { class: 'btn-secondary sc-linkbtn', href: '#scenarios' }, '← All movies'));
+  const theme = [...new Set((idx.entries || []).map(scThemeOf))].find(t => scThemeSlug(t) === slug);
+  if (!theme) { root.append(back, scH('div', { class: 'panel' }, scH('p', {}, 'There are no scenarios under that movie.'))); return; }
+  const ents = idx.entries.filter(e => scThemeOf(e) === theme).sort(scPlayOrder);
+  const panel = scH('div', { class: 'panel' }, scH('h2', {}, theme), about[theme] ? scH('p', { class: 'hint' }, about[theme].description) : null);
+  const section = (title, list) => panel.append(...(title ? [scH('h3', { class: 'sc-theme-sec' }, title)] : []), scH('div', { class: 'sc-fan-list' }, list.map(scFanItem)));
+  const campaigns = [...new Set(ents.filter(e => e.campaign).map(e => e.campaign.name))];
+  campaigns.forEach(name => section(`${name} campaign, in play order`, ents.filter(e => e.campaign && e.campaign.name === name)));
+  const single = ents.filter(e => !e.campaign);
+  if (single.length) section(campaigns.length ? 'Stand-alone scenarios' : '', single);
+  root.append(back, panel);
+}
+// The Fan scenarios page: movie cards, or one movie's scenarios when a slug is given.
+async function scRenderFanList(slug) {
   const root = scRoot('sc-fan'); if (!root) return;
   root.innerHTML = '';
+  if (slug) {
+    let idx, about;
+    try { [idx, about] = await Promise.all([scLoadIndex(), scLoadThemes()]); } catch (e) { root.appendChild(scH('p', {}, e.message)); return; }
+    root.innerHTML = '';
+    scRenderThemePage(root, idx, about, slug);
+    return;
+  }
   const list = scH('div', { class: 'sc-fan-list' }, scH('p', { class: 'hint' }, 'Loading…'));
-  const index = scH('details', { class: 'sc-fan-index', open: true });
   const q = scH('input', { type: 'search', placeholder: 'Search scenarios', 'aria-label': 'Search fan scenarios', class: 'gallery-search' });
-  const theme = scH('select', { 'aria-label': 'Movie theme' }, scH('option', { value: '' }, 'Any movie theme'));
   const genre = scH('select', { 'aria-label': 'Genre' }, scH('option', { value: '' }, 'Any genre'));
   const players = scH('select', { 'aria-label': 'Players' }, scH('option', { value: '' }, 'Any number of players'));
   const mode = scH('select', { 'aria-label': 'Type' }, scH('option', { value: '' }, 'Any type'));
   const played = scH('select', { 'aria-label': 'Playtested' }, scH('option', { value: '' }, 'Played or not'), scH('option', { value: 'yes' }, 'Playtested'), scH('option', { value: 'no' }, 'Needs playtest'));
   root.appendChild(scH('div', { class: 'panel' },
     scH('div', { class: 'gallery-toolbar' }, scH('h2', {}, 'Fan scenarios'),
-      scH('div', { class: 'gallery-meta' }, q, theme, genre, players, mode, played,
+      scH('div', { class: 'gallery-meta' }, q, genre, players, mode, played,
         scH('button', { type: 'button', class: 'btn-secondary', onclick: () => activateTab('scenario-design') }, '✎ Write your own'),
         scH('button', { type: 'button', class: 'btn-primary', onclick: () => activateTab('submit') }, '✉ Submit yours'))),
-    scH('p', { class: 'hint' }, 'Scenarios made by fans, credited to their designers and free to play. Read one here, print it as a PDF, or copy it into Scenario Design to change it. You need the Pulp Alley Core Rules to play.'),
-    index, list));
-  let idx;
-  try { idx = await scLoadIndex(); } catch (e) { list.innerHTML = ''; list.appendChild(scH('p', {}, e.message)); return; }
+    scH('p', { class: 'hint' }, 'Scenarios made by fans, credited to their designers and free to play. Pick a movie to see its scenarios, or search them all. Read one here, print it as a PDF, or copy it into Scenario Design to change it. You need the Pulp Alley Core Rules to play.'),
+    list));
+  let idx, about;
+  try { [idx, about] = await Promise.all([scLoadIndex(), scLoadThemes()]); } catch (e) { list.innerHTML = ''; list.appendChild(scH('p', {}, e.message)); return; }
   // Movie themes in use, alphabetical, with Original last.
   const usedThemes = [...new Set((idx.entries || []).map(scThemeOf))].sort(scThemeSort);
-  usedThemes.forEach(t => theme.appendChild(scH('option', { value: t }, t)));
-  if (usedThemes.length < 2) theme.hidden = true;
-  // Index: every scenario, grouped by movie theme. A theme name filters the
-  // list to that theme; a title opens the scenario.
-  index.appendChild(scH('summary', {}, `Index · ${(idx.entries || []).length} scenarios`));
-  index.appendChild(scH('div', { class: 'sc-fan-index-cols' }, usedThemes.map(t => {
-    const ents = (idx.entries || []).filter(e => scThemeOf(e) === t).sort((a, b) => a.title.localeCompare(b.title));
-    return scH('div', { class: 'sc-fan-index-group' },
-      scH('button', { type: 'button', class: 'sc-fan-index-theme', title: 'Show only ' + t, onclick: () => { theme.value = t; draw(); list.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, `${t} (${ents.length})`),
-      scH('ul', {}, ents.map(e => scH('li', {}, scH('a', { href: '#scenarios/' + encodeURIComponent(e.id), onclick: (ev) => { ev.preventDefault(); scOpenFan(e.id); } }, e.title)))));
-  })));
   // Only genres that at least one fan scenario uses, so no choice leads to an empty list.
   const usedGenres = SC_GENRES.filter(g => (idx.entries || []).some(e => scGenresOf(e).includes(g)));
   usedGenres.forEach(g => genre.appendChild(scH('option', { value: g }, g)));
@@ -941,26 +986,26 @@ async function scRenderFanList() {
   const draw = () => {
     list.innerHTML = '';
     const term = q.value.trim().toLowerCase();
-    const items = (idx.entries || []).filter(e => (!theme.value || scThemeOf(e) === theme.value) && (!genre.value || scGenresOf(e).includes(genre.value)) && (!players.value || scPlayerCounts(e.players).includes(+players.value)) && (!mode.value || (e.modes || []).includes(mode.value)) && (!played.value || (played.value === 'yes') === !!e.playtested) &&
-      (!term || [e.title, scThemeOf(e), scGenresOf(e).join(' '), e.author, e.summary].join(' ').toLowerCase().includes(term)));
+    // Nothing searched or filtered: show the movie cards.
+    if (!term && !genre.value && !players.value && !mode.value && !played.value) {
+      list.append(...usedThemes.map(t => scThemeCard(t, (idx.entries || []).filter(e => scThemeOf(e) === t), (about[t] || {}).description)));
+      return;
+    }
+    const items = (idx.entries || []).filter(e => (!genre.value || scGenresOf(e).includes(genre.value)) && (!players.value || scPlayerCounts(e.players).includes(+players.value)) && (!mode.value || (e.modes || []).includes(mode.value)) && (!played.value || (played.value === 'yes') === !!e.playtested) &&
+      (!term || [e.title, scThemeOf(e), scGenresOf(e).join(' '), e.author, e.summary].join(' ').toLowerCase().includes(term)))
+      .sort((x, y) => scThemeSort(scThemeOf(x), scThemeOf(y)) || scPlayOrder(x, y));
     if (!items.length) { list.appendChild(scH('p', { class: 'library-empty' }, 'No scenarios match. ', scH('a', { href: '#submit' }, 'Submit yours'), '.')); return; }
-    items.forEach(e => list.appendChild(scH('a', { class: 'sc-fan-item', href: '#scenarios/' + encodeURIComponent(e.id), onclick: (ev) => { ev.preventDefault(); scOpenFan(e.id); } },
-      scH('div', { class: 'sc-fan-thumb', html: scFanThumb(e) }),
-      scH('div', { class: 'sc-fan-body' },
-        scH('h3', {}, e.title),
-        scH('p', { class: 'sc-fan-meta' }, [scThemeOf(e), e.author ? 'by ' + e.author : null, e.players ? e.players + ' players' : null, e.turnLimit ? e.turnLimit : null].filter(Boolean).join(' · ')),
-        e.summary ? scH('p', { class: 'sc-fan-sum' }, e.summary) : null,
-        scGenresOf(e).length ? scH('div', { class: 'sc-genre-tags' }, scGenresOf(e).map(g => scH('span', { class: 'sc-chip' }, g))) : null,
-        scFanBadges(e)))));
+    list.append(...items.map(scFanItem));
   };
-  q.addEventListener('input', draw); theme.addEventListener('change', draw); genre.addEventListener('change', draw); players.addEventListener('change', draw); mode.addEventListener('change', draw); played.addEventListener('change', draw);
+  q.addEventListener('input', draw); genre.addEventListener('change', draw); players.addEventListener('change', draw); mode.addEventListener('change', draw); played.addEventListener('change', draw);
   draw();
 }
 async function scOpenFan(id) {
   const root = scRoot('sc-fan'); if (!root) return;
   root.innerHTML = '';
   const status = scH('p', { class: 'hint' }, 'Loading…');
-  root.appendChild(scH('div', { class: 'sc-row sc-crumbs' }, scH('button', { type: 'button', class: 'btn-secondary', onclick: () => { history.replaceState(null, '', '#scenarios'); scRenderFanList(); } }, '← Fan scenarios')));
+  const crumb = scH('a', { class: 'btn-secondary sc-linkbtn', href: '#scenarios' }, '← All movies');
+  root.appendChild(scH('div', { class: 'sc-row sc-crumbs' }, crumb));
   root.appendChild(status);
   let e, sc, base;
   try {
@@ -969,6 +1014,7 @@ async function scOpenFan(id) {
     ({ sc, base } = await scLoadFan(e));
   } catch (err) { status.textContent = err.message; return; }
   status.remove();
+  crumb.href = scThemeHref(scThemeOf(e)); crumb.textContent = '← ' + scThemeOf(e);
   if (history.replaceState) history.replaceState(null, '', '#scenarios/' + encodeURIComponent(id));
   sc.playtest = Object.assign({}, sc.playtest, { feedback: e.feedback || 0, status: e.playtested ? 'playtested' : 'needs', focus: e.focus || sc.playtest.focus || [] });
   if (e.version) sc.version = e.version;
@@ -987,6 +1033,7 @@ async function scOpenFan(id) {
   } }, '🔗 Copy link');
   root.appendChild(scH('div', { class: 'panel sc-credit' },
     scH('p', {}, scH('strong', {}, e.title), ' by ', e.author || 'unknown', '. ', e.license || 'Shared for free, personal use.'),
+    e.campaign ? scH('p', {}, scCampaignBadge(e.campaign), ' ' + e.campaign.name) : null,
     scH('div', { class: 'sc-row' }, pdfBtn, copyBtn, linkBtn)));
   root.appendChild(scH('div', { class: 'panel sc-reader-panel', html: scReaderHTML(sc, { cardsBase: base }) }));
   root.appendChild(scPlaytestPanel(Object.assign({}, sc, { author: e.author })));

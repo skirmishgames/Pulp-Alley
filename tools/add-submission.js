@@ -22,7 +22,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 const args = process.argv.slice(2);
 const flag = (name) => { const i = args.indexOf(name); if (i < 0) return null; const v = args[i + 1]; args.splice(i, 2); return v; };
 const has = (name) => { const i = args.indexOf(name); if (i < 0) return false; args.splice(i, 1); return true; };
-const OPT = { summary: flag('--summary'), license: flag('--license'), playtested: has('--playtested') };
+const OPT = { theme: flag('--theme'), summary: flag('--summary'), license: flag('--license'), playtested: has('--playtested') };
 
 function readIndex() {
   if (!fs.existsSync(INDEX)) return { updated: today(), entries: [] };
@@ -116,6 +116,7 @@ function add(file) {
   const summary = OPT.summary;
   const entry = {
     id, title: sc.title, author: clean(sub.credit, 60) || sc.author || 'unknown', genres: sc.genres,
+    theme: clean(OPT.theme, 60) || 'Original',
     summary: clean(summary, 240) || sc.tagline,
     players: sc.players, modes: sc.modes,
     turnLimit: /^\d+$/.test(sc.turnLimit) ? sc.turnLimit + ' turns' : sc.turnLimit,

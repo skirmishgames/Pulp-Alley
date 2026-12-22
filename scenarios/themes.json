@@ -1,0 +1,31 @@
+{
+  "themes": {
+    "Den of Thieves": {
+      "description": "Merrimen's Crew plan to rob the Federal Reserve while Big Nick's Major Crimes unit closes in. Four linked heists for two players."
+    },
+    "Heat": {
+      "description": "A professional crew against the detectives hunting them across Los Angeles: a quiet yard, a payoff gone wrong and a downtown bank job."
+    },
+    "John Wick": {
+      "description": "Assassins, contracts and the rules of the Continental, from a New York spa to the steps of Sacre-Coeur."
+    },
+    "Judge Dredd": {
+      "description": "The law of Mega-City One: a sealed tower block, a war between blocks and a clone army under the Statue of Liberty."
+    },
+    "Lethal Weapon": {
+      "description": "Buddy cops in Los Angeles: a sunken evidence truck, a dockside container job and a bomb under the courthouse."
+    },
+    "RoboCop": {
+      "description": "Old Detroit, where the police are stretched thin and the hardware is deadly: a droid test, a rifle shipment and a long night at the precinct."
+    },
+    "Star Wars": {
+      "description": "Scoundrels and crews after sealed vaults, a wrecked Hutt ship and a man frozen in carbonite."
+    },
+    "True Lies": {
+      "description": "A secret agent's double life: a black-tie infiltration, a horseback chase and a fight on a crane."
+    },
+    "Original": {
+      "description": "Stand-alone scenarios that are not based on any film."
+    }
+  }
+}

@@ -3083,6 +3083,11 @@
             "y": 5
           }
         ]
+      },
+      "campaign": {
+        "name": "Den of Thieves",
+        "part": 2,
+        "of": 4
       }
     },
     {
@@ -3227,6 +3232,11 @@
             "y": 34
           }
         ]
+      },
+      "campaign": {
+        "name": "Den of Thieves",
+        "part": 3,
+        "of": 4
       }
     },
     {
@@ -3371,6 +3381,11 @@
             "y": 21
           }
         ]
+      },
+      "campaign": {
+        "name": "Den of Thieves",
+        "part": 4,
+        "of": 4
       }
     },
     {
@@ -3499,6 +3514,12 @@
             "y": 2
           }
         ]
+      },
+      "campaign": {
+        "name": "Den of Thieves",
+        "part": 1,
+        "of": 4,
+        "note": "Start here. Two players, four parts."
       }
     },
     {

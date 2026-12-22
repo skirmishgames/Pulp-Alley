@@ -121,6 +121,16 @@
       "added": "2026-12-22"
     },
     {
+      "id": "john-wick-vehicles",
+      "kind": "vehicles",
+      "title": "John Wick Vehicles",
+      "file": "fancards/john-wick-vehicles.json",
+      "author": "Ivan and Claude",
+      "theme": "John Wick",
+      "summary": "Nine vehicles from the John Wick films: the Mustang, Chevelle, Charger and Cuda, two New York taxis, and the bikes and SUVs of the people hunting him.",
+      "added": "2026-12-22"
+    },
+    {
       "id": "die-cast-garage",
       "kind": "vehicles",
       "title": "Die-cast Garage",

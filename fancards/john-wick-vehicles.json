@@ -1,0 +1,303 @@
+{
+ "app": "pulp-alley-card-maker",
+ "schemaVersion": 1,
+ "set": {
+  "id": "john-wick-vehicles",
+  "title": "John Wick Vehicles"
+ },
+ "vehicles": [
+  {
+   "id": "vc-die-john-wick-s-mustang",
+   "group": "John Wick",
+   "formData": {
+    "style": "modern",
+    "presetId": "coupe",
+    "cat": "ground",
+    "name": "John Wick's Mustang",
+    "typeName": "Muscle Car",
+    "size": 2,
+    "pass": 4,
+    "rel": "d8",
+    "defense": 0,
+    "points": 2,
+    "special": [],
+    "armor": "none",
+    "mods": {
+     "racer": 1
+    },
+    "guns": [],
+    "notes": "",
+    "quote": "",
+    "cardSize": "auto",
+    "accent": "#e0601b",
+    "showRules": true,
+    "imgZoom": 1,
+    "imgX": 0,
+    "imgY": 0,
+    "sepia": false,
+    "image": null
+   }
+  },
+  {
+   "id": "vc-jw-chevelle",
+   "group": "John Wick",
+   "formData": {
+    "style": "modern",
+    "presetId": "coupe",
+    "cat": "ground",
+    "name": "1970 Chevelle",
+    "typeName": "Chevelle SS 396",
+    "size": 2,
+    "pass": 4,
+    "rel": "d8",
+    "defense": 0,
+    "points": 2,
+    "special": [],
+    "armor": "none",
+    "mods": {
+     "racer": 1
+    },
+    "guns": [],
+    "notes": "",
+    "quote": "",
+    "cardSize": "auto",
+    "accent": "#e0601b",
+    "showRules": true,
+    "imgZoom": 1,
+    "imgX": 0,
+    "imgY": 0,
+    "sepia": false,
+    "image": null
+   }
+  },
+  {
+   "id": "vc-jw-charger",
+   "group": "John Wick",
+   "formData": {
+    "style": "modern",
+    "presetId": "sedan",
+    "cat": "ground",
+    "name": "Dodge Charger",
+    "typeName": "2011 Muscle Sedan",
+    "size": 2,
+    "pass": 5,
+    "rel": "d8",
+    "defense": 0,
+    "points": 2,
+    "special": [],
+    "armor": "none",
+    "mods": {
+     "racer": 1,
+     "reinforced": 1
+    },
+    "guns": [],
+    "notes": "",
+    "quote": "",
+    "cardSize": "auto",
+    "accent": "#e0601b",
+    "showRules": true,
+    "imgZoom": 1,
+    "imgX": 0,
+    "imgY": 0,
+    "sepia": false,
+    "image": null
+   }
+  },
+  {
+   "id": "vc-die-1971-plymouth-cuda",
+   "group": "John Wick",
+   "formData": {
+    "style": "modern",
+    "presetId": "coupe",
+    "cat": "ground",
+    "name": "1971 Plymouth Cuda",
+    "typeName": "Muscle Car",
+    "size": 2,
+    "pass": 4,
+    "rel": "d8",
+    "defense": 0,
+    "points": 2,
+    "special": [],
+    "armor": "none",
+    "mods": {
+     "racer": 1
+    },
+    "guns": [],
+    "notes": "",
+    "quote": "",
+    "cardSize": "auto",
+    "accent": "#e0601b",
+    "showRules": true,
+    "imgZoom": 1,
+    "imgX": 0,
+    "imgY": 0,
+    "sepia": false,
+    "image": null
+   }
+  },
+  {
+   "id": "vc-jw-bike",
+   "group": "John Wick",
+   "formData": {
+    "style": "modern",
+    "presetId": "motorcycle",
+    "cat": "ground",
+    "name": "Wick's Motorcycle",
+    "typeName": "Motorbike",
+    "size": 1,
+    "pass": 1,
+    "rel": "d6",
+    "defense": 0,
+    "points": 2,
+    "special": [
+     "Nimble",
+     "Open"
+    ],
+    "armor": "none",
+    "mods": {},
+    "guns": [],
+    "notes": "",
+    "quote": "",
+    "cardSize": "auto",
+    "accent": "#e0601b",
+    "showRules": true,
+    "imgZoom": 1,
+    "imgX": 0,
+    "imgY": 0,
+    "sepia": false,
+    "image": null
+   }
+  },
+  {
+   "id": "vc-die-2008-crown-victoria-taxi",
+   "group": "John Wick",
+   "formData": {
+    "style": "modern",
+    "presetId": "sedan",
+    "cat": "ground",
+    "name": "2008 Crown Victoria Taxi",
+    "typeName": "Taxi",
+    "size": 2,
+    "pass": 5,
+    "rel": "d8",
+    "defense": 0,
+    "points": 2,
+    "special": [],
+    "armor": "none",
+    "mods": {
+     "reinforced": 1
+    },
+    "guns": [],
+    "notes": "",
+    "quote": "",
+    "cardSize": "auto",
+    "accent": "#e0601b",
+    "showRules": true,
+    "imgZoom": 1,
+    "imgX": 0,
+    "imgY": 0,
+    "sepia": false,
+    "image": null
+   }
+  },
+  {
+   "id": "vc-die-1974-checker-marathon",
+   "group": "John Wick",
+   "formData": {
+    "style": "modern",
+    "presetId": "sedan",
+    "cat": "ground",
+    "name": "1974 Checker Marathon",
+    "typeName": "NYC Taxi",
+    "size": 2,
+    "pass": 5,
+    "rel": "d8",
+    "defense": 0,
+    "points": 2,
+    "special": [],
+    "armor": "none",
+    "mods": {
+     "reliable": 1
+    },
+    "guns": [],
+    "notes": "",
+    "quote": "",
+    "cardSize": "auto",
+    "accent": "#e0601b",
+    "showRules": true,
+    "imgZoom": 1,
+    "imgX": 0,
+    "imgY": 0,
+    "sepia": false,
+    "image": null
+   }
+  },
+  {
+   "id": "vc-jw-suv",
+   "group": "Hunters",
+   "formData": {
+    "style": "modern",
+    "presetId": "sedan",
+    "cat": "ground",
+    "name": "Tarasov SUV",
+    "typeName": "Black SUV",
+    "size": 2,
+    "pass": 5,
+    "rel": "d8",
+    "defense": 0,
+    "points": 2,
+    "special": [],
+    "armor": "lightArmor",
+    "mods": {
+     "reinforced": 1
+    },
+    "guns": [],
+    "notes": "",
+    "quote": "",
+    "cardSize": "auto",
+    "accent": "#e0601b",
+    "showRules": true,
+    "imgZoom": 1,
+    "imgX": 0,
+    "imgY": 0,
+    "sepia": false,
+    "image": null
+   }
+  },
+  {
+   "id": "vc-jw-assassin",
+   "group": "Hunters",
+   "formData": {
+    "style": "modern",
+    "presetId": "motorcycle",
+    "cat": "ground",
+    "name": "Assassin's Bike",
+    "typeName": "Motorbike",
+    "size": 1,
+    "pass": 1,
+    "rel": "d6",
+    "defense": 0,
+    "points": 2,
+    "special": [
+     "Nimble",
+     "Open"
+    ],
+    "armor": "none",
+    "mods": {
+     "racer": 1
+    },
+    "guns": [],
+    "notes": "",
+    "quote": "",
+    "cardSize": "auto",
+    "accent": "#e0601b",
+    "showRules": true,
+    "imgZoom": 1,
+    "imgX": 0,
+    "imgY": 0,
+    "sepia": false,
+    "image": null
+   }
+  }
+ ]
+}

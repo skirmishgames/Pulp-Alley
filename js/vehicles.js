@@ -119,6 +119,11 @@ function vehApplyPreset(id) {
   vehEl('vc-type').value = p.types[vehCurrentStyle()];
   if (p.cat === 'plane') { vehEl('vc-armor').value = 'none'; vehState.guns = []; vehRenderGunRows(); }
   vehApplyCategory();
+  // Some profiles are a modification of another (the Helicopter).
+  document.querySelectorAll('.vc-mod').forEach(c => {
+    if ((p.mods || []).includes(c.value)) c.checked = true;
+    else if (c.value === 'helicopter') c.checked = false;
+  });
   vehBuildNameList();
 }
 

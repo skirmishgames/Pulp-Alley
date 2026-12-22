@@ -154,24 +154,22 @@
    "group": "Villains",
    "formData": {
     "style": "modern",
-    "presetId": "rotorcraft",
-    "cat": "airship",
+    "presetId": "helicopter",
+    "cat": "plane",
     "name": "Janus Helicopter",
     "typeName": "Helicopter",
-    "size": 2,
-    "pass": 4,
-    "rel": "d6",
-    "defense": 0,
+    "size": 3,
+    "pass": 2,
+    "rel": "d8",
+    "defense": 1,
     "points": 3,
     "special": [],
-    "armor": "lightArmor",
-    "mods": {},
-    "guns": [
-     {
-      "size": "Light",
-      "mods": []
-     }
-    ],
+    "armor": "none",
+    "mods": {
+     "helicopter": 1,
+     "swivelGun": 1
+    },
+    "guns": [],
     "notes": "",
     "quote": "",
     "cardSize": "auto",
@@ -222,27 +220,24 @@
    "group": "Q Branch",
    "formData": {
     "style": "modern",
-    "presetId": "rotorcraft",
-    "cat": "airship",
+    "presetId": "gyrocopter",
+    "cat": "plane",
     "name": "Little Nellie",
     "typeName": "Autogyro",
     "size": 2,
-    "pass": 4,
-    "rel": "d6",
-    "defense": 0,
-    "points": 3,
+    "pass": 1,
+    "rel": "d8",
+    "defense": 2,
+    "points": 2,
     "special": [],
-    "armor": "lightArmor",
-    "mods": {},
-    "guns": [
-     {
-      "size": "Light",
-      "mods": [
-       "fixedForward",
-       "rapidFire"
-      ]
-     }
-    ],
+    "armor": "none",
+    "mods": {
+     "autogyro": 1,
+     "fixedGun": 1,
+     "rockets": 1,
+     "twinMount": 1
+    },
+    "guns": [],
     "notes": "",
     "quote": "",
     "cardSize": "auto",

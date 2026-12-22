@@ -73,14 +73,18 @@ const VEH_PRESETS = [
   { id: 'zeppelin', cat: 'airship', size: 1, pass: 2, rel: 'd6', special: [], points: 2, family: 'airship',
     types: { classical: '2-Man Zeppelin', modern: 'Light Blimp', scifi: 'Cloud Hopper' } },
   { id: 'rotorcraft', cat: 'airship', size: 2, pass: 4, rel: 'd6', special: [], points: 3, family: 'airship',
-    types: { classical: 'Autogyro', modern: 'Helicopter', scifi: 'Airspeeder' } },
+    types: { classical: 'Autogyro', modern: 'Rotorcraft', scifi: 'Airspeeder' } },
   { id: 'skyskiff', cat: 'airship', size: 3, pass: 7, rel: 'd8', special: [], points: 4, family: 'airship',
     types: { classical: 'Sky Skiff', modern: 'Tiltrotor', scifi: 'Repulsor Skiff' } },
   { id: 'cloudcruiser', cat: 'airship', size: 3, pass: 10, rel: 'd10', special: [], points: 5, family: 'airship',
-    types: { classical: 'Cloud Cruiser', modern: 'Heavy Helicopter', scifi: 'Sky Barge' } },
+    types: { classical: 'Cloud Cruiser', modern: 'Heavy Rotorcraft', scifi: 'Sky Barge' } },
   { id: 'navalairship', cat: 'airship', size: 4, pass: 14, rel: 'd10', special: [], points: 6, family: 'airship',
     types: { classical: 'Naval Airship', modern: 'Airship', scifi: 'Repulsor Barge' } },
 
+  { id: 'helicopter', cat: 'plane', size: 3, pass: 2, rel: 'd8', special: [], mods: ['helicopter'], points: 3, defense: 1, family: 'airship',
+    types: { classical: 'Helicopter', modern: 'Helicopter', scifi: 'VTOL Gunship' } },
+  { id: 'gyrocopter', cat: 'plane', size: 2, pass: 1, rel: 'd8', special: [], mods: ['autogyro'], points: 2, defense: 2, family: 'airship',
+    types: { classical: 'Autogyro', modern: 'Gyrocopter', scifi: 'Gyro Skimmer' } },
   { id: 'ultralight', cat: 'plane', size: 1, pass: 1, rel: 'd6', special: [], points: 1, defense: 1, family: 'plane',
     types: { classical: 'Ultralight', modern: 'Microlight', scifi: 'Sky Glider' } },
   { id: 'singleseat', cat: 'plane', size: 2, pass: 1, rel: 'd8', special: [], points: 2, defense: 2, family: 'plane',
@@ -120,6 +124,8 @@ const VEH_MODS = [
 // Airplane Modifications (GGV p. 26). Planes use only these.
 const VEH_PLANE_MODS = [
   { id: 'autogyro', name: 'Autogyro', points: 1, size: [1, 3] },
+  // Autogyro with David Phipps' helicopter changes: 8" minimum move and a Hover stunt.
+  { id: 'helicopter', name: 'Helicopter', points: 1, size: [1, 3] },
   { id: 'bombs', name: 'Bombs', points: 1, size: [2, 4] },
   { id: 'bombsight', name: 'Bombsight', points: 1, size: [4, 4], needs: 'bombs' },
   { id: 'fixedGun', name: 'Fixed Gun', points: 1, size: [1, 4], planeGun: 'fixed' },
@@ -176,6 +182,7 @@ const VEH_RULES = {
   'Smokescreen': 'Once per scenario, after moving, place Smoke. Shooting at or from the vehicle is -1d for the rest of the turn.',
   'Spike-Dropper': 'Once per scenario, after moving, place a 3" Spikes template behind the vehicle.',
   'Autogyro': 'Take off and land by moving 0" to 16" straight forward.',
+  'Helicopter': 'Takes off and lands by moving 0" to 16". Must move at least 8" (not 16"). The pilot may use a Stunt to Hover instead of moving.',
   'Bombs': 'After placing a Ground Attack burst, place a second one 1d6" away in a random direction.',
   'Bombsight': 'Ground Attacks use the Heavy Burst and may be made from High altitude.',
   'Floats': 'May take off and land on water.',

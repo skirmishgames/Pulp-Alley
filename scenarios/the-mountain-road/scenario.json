@@ -1,0 +1,225 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "The Mountain Road",
+    "author": "Ivan and Claude",
+    "tagline": "Two fast cars, one narrow road and a card worth killing for.",
+    "setting": "GoldenEye (1995)",
+    "genres": [
+      "Espionage",
+      "Action"
+    ],
+    "version": "1.0",
+    "background": "The road above Monte Carlo is one long ribbon of bends, with rock on one side and a great deal of air on the other. It is a lovely drive, if nobody is trying to push you off it.\n\nA courier carrying an access card has crashed halfway down. MI6 wants it back. Janus arranged the crash and would like to finish the job.\n\nBond has the DB5 and a passenger who knows what the card opens. Xenia Onatopp has a faster car and no interest in brakes.",
+    "hooks": [
+      "You are MI6: grab the card and get it home.",
+      "You are Janus: run them off the road and take it."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "MI6 within 4\" of the south edge (the DB5). Janus within 4\" of the north edge (both cars)."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A mountain road on a 3' x 3' table, winding from north to south. The cliff, rock outcrop, farmhouse, signal box and hay cart are obstacles for vehicles. The drop, gravel and scree are hazardous for vehicles.",
+      "plotPoints": "Place the plot points as shown on the map: The Access Card, The Evaluator, Janus Radio Van, Case of Champagne, The Level Crossing.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Access Card",
+        "text": "The smart card that opens a very expensive door, thrown from a courier's wreck in the middle of the road. Worth 3 victory points.\n\n**Peril:** The wreck is leaking fuel across the tarmac and it has just caught light.\n**Challenge:** Get the card out of the courier's locked case before the flames reach it.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Evaluator",
+        "text": "A nervous woman from head office who saw everything from the lay-by. When claimed, its owner draws one Fortune card. Worth 1 victory point.\n\n**Peril:** Her car is hanging over the drop and creaking.\n**Challenge:** Talk her out of the seat and make her tell you which way they went.",
+        "tags": [],
+        "reward": "",
+        "x": 7,
+        "y": 24
+      },
+      {
+        "kind": "minor",
+        "name": "Janus Radio Van",
+        "text": "A listening post parked under the pines. When claimed, the opponent discards one Fortune card. Worth 1 victory point.\n\n**Peril:** A guard dog is loose between the trees.\n**Challenge:** Pick the right frequency and jam it while somebody hammers on the doors.",
+        "tags": [],
+        "reward": "",
+        "x": 29,
+        "y": 23
+      },
+      {
+        "kind": "minor",
+        "name": "Case of Champagne",
+        "text": "Chilled, vintage and somehow still intact. Its owner may, once, pass a Recovery check automatically. Worth 1 victory point.\n\n**Peril:** The hay cart it rode in on is tipping.\n**Challenge:** Haul the case clear without breaking a single bottle.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 11
+      },
+      {
+        "kind": "minor",
+        "name": "The Level Crossing",
+        "text": "The barrier controls beside the track. Its owner may, once, make one 3\" area perilous for the rest of the turn. Worth 1 victory point.\n\n**Peril:** A goods train is due and the planks are greased with oil.\n**Challenge:** Wrench the lever over against a rusted gear.",
+        "tags": [],
+        "reward": "",
+        "x": 29,
+        "y": 10
+      }
+    ],
+    "rules": [
+      {
+        "name": "Company Cars",
+        "text": "Vehicles are issued free (Gadgets, Guns and Vehicles rules). MI6 has the DB5: Coupe, Light Armor, Smokescreen, Spike-Dropper, Light Gun with Fixed Forward and Rapid Fire. Janus has a Sports Car (Roadster, Racer, Reinforced) and an SUV (Sedan). Every character starts aboard. A character must leave a vehicle to claim a plot point."
+      },
+      {
+        "name": "Twist: The Roadblock",
+        "text": "End of Turn 2. The Janus player parks an armoured car (Pickup, Medium Armor, Reinforced) anywhere on the road, at least 6\" from every vehicle and plot point. It does not move and is an obstacle."
+      },
+      {
+        "name": "Optional: Q Branch",
+        "text": "Before deployment, each league receives 3 Gear points to spend on Gear and Gadgets (Core Rules p. 95-96, with James Bond names in the James Bond Cards set under Fan Made Cards). Assign each to one character. A league cannot pick the same item twice, Gadget X cannot be used on the Major plot point, and unspent points are lost."
+      }
+    ],
+    "victory": "A league wins at once if a character holding the Access Card ends a turn aboard a vehicle that touches its own deployment edge. Otherwise the side with more victory points after Turn 6 wins. On a tie, the side holding the card wins; if nobody holds it, Janus wins.",
+    "award": "",
+    "notes": "MI6 is Bond, Natalya Simonova and Jack Wade, all in the DB5. Janus is Alec Trevelyan and Xenia Onatopp in the Sports Car, and Janus Operatives in the SUV. A vehicle can cross half the table in one activation, so whoever gets out to grab the card needs a driver waiting.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Is the run home too easy with a fast car?",
+        "Do the road hazards slow vehicles enough?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "MI6",
+          "w": 36,
+          "h": 4,
+          "x": 18,
+          "y": 34
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Janus",
+          "w": 36,
+          "h": 4,
+          "x": 18,
+          "y": 2
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Cliff face",
+          "w": 4,
+          "h": 10,
+          "x": 3,
+          "y": 18
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Rock outcrop",
+          "w": 5,
+          "h": 4,
+          "x": 25,
+          "y": 14
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Farmhouse",
+          "w": 7,
+          "h": 5,
+          "x": 9,
+          "y": 29
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Signal box",
+          "w": 4,
+          "h": 4,
+          "x": 33,
+          "y": 7
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "The drop",
+          "w": 3,
+          "h": 10,
+          "x": 34,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Gravel bend",
+          "w": 7,
+          "h": 4,
+          "x": 13,
+          "y": 22
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Loose scree",
+          "w": 6,
+          "h": 4,
+          "x": 23,
+          "y": 27
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Pines",
+          "w": 6,
+          "h": 5,
+          "x": 30,
+          "y": 27
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Pines",
+          "w": 6,
+          "h": 4,
+          "x": 13,
+          "y": 6
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Hay cart",
+          "w": 4,
+          "h": 3,
+          "x": 12,
+          "y": 12
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "the-mountain-road"
+  }
+}

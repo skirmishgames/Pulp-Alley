@@ -3857,7 +3857,7 @@
     "affiliation": "Q Branch",
     "nonUnique": false,
     "abilityFontSize": 20,
-    "name": "Q-Boat",
+    "name": "Snowboard Runner",
     "level": 1,
     "stats": {},
     "abilities": [],
@@ -3873,7 +3873,7 @@
     "gangStyle": "Gang",
     "backupOption": "",
     "assetCost": 1,
-    "assetDescription": "Gadget. During your activation, you may move an extra X\" + 3\".\n\nMishap: Each time you draw to determine the X number for this Gadget, check the story-icon in the bottom-right corner of the card. An Alarm icon means a mishap — the Gadget does not function and is removed from play, and you must immediately roll for the peril challenge on the same card.\n\nThe World Is Not Enough. Official: 7-League Boots."
+    "assetDescription": "Gadget. During your activation, you may move an extra X\" + 3\".\n\nMishap: Each time you draw to determine the X number for this Gadget, check the story-icon in the bottom-right corner of the card. An Alarm icon means a mishap — the Gadget does not function and is removed from play, and you must immediately roll for the peril challenge on the same card.\n\nA View to a Kill. Official: 7-League Boots."
    },
    "portraitDataURL": null,
    "portraitView": {

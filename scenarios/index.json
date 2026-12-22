@@ -8354,6 +8354,164 @@
           }
         ]
       }
+    },
+    {
+      "id": "the-mountain-road",
+      "title": "The Mountain Road",
+      "author": "Ivan and Claude",
+      "theme": "James Bond",
+      "genres": [
+        "Espionage",
+        "Action"
+      ],
+      "summary": "A car chase for the DB5, with a stolen card lying in the middle of the road.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Is the run home too easy with a fast car?",
+        "Do the road hazards slow vehicles enough?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "the-mountain-road/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 7,
+            "y": 24
+          },
+          {
+            "kind": "minor",
+            "x": 29,
+            "y": 23
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 11
+          },
+          {
+            "kind": "minor",
+            "x": 29,
+            "y": 10
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 34,
+            "w": 36,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 2,
+            "w": 36,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 3,
+            "y": 18,
+            "w": 4,
+            "h": 10
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 25,
+            "y": 14,
+            "w": 5,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 9,
+            "y": 29,
+            "w": 7,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 33,
+            "y": 7,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "x": 34,
+            "y": 18,
+            "w": 3,
+            "h": 10
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 13,
+            "y": 22,
+            "w": 7,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 23,
+            "y": 27,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 30,
+            "y": 27,
+            "w": 6,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 13,
+            "y": 6,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 12,
+            "y": 12,
+            "w": 4,
+            "h": 3
+          }
+        ]
+      }
     }
   ]
 }

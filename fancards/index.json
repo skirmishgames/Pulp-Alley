@@ -139,6 +139,16 @@
       "theme": "Die-cast Garage",
       "summary": "41 vehicles to match a die-cast collection: movie and TV cars, police, delivery, off-road, street cars, a bus and a snowmobile.",
       "added": "2026-12-22"
+    },
+    {
+      "id": "john-wick-weapons",
+      "kind": "gadgets",
+      "title": "John Wick Weapons",
+      "file": "fancards/john-wick-weapons.json",
+      "author": "Ivan and Claude",
+      "theme": "John Wick",
+      "summary": "A house rule: weapons lie on the table and characters pick them up. Eight Gear cards using the optional weapon rules (Core Rules p. 115-116), plus a pick-up rules card. Matching 3D-printable tokens are on the Resources page.",
+      "added": "2026-12-22"
     }
   ]
 }

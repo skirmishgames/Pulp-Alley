@@ -57,16 +57,25 @@ function fcPlural(n, one) {
 }
 
 // Draws the card the same way Save does in the designer, without a portrait.
-async function fcDrawCard(formData) {
+// A set may carry pictures (weapon cards do); most come without.
+async function fcImage(src) {
+  if (!src) return null;
+  const img = new Image();
+  img.src = src;
+  try { await img.decode(); } catch (e) { return null; }
+  return img;
+}
+
+async function fcDrawCard(formData, portrait) {
   const cv = document.createElement('canvas');
-  renderAnyCard(cv, { ...formData, portraitImg: null, portraitView: { scale: 1, offsetX: 0, offsetY: 0 } });
+  renderAnyCard(cv, { ...formData, portraitImg: await fcImage(portrait), portraitView: { scale: 1, offsetX: 0, offsetY: 0 } });
   return cv.toDataURL('image/png');
 }
 
 // { dataURL, sizeKey }. sizeKey is only set for vehicles, which come in three sizes.
 async function fcDrawCached(entry, c) {
   const m = fcPngCache[entry.id] || (fcPngCache[entry.id] = {});
-  if (!m[c.id]) m[c.id] = entry.kind === 'vehicles' ? await vehRenderPNG(c.formData, null) : { dataURL: await fcDrawCard(c.formData) };
+  if (!m[c.id]) m[c.id] = entry.kind === 'vehicles' ? await vehRenderPNG(c.formData, null) : { dataURL: await fcDrawCard(c.formData, c.portraitDataURL) };
   return m[c.id];
 }
 
@@ -95,7 +104,7 @@ async function fcAddSet(entry, onProgress) {
     } else await saveCard({
       id: c.id,
       formData: { ...c.formData },
-      portraitDataURL: null,
+      portraitDataURL: c.portraitDataURL || null,
       portraitView: { scale: 1, offsetX: 0, offsetY: 0 },
       pngDataURL: png.dataURL,
       fanSet: entry.id,
@@ -232,7 +241,7 @@ async function fcShowPreview(entry) {
   const body = scH('div', { class: 'fc-preview-body' });
   const panel = scH('div', { class: 'panel fc-preview' },
     scH('div', { class: 'gallery-toolbar' }, scH('h2', {}, entry.title), back),
-    scH('p', { class: 'hint' }, `Preview only: these are not in ${kind.mine} unless you add them. Click a card to enlarge it. The cards come without pictures.`),
+    scH('p', { class: 'hint' }, `Preview only: these are not in ${kind.mine} unless you add them. Click a card to enlarge it.`),
     actions, progress, body);
   root.appendChild(panel);
   window.scrollTo(0, 0);
@@ -267,6 +276,7 @@ async function fcShowPreview(entry) {
     body.appendChild(grid);
   });
   ctl.refresh();
+  if (!fcItems(set).some(c => c.portraitDataURL)) panel.querySelector('p.hint').append(' The cards come without pictures.');
 
   await fcFontsReady();
   for (let i = 0; i < queue.length; i++) {

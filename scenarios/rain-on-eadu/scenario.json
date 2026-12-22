@@ -1,0 +1,249 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Rain on Eadu",
+    "author": "Ivan and Claude",
+    "tagline": "One man built the weapon. Both sides want him before the bombers arrive.",
+    "setting": "Rogue One (2016)",
+    "genres": [
+      "Sci-Fi",
+      "War",
+      "Espionage"
+    ],
+    "version": "1.0",
+    "background": "Eadu is black rock and rain that never stops. A research station clings to a shelf above a long drop, its landing platform lit white against the dark. Inside, Galen Erso has spent years building what the Empire told him to build, and quietly building one flaw into it.\n\nDirector Krennic has worked out that someone leaked, and he has flown in to find out who. He will line the engineers up on the platform if he has to. Jyn has come across the mountain to reach her father. Cassian carries a rifle and orders from Rebel Intelligence that he has not shared with her.\n\nThe shuttle settles on the platform, the death troopers step out into the rain and the engineers are marched into the light. High above the clouds, a Rebel bomber squadron that never got the message to hold off is starting its run.",
+    "hooks": [
+      "You are the Rebels: bring Galen Erso out alive, or at least bring out what he knows.",
+      "You are the Empire: find the traitor, keep the research and leave no witnesses."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Rebels within 4\" of the south edge. Empire within 4\" of the north edge. Rebels may start up to two characters hidden."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A rain-soaked mountain station on a 3' x 3' table. The landing platform (8\" x 8\") sits north of centre with the parked shuttle (blocks line of sight) on its west side. The research lab (building) stands east. A chasm (perilous) cuts the table west to east below centre, crossed by two narrow bridges. Rock spires (block line of sight) and crates (obscuring) give the approach some cover.",
+      "plotPoints": "Place the plot points as shown on the map: Galen Erso, Engineering Archive, Cargo Shuttle Codes, Sniper's Ridge, Station Comms.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "Galen Erso",
+        "text": "The engineer, standing on the platform in the downpour. Worth 3 victory points to the side holding him at the end.\n\n**Peril:** Death troopers have him in a line with blasters ready and floodlights leave nowhere to stand unseen.\n**Challenge:** Get him moving through the rain while he insists on telling you everything at once.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 11
+      },
+      {
+        "kind": "minor",
+        "name": "Engineering Archive",
+        "text": "The lab's records. Worth 2 victory points to the Empire or 1 to the Rebels.\n\n**Peril:** The lab is shutting itself down and blast doors are dropping one after another.\n**Challenge:** Pull the drives before the purge finishes counting down.",
+        "tags": [],
+        "reward": "",
+        "x": 29,
+        "y": 10
+      },
+      {
+        "kind": "minor",
+        "name": "Cargo Shuttle Codes",
+        "text": "Clearance codes in a ground crew locker. Carry-over matters: see the campaign rule. Worth 1 victory point.\n\n**Peril:** The ledge to the locker is a hand's width of wet stone above nothing.\n**Challenge:** Force the locker and copy the codes with water running into the reader.",
+        "tags": [],
+        "reward": "",
+        "x": 6,
+        "y": 26
+      },
+      {
+        "kind": "minor",
+        "name": "Sniper's Ridge",
+        "text": "A shelf with a clean view of the platform. The character who claims it may make Shoot attacks from here to any target on the platform, ignoring range.\n\n**Peril:** Loose shale slides under every step and the lightning picks out anything upright.\n**Challenge:** Settle in, find the target through the rain and decide what you are really here to do.",
+        "tags": [],
+        "reward": "",
+        "x": 30,
+        "y": 25
+      },
+      {
+        "kind": "minor",
+        "name": "Station Comms",
+        "text": "The station's relay. When claimed, choose: delay the bombers one turn, or call them now. Worth 1 victory point.\n\n**Peril:** A live cable has torn loose and is whipping across the flooded floor.\n**Challenge:** Raise the squadron through the storm before they lock on.",
+        "tags": [],
+        "reward": "",
+        "x": 7,
+        "y": 10
+      }
+    ],
+    "rules": [
+      {
+        "name": "The Chasm",
+        "text": "The chasm can be crossed only at the two bridges. A character knocked down on a bridge takes a Peril card before doing anything else that turn."
+      },
+      {
+        "name": "Extraction",
+        "text": "Most victory points at the end of Turn 6 wins: points come from the plot points your characters hold, plus 1 for the Rebels if Galen is held by a Rebel south of the chasm. A tie is a draw."
+      },
+      {
+        "name": "Twist: Bombing Run",
+        "text": "End of Turn 3, or one turn later if the comms delayed them. Every character on the platform or within 3\" of it suffers a Wound, resisted with a Health check. The platform is perilous terrain for the rest of the game."
+      },
+      {
+        "name": "Campaign: Part 2 of 4",
+        "text": "From Part 1: if the Rebels held Bodhi Rook at the end, one Rebel character may start anywhere south of the chasm. If the Empire held him, the Rebels may not start anyone hidden. Carry-over: if a Rebel holds the Cargo Shuttle Codes at the end, they steal the Imperial shuttle and get a head start in Part 3. Playing standalone, ignore this rule."
+      }
+    ],
+    "victory": "See Extraction: most victory points at the end of Turn 6.",
+    "award": "",
+    "notes": "Part 2 of the Rogue One campaign, followed by The Citadel Vault. The Empire starts closer to Galen and should pull him back from the platform edge before the bombs fall. The Rebels win on speed or on Sniper's Ridge: a character up there can make the platform very uncomfortable. Calling the bombers early is a real option when the Empire is bunched up.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Is the platform too easy for the Empire to hold?",
+        "Is Sniper's Ridge too strong?",
+        "Do two bridges create enough routes?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Rebels",
+          "w": 36,
+          "h": 4,
+          "x": 18,
+          "y": 34
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Empire",
+          "w": 36,
+          "h": 4,
+          "x": 18,
+          "y": 2
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Platform",
+          "w": 8,
+          "h": 8,
+          "x": 18,
+          "y": 11
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Shuttle",
+          "w": 4,
+          "h": 8,
+          "x": 11,
+          "y": 11
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Lab",
+          "w": 7,
+          "h": 6,
+          "x": 29,
+          "y": 10
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Chasm",
+          "w": 12,
+          "h": 3,
+          "x": 6,
+          "y": 21
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Chasm",
+          "w": 8,
+          "h": 3,
+          "x": 19,
+          "y": 21
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Chasm",
+          "w": 10,
+          "h": 3,
+          "x": 31,
+          "y": 21
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Bridge",
+          "w": 3,
+          "h": 4,
+          "x": 13.5,
+          "y": 21
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Bridge",
+          "w": 3,
+          "h": 4,
+          "x": 24.5,
+          "y": 21
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Spire",
+          "w": 4,
+          "h": 4,
+          "x": 13,
+          "y": 27
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Spire",
+          "w": 4,
+          "h": 4,
+          "x": 24,
+          "y": 28
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Crates",
+          "w": 6,
+          "h": 2,
+          "x": 18,
+          "y": 16.5
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Shale shelf",
+          "w": 7,
+          "h": 4,
+          "x": 30,
+          "y": 25
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "rain-on-eadu"
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "The Master Switch",
+    "author": "Ivan and Claude",
+    "tagline": "The plans are in hand. Nobody said anything about getting out.",
+    "setting": "Rogue One (2016)",
+    "genres": [
+      "Sci-Fi",
+      "War",
+      "Action"
+    ],
+    "version": "1.0",
+    "background": "To send a file that size off Scarif, someone has to open the shield, throw a master switch out on the beach, connect a cable and point the great dish at the top of the Citadel tower. Every one of those jobs is in a different place.\n\nBodhi drags the line from the shuttle. Chirrut and Baze hold the beach. Jyn climbs toward the dish with the tape on her belt, and Krennic climbs after her with a pistol and a great deal to prove. Overhead the Rebel fleet is throwing everything it has at the shield gate.\n\nThen a grey moon rises where no moon should be. The Empire has decided that losing the base is better than losing the secret. Whatever is going to be sent has to be sent now.",
+    "hooks": [
+      "You are the Rebels: open the line and transmit. Surviving is a bonus.",
+      "You are the Empire: hold the dish for a few more minutes and the problem ends itself."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Rebels within 4\" of the south edge. Empire within 4\" of the north edge. One Empire character may start on the tower."
+    },
+    "turnLimit": "7",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "The Citadel summit and beach on a 3' x 3' table. The transmission tower (building) stands north with the dish on a gantry (difficult) beside it. The master switch post is on the western beach, the cable runs from the wrecked shuttle (blocks line of sight) in the south, and an open stretch of sand with trenches (difficult), a downed walker (obscuring) and grenade craters (perilous) lies between.",
+      "plotPoints": "Place the plot points as shown on the map: The Transmission Dish, The Master Switch, The Comms Cable, Fleet Uplink, Krennic's Override.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Transmission Dish",
+        "text": "Where the plans leave the planet. Worth 3 victory points. It can be attempted only after the Master Switch and the Cable have both been claimed by either side.\n\n**Peril:** The gantry has no rail, the wind is savage and a fighter is strafing the tower.\n**Challenge:** Align the dish, seat the tape and hold the control until the light turns green.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 10
+      },
+      {
+        "kind": "minor",
+        "name": "The Master Switch",
+        "text": "The relay that opens the line. Worth 1 victory point.\n\n**Peril:** A dead trooper's grenade has rolled loose against the base of the post.\n**Challenge:** Throw a lever that has not moved in years while sand blows into your eyes.",
+        "tags": [],
+        "reward": "",
+        "x": 5,
+        "y": 19
+      },
+      {
+        "kind": "minor",
+        "name": "The Comms Cable",
+        "text": "Bodhi's line from the shuttle to the relay. Worth 1 victory point.\n\n**Peril:** The cable has snagged under burning wreckage and the fuel line is next to it.\n**Challenge:** Drag it clear and lock the coupling before the signal window shuts.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 25
+      },
+      {
+        "kind": "minor",
+        "name": "Fleet Uplink",
+        "text": "A voice link to the Rebel flagship. When the Rebels claim it, the shield gate falls: the Rebels draw one Fortune card. When the Empire claims it, the Empire jams it and the Rebels discard one. Worth 1 victory point.\n\n**Peril:** Cannon fire is walking across the dunes straight toward the antenna.\n**Challenge:** Shout one clear message through a storm of static.",
+        "tags": [],
+        "reward": "",
+        "x": 31,
+        "y": 19
+      },
+      {
+        "kind": "minor",
+        "name": "Krennic's Override",
+        "text": "A command cylinder that locks the dish. While the Empire holds it, a Rebel attempting the Dish draws a second Peril card. Worth 1 victory point.\n\n**Peril:** An officer with everything to lose is standing over it with a drawn pistol.\n**Challenge:** Wrench it from the socket and reset the panel.",
+        "tags": [],
+        "reward": "",
+        "x": 30,
+        "y": 11
+      }
+    ],
+    "rules": [
+      {
+        "name": "Transmit",
+        "text": "If a Rebel character claims the Transmission Dish, the plans are sent: the Rebels win at once. If the Empire claims it, the dish is disabled and the Empire wins at once. If nobody has by the end of Turn 7, the battle station fires and the Empire wins."
+      },
+      {
+        "name": "Twist: That's No Moon",
+        "text": "End of Turn 4. Seismic shock rolls across the base. All difficult terrain becomes perilous for the rest of the game."
+      },
+      {
+        "name": "Last Stand",
+        "text": "A Rebel character knocked out within 6\" of the Comms Cable, the Master Switch or the tower gives the Rebel player one Fortune card."
+      },
+      {
+        "name": "Campaign: Part 4 of 4",
+        "text": "From Part 3: if the Rebels hold the tape, begin as written. Otherwise the Rebels must claim any one extra minor plot point, to pull a second copy, before attempting the Dish. Part 4 is worth 2 campaign points. Playing standalone, ignore this rule."
+      }
+    ],
+    "victory": "See Transmit: the first side to claim the Transmission Dish wins at once; the Empire wins if nobody has by the end of Turn 7.",
+    "award": "",
+    "notes": "Part 4, the finale. The Rebels must win three jobs in order while the Empire only has to stop one, so keep Empire forces on the tower and don't spread out. The Rebels should split: a small team to the Switch, one to the Cable and the best climber waiting under the tower. The Twist punishes anyone still in the trenches.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Can the Rebels finish three jobs by Turn 7?",
+        "Can the Empire simply sit on the Dish?",
+        "Does Krennic's Override earn its place?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Rebels",
+          "w": 36,
+          "h": 4,
+          "x": 18,
+          "y": 34
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Empire",
+          "w": 36,
+          "h": 4,
+          "x": 18,
+          "y": 2
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Tower",
+          "w": 8,
+          "h": 6,
+          "x": 18,
+          "y": 9
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Gantry",
+          "w": 6,
+          "h": 3,
+          "x": 25,
+          "y": 11
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Wrecked shuttle",
+          "w": 7,
+          "h": 4,
+          "x": 12,
+          "y": 30
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Trench",
+          "w": 9,
+          "h": 3,
+          "x": 10,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Trench",
+          "w": 9,
+          "h": 3,
+          "x": 25,
+          "y": 22
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Downed walker",
+          "w": 6,
+          "h": 7,
+          "x": 18,
+          "y": 20
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Crater",
+          "w": 4,
+          "h": 4,
+          "x": 9,
+          "y": 25
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Crater",
+          "w": 4,
+          "h": 4,
+          "x": 28,
+          "y": 27
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Console",
+          "w": 4,
+          "h": 3,
+          "x": 30,
+          "y": 11
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "the-master-switch"
+  }
+}

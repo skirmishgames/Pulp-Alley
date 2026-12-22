@@ -6620,6 +6620,667 @@
         "part": 2,
         "of": 2
       }
+    },
+    {
+      "id": "holy-city",
+      "title": "Ambush in the Holy City",
+      "author": "Ivan and Claude",
+      "theme": "Rogue One",
+      "genres": [
+        "Sci-Fi",
+        "War",
+        "Espionage"
+      ],
+      "summary": "Saw Gerrera's partisans hit an Imperial convoy in Jedha City, and the Rebels are standing in the middle of it.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Is the partisan fire in the centre too punishing?",
+        "Does the Twist trap the Empire too often?",
+        "Is Bodhi reachable by both sides on Turn 2?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "holy-city/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 17
+          },
+          {
+            "kind": "minor",
+            "x": 27,
+            "y": 25
+          },
+          {
+            "kind": "minor",
+            "x": 32,
+            "y": 11
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 11
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 34,
+            "w": 36,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 2,
+            "w": 36,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 18,
+            "y": 18,
+            "w": 5,
+            "h": 7
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 24,
+            "w": 8,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 10,
+            "y": 12,
+            "w": 7,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 26,
+            "y": 12,
+            "w": 7,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 10,
+            "y": 25,
+            "w": 7,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 27,
+            "y": 23,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 25,
+            "y": 18,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 4,
+            "y": 18,
+            "w": 4,
+            "h": 9
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 32,
+            "y": 17,
+            "w": 6,
+            "h": 5
+          }
+        ]
+      },
+      "campaign": {
+        "name": "Rogue One",
+        "part": 1,
+        "of": 4,
+        "note": "Start here. Two players, four parts."
+      }
+    },
+    {
+      "id": "rain-on-eadu",
+      "title": "Rain on Eadu",
+      "author": "Ivan and Claude",
+      "theme": "Rogue One",
+      "genres": [
+        "Sci-Fi",
+        "War",
+        "Espionage"
+      ],
+      "summary": "A storm, a research station on a cliff edge and the engineer who knows how to kill the Death Star.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Is the platform too easy for the Empire to hold?",
+        "Is Sniper's Ridge too strong?",
+        "Do two bridges create enough routes?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "rain-on-eadu/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 11
+          },
+          {
+            "kind": "minor",
+            "x": 29,
+            "y": 10
+          },
+          {
+            "kind": "minor",
+            "x": 6,
+            "y": 26
+          },
+          {
+            "kind": "minor",
+            "x": 30,
+            "y": 25
+          },
+          {
+            "kind": "minor",
+            "x": 7,
+            "y": 10
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 34,
+            "w": 36,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 2,
+            "w": 36,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 11,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 11,
+            "y": 11,
+            "w": 4,
+            "h": 8
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 29,
+            "y": 10,
+            "w": 7,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "x": 6,
+            "y": 21,
+            "w": 12,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "x": 19,
+            "y": 21,
+            "w": 8,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "x": 31,
+            "y": 21,
+            "w": 10,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 13.5,
+            "y": 21,
+            "w": 3,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 24.5,
+            "y": 21,
+            "w": 3,
+            "h": 4
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 13,
+            "y": 27,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 24,
+            "y": 28,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 18,
+            "y": 16.5,
+            "w": 6,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 30,
+            "y": 25,
+            "w": 7,
+            "h": 4
+          }
+        ]
+      },
+      "campaign": {
+        "name": "Rogue One",
+        "part": 2,
+        "of": 4
+      }
+    },
+    {
+      "id": "the-citadel-vault",
+      "title": "The Citadel Vault",
+      "author": "Ivan and Claude",
+      "theme": "Rogue One",
+      "genres": [
+        "Sci-Fi",
+        "Heist",
+        "War"
+      ],
+      "summary": "Rogue One walks into the Empire's archive on Scarif while the beach outside goes up to cover them.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Do the two starting Rebels reach the Tape too fast?",
+        "Do the reserve guards seal the door too hard?",
+        "Does the beach team matter to either side?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "the-citadel-vault/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 8
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 9
+          },
+          {
+            "kind": "minor",
+            "x": 6,
+            "y": 26
+          },
+          {
+            "kind": "minor",
+            "x": 26,
+            "y": 13
+          },
+          {
+            "kind": "minor",
+            "x": 25,
+            "y": 25
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 34,
+            "w": 36,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 34,
+            "y": 18,
+            "w": 4,
+            "h": 24
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 18,
+            "y": 8,
+            "w": 12,
+            "h": 10
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 14.5,
+            "w": 5,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 18,
+            "y": 21,
+            "w": 8,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 10,
+            "y": 24,
+            "w": 7,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 19,
+            "y": 26,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 12,
+            "y": 29,
+            "w": 7,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 7,
+            "y": 17,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 29,
+            "y": 5,
+            "w": 8,
+            "h": 6
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 25,
+            "y": 19.5,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 9,
+            "y": 9,
+            "w": 4,
+            "h": 4
+          }
+        ]
+      },
+      "campaign": {
+        "name": "Rogue One",
+        "part": 3,
+        "of": 4
+      }
+    },
+    {
+      "id": "the-master-switch",
+      "title": "The Master Switch",
+      "author": "Ivan and Claude",
+      "theme": "Rogue One",
+      "genres": [
+        "Sci-Fi",
+        "War",
+        "Action"
+      ],
+      "summary": "One transmitter, one closed shield and a battle station rising over the horizon.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "7 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Can the Rebels finish three jobs by Turn 7?",
+        "Can the Empire simply sit on the Dish?",
+        "Does Krennic's Override earn its place?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "the-master-switch/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 10
+          },
+          {
+            "kind": "minor",
+            "x": 5,
+            "y": 19
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 25
+          },
+          {
+            "kind": "minor",
+            "x": 31,
+            "y": 19
+          },
+          {
+            "kind": "minor",
+            "x": 30,
+            "y": 11
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 34,
+            "w": 36,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 2,
+            "w": 36,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 18,
+            "y": 9,
+            "w": 8,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 25,
+            "y": 11,
+            "w": 6,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 12,
+            "y": 30,
+            "w": 7,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 10,
+            "y": 18,
+            "w": 9,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 25,
+            "y": 22,
+            "w": 9,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 18,
+            "y": 20,
+            "w": 6,
+            "h": 7
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 9,
+            "y": 25,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 28,
+            "y": 27,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 30,
+            "y": 11,
+            "w": 4,
+            "h": 3
+          }
+        ]
+      },
+      "campaign": {
+        "name": "Rogue One",
+        "part": 4,
+        "of": 4
+      }
     }
   ]
 }

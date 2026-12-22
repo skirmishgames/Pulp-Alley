@@ -1,0 +1,222 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Ambush in the Holy City",
+    "author": "Ivan and Claude",
+    "tagline": "Find the pilot, hear the message and get off the street before the sky falls.",
+    "setting": "Rogue One (2016)",
+    "genres": [
+      "Sci-Fi",
+      "War",
+      "Espionage"
+    ],
+    "version": "1.0",
+    "background": "Jedha City is old, crowded and occupied. Pilgrims still come to a temple that has been shut to them, and overhead a Star Destroyer hangs low enough to throw a shadow across the market. The Empire is stripping the kyber crystals out of the holy places and hauling them off world under armed escort.\n\nA cargo pilot named Bodhi Rook has defected with a message from an engineer on the Empire's most secret project. He is now in the hands of Saw Gerrera, a rebel too violent for the Rebellion, who trusts nobody. Jyn Erso and Cassian Andor need that pilot. The garrison needs him silenced and needs its convoy to reach the landing field.\n\nToday the convoy turns into the market street just as the Rebels do. Somebody on a rooftop pulls a pin. In a few seconds there is smoke, gunfire and a crowd running in every direction, and somewhere far above, an officer is being told that the city may be a good place to test a new weapon.",
+    "hooks": [
+      "You are the Rebels: get the pilot's trail and the message, and leave the fighting to the partisans.",
+      "You are the Empire: the convoy and the defector are your responsibility, and your career."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Rebels within 4\" of the south edge. Empire within 4\" of the north edge."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A walled market street in an occupied desert city on a 3' x 3' table. The halted convoy transport (obscuring) sits dead centre with rubble (difficult) around it. Four stone buildings (block line of sight) frame two crossing alleys. A burning cargo sled (perilous, 4\" across) lies east of centre, market stalls (obscuring) line the west side and a collapsed arch (difficult) spans the east lane.",
+      "plotPoints": "Place the plot points as shown on the map: Bodhi Rook's Cell, The Holographic Message, The Blind Guardian, Crate of Kyber, Partisan Signal Horn.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "Bodhi Rook's Cell",
+        "text": "A prisoner transfer gone wrong: the defector is chained in the back of the stalled transport. Worth 3 victory points to the side holding him at the end. He may be carried: the holder moves with him as normal.\n\n**Peril:** The transport's side is split open and its own ammunition is starting to cook off inside.\n**Challenge:** Break the chain and get a terrified man to his feet before he decides you are the ones to run from.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Holographic Message",
+        "text": "A data chip from Galen Erso, dropped among the stalls. Worth 2 victory points to the Rebels or 1 to the Empire.\n\n**Peril:** Stallholders are dragging shutters down and a panicked crowd is pouring through the gap.\n**Challenge:** Find one small chip in the spilled goods and check it still reads.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 17
+      },
+      {
+        "kind": "minor",
+        "name": "The Blind Guardian",
+        "text": "A temple guardian who knows every alley. Once his side holds him, its characters ignore difficult terrain. Worth 1 victory point.\n\n**Peril:** His large friend with the heavy repeater does not care for strangers who come close.\n**Challenge:** Persuade him that the Force, or at least good sense, is on your side.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 25
+      },
+      {
+        "kind": "minor",
+        "name": "Crate of Kyber",
+        "text": "Crystals torn from the temple walls. Worth 1 victory point, and the holder's league draws one Fortune card when it is claimed.\n\n**Peril:** The crate is cracked and the raw crystals are humming and throwing sparks.\n**Challenge:** Seal the lid and shoulder the weight before the next patrol rounds the corner.",
+        "tags": [],
+        "reward": "",
+        "x": 32,
+        "y": 11
+      },
+      {
+        "kind": "minor",
+        "name": "Partisan Signal Horn",
+        "text": "The partisans' call for their next volley. When claimed, choose one enemy character within 12\" of the horn: it draws a Peril card.\n\n**Peril:** The lookout who owns it is still up there, wounded and jumpy.\n**Challenge:** Climb to the roost and sound the right call, not the one that brings fire down on you.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 11
+      }
+    ],
+    "rules": [
+      {
+        "name": "Saw's Partisans",
+        "text": "At the end of each turn from Turn 1, roll a d6 for each character standing in the centre 12\" of the table. On a 1, that character is caught in partisan fire and suffers a Wound, resisted with a Health check."
+      },
+      {
+        "name": "Get Clear",
+        "text": "Most victory points at the end of Turn 6 wins: points come from the plot points your characters hold. A character may leave by its own deployment edge and keeps what it carries. A tie is a draw."
+      },
+      {
+        "name": "Twist: Single Reactor Ignition",
+        "text": "End of Turn 4. The weapon fires on the city and the horizon stands up. From now on the north third of the table is perilous terrain for both sides. A character holding the Bodhi Rook or Message plot point who has left the table by the end of Turn 6 scores 1 extra victory point for it."
+      },
+      {
+        "name": "Campaign: Part 1 of 4",
+        "text": "Rogue One is a four-part campaign for two players: one plays the Rebels in every part, the other the Empire. Bring the same two leagues to each part, at full strength. The winner of each part scores 1 campaign point and Part 4 scores 2. A drawn part scores nothing. Most campaign points wins; on a tie, most victory points across all four parts. Carry-over: if the Rebels hold Bodhi Rook at the end, he can fly them into Eadu and they get his help in Part 2. If the Empire holds him, Krennic knows who is coming. Playing standalone, ignore this rule."
+      }
+    ],
+    "victory": "See Get Clear: most victory points at the end of Turn 6.",
+    "award": "",
+    "notes": "Part 1 of the Rogue One campaign, followed by Rain on Eadu. Suggested leagues: Jyn, Cassian and K-2SO with Chirrut and Baze against Director Krennic's garrison with Stormtroopers. The centre holds the prize and also the partisan fire, so sending one good character in and keeping the rest at the edges pays off. After the Twist the north third becomes dangerous, which hurts an Empire that sits back.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Is the partisan fire in the centre too punishing?",
+        "Does the Twist trap the Empire too often?",
+        "Is Bodhi reachable by both sides on Turn 2?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Rebels",
+          "w": 36,
+          "h": 4,
+          "x": 18,
+          "y": 34
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Empire",
+          "w": 36,
+          "h": 4,
+          "x": 18,
+          "y": 2
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Transport",
+          "w": 5,
+          "h": 7,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Rubble",
+          "w": 8,
+          "h": 4,
+          "x": 18,
+          "y": 24
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "House",
+          "w": 7,
+          "h": 6,
+          "x": 10,
+          "y": 12
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "House",
+          "w": 7,
+          "h": 6,
+          "x": 26,
+          "y": 12
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "House",
+          "w": 7,
+          "h": 5,
+          "x": 10,
+          "y": 25
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "House",
+          "w": 6,
+          "h": 4,
+          "x": 27,
+          "y": 23
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Burning sled",
+          "w": 4,
+          "h": 4,
+          "x": 25,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Stalls",
+          "w": 4,
+          "h": 9,
+          "x": 4,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Collapsed arch",
+          "w": 6,
+          "h": 5,
+          "x": 32,
+          "y": 17
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "holy-city"
+  }
+}

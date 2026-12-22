@@ -1,0 +1,231 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "The Citadel Vault",
+    "author": "Ivan and Claude",
+    "tagline": "The shield gate is shut, the beach is burning and the file is on a very high shelf.",
+    "setting": "Rogue One (2016)",
+    "genres": [
+      "Sci-Fi",
+      "Heist",
+      "War"
+    ],
+    "version": "1.0",
+    "background": "Scarif looks like a holiday: white sand, palms and clear water. It is also where the Empire keeps the plans for everything it builds, inside a tower ringed by a planetary shield with a single gate.\n\nA stolen cargo shuttle has talked its way down. Its passengers are not on any list. Jyn, Cassian and a reprogrammed security droid walk toward the Citadel in borrowed uniforms while the rest of the team spreads out through the palms with every charge they could carry. Their job is to make enough noise that nobody looks at the archive.\n\nThe first explosion goes off beside a landing pad. Sirens start, garrison squads run for the beach and the vault is left with fewer guards than it should have. Director Krennic sees the smoke from orbit and turns his shuttle around.",
+    "hooks": [
+      "You are the Rebels: pull the file marked Stardust and get it to the transmitter.",
+      "You are the Empire: seal the vault, sweep the beach and find out who let them land."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Two Rebel characters start within 3\" of the Citadel door. All other Rebels within 4\" of the south edge. Empire within 4\" of the east edge."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A tropical base on a 3' x 3' table. The Citadel (building) fills the north centre with the vault chamber inside. Landing pads lie west and east, a bunker (blocks line of sight) guards the middle, palm groves (obscuring) and a lagoon (difficult) cover the south and a minefield of set charges (perilous) sits on the eastern approach.",
+      "plotPoints": "Place the plot points as shown on the map: The Stardust Tape, Vault Control Console, Demolition Satchel, The Garrison Officer, Shore Comms Post.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Stardust Tape",
+        "text": "The plans, in one cartridge among thousands. Worth 3 victory points to the side holding it at the end.\n\n**Peril:** The vault's handling arm is swinging between the towers of files and it does not stop for people.\n**Challenge:** Climb the stack, find the one label that means something and pull it free.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 8
+      },
+      {
+        "kind": "minor",
+        "name": "Vault Control Console",
+        "text": "While its holder's league holds it, that league's attempts on the Stardust Tape get one Fortune die. Worth 1 victory point.\n\n**Peril:** The room's gas suppression has tripped and the air is turning white.\n**Challenge:** Override the arm and walk it to the right shelf by hand.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 9
+      },
+      {
+        "kind": "minor",
+        "name": "Demolition Satchel",
+        "text": "Sergeant Melshi's charges. When claimed, place a 4\" perilous blast marker anywhere within 12\". Worth 1 victory point.\n\n**Peril:** The bag is half buried beside a live trip line.\n**Challenge:** Set the timer and count honestly while someone is shooting at you.",
+        "tags": [],
+        "reward": "",
+        "x": 6,
+        "y": 26
+      },
+      {
+        "kind": "minor",
+        "name": "The Garrison Officer",
+        "text": "He carries the access cylinder and very little courage. While held by the Rebels, the Citadel is not locked (see Lockdown). Worth 1 victory point.\n\n**Peril:** He is surrounded by shoretroopers who have just remembered their training.\n**Challenge:** Take him, and his hand, to the reader before he faints.",
+        "tags": [],
+        "reward": "",
+        "x": 26,
+        "y": 13
+      },
+      {
+        "kind": "minor",
+        "name": "Shore Comms Post",
+        "text": "A field radio. When claimed, the holder's league draws one Fortune card and the other league discards one. Worth 1 victory point.\n\n**Peril:** The dugout is collapsing and the sand is pouring in faster than you can climb.\n**Challenge:** Sell a false report to a commander who is asking sharp questions.",
+        "tags": [],
+        "reward": "",
+        "x": 25,
+        "y": 25
+      }
+    ],
+    "rules": [
+      {
+        "name": "Lockdown",
+        "text": "From Turn 2, Rebel characters may not enter or leave the Citadel except through its south door, a 3\" gap. Claiming the Garrison Officer lifts this."
+      },
+      {
+        "name": "Hold the Prize",
+        "text": "Most victory points at the end of Turn 6 wins: points come from plot points held, plus 1 for the Rebels if the Stardust Tape is outside the Citadel. A tie is a draw."
+      },
+      {
+        "name": "Twist: The Shield Gate Closes",
+        "text": "End of Turn 3. The sky seals and the Empire sends its reserves. Place two Stormtrooper guards at the Citadel door: non-player characters with Level 1 Brawler Backup stats that attack the closest Rebel within 6\" at the end of each turn and never move."
+      },
+      {
+        "name": "Campaign: Part 3 of 4",
+        "text": "From Part 2: if the Rebels took the Cargo Shuttle Codes, they may start a third character at the Citadel door. Carry-over: if the Rebels hold the Stardust Tape at the end, they reach Part 4 with the file in hand. If the Empire holds it, the Rebels must first pull a copy. Playing standalone, ignore this rule."
+      }
+    ],
+    "victory": "See Hold the Prize: most victory points at the end of Turn 6.",
+    "award": "",
+    "notes": "Part 3 of the Rogue One campaign, followed by The Master Switch. The two characters at the door are a smash and grab: they have roughly two turns before the garrison arrives. The Rebels on the beach exist to pull the Empire away, and the Demolition Satchel is their best tool for that. The Empire should not chase the beach team.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Do the two starting Rebels reach the Tape too fast?",
+        "Do the reserve guards seal the door too hard?",
+        "Does the beach team matter to either side?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Rebels",
+          "w": 36,
+          "h": 4,
+          "x": 18,
+          "y": 34
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Empire",
+          "w": 4,
+          "h": 24,
+          "x": 34,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Citadel",
+          "w": 12,
+          "h": 10,
+          "x": 18,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Door",
+          "w": 5,
+          "h": 3,
+          "x": 18,
+          "y": 14.5
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Bunker",
+          "w": 8,
+          "h": 3,
+          "x": 18,
+          "y": 21
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Palms",
+          "w": 7,
+          "h": 5,
+          "x": 10,
+          "y": 24
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Palms",
+          "w": 6,
+          "h": 4,
+          "x": 19,
+          "y": 26
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Lagoon",
+          "w": 7,
+          "h": 4,
+          "x": 12,
+          "y": 29
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Pad",
+          "w": 8,
+          "h": 8,
+          "x": 7,
+          "y": 17
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Pad",
+          "w": 8,
+          "h": 6,
+          "x": 29,
+          "y": 5
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Charges",
+          "w": 4,
+          "h": 4,
+          "x": 25,
+          "y": 19.5
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Console room",
+          "w": 4,
+          "h": 4,
+          "x": 9,
+          "y": 9
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "the-citadel-vault"
+  }
+}

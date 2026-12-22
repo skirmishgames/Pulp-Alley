@@ -159,7 +159,7 @@
     "name": "Janus Helicopter",
     "typeName": "Helicopter",
     "size": 3,
-    "pass": 2,
+    "pass": 4,
     "rel": "d8",
     "defense": 1,
     "points": 3,
@@ -170,7 +170,7 @@
      "swivelGun": 1
     },
     "guns": [],
-    "notes": "",
+    "notes": "House rule: seats four.",
     "quote": "",
     "cardSize": "auto",
     "accent": "#e0601b",

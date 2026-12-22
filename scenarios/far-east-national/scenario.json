@@ -12,7 +12,7 @@
       "Heist",
       "Action"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "Far East National Bank, downtown Los Angeles, a weekday lunch hour. The vault gave up twelve million dollars in a few minutes, exactly as planned. The duffel bags went over the crew's shoulders, they walked out through the front doors into the sunshine, and the getaway car was idling at the end of the block. For one long second it looked like the best day of their lives.\n\nSomebody talked. The LAPD has had the street since before the crew went in: detectives behind parked cars, patrol units at the corners and rifles on the crew's only way out. Their orders are simple. Nobody leaves the block with that money. The crew's are simpler. Get to the car. If the car is gone, get anywhere that isn't here, and take the bags.\n\nA detective shouts from behind a cruiser. The crew stops on the bank steps, weighs it for half a heartbeat and brings up their rifles. Glass sprays across the sidewalk. Shoppers dive behind mailboxes, a city bus stalls in the middle of the street, and at the end of the block the getaway driver keeps the engine running. Downtown is about to find out what a firefight sounds like at noon.",
     "hooks": [
       "You are the crew: the money is already yours. You only have to carry it a few hundred feet.",
@@ -85,7 +85,7 @@
     "rules": [
       {
         "name": "Off the Street",
-        "text": "Until the twist, a Crew character that ends its activation in contact with the getaway car may leave the table. After the twist, Crew characters may leave from any point of the north edge, or the east edge with the Station Wagon Keys. A character that leaves cannot return. At the end of Turn 6, the Crew scores every plot point carried off: 5 for the duffels, 2 for the Torn Bag and 1 for each other minor except the Bystander, who scores nothing for the Crew. The LAPD scores the points on plot points its characters hold, plus 1 for each Crew character knocked out. Most victory points wins."
+        "text": "Until the twist, a Crew character that ends its activation in contact with the getaway car may leave the table. After the twist, Crew characters may leave from any point of the north edge, or the east edge with the Station Wagon Keys. A character that leaves cannot return. At the end of Turn 6, the Crew scores every plot point carried off: 5 for the duffels, 2 for the Torn Bag and 1 for each other minor except the Bystander, who scores nothing for the Crew. The LAPD scores the points on plot points its characters hold, plus 1 for each Crew character knocked out. Most victory points wins. A tie is a draw. A plot point carried off the table still counts as held by the Crew."
       },
       {
         "name": "Fire and Movement",
@@ -140,7 +140,7 @@
           "w": 3,
           "h": 5,
           "x": 33.5,
-          "y": 21
+          "y": 15
         },
         {
           "shape": "rect",

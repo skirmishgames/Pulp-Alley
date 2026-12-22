@@ -19,9 +19,9 @@
       "turnLimit": "6 turns",
       "deployment": "Scattered",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-09",
-      "updated": "2026-12-14",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -64,7 +64,7 @@
         "terrain": [
           {
             "shape": "rect",
-            "kind": "blocking",
+            "kind": "perilous",
             "x": 18,
             "y": 18,
             "w": 6,
@@ -170,9 +170,9 @@
       "turnLimit": "7 turns",
       "deployment": "Sides: 6\"",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-09",
-      "updated": "2026-12-14",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -217,17 +217,17 @@
             "shape": "rect",
             "kind": "building",
             "x": 18,
-            "y": 3,
+            "y": 4.75,
             "w": 20,
-            "h": 6
+            "h": 9.5
           },
           {
             "shape": "rect",
             "kind": "building",
             "x": 18,
-            "y": 33,
+            "y": 31.75,
             "w": 20,
-            "h": 6
+            "h": 8.5
           },
           {
             "shape": "rect",
@@ -305,9 +305,9 @@
       "turnLimit": "6 turns",
       "deployment": "Sides: 6\"",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-09",
-      "updated": "2026-12-14",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -350,7 +350,7 @@
         "terrain": [
           {
             "shape": "rect",
-            "kind": "perilous",
+            "kind": "difficult",
             "x": 18,
             "y": 3,
             "w": 24,
@@ -433,9 +433,9 @@
       "turnLimit": "7 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-09",
-      "updated": "2026-12-14",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -618,9 +618,9 @@
       "turnLimit": "7 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-09",
-      "updated": "2026-12-14",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -642,7 +642,7 @@
           },
           {
             "kind": "minor",
-            "x": 5,
+            "x": 7,
             "y": 14
           },
           {
@@ -652,7 +652,7 @@
           },
           {
             "kind": "minor",
-            "x": 31,
+            "x": 29,
             "y": 22
           },
           {
@@ -666,33 +666,33 @@
             "shape": "rect",
             "kind": "zone",
             "x": 6,
-            "y": 3,
+            "y": 6,
             "w": 12,
-            "h": 6
+            "h": 12
           },
           {
             "shape": "rect",
             "kind": "zone",
             "x": 30,
-            "y": 3,
+            "y": 6,
             "w": 12,
-            "h": 6
+            "h": 12
           },
           {
             "shape": "rect",
             "kind": "zone",
             "x": 6,
-            "y": 33,
+            "y": 30,
             "w": 12,
-            "h": 6
+            "h": 12
           },
           {
             "shape": "rect",
             "kind": "zone",
             "x": 30,
-            "y": 33,
+            "y": 30,
             "w": 12,
-            "h": 6
+            "h": 12
           },
           {
             "shape": "circle",
@@ -721,7 +721,7 @@
           {
             "shape": "rect",
             "kind": "building",
-            "x": 5,
+            "x": 7,
             "y": 14,
             "w": 6,
             "h": 5
@@ -729,7 +729,7 @@
           {
             "shape": "rect",
             "kind": "building",
-            "x": 31,
+            "x": 29,
             "y": 22,
             "w": 6,
             "h": 5
@@ -850,7 +850,7 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.1",
+      "version": "1.2",
       "added": "2026-12-21",
       "updated": "2026-12-22",
       "playtested": false,
@@ -896,106 +896,106 @@
           {
             "shape": "rect",
             "kind": "zone",
+            "x": 18,
+            "y": 33,
             "w": 24,
-            "h": 6,
-            "x": 18,
-            "y": 33
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 10,
-            "h": 6,
             "x": 18,
-            "y": 18
+            "y": 18,
+            "w": 10,
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 4,
-            "h": 4,
             "x": 25,
-            "y": 10
+            "y": 10,
+            "w": 4,
+            "h": 4
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 9,
-            "h": 6,
             "x": 14,
-            "y": 26
+            "y": 26,
+            "w": 9,
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 3,
-            "h": 3,
             "x": 8,
-            "y": 23
+            "y": 23,
+            "w": 3,
+            "h": 3
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 10,
-            "h": 2.5,
             "x": 27,
-            "y": 26
+            "y": 26,
+            "w": 10,
+            "h": 2.5
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 6,
-            "h": 6,
             "x": 29,
-            "y": 15
+            "y": 15,
+            "w": 6,
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "building",
-            "w": 5,
-            "h": 4,
             "x": 8,
-            "y": 11
+            "y": 11,
+            "w": 5,
+            "h": 4
           },
           {
             "shape": "rect",
             "kind": "building",
-            "w": 6,
-            "h": 4,
             "x": 18,
-            "y": 5
+            "y": 5,
+            "w": 6,
+            "h": 4
           },
           {
             "shape": "rect",
             "kind": "exit",
-            "w": 6,
-            "h": 2,
             "x": 4,
-            "y": 1
+            "y": 1,
+            "w": 6,
+            "h": 2
           },
           {
             "shape": "rect",
             "kind": "exit",
-            "w": 6,
-            "h": 2,
             "x": 32,
-            "y": 1
+            "y": 1,
+            "w": 6,
+            "h": 2
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 2,
-            "h": 2,
             "x": 9,
-            "y": 30
+            "y": 30,
+            "w": 2,
+            "h": 2
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 2,
-            "h": 2,
             "x": 21,
-            "y": 22
+            "y": 22,
+            "w": 2,
+            "h": 2
           }
         ]
       },
@@ -1023,7 +1023,7 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.1",
+      "version": "1.2",
       "added": "2026-12-21",
       "updated": "2026-12-22",
       "playtested": false,
@@ -1069,98 +1069,98 @@
           {
             "shape": "rect",
             "kind": "zone",
-            "w": 36,
-            "h": 9,
             "x": 18,
-            "y": 4.5
+            "y": 4.5,
+            "w": 36,
+            "h": 9
           },
           {
             "shape": "rect",
             "kind": "zone",
+            "x": 18,
+            "y": 33,
             "w": 36,
-            "h": 6,
-            "x": 18,
-            "y": 33
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "building",
-            "w": 6,
-            "h": 5,
             "x": 18,
-            "y": 14
+            "y": 14,
+            "w": 6,
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 6,
-            "h": 2,
             "x": 18,
-            "y": 22
+            "y": 22,
+            "w": 6,
+            "h": 2
           },
           {
             "shape": "rect",
             "kind": "building",
-            "w": 6,
-            "h": 5,
             "x": 8,
-            "y": 12
+            "y": 12,
+            "w": 6,
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "difficult",
+            "x": 8,
+            "y": 24,
             "w": 7,
-            "h": 5,
-            "x": 8,
-            "y": 24
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 6,
-            "h": 6,
             "x": 29,
-            "y": 14
+            "y": 14,
+            "w": 6,
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 7,
-            "h": 5,
             "x": 28,
-            "y": 6
+            "y": 6,
+            "w": 7,
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 20,
-            "h": 3,
             "x": 18,
-            "y": 28
+            "y": 28,
+            "w": 20,
+            "h": 3
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 2,
-            "h": 2,
             "x": 13,
-            "y": 18
+            "y": 18,
+            "w": 2,
+            "h": 2
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 2,
-            "h": 2,
             "x": 23,
-            "y": 18
+            "y": 18,
+            "w": 2,
+            "h": 2
           },
           {
             "shape": "rect",
             "kind": "exit",
-            "w": 2,
-            "h": 6,
             "x": 35,
-            "y": 24
+            "y": 24,
+            "w": 2,
+            "h": 6
           }
         ]
       },
@@ -1188,9 +1188,9 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-21",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -1235,98 +1235,98 @@
           {
             "shape": "rect",
             "kind": "zone",
+            "x": 18,
+            "y": 33,
             "w": 12,
-            "h": 6,
-            "x": 18,
-            "y": 33
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "zone",
-            "w": 6,
-            "h": 18,
             "x": 3,
-            "y": 15
+            "y": 15,
+            "w": 6,
+            "h": 18
           },
           {
             "shape": "rect",
             "kind": "zone",
-            "w": 6,
-            "h": 18,
             "x": 33,
-            "y": 15
+            "y": 15,
+            "w": 6,
+            "h": 18
           },
           {
             "shape": "rect",
             "kind": "building",
+            "x": 18,
+            "y": 2.5,
             "w": 16,
-            "h": 5,
-            "x": 18,
-            "y": 2.5
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 6,
-            "h": 22,
             "x": 18,
-            "y": 20
+            "y": 20.5,
+            "w": 6,
+            "h": 31
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 1,
-            "h": 22,
             "x": 14.5,
-            "y": 20
+            "y": 20.5,
+            "w": 1,
+            "h": 31
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 1,
-            "h": 22,
             "x": 21.5,
-            "y": 20
+            "y": 20.5,
+            "w": 1,
+            "h": 31
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 2,
-            "h": 20,
             "x": 30,
-            "y": 18
+            "y": 18,
+            "w": 2,
+            "h": 20
           },
           {
             "shape": "rect",
             "kind": "building",
-            "w": 8,
-            "h": 5,
             "x": 9,
-            "y": 7
+            "y": 7,
+            "w": 8,
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "building",
-            "w": 6,
-            "h": 5,
             "x": 31,
-            "y": 31
+            "y": 31,
+            "w": 6,
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 6,
-            "h": 4,
             "x": 11,
-            "y": 27
+            "y": 27,
+            "w": 6,
+            "h": 4
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 4,
-            "h": 2,
             "x": 25,
-            "y": 24
+            "y": 24,
+            "w": 4,
+            "h": 2
           }
         ]
       }
@@ -1349,9 +1349,9 @@
       "turnLimit": "6 turns",
       "deployment": "Sides: 6\"",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-21",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -1396,114 +1396,114 @@
           {
             "shape": "rect",
             "kind": "building",
+            "x": 18,
+            "y": 18,
             "w": 6,
-            "h": 4,
-            "x": 18,
-            "y": 18
+            "h": 4
           },
           {
             "shape": "rect",
             "kind": "difficult",
+            "x": 18,
+            "y": 11.5,
             "w": 3,
-            "h": 5,
-            "x": 18,
-            "y": 11.5
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "difficult",
+            "x": 18,
+            "y": 24.5,
             "w": 3,
-            "h": 5,
-            "x": 18,
-            "y": 24.5
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 5,
-            "h": 3,
             "x": 11.5,
-            "y": 18
+            "y": 18,
+            "w": 5,
+            "h": 3
           },
           {
             "shape": "circle",
             "kind": "perilous",
-            "w": 3,
-            "h": 3,
             "x": 31,
-            "y": 14
+            "y": 14,
+            "w": 3,
+            "h": 3
           },
           {
             "shape": "rect",
             "kind": "building",
-            "w": 4,
-            "h": 10,
             "x": 32,
-            "y": 26
+            "y": 26,
+            "w": 4,
+            "h": 10
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 4,
-            "h": 4,
             "x": 27,
-            "y": 26
+            "y": 26,
+            "w": 4,
+            "h": 4
           },
           {
             "shape": "rect",
             "kind": "building",
-            "w": 5,
-            "h": 4,
             "x": 26,
-            "y": 9
+            "y": 9,
+            "w": 5,
+            "h": 4
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 7,
-            "h": 5,
             "x": 9,
-            "y": 27
+            "y": 27,
+            "w": 7,
+            "h": 5
           },
           {
             "shape": "circle",
             "kind": "perilous",
-            "w": 2.5,
-            "h": 2.5,
             "x": 14,
-            "y": 30
+            "y": 30,
+            "w": 2.5,
+            "h": 2.5
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 5,
-            "h": 3,
             "x": 9,
-            "y": 9
+            "y": 9,
+            "w": 5,
+            "h": 3
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 4,
-            "h": 2,
             "x": 24,
-            "y": 31
+            "y": 31,
+            "w": 4,
+            "h": 2
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 2,
-            "h": 4,
             "x": 5,
-            "y": 23
+            "y": 23,
+            "w": 2,
+            "h": 4
           },
           {
             "shape": "rect",
             "kind": "exit",
-            "w": 3,
-            "h": 3,
             "x": 5,
-            "y": 17
+            "y": 17,
+            "w": 3,
+            "h": 3
           }
         ]
       }
@@ -1525,9 +1525,9 @@
       "turnLimit": "7 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-21",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -1572,130 +1572,130 @@
           {
             "shape": "rect",
             "kind": "zone",
-            "w": 18,
-            "h": 6,
             "x": 9,
-            "y": 3
+            "y": 3,
+            "w": 18,
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "zone",
-            "w": 18,
-            "h": 6,
             "x": 9,
-            "y": 33
+            "y": 33,
+            "w": 18,
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "zone",
-            "w": 6,
-            "h": 36,
             "x": 33,
-            "y": 18
+            "y": 18,
+            "w": 6,
+            "h": 36
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 5,
-            "h": 2.5,
             "x": 8,
-            "y": 18
+            "y": 18,
+            "w": 5,
+            "h": 2.5
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 8,
-            "h": 2,
             "x": 7,
-            "y": 14.5
+            "y": 14.5,
+            "w": 8,
+            "h": 2
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 6,
-            "h": 2,
             "x": 20,
-            "y": 14.5
+            "y": 14.5,
+            "w": 6,
+            "h": 2
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 6,
-            "h": 2,
             "x": 13,
-            "y": 21.5
+            "y": 21.5,
+            "w": 6,
+            "h": 2
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 6,
-            "h": 2,
             "x": 26,
-            "y": 21.5
+            "y": 21.5,
+            "w": 6,
+            "h": 2
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 2.5,
-            "h": 2.5,
             "x": 17,
-            "y": 8
+            "y": 8,
+            "w": 2.5,
+            "h": 2.5
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 2.5,
-            "h": 2.5,
             "x": 17,
-            "y": 28
+            "y": 28,
+            "w": 2.5,
+            "h": 2.5
           },
           {
             "shape": "circle",
             "kind": "perilous",
+            "x": 12,
+            "y": 9,
             "w": 3,
-            "h": 3,
-            "x": 12,
-            "y": 9
+            "h": 3
           },
           {
             "shape": "rect",
             "kind": "difficult",
+            "x": 12,
+            "y": 27,
             "w": 5,
-            "h": 3,
-            "x": 12,
-            "y": 27
+            "h": 3
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 4,
-            "h": 2.5,
             "x": 23,
-            "y": 27
+            "y": 27,
+            "w": 4,
+            "h": 2.5
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 2,
-            "h": 2,
             "x": 23,
-            "y": 9
+            "y": 9,
+            "w": 2,
+            "h": 2
           },
           {
             "shape": "rect",
             "kind": "perilous",
-            "w": 6,
-            "h": 2.5,
             "x": 25,
-            "y": 33
+            "y": 33,
+            "w": 6,
+            "h": 2.5
           },
           {
             "shape": "rect",
             "kind": "exit",
-            "w": 3,
-            "h": 5,
             "x": 34.5,
-            "y": 18
+            "y": 18,
+            "w": 3,
+            "h": 5
           }
         ]
       }
@@ -1718,9 +1718,9 @@
       "turnLimit": "7 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-21",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -1765,146 +1765,146 @@
           {
             "shape": "rect",
             "kind": "zone",
-            "w": 36,
-            "h": 6,
             "x": 18,
-            "y": 3
+            "y": 3,
+            "w": 36,
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "zone",
+            "x": 18,
+            "y": 23,
             "w": 20,
-            "h": 14,
-            "x": 18,
-            "y": 23
+            "h": 14
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 8,
-            "h": 1,
             "x": 12,
-            "y": 10
-          },
-          {
-            "shape": "rect",
-            "kind": "blocking",
+            "y": 10,
             "w": 8,
-            "h": 1,
-            "x": 24,
-            "y": 10
+            "h": 1
           },
           {
             "shape": "rect",
             "kind": "blocking",
+            "x": 24,
+            "y": 10,
+            "w": 8,
+            "h": 1
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 18,
+            "y": 30,
             "w": 21,
-            "h": 1,
-            "x": 18,
-            "y": 30
+            "h": 1
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 1,
-            "h": 8,
             "x": 8,
-            "y": 14
+            "y": 14,
+            "w": 1,
+            "h": 8
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 1,
-            "h": 8,
             "x": 8,
-            "y": 26
+            "y": 26,
+            "w": 1,
+            "h": 8
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 1,
-            "h": 8,
             "x": 28,
-            "y": 14
+            "y": 14,
+            "w": 1,
+            "h": 8
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 1,
-            "h": 8,
             "x": 28,
-            "y": 26
+            "y": 26,
+            "w": 1,
+            "h": 8
           },
           {
             "shape": "rect",
             "kind": "difficult",
+            "x": 18,
+            "y": 16,
             "w": 5,
-            "h": 2,
-            "x": 18,
-            "y": 16
+            "h": 2
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 4,
-            "h": 3,
             "x": 12,
-            "y": 14
+            "y": 14,
+            "w": 4,
+            "h": 3
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 4,
-            "h": 3,
             "x": 24,
-            "y": 14
+            "y": 14,
+            "w": 4,
+            "h": 3
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 4,
-            "h": 4,
             "x": 11,
-            "y": 24
+            "y": 24,
+            "w": 4,
+            "h": 4
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 8,
-            "h": 5,
             "x": 18,
-            "y": 26
+            "y": 26,
+            "w": 8,
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 4,
-            "h": 2,
             "x": 10,
-            "y": 7.5
+            "y": 7.5,
+            "w": 4,
+            "h": 2
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 4,
-            "h": 2,
             "x": 27,
-            "y": 7.5
+            "y": 7.5,
+            "w": 4,
+            "h": 2
           },
           {
             "shape": "circle",
             "kind": "perilous",
-            "w": 3,
-            "h": 3,
             "x": 32,
-            "y": 12
+            "y": 12,
+            "w": 3,
+            "h": 3
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 6,
-            "h": 1.5,
             "x": 18,
-            "y": 7.5
+            "y": 7.5,
+            "w": 6,
+            "h": 1.5
           }
         ]
       }
@@ -1927,7 +1927,7 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.1",
+      "version": "1.2",
       "added": "2026-12-21",
       "updated": "2026-12-22",
       "playtested": false,
@@ -2109,7 +2109,7 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.1",
+      "version": "1.2",
       "added": "2026-12-21",
       "updated": "2026-12-22",
       "playtested": false,
@@ -2139,12 +2139,12 @@
           {
             "kind": "minor",
             "x": 12,
-            "y": 26
+            "y": 23
           },
           {
             "kind": "minor",
             "x": 20,
-            "y": 25
+            "y": 23
           },
           {
             "kind": "minor",
@@ -2307,7 +2307,7 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.1",
+      "version": "1.2",
       "added": "2026-12-21",
       "updated": "2026-12-22",
       "playtested": false,
@@ -2371,7 +2371,7 @@
             "shape": "rect",
             "kind": "exit",
             "x": 33.5,
-            "y": 21,
+            "y": 15,
             "w": 3,
             "h": 5
           },
@@ -2481,9 +2481,9 @@
       "turnLimit": "6 turns",
       "deployment": "Sides: 6\"",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-21",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -2633,9 +2633,9 @@
       "turnLimit": "6 turns",
       "deployment": "Corners: 12\"",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-21",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -2809,9 +2809,9 @@
       "turnLimit": "6 turns",
       "deployment": "Sides: 6\"",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-21",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -2838,12 +2838,12 @@
           },
           {
             "kind": "minor",
-            "x": 6,
+            "x": 6.5,
             "y": 18
           },
           {
             "kind": "minor",
-            "x": 30,
+            "x": 29.5,
             "y": 18
           },
           {
@@ -2994,9 +2994,9 @@
       "turnLimit": "6 turns",
       "deployment": "Sides: 6\"",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-20",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -3017,12 +3017,12 @@
           },
           {
             "kind": "minor",
-            "x": 5,
+            "x": 7,
             "y": 18
           },
           {
             "kind": "minor",
-            "x": 31,
+            "x": 29,
             "y": 18
           },
           {
@@ -3040,90 +3040,90 @@
           {
             "shape": "rect",
             "kind": "building",
-            "w": 8,
-            "h": 6,
             "x": 18,
-            "y": 18
+            "y": 18,
+            "w": 8,
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "perilous",
-            "w": 6,
-            "h": 5,
             "x": 9,
-            "y": 11
+            "y": 11,
+            "w": 6,
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "perilous",
-            "w": 6,
-            "h": 5,
             "x": 27,
-            "y": 11
+            "y": 11,
+            "w": 6,
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "perilous",
-            "w": 6,
-            "h": 5,
             "x": 9,
-            "y": 25
+            "y": 25,
+            "w": 6,
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "perilous",
-            "w": 6,
-            "h": 5,
             "x": 27,
-            "y": 25
+            "y": 25,
+            "w": 6,
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "building",
+            "x": 7,
+            "y": 18,
             "w": 4,
-            "h": 4,
-            "x": 5,
-            "y": 18
+            "h": 4
           },
           {
             "shape": "rect",
             "kind": "building",
+            "x": 29,
+            "y": 18,
             "w": 5,
-            "h": 5,
-            "x": 31,
-            "y": 18
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 10,
-            "h": 2,
             "x": 18,
-            "y": 8
+            "y": 8,
+            "w": 10,
+            "h": 2
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 5,
-            "h": 2.5,
             "x": 18,
-            "y": 29
+            "y": 29,
+            "w": 5,
+            "h": 2.5
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 3,
-            "h": 3,
             "x": 3,
-            "y": 31
+            "y": 31,
+            "w": 3,
+            "h": 3
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 3,
-            "h": 3,
             "x": 33,
-            "y": 5
+            "y": 5,
+            "w": 3,
+            "h": 3
           }
         ]
       },
@@ -3151,9 +3151,9 @@
       "turnLimit": "7 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-21",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -3197,82 +3197,82 @@
           {
             "shape": "rect",
             "kind": "zone",
-            "w": 6,
-            "h": 24,
             "x": 3,
-            "y": 18
+            "y": 18,
+            "w": 6,
+            "h": 24
           },
           {
             "shape": "rect",
             "kind": "blocking",
+            "x": 4.5,
+            "y": 10,
             "w": 3,
-            "h": 6,
-            "x": 9,
-            "y": 10
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "blocking",
+            "x": 4.5,
+            "y": 26,
             "w": 3,
-            "h": 6,
-            "x": 9,
-            "y": 26
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "building",
-            "w": 8,
-            "h": 8,
             "x": 22,
-            "y": 18
+            "y": 18,
+            "w": 8,
+            "h": 8
           },
           {
             "shape": "rect",
             "kind": "perilous",
-            "w": 6,
-            "h": 2,
             "x": 22,
-            "y": 13
+            "y": 13,
+            "w": 6,
+            "h": 2
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 4,
-            "h": 10,
             "x": 15,
-            "y": 18
-          },
-          {
-            "shape": "rect",
-            "kind": "building",
-            "w": 6,
-            "h": 5,
-            "x": 30,
-            "y": 6
-          },
-          {
-            "shape": "rect",
-            "kind": "building",
+            "y": 18,
             "w": 4,
-            "h": 4,
-            "x": 31,
-            "y": 18
+            "h": 10
           },
           {
             "shape": "rect",
             "kind": "building",
+            "x": 30,
+            "y": 6,
             "w": 6,
-            "h": 4,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 31,
+            "y": 18,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
             "x": 18,
-            "y": 30
+            "y": 30,
+            "w": 6,
+            "h": 4
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 16,
-            "h": 3,
             "x": 18,
-            "y": 34
+            "y": 34,
+            "w": 16,
+            "h": 3
           }
         ]
       },
@@ -3300,9 +3300,9 @@
       "turnLimit": "7 turns",
       "deployment": "Sides: 6\"",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-20",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -3346,82 +3346,82 @@
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 36,
-            "h": 4,
             "x": 18,
-            "y": 12
+            "y": 12,
+            "w": 36,
+            "h": 4
           },
           {
             "shape": "rect",
             "kind": "building",
-            "w": 3,
-            "h": 7,
             "x": 18,
-            "y": 18
+            "y": 18,
+            "w": 3,
+            "h": 7
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 2.5,
-            "h": 4.5,
             "x": 10,
-            "y": 10
+            "y": 10,
+            "w": 2.5,
+            "h": 4.5
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 2.5,
-            "h": 4.5,
             "x": 26,
-            "y": 8
+            "y": 8,
+            "w": 2.5,
+            "h": 4.5
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 2.5,
-            "h": 4.5,
             "x": 7,
-            "y": 24
+            "y": 24,
+            "w": 2.5,
+            "h": 4.5
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 2.5,
-            "h": 4.5,
             "x": 25,
-            "y": 23
+            "y": 23,
+            "w": 2.5,
+            "h": 4.5
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 2.5,
-            "h": 4.5,
             "x": 13,
-            "y": 29
+            "y": 29,
+            "w": 2.5,
+            "h": 4.5
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 2.5,
-            "h": 4.5,
             "x": 23,
-            "y": 30
+            "y": 30,
+            "w": 2.5,
+            "h": 4.5
           },
           {
             "shape": "circle",
             "kind": "perilous",
-            "w": 3,
-            "h": 3,
             "x": 22,
-            "y": 25
+            "y": 25,
+            "w": 3,
+            "h": 3
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 5,
-            "h": 30,
             "x": 33,
-            "y": 21
+            "y": 21,
+            "w": 5,
+            "h": 30
           }
         ]
       },
@@ -3449,9 +3449,9 @@
       "turnLimit": "6 turns",
       "deployment": "Sides: 6\"",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-20",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -3467,12 +3467,12 @@
         "plotPoints": [
           {
             "kind": "major",
-            "x": 5,
+            "x": 7,
             "y": 18
           },
           {
             "kind": "minor",
-            "x": 31,
+            "x": 29,
             "y": 18
           },
           {
@@ -3487,74 +3487,74 @@
           },
           {
             "kind": "minor",
-            "x": 26,
-            "y": 28
+            "x": 21,
+            "y": 23
           }
         ],
         "terrain": [
           {
             "shape": "rect",
             "kind": "difficult",
+            "x": 8,
+            "y": 18,
             "w": 3,
-            "h": 16,
-            "x": 6,
-            "y": 18
+            "h": 16
           },
           {
             "shape": "rect",
             "kind": "difficult",
+            "x": 18,
+            "y": 18,
             "w": 14,
-            "h": 12,
-            "x": 18,
-            "y": 18
+            "h": 12
           },
           {
             "shape": "rect",
             "kind": "difficult",
+            "x": 29,
+            "y": 18,
             "w": 4,
-            "h": 10,
-            "x": 31,
-            "y": 18
+            "h": 10
           },
           {
             "shape": "rect",
             "kind": "building",
-            "w": 8,
-            "h": 6,
             "x": 30,
-            "y": 6
+            "y": 6,
+            "w": 8,
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "building",
-            "w": 6,
-            "h": 5,
             "x": 6,
-            "y": 5
+            "y": 5,
+            "w": 6,
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 5,
-            "h": 3,
             "x": 18,
-            "y": 28
+            "y": 28,
+            "w": 5,
+            "h": 3
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 2,
-            "h": 2,
             "x": 22,
-            "y": 10
+            "y": 10,
+            "w": 2,
+            "h": 2
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 5,
-            "h": 2,
             "x": 17,
-            "y": 2
+            "y": 2,
+            "w": 5,
+            "h": 2
           }
         ]
       },
@@ -3582,9 +3582,9 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-21",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -3628,98 +3628,98 @@
           {
             "shape": "rect",
             "kind": "zone",
-            "w": 36,
-            "h": 6,
             "x": 18,
-            "y": 3
+            "y": 3,
+            "w": 36,
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "zone",
+            "x": 18,
+            "y": 12,
             "w": 10,
-            "h": 8,
-            "x": 18,
-            "y": 10
+            "h": 8
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 8,
-            "h": 8,
             "x": 7,
-            "y": 11
-          },
-          {
-            "shape": "rect",
-            "kind": "difficult",
+            "y": 11,
             "w": 8,
-            "h": 8,
-            "x": 29,
-            "y": 11
+            "h": 8
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 22,
-            "h": 3,
+            "x": 29,
+            "y": 11,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
             "x": 18,
-            "y": 18
+            "y": 18,
+            "w": 22,
+            "h": 3
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 4,
-            "h": 4,
             "x": 13,
-            "y": 26
+            "y": 26,
+            "w": 4,
+            "h": 4
           },
           {
             "shape": "circle",
             "kind": "perilous",
-            "w": 5,
-            "h": 3,
             "x": 21,
-            "y": 22.5
+            "y": 22.5,
+            "w": 5,
+            "h": 3
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 10,
-            "h": 1,
             "x": 24,
-            "y": 33
+            "y": 33,
+            "w": 10,
+            "h": 1
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 8,
-            "h": 6,
             "x": 6,
-            "y": 30
+            "y": 30,
+            "w": 8,
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 5,
-            "h": 6,
             "x": 32.5,
-            "y": 19
+            "y": 19,
+            "w": 5,
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "building",
-            "w": 5,
-            "h": 5,
             "x": 32,
-            "y": 28
+            "y": 28,
+            "w": 5,
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "exit",
-            "w": 36,
-            "h": 2,
             "x": 18,
-            "y": 35
+            "y": 35,
+            "w": 36,
+            "h": 2
           }
         ]
       }
@@ -3741,9 +3741,9 @@
       "turnLimit": "6 turns",
       "deployment": "Sides: 6\"",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-21",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -3787,98 +3787,98 @@
           {
             "shape": "rect",
             "kind": "zone",
-            "w": 6,
-            "h": 36,
             "x": 3,
-            "y": 18
+            "y": 18,
+            "w": 6,
+            "h": 36
           },
           {
             "shape": "rect",
             "kind": "zone",
-            "w": 6,
-            "h": 36,
             "x": 33,
-            "y": 18
+            "y": 18,
+            "w": 6,
+            "h": 36
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 7,
-            "h": 5,
             "x": 9,
-            "y": 9
+            "y": 9,
+            "w": 7,
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "difficult",
+            "x": 10,
+            "y": 18,
             "w": 5,
-            "h": 2,
-            "x": 12,
-            "y": 15
+            "h": 2
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 8,
-            "h": 2,
             "x": 18,
-            "y": 13
+            "y": 13,
+            "w": 8,
+            "h": 2
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 4,
-            "h": 4,
             "x": 17,
-            "y": 20
+            "y": 20,
+            "w": 4,
+            "h": 4
           },
           {
             "shape": "circle",
             "kind": "obscuring",
-            "w": 5,
-            "h": 5,
             "x": 7,
-            "y": 31
+            "y": 31,
+            "w": 5,
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "perilous",
-            "w": 6,
-            "h": 2.5,
             "x": 19,
-            "y": 33
+            "y": 33,
+            "w": 6,
+            "h": 2.5
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 8,
-            "h": 8,
             "x": 26.5,
-            "y": 26
+            "y": 26,
+            "w": 8,
+            "h": 8
           },
           {
             "shape": "rect",
             "kind": "building",
-            "w": 10,
-            "h": 10,
             "x": 25,
-            "y": 10
+            "y": 10,
+            "w": 10,
+            "h": 10
           },
           {
             "shape": "rect",
             "kind": "exit",
-            "w": 3,
-            "h": 1.5,
             "x": 23,
-            "y": 16
+            "y": 16,
+            "w": 3,
+            "h": 1.5
           },
           {
             "shape": "rect",
             "kind": "difficult",
+            "x": 31,
+            "y": 10,
             "w": 2,
-            "h": 6,
-            "x": 34.5,
-            "y": 10
+            "h": 6
           }
         ]
       }
@@ -3900,9 +3900,9 @@
       "turnLimit": "6 turns",
       "deployment": "Sides: 6\"",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-21",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -3946,98 +3946,98 @@
           {
             "shape": "rect",
             "kind": "zone",
-            "w": 6,
-            "h": 36,
             "x": 3,
-            "y": 18
+            "y": 18,
+            "w": 6,
+            "h": 36
           },
           {
             "shape": "rect",
             "kind": "zone",
-            "w": 6,
-            "h": 36,
             "x": 33,
-            "y": 18
+            "y": 18,
+            "w": 6,
+            "h": 36
           },
           {
             "shape": "rect",
             "kind": "perilous",
-            "w": 2.5,
-            "h": 11,
             "x": 18,
-            "y": 11.5
+            "y": 11.5,
+            "w": 2.5,
+            "h": 11
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 3,
-            "h": 3,
             "x": 18,
-            "y": 19.5
+            "y": 19.5,
+            "w": 3,
+            "h": 3
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 3,
-            "h": 3,
             "x": 22,
-            "y": 24
+            "y": 24,
+            "w": 3,
+            "h": 3
           },
           {
             "shape": "rect",
             "kind": "building",
-            "w": 6,
-            "h": 6,
             "x": 11,
-            "y": 15
+            "y": 15,
+            "w": 6,
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 6,
-            "h": 3,
             "x": 11,
-            "y": 30
+            "y": 30,
+            "w": 6,
+            "h": 3
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 6,
-            "h": 6,
             "x": 27,
-            "y": 9
+            "y": 9,
+            "w": 6,
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "difficult",
+            "x": 28,
+            "y": 26,
             "w": 6,
-            "h": 2.5,
-            "x": 27,
-            "y": 32
+            "h": 2.5
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 2,
-            "h": 7,
             "x": 26,
-            "y": 19
+            "y": 19,
+            "w": 2,
+            "h": 7
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 2,
-            "h": 4,
             "x": 34.5,
-            "y": 24
+            "y": 24,
+            "w": 2,
+            "h": 4
           },
           {
             "shape": "rect",
             "kind": "perilous",
-            "w": 16,
-            "h": 2,
             "x": 18,
-            "y": 35
+            "y": 35,
+            "w": 16,
+            "h": 2
           }
         ]
       }
@@ -4059,9 +4059,9 @@
       "turnLimit": "6 turns",
       "deployment": "Sides: 6\"",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-21",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -4082,23 +4082,23 @@
           },
           {
             "kind": "minor",
-            "x": 5,
+            "x": 7,
             "y": 18
           },
           {
             "kind": "minor",
             "x": 18,
-            "y": 14
+            "y": 10.5
           },
           {
             "kind": "minor",
-            "x": 35,
-            "y": 10
+            "x": 29,
+            "y": 11
           },
           {
             "kind": "minor",
-            "x": 31,
-            "y": 28
+            "x": 28.5,
+            "y": 27
           }
         ],
         "terrain": [
@@ -4107,8 +4107,8 @@
             "kind": "building",
             "x": 18,
             "y": 18,
-            "w": 12,
-            "h": 4
+            "w": 4,
+            "h": 12
           },
           {
             "shape": "circle",
@@ -4122,7 +4122,7 @@
             "shape": "rect",
             "kind": "difficult",
             "x": 18,
-            "y": 14,
+            "y": 10.5,
             "w": 4,
             "h": 3
           },
@@ -4145,7 +4145,7 @@
           {
             "shape": "rect",
             "kind": "difficult",
-            "x": 5,
+            "x": 7,
             "y": 18,
             "w": 5,
             "h": 3
@@ -4153,15 +4153,15 @@
           {
             "shape": "rect",
             "kind": "blocking",
-            "x": 31,
-            "y": 28,
+            "x": 28.5,
+            "y": 27,
             "w": 3,
             "h": 7
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "x": 35.5,
+            "x": 29.5,
             "y": 12,
             "w": 1,
             "h": 18
@@ -4243,9 +4243,9 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-21",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -4266,8 +4266,8 @@
           },
           {
             "kind": "minor",
-            "x": 5,
-            "y": 5
+            "x": 7,
+            "y": 7
           },
           {
             "kind": "minor",
@@ -4281,8 +4281,8 @@
           },
           {
             "kind": "minor",
-            "x": 31,
-            "y": 5
+            "x": 29,
+            "y": 7
           }
         ],
         "terrain": [
@@ -4345,16 +4345,16 @@
           {
             "shape": "rect",
             "kind": "building",
-            "x": 5,
-            "y": 5,
+            "x": 7,
+            "y": 7,
             "w": 6,
             "h": 5
           },
           {
             "shape": "circle",
             "kind": "obscuring",
-            "x": 31,
-            "y": 5,
+            "x": 29,
+            "y": 7,
             "w": 3,
             "h": 3
           },
@@ -4369,8 +4369,8 @@
           {
             "shape": "rect",
             "kind": "blocking",
-            "x": 11,
-            "y": 10,
+            "x": 13,
+            "y": 11,
             "w": 6,
             "h": 3
           },
@@ -4413,6 +4413,22 @@
             "y": 30,
             "w": 5,
             "h": 1.5
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 9,
+            "y": 14,
+            "w": 6,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 27,
+            "y": 14,
+            "w": 6,
+            "h": 3
           }
         ]
       }
@@ -4434,9 +4450,9 @@
       "turnLimit": "6 turns",
       "deployment": "Sides: 6\"",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-21",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -4458,7 +4474,7 @@
           {
             "kind": "minor",
             "x": 18,
-            "y": 32
+            "y": 29
           },
           {
             "kind": "minor",
@@ -4467,8 +4483,8 @@
           },
           {
             "kind": "minor",
-            "x": 33,
-            "y": 8
+            "x": 29,
+            "y": 27
           },
           {
             "kind": "minor",
@@ -4495,7 +4511,7 @@
           },
           {
             "shape": "rect",
-            "kind": "difficult",
+            "kind": "zone",
             "x": 18,
             "y": 2,
             "w": 10,
@@ -4503,7 +4519,7 @@
           },
           {
             "shape": "rect",
-            "kind": "blocking",
+            "kind": "zone",
             "x": 18,
             "y": 34.5,
             "w": 6,
@@ -4512,8 +4528,8 @@
           {
             "shape": "rect",
             "kind": "blocking",
-            "x": 33,
-            "y": 8,
+            "x": 29,
+            "y": 27,
             "w": 3,
             "h": 7
           },
@@ -4634,7 +4650,7 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-22",
       "updated": "2026-12-22",
       "playtested": false,
@@ -4815,7 +4831,7 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-22",
       "updated": "2026-12-22",
       "playtested": false,
@@ -4861,82 +4877,82 @@
           {
             "shape": "rect",
             "kind": "zone",
-            "w": 24,
-            "h": 6,
             "x": 18,
-            "y": 33
+            "y": 33,
+            "w": 24,
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 7,
-            "h": 8,
             "x": 12,
-            "y": 22
+            "y": 22,
+            "w": 7,
+            "h": 8
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 7,
-            "h": 8,
             "x": 24,
-            "y": 22
+            "y": 22,
+            "w": 7,
+            "h": 8
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 10,
-            "h": 1,
             "x": 18,
-            "y": 13
+            "y": 13,
+            "w": 10,
+            "h": 1
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 5,
-            "h": 5,
             "x": 8,
-            "y": 11
+            "y": 11,
+            "w": 5,
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "building",
-            "w": 5,
-            "h": 6,
             "x": 29,
-            "y": 20
+            "y": 20,
+            "w": 5,
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 5,
-            "h": 3,
             "x": 8,
-            "y": 28
+            "y": 28,
+            "w": 5,
+            "h": 3
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 2,
-            "h": 2,
             "x": 9,
-            "y": 18
+            "y": 18,
+            "w": 2,
+            "h": 2
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 2,
-            "h": 2,
             "x": 27,
-            "y": 27
+            "y": 27,
+            "w": 2,
+            "h": 2
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 2,
-            "h": 2,
             "x": 23,
-            "y": 13
+            "y": 13,
+            "w": 2,
+            "h": 2
           }
         ]
       },
@@ -4963,7 +4979,7 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-22",
       "updated": "2026-12-22",
       "playtested": false,
@@ -4991,8 +5007,8 @@
           },
           {
             "kind": "minor",
-            "x": 27,
-            "y": 19
+            "x": 22,
+            "y": 23
           },
           {
             "kind": "minor",
@@ -5009,74 +5025,74 @@
           {
             "shape": "rect",
             "kind": "zone",
-            "w": 24,
-            "h": 6,
             "x": 18,
-            "y": 33
+            "y": 33,
+            "w": 24,
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "zone",
-            "w": 10,
-            "h": 8,
             "x": 18,
-            "y": 6
+            "y": 6,
+            "w": 10,
+            "h": 8
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 5,
-            "h": 10,
             "x": 14,
-            "y": 18
-          },
-          {
-            "shape": "rect",
-            "kind": "blocking",
+            "y": 18,
             "w": 5,
-            "h": 6,
-            "x": 22,
-            "y": 24
+            "h": 10
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 4,
-            "h": 4,
+            "x": 22,
+            "y": 24,
+            "w": 5,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
             "x": 28,
-            "y": 12
-          },
-          {
-            "shape": "rect",
-            "kind": "obscuring",
-            "w": 5,
-            "h": 4,
-            "x": 8,
-            "y": 29
-          },
-          {
-            "shape": "rect",
-            "kind": "difficult",
-            "w": 6,
-            "h": 3,
-            "x": 22,
-            "y": 13
-          },
-          {
-            "shape": "rect",
-            "kind": "difficult",
+            "y": 12,
             "w": 4,
-            "h": 4,
-            "x": 30,
-            "y": 27
+            "h": 4
           },
           {
             "shape": "rect",
             "kind": "obscuring",
+            "x": 8,
+            "y": 29,
             "w": 5,
-            "h": 3,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 22,
+            "y": 13,
+            "w": 6,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 30,
+            "y": 27,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
             "x": 25,
-            "y": 29
+            "y": 29,
+            "w": 5,
+            "h": 3
           }
         ]
       },
@@ -5103,7 +5119,7 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-22",
       "updated": "2026-12-22",
       "playtested": false,
@@ -5149,82 +5165,82 @@
           {
             "shape": "rect",
             "kind": "zone",
-            "w": 24,
-            "h": 6,
             "x": 18,
-            "y": 33
+            "y": 33,
+            "w": 24,
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "building",
+            "x": 18,
+            "y": 6,
             "w": 10,
-            "h": 4,
-            "x": 18,
-            "y": 4
+            "h": 4
           },
           {
             "shape": "rect",
             "kind": "difficult",
+            "x": 18,
+            "y": 18,
             "w": 12,
-            "h": 8,
-            "x": 18,
-            "y": 18
+            "h": 8
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 4,
-            "h": 20,
             "x": 4,
-            "y": 18
+            "y": 18,
+            "w": 4,
+            "h": 20
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 4,
-            "h": 20,
             "x": 32,
-            "y": 18
+            "y": 18,
+            "w": 4,
+            "h": 20
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 2,
-            "h": 2,
             "x": 11,
-            "y": 21
+            "y": 21,
+            "w": 2,
+            "h": 2
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 2,
-            "h": 2,
             "x": 25,
-            "y": 21
+            "y": 21,
+            "w": 2,
+            "h": 2
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 2,
-            "h": 2,
             "x": 13,
-            "y": 11
+            "y": 11,
+            "w": 2,
+            "h": 2
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 2,
-            "h": 2,
             "x": 23,
-            "y": 11
+            "y": 11,
+            "w": 2,
+            "h": 2
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 4,
-            "h": 3,
             "x": 22,
-            "y": 29
+            "y": 29,
+            "w": 4,
+            "h": 3
           }
         ]
       },
@@ -5252,7 +5268,7 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-22",
       "updated": "2026-12-22",
       "playtested": false,
@@ -5298,66 +5314,66 @@
           {
             "shape": "rect",
             "kind": "zone",
-            "w": 6,
-            "h": 20,
             "x": 3,
-            "y": 18
+            "y": 18,
+            "w": 6,
+            "h": 20
           },
           {
             "shape": "rect",
             "kind": "difficult",
+            "x": 18,
+            "y": 3,
             "w": 36,
-            "h": 4,
-            "x": 18,
-            "y": 3
+            "h": 4
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 4,
-            "h": 4,
             "x": 13,
-            "y": 13
+            "y": 13,
+            "w": 4,
+            "h": 4
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 4,
-            "h": 4,
             "x": 25,
-            "y": 22
+            "y": 22,
+            "w": 4,
+            "h": 4
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 6,
-            "h": 5,
             "x": 18,
-            "y": 21
+            "y": 21,
+            "w": 6,
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 5,
-            "h": 5,
             "x": 30,
-            "y": 12
+            "y": 12,
+            "w": 5,
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "building",
-            "w": 5,
-            "h": 4,
             "x": 30,
-            "y": 30
+            "y": 30,
+            "w": 5,
+            "h": 4
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 10,
-            "h": 2,
             "x": 18,
-            "y": 31
+            "y": 31,
+            "w": 10,
+            "h": 2
           }
         ]
       },
@@ -5384,7 +5400,7 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-22",
       "updated": "2026-12-22",
       "playtested": false,
@@ -5430,106 +5446,122 @@
           {
             "shape": "rect",
             "kind": "zone",
-            "w": 24,
-            "h": 6,
             "x": 18,
-            "y": 33
+            "y": 33,
+            "w": 24,
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "exit",
+            "x": 18,
+            "y": 1,
             "w": 8,
-            "h": 2,
-            "x": 18,
-            "y": 1
+            "h": 2
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 7,
-            "h": 1,
             "x": 12,
-            "y": 12
+            "y": 12,
+            "w": 7,
+            "h": 1
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 7,
-            "h": 1,
             "x": 24,
-            "y": 12
+            "y": 12,
+            "w": 7,
+            "h": 1
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 7,
-            "h": 1,
             "x": 6,
-            "y": 25
+            "y": 25,
+            "w": 7,
+            "h": 1
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 7,
-            "h": 1,
             "x": 18,
-            "y": 23
+            "y": 23,
+            "w": 7,
+            "h": 1
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 7,
-            "h": 1,
             "x": 30,
-            "y": 17
-          },
-          {
-            "shape": "rect",
-            "kind": "blocking",
-            "w": 1,
-            "h": 6,
-            "x": 13,
-            "y": 17
-          },
-          {
-            "shape": "rect",
-            "kind": "blocking",
-            "w": 1,
-            "h": 6,
-            "x": 23,
-            "y": 18
-          },
-          {
-            "shape": "rect",
-            "kind": "blocking",
+            "y": 17,
             "w": 7,
-            "h": 1,
+            "h": 1
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 13,
+            "y": 17,
+            "w": 1,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 23,
+            "y": 18,
+            "w": 1,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
             "x": 22,
-            "y": 29
+            "y": 29,
+            "w": 7,
+            "h": 1
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 6,
-            "h": 6,
             "x": 18,
-            "y": 18
+            "y": 18,
+            "w": 6,
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "building",
-            "w": 4,
-            "h": 4,
             "x": 5,
-            "y": 15
+            "y": 15,
+            "w": 4,
+            "h": 4
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 3,
-            "h": 3,
             "x": 29,
-            "y": 28
+            "y": 28,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 6,
+            "y": 8,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 30,
+            "y": 8,
+            "w": 3,
+            "h": 3
           }
         ]
       },
@@ -5556,7 +5588,7 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-22",
       "updated": "2026-12-22",
       "playtested": false,
@@ -5602,74 +5634,74 @@
           {
             "shape": "rect",
             "kind": "zone",
-            "w": 24,
-            "h": 6,
             "x": 18,
-            "y": 33
+            "y": 33,
+            "w": 24,
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 2,
-            "h": 9,
             "x": 12,
-            "y": 9
+            "y": 9,
+            "w": 2,
+            "h": 9
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 2,
-            "h": 9,
             "x": 22,
-            "y": 9
+            "y": 9,
+            "w": 2,
+            "h": 9
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 9,
-            "h": 2,
             "x": 7,
-            "y": 20
+            "y": 20,
+            "w": 9,
+            "h": 2
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 9,
-            "h": 2,
             "x": 29,
-            "y": 20
+            "y": 20,
+            "w": 9,
+            "h": 2
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 10,
-            "h": 3,
             "x": 12,
-            "y": 26
+            "y": 26,
+            "w": 10,
+            "h": 3
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 8,
-            "h": 3,
             "x": 23,
-            "y": 23
+            "y": 23,
+            "w": 8,
+            "h": 3
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 4,
-            "h": 3,
             "x": 18,
-            "y": 20
+            "y": 20,
+            "w": 4,
+            "h": 3
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 6,
-            "h": 6,
             "x": 30,
-            "y": 5
+            "y": 5,
+            "w": 6,
+            "h": 6
           }
         ]
       },
@@ -5697,7 +5729,7 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-22",
       "updated": "2026-12-22",
       "playtested": false,
@@ -5730,12 +5762,12 @@
           },
           {
             "kind": "minor",
-            "x": 13,
+            "x": 7,
             "y": 24
           },
           {
             "kind": "minor",
-            "x": 27,
+            "x": 29,
             "y": 27
           }
         ],
@@ -5743,74 +5775,74 @@
           {
             "shape": "rect",
             "kind": "exit",
-            "w": 2,
-            "h": 8,
             "x": 1,
-            "y": 18
+            "y": 18,
+            "w": 2,
+            "h": 8
           },
           {
             "shape": "circle",
             "kind": "difficult",
-            "w": 6,
-            "h": 6,
             "x": 18,
-            "y": 18
+            "y": 18,
+            "w": 6,
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "zone",
-            "w": 8,
-            "h": 4,
             "x": 18,
-            "y": 25
+            "y": 25,
+            "w": 8,
+            "h": 4
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 8,
-            "h": 3,
             "x": 18,
-            "y": 6
+            "y": 6,
+            "w": 8,
+            "h": 3
           },
           {
             "shape": "rect",
             "kind": "building",
-            "w": 5,
-            "h": 5,
             "x": 31,
-            "y": 5
+            "y": 5,
+            "w": 5,
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 6,
-            "h": 1.5,
             "x": 9,
-            "y": 18
-          },
-          {
-            "shape": "rect",
-            "kind": "blocking",
+            "y": 18,
             "w": 6,
-            "h": 1.5,
-            "x": 27,
-            "y": 19
+            "h": 1.5
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 10,
-            "h": 1.5,
+            "x": 27,
+            "y": 19,
+            "w": 6,
+            "h": 1.5
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
             "x": 18,
-            "y": 31
+            "y": 31,
+            "w": 10,
+            "h": 1.5
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 7,
-            "h": 5,
             "x": 27,
-            "y": 28
+            "y": 28,
+            "w": 7,
+            "h": 5
           }
         ]
       },
@@ -5837,7 +5869,7 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-22",
       "updated": "2026-12-22",
       "playtested": false,
@@ -5883,90 +5915,98 @@
           {
             "shape": "rect",
             "kind": "zone",
-            "w": 24,
-            "h": 6,
             "x": 18,
-            "y": 33
+            "y": 33,
+            "w": 24,
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 9,
-            "h": 7,
             "x": 18,
-            "y": 9
+            "y": 9,
+            "w": 9,
+            "h": 7
           },
           {
             "shape": "rect",
             "kind": "building",
-            "w": 5,
-            "h": 4,
             "x": 7,
-            "y": 7
+            "y": 7,
+            "w": 5,
+            "h": 4
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 2,
-            "h": 2,
             "x": 12,
-            "y": 18
+            "y": 18,
+            "w": 2,
+            "h": 2
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 2,
-            "h": 2,
             "x": 24,
-            "y": 18
+            "y": 18,
+            "w": 2,
+            "h": 2
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 2,
-            "h": 2,
             "x": 12,
-            "y": 27
+            "y": 27,
+            "w": 2,
+            "h": 2
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 2,
-            "h": 2,
             "x": 22,
-            "y": 28
+            "y": 28,
+            "w": 2,
+            "h": 2
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 6,
-            "h": 2,
             "x": 18,
-            "y": 21
+            "y": 21,
+            "w": 6,
+            "h": 2
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 5,
-            "h": 10,
             "x": 32,
-            "y": 16
+            "y": 16,
+            "w": 5,
+            "h": 10
           },
           {
             "shape": "circle",
             "kind": "perilous",
-            "w": 4,
-            "h": 4,
             "x": 9,
-            "y": 22
+            "y": 22,
+            "w": 4,
+            "h": 4
           },
           {
             "shape": "circle",
             "kind": "perilous",
-            "w": 3,
-            "h": 3,
             "x": 24,
-            "y": 13
+            "y": 13,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 33,
+            "w": 36,
+            "h": 6
           }
         ]
       },
@@ -5993,7 +6033,7 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-22",
       "updated": "2026-12-22",
       "playtested": false,
@@ -6039,74 +6079,74 @@
           {
             "shape": "rect",
             "kind": "zone",
+            "x": 18,
+            "y": 33,
             "w": 24,
-            "h": 6,
-            "x": 18,
-            "y": 33
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "obscuring",
+            "x": 18,
+            "y": 6,
             "w": 14,
-            "h": 6,
-            "x": 18,
-            "y": 6
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "difficult",
+            "x": 18,
+            "y": 13,
             "w": 6,
-            "h": 3,
-            "x": 18,
-            "y": 13
+            "h": 3
           },
           {
             "shape": "rect",
             "kind": "difficult",
-            "w": 12,
-            "h": 12,
             "x": 18,
-            "y": 21
+            "y": 21,
+            "w": 12,
+            "h": 12
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 2,
-            "h": 10,
             "x": 9,
-            "y": 20
+            "y": 20,
+            "w": 2,
+            "h": 10
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 2,
-            "h": 10,
             "x": 27,
-            "y": 20
+            "y": 20,
+            "w": 2,
+            "h": 10
           },
           {
             "shape": "rect",
             "kind": "blocking",
-            "w": 7,
-            "h": 2,
             "x": 5,
-            "y": 29
+            "y": 29,
+            "w": 7,
+            "h": 2
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 2,
-            "h": 2,
             "x": 12,
-            "y": 11
+            "y": 11,
+            "w": 2,
+            "h": 2
           },
           {
             "shape": "circle",
             "kind": "blocking",
-            "w": 2,
-            "h": 2,
             "x": 24,
-            "y": 11
+            "y": 11,
+            "w": 2,
+            "h": 2
           }
         ]
       },
@@ -6133,7 +6173,7 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-22",
       "updated": "2026-12-22",
       "playtested": false,
@@ -6179,82 +6219,82 @@
           {
             "shape": "rect",
             "kind": "zone",
+            "x": 18,
+            "y": 33,
             "w": 24,
-            "h": 6,
-            "x": 18,
-            "y": 33
+            "h": 6
           },
           {
             "shape": "rect",
             "kind": "obscuring",
+            "x": 18,
+            "y": 18,
             "w": 7,
-            "h": 4,
-            "x": 18,
-            "y": 18
+            "h": 4
           },
           {
             "shape": "rect",
             "kind": "perilous",
+            "x": 18,
+            "y": 12,
             "w": 22,
-            "h": 3,
-            "x": 18,
-            "y": 12
+            "h": 3
           },
           {
             "shape": "rect",
             "kind": "perilous",
+            "x": 18,
+            "y": 26,
             "w": 22,
-            "h": 3,
-            "x": 18,
-            "y": 26
+            "h": 3
           },
           {
             "shape": "rect",
             "kind": "perilous",
-            "w": 3,
-            "h": 10,
             "x": 10,
-            "y": 19
+            "y": 19,
+            "w": 3,
+            "h": 10
           },
           {
             "shape": "rect",
             "kind": "perilous",
-            "w": 3,
-            "h": 10,
             "x": 26,
-            "y": 19
+            "y": 19,
+            "w": 3,
+            "h": 10
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 5,
-            "h": 3,
             "x": 12,
-            "y": 7
+            "y": 7,
+            "w": 5,
+            "h": 3
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 4,
-            "h": 5,
             "x": 5,
-            "y": 13
+            "y": 13,
+            "w": 4,
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "obscuring",
-            "w": 4,
-            "h": 5,
             "x": 31,
-            "y": 22
+            "y": 22,
+            "w": 4,
+            "h": 5
           },
           {
             "shape": "rect",
             "kind": "exit",
-            "w": 10,
-            "h": 2,
             "x": 18,
-            "y": 1
+            "y": 1,
+            "w": 10,
+            "h": 2
           }
         ]
       },

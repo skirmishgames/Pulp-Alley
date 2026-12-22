@@ -7,7 +7,7 @@
     "author": "Ivan and Claude",
     "tagline": "The codes are scattered. The vault is sealed. And you are not the only one who wants what is inside.",
     "setting": "",
-    "version": "1.0",
+    "version": "1.1",
     "background": "Deep inside a remote Imperial relay station, a Rebel intelligence operative has done the unthinkable. Before she was taken, Agent Kira Senn burned the vault's master authorisation and left the lock running on its fallback registry: four separate credentials, each still recognised by the door, each sitting somewhere else in the station. The central archive holds months of classified fleet movement orders. It sealed itself the moment she did it. Any one of those four credentials will open it, and right now nobody holds any of them.\n\nTwo teams hit the facility within minutes of each other. A Rebel squad came in on Kira's last transmission to pull her out and get the data off the station before the Empire resets the security grid. An Imperial rapid-response unit, dispatched the second the alarm sounded, has orders to wipe the archive and leave nothing behind worth recovering. Both sides have the same floor plan. Both can see exactly what is lying around the station. That is precisely the problem.\n\nThe two sides do not want the same outcome, and that is what makes this ugly. The Empire only has to reach the terminal and trigger the purge. Thirty seconds at the console and the problem stops existing. The Rebels have to open the vault, take what is inside, and carry it off the station alive. One of those jobs is far harder than the other, and the grid is already rebooting.",
     "hooks": [
       "You are the Rebel squad sent in on Agent Kira Senn's last transmission to get her, and the data, off the station.",
@@ -52,7 +52,7 @@
       {
         "kind": "minor",
         "name": "Agent Kira Senn",
-        "text": "The wounded spy who caused all of this, hiding in a maintenance alcove with a bypass code she never wrote down. She goes with whoever reaches her. She counts as two credentials for Clearance Protocol: the Empire wants her silent, the Rebellion wants her testimony.\n\n**Peril:** Kira rigged her alcove with a thermal detonator on a pressure switch. She has not decided who it is for.\n**Challenge:** Get her moving on a bleeding leg and make her believe you, before her hand drifts back to the switch.",
+        "text": "The wounded spy who caused all of this, hiding in a maintenance alcove with a bypass code she never wrote down. She goes with whoever claims her. She counts as two credentials for Clearance Protocol: the Empire wants her silent, the Rebellion wants her testimony.\n\n**Peril:** Kira rigged her alcove with a thermal detonator on a pressure switch. She has not decided who it is for.\n**Challenge:** Get her moving on a bleeding leg and make her believe you, before her hand drifts back to the switch.",
         "tags": [],
         "reward": "",
         "x": 8,
@@ -61,7 +61,7 @@
       {
         "kind": "minor",
         "name": "Imperial Security Keycard",
-        "text": "Lifted off an abandoned guard post. The easiest credential on the table to pick up and good for exactly one authorisation. Discard it immediately after it is used to attempt the Data Vault Terminal, whether that attempt succeeded or not.\n\n**Peril:** The guard post's ray shield flickers on and off at random. Reach through at the wrong moment and lose a hand.\n**Challenge:** Pry the keycard out of the jammed reader without snapping the chip inside.",
+        "text": "Lifted off an abandoned guard post. The easiest credential on the table to pick up and good for exactly one authorisation. If its holder attempts the Data Vault Terminal and needs the Keycard to meet Clearance Protocol, discard it after the attempt, whether it succeeded or not.\n\n**Peril:** The guard post's ray shield flickers on and off at random. Reach through at the wrong moment and lose a hand.\n**Challenge:** Pry the keycard out of the jammed reader without snapping the chip inside.",
         "tags": [],
         "reward": "",
         "x": 18,
@@ -84,7 +84,7 @@
       },
       {
         "name": "Purge or Extract",
-        "text": "The two leagues win differently. The Empire wins if an Imperial character holds the Data Vault Terminal at the end of any turn: the purge has run, and the archive is gone. The Rebels must claim the Terminal and then move that character off the table through the smashed door section before the turn limit. A Rebel who claims it and is still holding it when the game ends has achieved nothing, because the grid reset wipes the archive and the Empire wins. If neither league claims the Terminal at all, the league holding the most plot points wins."
+        "text": "The two leagues win differently. The Empire wins if an Imperial character holds the Data Vault Terminal at the end of any turn: the purge has run, and the archive is gone. The Rebels must claim the Terminal and then move that character off the table through the smashed door section before the turn limit. A Rebel who claims it and is still holding it when the game ends has achieved nothing, because the grid reset wipes the archive and the Empire wins. If neither league ever claims the Terminal, the league holding the most plot points wins, and the Empire wins a tie. In every other case where the Rebels have not carried it off the table, the Empire wins."
       },
       {
         "name": "Twist: Security Grid Reset",
@@ -107,7 +107,7 @@
       "terrain": [
         {
           "shape": "rect",
-          "kind": "blocking",
+          "kind": "perilous",
           "label": "Vault platform",
           "w": 6,
           "h": 6,

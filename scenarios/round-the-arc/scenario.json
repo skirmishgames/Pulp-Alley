@@ -11,7 +11,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Paris, the last dark hour. The duel is at Sacre-Coeur at sunrise, and the Marquis would much prefer that John Wick missed it. The price on Wick's head has been raised again, and a radio voice reads it out with obvious enjoyment.\n\nBetween Wick and the hill stands the Arc de Triomphe and the widest, fastest roundabout in Europe. The traffic does not care who is shooting at whom.\n\nA horn blares. Headlights sweep the arch. Somebody opens a car door at speed.",
     "hooks": [
       "Get across and get to the hill. Dawn will not wait.",
@@ -23,14 +23,14 @@
     ],
     "deployment": {
       "preset": "special",
-      "note": "Wick's Circle deploys within 6\" of the south edge. The High Table deploys within 12\" of the north edge, and may place one character under the arch. Wick's Circle sets aside one Ally for the twist (any one character if it has no Ally)."
+      "note": "Wick's Circle deploys within 6\" of the south edge. The High Table deploys within 12\" of the north edge, and may place one character under the arch, ignoring the usual distance from the Under the Arch plot point. Wick's Circle sets aside one Ally for the twist (any one character other than the Leader if it has no Ally)."
     },
     "turnLimit": "6",
     "turnNote": "",
     "rewards": "5 random Reward cards",
     "table": "3x3",
     "setup": {
-      "terrain": "The Place de l'Etoile on a 3' x 3' table. The arch (obscuring) stands in the centre on a traffic island. Around it the roadway is perilous in four broad bands. Stalled cars and a delivery van (obscuring) and lamp posts give cover, and the avenue to Montmartre leaves by the north edge.",
+      "terrain": "The Place de l'Etoile on a 3' x 3' table. The arch (obscuring) stands in the centre on a traffic island. Around it the roadway is perilous in four broad bands. Stalled cars and a delivery van (obscuring) give cover, and the avenue to Montmartre leaves by the north edge.",
       "plotPoints": "Place all five plot points openly, as shown on the map.",
       "rewards": ""
     },
@@ -84,11 +84,11 @@
     "rules": [
       {
         "name": "Traffic",
-        "text": "The roadway bands are perilous. A character that goes down on the roadway is hit by traffic: move it 1d6\" around the circle, clockwise."
+        "text": "The roadway bands are perilous. A character that goes down on the roadway is hit by traffic: move it 1d6\" clockwise along the roadway, turning at the corners. Anything it dropped stays where it went down."
       },
       {
         "name": "Hunters",
-        "text": "At the end of each turn, place one Level 1 Brawler Backup character at a random table edge. It attacks the Wick Leader. The High Table treats it as a friend."
+        "text": "At the end of each turn, place one Level 1 Brawler Backup character at a random table edge. It activates after both leagues, moving up to 6\" toward the Wick Leader and attacking if able. No more than four may be in play at once. The High Table treats it as a friend."
       },
       {
         "name": "Before Sunrise",
@@ -100,7 +100,7 @@
       },
       {
         "name": "Campaign: Part 3 of 3",
-        "text": "John Wick: Chapter 4 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the High Table. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. Carry-over: the winner of Part 2 draws one extra Fortune card before the first turn. Played on its own, ignore this rule."
+        "text": "John Wick: Chapter 4 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the High Table. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. If still tied, the campaign is a draw. Carry-over: the winner of Part 2 draws one extra Fortune card before the first turn. Played on its own, ignore this rule."
       }
     ],
     "victory": "See Before Sunrise.",

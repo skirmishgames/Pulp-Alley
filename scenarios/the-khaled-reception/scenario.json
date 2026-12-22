@@ -7,7 +7,7 @@
     "author": "Ivan and Claude",
     "tagline": "Black tie, a borrowed name and a computer in the study. Try not to get noticed.",
     "setting": "",
-    "version": "1.0",
+    "version": "1.1",
     "background": "Jamal Khaled's reception fills his Swiss estate with money, art and people who should never be photographed together. Snow lies deep across the grounds, the terrace heaters glow, and the guards at the front drive carry more than radios. In the east wing sits Khaled's private computer, and on it are the shipping records of an arms deal that runs all the way to the Crimson Jihad.\n\nOmega Sector has a team inside, in dinner jackets and on borrowed names, with Gib and Faisil listening from a van on the road below the woods. The estate's security detail, stiffened by a few hard men who came with Juno Skinner, has orders to keep the evening quiet and the study locked. Neither side knows exactly who the other is yet. That will not last long.\n\nTonight the computer is switched on and unattended, Khaled is greeting guests at the door, and the kennel master has just fed the dogs. The Omega team has one evening to copy the files and get them down the hill to the van. Security only has to work out which of the smiling guests is lying, and stop them before they reach the trees.",
     "hooks": [
       "You are the Omega Sector team inside the party, here to copy Khaled's files and walk them down the hill.",
@@ -19,7 +19,7 @@
     ],
     "deployment": {
       "preset": "special",
-      "note": "Omega Sector deploys first, hidden, anywhere in the Ballroom. Estate Security then deploys within 6\" of the north edge, along the front drive."
+      "note": "Omega Sector deploys first, hidden, in the Ballroom, at least 12\" from the north edge. Estate Security then deploys within 6\" of the north edge, along the front drive."
     },
     "turnLimit": "6",
     "turnNote": "",
@@ -70,7 +70,7 @@
       {
         "kind": "minor",
         "name": "The Kennel Keys",
-        "text": "Hanging on a hook inside the kennel by the woods. If Omega Sector holds them at the end of Turn 3, the dogs stay locked in and Release the Dogs never happens.\n\n**Peril:** The kennel is full of dogs that can smell a stranger through a closed door, and the latch is already rattling.\n**Challenge:** Lift the keys off the hook and back out without setting the whole pack howling.",
+        "text": "Hanging on a hook by the kennel door. If Omega Sector holds them at the end of Turn 3, the dogs stay locked in and Release the Dogs never happens.\n\n**Peril:** The kennel is full of dogs that can smell a stranger through a closed door, and the latch is already rattling.\n**Challenge:** Lift the keys off the hook and back out without setting the whole pack howling.",
         "tags": [],
         "reward": "",
         "x": 28,
@@ -80,7 +80,7 @@
     "rules": [
       {
         "name": "Cover Identity",
-        "text": "Omega Sector characters deploy hidden, anywhere in the Ballroom, even in line-of-sight of Security. A hidden Omega character may move through the Ballroom and onto the Terrace without being revealed. Otherwise the normal hiding rules apply: it is revealed when it attacks, attempts a plot point or is spotted."
+        "text": "Omega Sector characters deploy hidden, in the Ballroom at least 12\" from the north edge, even in line-of-sight of Security. A hidden Omega character may move through the Ballroom and onto the Terrace without being revealed. Otherwise the normal hiding rules apply: it is revealed when it attacks, attempts a plot point or is spotted."
       },
       {
         "name": "Down the Hill",
@@ -121,7 +121,7 @@
           "w": 10,
           "h": 8,
           "x": 18,
-          "y": 10
+          "y": 12
         },
         {
           "shape": "rect",

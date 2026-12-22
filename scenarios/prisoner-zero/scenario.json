@@ -7,7 +7,7 @@
     "author": "Ivan and Claude",
     "tagline": "She knows everything. And right now, she is somewhere on this ship.",
     "setting": "",
-    "version": "1.0",
+    "version": "1.1",
     "background": "The Vengeance runs a clean manifest: corporate freight, standard maintenance staff, and one high-priority container marked Bio Research Material, Restricted. Nobody outside three board members and the ship's captain knows that container is a reinforced cell, or that it holds Dr. Yara Solis, the senior research director who walked out of Helix Industries six weeks ago with a head full of other people's crimes and nowhere to put them. She was caught. Her testimony was sealed. The Vengeance was supposed to deliver her somewhere she would quietly stop being a problem.\n\nSomeone found out. Wren's Irregulars, a small professional crew who ask no questions and finish the job, cut through the maintenance airlock from a disguised salvage freighter running dark alongside. They have floor plans, a countdown, and a contact name: Chief Mechanic Dawes, a ship's hand who wants off the Vengeance more than he wants anything else. On the Bridge, Corporate Security Chief Harkov took the hull-breach alarm thirty seconds ago and already has his people moving.\n\nBoth teams are heading for the same place. The Brig sits off the main corridor spine past several bulkhead junctions, and the cell door needs a physical keycard last seen in the Captain's Cabin. The corridors are about to get very crowded. The ship's AI has already begun its lockdown sequence, and it does not care which side anybody is on.",
     "hooks": [
       "You are Wren's Irregulars, hired to get Dr. Yara Solis off the ship alive.",
@@ -28,7 +28,7 @@
     "setup": {
       "terrain": "The starship Vengeance, built with Tenfold Dungeon: Starship Vengeance on a 3' x 3' mat. The Bridge and Engine Room sit at opposite edges with corridors forming a spine between them. The Brig is reached only through a side corridor. The Maintenance Corridor must touch both side edges: after turn 4 it is the only way off the ship.",
       "plotPoints": "Place the plot points as shown on the map: the Brig Access Codes in the Captain's Cabin, Dawes in the Engine Room, the Arms Locker in the Maintenance Corridor, the Console on the Bridge, and Dr. Solis in the Brig.",
-      "rewards": "Shuffle the Red Herring spoiler into the five Reward cards. If you draw the Red Herring, the plot point is not passed: the manifest lied. Move that plot point 1d8\" in a random direction, then shuffle the Red Herring back into the Reward cards."
+      "rewards": "Shuffle the Red Herring spoiler into the five Reward cards. If you draw the Red Herring, the plot point is not passed: the manifest lied. Move that plot point 1d8\" in a random direction, then shuffle the Red Herring back into the Reward cards. Dr. Solis does not move while she is still in the cell."
     },
     "plotPoints": [
       {
@@ -61,7 +61,7 @@
       {
         "kind": "minor",
         "name": "Emergency Arms Locker",
-        "text": "A break-seal weapons cache in the Maintenance Corridor, personal defence weapons behind a foamed-in blast panel. The character who claims it draws two Reward cards, keeps one and returns the other to the stack.\n\n**Peril:** The panel's release charges are old. Pull the wrong tab and they blow in your face.\n**Challenge:** Cut through the hardened foam and break the seals before the locker's alarm brings company.",
+        "text": "A break-seal weapons cache in the Maintenance Corridor, personal defence weapons behind a foamed-in blast panel. The character who claims it draws two cards from the Reward stack instead of one and keeps either Reward card; the other goes back.\n\n**Peril:** The panel's release charges are old. Pull the wrong tab and they blow in your face.\n**Challenge:** Cut through the hardened foam and break the seals before the locker's alarm brings company.",
         "tags": [],
         "reward": "",
         "x": 12,
@@ -80,7 +80,7 @@
     "rules": [
       {
         "name": "Cell Block Protocol",
-        "text": "No character may attempt Dr. Yara Solis unless they are holding the Brig Access Codes. The cell door is physically sealed and neither brute force nor clever talk will open it. The one exception is Chief Mechanic Dawes, who can cut the door from Turn 4 onward for whichever league is holding him. Two routes in, one fast and one slow, and both leagues can use either."
+        "text": "No character may attempt Dr. Yara Solis unless they are holding the Brig Access Codes. The cell door is physically sealed and neither brute force nor clever talk will open it. The one exception is Chief Mechanic Dawes, who can cut the door from Turn 4 onward for whichever league is holding him. Two routes in, one fast and one slow, and both leagues can use either. Once Solis has been claimed, the cell is open: if she is dropped, anyone may attempt her."
       },
       {
         "name": "Get Her Off The Ship",
@@ -88,11 +88,11 @@
       },
       {
         "name": "Alert Escalation",
-        "text": "The ship's AI is hunting. All four corridor tiles count as Difficult terrain during Turns 1 and 2. From Turn 3 onward every corridor tile becomes Perilous for every figure on the table. Exception: the league holding the Bridge Override Console keeps the corridors at Difficult for its own figures only, for as long as it holds the console."
+        "text": "The ship's AI is hunting. All corridor tiles count as Difficult terrain during Turns 1 and 2. From Turn 3 onward every corridor tile becomes Perilous for every figure on the table. Exception: the league holding the Bridge Override Console keeps the corridors at Difficult for its own figures only, for as long as it holds the console."
       },
       {
         "name": "Twist: Lockdown Complete",
-        "text": "End of Turn 4. The AI finishes its sequence and seals the maintenance airlock the Irregulars cut open. The Engine Room edge is closed for the rest of the game and no figure may leave the table that way. Wren's crew must now carry Dr. Solis out through either end of the Maintenance Corridor at the table's side edge instead. Security learns this at the same moment and is free to redeploy onto the new exit. The route Extraction has been counting on for four turns is simply gone."
+        "text": "End of Turn 4. The AI finishes its sequence and seals the maintenance airlock the Irregulars cut open. The Engine Room edge is closed for the rest of the game and no figure may leave the table that way. Wren's crew must now carry Dr. Solis out through either end of the Maintenance Corridor at the table's side edge instead. Security learns this at the same moment: each Security figure that is not engaged may immediately move up to 6\". The route Extraction has been counting on for four turns is simply gone."
       }
     ],
     "victory": "See Get Her Off The Ship. The two leagues win in different ways.",
@@ -114,18 +114,18 @@
           "kind": "building",
           "label": "Bridge",
           "w": 20,
-          "h": 6,
+          "h": 9.5,
           "x": 18,
-          "y": 3
+          "y": 4.75
         },
         {
           "shape": "rect",
           "kind": "building",
           "label": "Engine Room",
           "w": 20,
-          "h": 6,
+          "h": 8.5,
           "x": 18,
-          "y": 33
+          "y": 31.75
         },
         {
           "shape": "rect",

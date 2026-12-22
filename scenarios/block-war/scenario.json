@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "In Mega-City One a grudge between neighbours gets settled with rocket launchers. Pinewood Block and Haldane Block have hated each other for three generations, over parking, over noise, over a wedding nobody will talk about. Tonight it went past insults. A Justice Department armoury truck clipped a skywalk above the plaza between the two blocks and came down hard, its rear doors hanging open on a cargo of riot guns.\n\nEvery gang in the sector can see that truck from its windows. Pinewood's juves want the guns to finish the feud for good. Haldane's crew want them so Pinewood can't have them. In a three-player game, an outfit from across the sector has come to rob both. None of them cares about the law. All of them know it is coming, and whoever is holding the hardware when it lands goes to the iso-cubes for twenty years.\n\nThe plaza is already burning. Residents are throwing furniture off the balconies, a city servo-robot is staggering through the crossfire with a hacker hiding inside it, and the block chairman is bellowing orders through a megaphone that nobody obeys. Overhead, a siren is getting louder. The gangs pour out of the stairwells at once.",
     "hooks": [
       "You are Pinewood: take the guns and end the feud for good.",
@@ -58,7 +58,7 @@
       {
         "kind": "minor",
         "name": "Fergie, Inside the Robot",
-        "text": "A freshly paroled hacker hiding inside a city servo-robot. While unclaimed, the robot wanders: at the end of each turn, move it 3\" in a random direction. A league holding Fergie at the end of a turn draws one Fortune card, because he empties the block's credit machines for them. Worth 1 victory point.\n\n**Peril:** The robot's circuits are fried, and its hydraulic arm swings at anything that comes close.\n**Challenge:** Pry open the chest panel and persuade the terrified hacker inside that you are the lesser evil.",
+        "text": "A freshly paroled hacker hiding inside a city servo-robot. While unclaimed, the robot wanders: at the end of each turn, roll 1d4 (1 north, 2 east, 3 south, 4 west) and move it 3\" that way, stopping at table edges and buildings. A league holding Fergie at the end of a turn draws one Fortune card, because he empties the block's credit machines for them. Worth 1 victory point.\n\n**Peril:** The robot's circuits are fried, and its hydraulic arm swings at anything that comes close.\n**Challenge:** Pry open the chest panel and persuade the terrified hacker inside that you are the lesser evil.",
         "tags": [
           "Wandering"
         ],
@@ -88,7 +88,7 @@
     "rules": [
       {
         "name": "The Law Arrives",
-        "text": "At the end of Turn 2, Judge Dredd and Judge Hershey arrive touching the empty corner (roll for it in a two-player game). They are non-player characters: use the Judge Dredd (1995) and Judge Hershey cards from the Judge Dredd set. They activate after all leagues: each moves 12\" toward the closest character holding a plot point, the Sugar Crate's holder first, or toward the closest character if none does, and attacks if able. Arrested: a character the Judges knock down is removed from play instead, and any plot point it held is placed in contact. A knocked-out Judge returns at that corner at the end of the next turn."
+        "text": "At the end of Turn 2, Judge Dredd and Judge Hershey arrive touching the empty corner (roll for it in a two-player game). They are non-player characters: use the Judge Dredd (1995) and Judge Hershey cards from the Judge Dredd set. They activate after all leagues: each moves 12\" toward the closest character holding a plot point, the Sugar Crate's holder first, or toward the closest character if none does, and attacks if able. Arrested: a character the Judges knock down is removed from play instead, and any plot point it held is left where it stood. A knocked-out Judge returns at that corner at the end of the next turn."
       },
       {
         "name": "Residents' Mob",
@@ -96,7 +96,7 @@
       },
       {
         "name": "Twenty Years in the Cubes",
-        "text": "At the end of Turn 6, score victory points: 3 for the Armoury Truck, 2 for the Sugar Crate and 1 for each other minor plot point. Each league loses 1 victory point for every time one of its characters knocked a Judge down or out: assaulting a Judge is the worst crime in Mega-City One. Most victory points wins. If leagues tie, the one with fewer characters arrested wins."
+        "text": "At the end of Turn 6, score victory points: 3 for the Armoury Truck, 2 for the Sugar Crate and 1 for each other minor plot point. Each league loses 1 victory point for every time one of its characters knocked a Judge down or out: assaulting a Judge is the worst crime in Mega-City One. Most victory points wins. If leagues tie, the one with fewer characters arrested wins. If still tied, it is a draw."
       },
       {
         "name": "Twist: Riot Foam",
@@ -250,11 +250,6 @@
           "label": "Servo-robot (Fergie)",
           "x": 9,
           "y": 27
-        },
-        {
-          "label": "Judges arrive (turn 2)",
-          "x": 18,
-          "y": 34
         }
       ]
     },

@@ -11,7 +11,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Under the ruins of old Rome, Gianna D'Antonio is taking her family's seat at the High Table. There is a band, a crowd, a private bathing chamber and, winding under all of it, miles of tunnels that have not seen daylight in two thousand years.\n\nSantino D'Antonio holds John Wick's blood marker, and he has called it in: his sister must not keep the seat. Wick has no choice about the job. Gianna's bodyguard Cassian has no intention of letting anyone near her.\n\nThe tailor has delivered the suit, the sommelier has delivered the weapons, and they are waiting in the dark where Wick asked for them. The music starts.",
     "hooks": [
       "Honour the marker. Then get out of Rome alive.",
@@ -23,7 +23,7 @@
     ],
     "deployment": {
       "preset": "special",
-      "note": "Wick's Circle deploys within 6\" of the south edge (the tunnel mouth). The Camorra deploy anywhere more than 14\" from the south edge."
+      "note": "Wick's Circle deploys within 6\" of the south edge (the tunnel mouth). The Camorra deploy anywhere more than 14\" from the south edge and more than 6\" from every plot point."
     },
     "turnLimit": "6",
     "turnNote": "",
@@ -65,7 +65,7 @@
       {
         "kind": "minor",
         "name": "The Tunnel Map",
-        "text": "Every passage under the party. While a league holds it, its characters may move from one tunnel run into the other by ending a move inside either.\n\n**Peril:** The ceiling is coming down a handful at a time.\n**Challenge:** Read the old markings and work out which passage still goes through.",
+        "text": "Every passage under the party. While a league holds it, when one of its characters ends a move inside a tunnel run, it may immediately be placed in the other run, the same distance from the north edge and not in contact with an enemy.\n\n**Peril:** The ceiling is coming down a handful at a time.\n**Challenge:** Read the old markings and work out which passage still goes through.",
         "tags": [],
         "reward": "",
         "x": 9,
@@ -88,7 +88,7 @@
       },
       {
         "name": "Family Business",
-        "text": "At the end of Turn 6, or when the Marked Man escapes or is knocked out, each league also scores 1 victory point for each minor plot point it holds. Most victory points wins. A tie is a draw."
+        "text": "At the end of Turn 6, or when the Marked Man escapes or is knocked out, the game ends and each league also scores 1 victory point for each minor plot point it holds. Most victory points wins. A tie is a draw."
       },
       {
         "name": "Twist: Lights Out",
@@ -96,7 +96,7 @@
       },
       {
         "name": "Campaign: Part 1 of 3",
-        "text": "John Wick: Chapter 2 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the Camorra. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. Played on its own, ignore this rule."
+        "text": "John Wick: Chapter 2 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the Camorra. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. If still tied, the campaign is a draw. Played on its own, ignore this rule."
       }
     ],
     "victory": "See Get Out of Rome and Family Business.",
@@ -129,7 +129,7 @@
           "w": 10,
           "h": 4,
           "x": 18,
-          "y": 4
+          "y": 6
         },
         {
           "shape": "rect",

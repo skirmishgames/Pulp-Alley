@@ -11,7 +11,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "The duel is set for sunrise at Sacre-Coeur, at the top of the long stone stairs of Montmartre. If the man who called it is not standing at the church doors when the sun comes up, he forfeits, and the High Table settles the matter its own way. Between him and the church are the stairs, the landings, the cafes and every street of the hill.\n\nSomeone has put a contract on his head and a pirate radio station is reading it out across Paris, the price rising every hour. Two crews of hunters have come for it, and they hate each other almost as much as they want the money. The runner and his friends only need to reach the church in time. The hunters only need to put him down, again and again, and collect.\n\nThe radio van is parked on a rooftop, a cab driver is idling at the foot of the hill and somebody has left a ballistic suit at a cafe table for a friend. A tracker's hound is loose on the steps, nose to the ground. Dawn is an hour away.",
     "hooks": [
       "The duel is at sunrise at the top of the stairs. Be there, or lose everything.",
@@ -93,7 +93,7 @@
       },
       {
         "name": "Sunrise",
-        "text": "The church doors open at sunrise. Only the Runner's Leader may attempt The Appointed Hour, from Turn 5. If it claims it, the game ends and the Runner wins. Otherwise the game ends at the end of Turn 6, or when the Runner's Leader is knocked out. The Hunter league with the most Bounty wins, adding 1 Bounty for each minor plot point it holds. If Hunters tie, the one holding more plot points wins."
+        "text": "The church doors open at sunrise. Only the Runner's Leader may attempt The Appointed Hour, from Turn 5. If it claims it, the game ends and the Runner wins. Otherwise the game ends at the end of Turn 6, or when the Runner's Leader is knocked out. The Hunter league with the most Bounty wins, adding 1 Bounty for each minor plot point it holds. If Hunters tie, the one holding more plot points wins. If still tied, roll off."
       },
       {
         "name": "Twist: Change of Heart",
@@ -156,27 +156,27 @@
           "kind": "difficult",
           "label": "The stairs",
           "w": 6,
-          "h": 22,
+          "h": 31,
           "x": 18,
-          "y": 20
+          "y": 20.5
         },
         {
           "shape": "rect",
           "kind": "obscuring",
           "label": "Balustrade",
           "w": 1,
-          "h": 22,
+          "h": 31,
           "x": 14.5,
-          "y": 20
+          "y": 20.5
         },
         {
           "shape": "rect",
           "kind": "obscuring",
           "label": "Balustrade",
           "w": 1,
-          "h": 22,
+          "h": 31,
           "x": 21.5,
-          "y": 20
+          "y": 20.5
         },
         {
           "shape": "rect",

@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Cass Park Towers in Old Detroit was condemned a year ago and never knocked down. Last night Civitas Dynamics used its courtyard for an unannounced field test of the Warden-9, a two-tonne enforcement droid the company plans to sell to every police force in the country. Something in its threat logic went wrong. The squatter camp in the courtyard is ash, and the Warden-9 is still out there, walking patrol and shooting at anything that moves.\n\nEvery second of the test sits in the telemetry core inside the control trailer. One league wants it as evidence: cops who are sick of the company writing the law, or anyone who knows what that proof is worth. The other league has been paid by the company to make sure it never leaves the courtyard, and the site incinerator is the cleanest way to do that.\n\nThe test crew ran at the first shot. Their engineer is still hiding in a stairwell, a camcorder lies in the ashes of the camp and the demolition crew left its remote in the shack. Both leagues reach the courtyard fence at the same moment, and the Warden-9 turns to face the noise.",
     "hooks": [
       "A friend lived in the squatter camp, and you want the people who burned it to pay.",
@@ -66,7 +66,7 @@
       {
         "kind": "minor",
         "name": "The Severance Envelope",
-        "text": "Cash the company was handing to squatters who agreed to forget the test, still in the glovebox of a wrecked company van. When a character takes it, the other league discards one Fortune card of their choice. Worth 1 victory point.\n\n**Peril:** The van is on its side and leaking fuel, and one of the Warden-9's rounds is still smoking in the engine block.\n**Challenge:** Pry the buckled glovebox open and get the cash clear before the fuel finds the heat.",
+        "text": "Cash the company was handing to squatters who agreed to forget the test, still in the glovebox of a wrecked company van. The first time a character takes it, the other league discards one Fortune card of their choice. Worth 1 victory point.\n\n**Peril:** The van is on its side and leaking fuel, and one of the Warden-9's rounds is still smoking in the engine block.\n**Challenge:** Pry the buckled glovebox open and get the cash clear before the fuel finds the heat.",
         "tags": [],
         "reward": "",
         "x": 9,
@@ -75,7 +75,7 @@
       {
         "kind": "minor",
         "name": "The Demolition Remote",
-        "text": "The demolition crew's detonator, left on the shack's workbench with charges still wired along the alleys. When a character takes it, their league chooses one of the three alleys. It collapses and becomes impassable terrain that blocks line of sight for the rest of the game. Worth 1 victory point.\n\n**Peril:** The shack is stacked with blasting caps, and a stray round has set the tarpaper roof smouldering.\n**Challenge:** Find the right remote among the crew's junk and arm it without bringing the roof down on you.",
+        "text": "The demolition crew's detonator, left on the shack's workbench with charges still wired along the alleys. The first time a character takes it, their league chooses one of the three alleys. It collapses and becomes impassable terrain that blocks line of sight for the rest of the game. Any figure in it is first moved by its owner to the nearest point outside. Worth 1 victory point.\n\n**Peril:** The shack is stacked with blasting caps, and a stray round has set the tarpaper roof smouldering.\n**Challenge:** Find the right remote among the crew's junk and arm it without bringing the roof down on you.",
         "tags": [],
         "reward": "",
         "x": 26,
@@ -242,7 +242,7 @@
         {
           "label": "Warden-9 (turn 1)",
           "x": 5,
-          "y": 13.5
+          "y": 17
         }
       ]
     },

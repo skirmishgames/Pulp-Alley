@@ -7,10 +7,10 @@
     "author": "Ivan and Claude",
     "tagline": "Every dollar in the county stops here for one night. Tonight some of it keeps going.",
     "setting": "",
-    "version": "1.0",
+    "version": "1.1",
     "background": "The depot is a windowless concrete block south of downtown, where armoured trucks back up to a steel roller door every night and unload the takings from half the banks in the county. Inside, the money is sorted, counted and wrapped in a count room behind a time-locked vault door. Guards walk the floor in shifts, a supervisor holds the lock codes, and cameras cover everything that matters. Nobody has robbed it in twenty years.\n\nMerrimen's Crew have spent weeks building to this: plans from a bartender's napkins, a dark grid courtesy of a substation, a stolen garbage truck idling in the alley. Tonight they walk through the loading dock in borrowed uniforms. Major Crimes have chased the crew from a bar to a power station, and Big Nick has finally worked out where all of it leads. He is on his way with everyone he can find.\n\nThe roller door rattles up on schedule and the first armoured truck backs in. The guard at the dock checks a clipboard, waves the uniforms through and turns back to his coffee. Across the depot a phone starts ringing and nobody answers it. In the count room the vault timer ticks towards its next opening, and out on the access road the first unmarked sedan turns in with its lights off.",
     "hooks": [
-      "You are Merrimen's Crew: get into the vault, load the money and be gone before the shutters drop.",
+      "You are Merrimen's Crew: get into the Count Room, load the money and still have it when the count ends.",
       "You are Major Crimes: you are late. Get inside and stop them leaving with it."
     ],
     "players": "2",
@@ -92,7 +92,7 @@
       },
       {
         "name": "Campaign: Part 3 of 4",
-        "text": "Master Breaker from Part 2: if Merrimen's Crew hold it, the depot is dark. Line-of-sight is limited to 12\" all game, and Major Crimes do not deploy at the start: they deploy within 6\" of the south edge at the end of Turn 1. If Major Crimes hold it, or playing standalone, the power is on. Carry-over: the league holding the Vault at the end of this game gets the better start in Part 4, Gridlock."
+        "text": "Master Breaker from Part 2: if Merrimen's Crew hold it, the depot is dark. Line-of-sight is limited to 12\" all game, and Major Crimes do not deploy at the start: they deploy within 6\" of the south edge at the end of Turn 1. Otherwise, including standalone play, the power is on. Carry-over: the league holding the Vault at the end of this game gets the better start in Part 4, Gridlock. A tied part is a draw and scores no campaign points."
       }
     ],
     "victory": "See Clean Count: victory points as normal, with the Coin Cart worth 2.",
@@ -124,7 +124,7 @@
           "label": "Armoured Truck",
           "w": 3,
           "h": 6,
-          "x": 9,
+          "x": 4.5,
           "y": 10
         },
         {
@@ -133,7 +133,7 @@
           "label": "Armoured Truck",
           "w": 3,
           "h": 6,
-          "x": 9,
+          "x": 4.5,
           "y": 26
         },
         {

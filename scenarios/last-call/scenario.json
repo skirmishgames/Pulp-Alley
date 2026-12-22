@@ -7,7 +7,7 @@
     "author": "Ivan and Claude",
     "tagline": "Everybody tells the bartender something. Tonight two crews want all of it.",
     "setting": "",
-    "version": "1.0",
+    "version": "1.1",
     "background": "The bar is a dim box off a strip-mall car park in Inglewood, all neon beer signs, cracked vinyl booths and a jukebox stuck on the same three songs. On a Friday it is packed shoulder to shoulder: airport shift workers, off-duty guards from the downtown banks, a pool table nobody has levelled in a decade. The bartender hears everything. He writes some of it down. Behind the bar, under the register, are the notes that make this place worth fighting over.\n\nMerrimen's Crew have been drinking here for weeks, buying rounds for the bank guards and listening. They need the plans the bartender has been sketching for them, and they need nobody else to see them first. Major Crimes have the bar under watch for the same reason: somebody here is talking to the crew, and Big Nick wants the notes, the names and the man who wrote them before the crew can use any of it.\n\nHalf an hour before close, the crew's van parks in the back alley. Two unmarked sedans pull into the front car park a minute later. Nobody draws. There are sixty witnesses in this room and every one of them has a phone. The jukebox changes record, the crowd laughs at something by the pool table, and both crews walk in from opposite doors to get the plans before last call.",
     "hooks": [
       "You are Merrimen's Crew: take the plans from behind the bar and leave without a scene.",
@@ -37,7 +37,7 @@
         "text": "A stack of bar napkins under the register, covered in the bartender's pencil sketches: floor plans, shift times, where the cameras point. Both crews came for this.\n\n**Peril:** The bartender keeps a baseball bat under the counter and a bouncer at the end of it, and both have noticed you.\n**Challenge:** Vault the counter, find the right napkins in a pile of receipts and coasters, and pocket them before the bartender turns round.",
         "tags": [],
         "reward": "",
-        "x": 5,
+        "x": 7,
         "y": 18
       },
       {
@@ -46,7 +46,7 @@
         "text": "A bank guard on his fourth beer in the corner booth, who has been telling the crew far too much about his job. Major Crimes score him as 2 victory points instead of 1.\n\n**Peril:** He is not drinking alone: two friends from his shift are in the booth with him and they do not like strangers.\n**Challenge:** Sit down, buy the next round and get him talking, or haul him out to the car park before his friends work out what is happening.",
         "tags": [],
         "reward": "",
-        "x": 31,
+        "x": 29,
         "y": 18
       },
       {
@@ -70,11 +70,11 @@
       {
         "kind": "minor",
         "name": "The Delivery Bag",
-        "text": "A food delivery driver's insulated bag, left by the pool table, holding something heavier than takeout. While it is unclaimed, at the end of each turn move it 3\" towards the south edge: the driver is heading out. If it leaves the table, nobody scores it.\n\n**Peril:** The pool game next to it has turned into an argument, and somebody is swinging a cue.\n**Challenge:** Grab the bag off the driver's shoulder or talk him out of it before he reaches the door.",
+        "text": "A food delivery driver's insulated bag, carried past the pool table by a driver, holding something heavier than takeout. While it is unclaimed, at the end of each turn move it 3\" towards the south edge: the driver is heading out. If it leaves the table, nobody scores it.\n\n**Peril:** The pool game next to it has turned into an argument, and somebody is swinging a cue.\n**Challenge:** Grab the bag off the driver's shoulder or talk him out of it before he reaches the door.",
         "tags": [],
         "reward": "",
-        "x": 26,
-        "y": 28
+        "x": 21,
+        "y": 23
       }
     ],
     "rules": [
@@ -92,7 +92,7 @@
       },
       {
         "name": "Campaign: Part 1 of 4",
-        "text": "Den of Thieves is a four-part campaign for two players: one plays Merrimen's Crew in every part, the other Major Crimes. The winner of each part scores 1 campaign point and Part 4 scores 2. Most campaign points wins; on a tie, most victory points across all four parts. Carry-over: the league holding the Napkin Plans at the end of this game takes them into Part 2, Brownout."
+        "text": "Den of Thieves is a four-part campaign for two players: one plays Merrimen's Crew in every part, the other Major Crimes. The winner of each part scores 1 campaign point and Part 4 scores 2. Most campaign points wins; on a tie, most victory points across all four parts. Carry-over: the league holding the Napkin Plans at the end of this game takes them into Part 2, Brownout. A tied part is a draw and scores no campaign points."
       }
     ],
     "victory": "See Closing Time: victory points as normal, with the Cash Box worth 2 and the Regular worth 2 to Major Crimes.",
@@ -115,7 +115,7 @@
           "label": "Bar Counter",
           "w": 3,
           "h": 16,
-          "x": 6,
+          "x": 8,
           "y": 18
         },
         {
@@ -133,7 +133,7 @@
           "label": "Booths",
           "w": 4,
           "h": 10,
-          "x": 31,
+          "x": 29,
           "y": 18
         },
         {

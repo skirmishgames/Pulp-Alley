@@ -12,7 +12,7 @@
       "Action",
       "Noir"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "The drive-in on the edge of the city closed years ago. The screen still stands, peeling white over a lot full of rusted speaker posts, a dead projection booth and a snack bar with its shutters down. Nobody comes out here after dark. That is exactly why Roger Van Zant picked it for the handover.\n\nThe Crew hit an armoured car and offered Van Zant his own bonds back at a discount. Van Zant said yes on the phone, then hired men with guns. The Crew's leader smelled it the moment the meet was set and put his best shot on high ground an hour early. Robbery-Homicide smelled something too. They have been sitting on one of Van Zant's shooters all afternoon, and he has driven them straight here.\n\nHeadlights crawl into the lot. A car rolls to a stop under the screen with a bag on its hood, and a pickup idles in the dark behind it. Van Zant's bagman steps out, looks around and walks very fast toward the snack bar. Up on the embankment, someone breathes out slowly and puts an eye to a scope. Out past the east fence, two unmarked cars switch off their engines.",
     "hooks": [
       "You are the Crew: you came for the money, and you brought insurance.",
@@ -61,7 +61,7 @@
         "tags": [],
         "reward": "",
         "x": 12,
-        "y": 26
+        "y": 23
       },
       {
         "kind": "minor",
@@ -70,7 +70,7 @@
         "tags": [],
         "reward": "",
         "x": 20,
-        "y": 25
+        "y": 23
       },
       {
         "kind": "minor",
@@ -97,7 +97,7 @@
       },
       {
         "name": "Twist: No Witnesses",
-        "text": "End of Turn 3. A second car pulls in with its headlights off and Van Zant's orders are simple. Place two more Shooters touching the north edge near the north-east corner. From now on every Shooter moves toward and attacks the closest character from either league."
+        "text": "End of Turn 3. A second car pulls in with its headlights off and Van Zant's orders are simple. Place two more Shooters touching the north edge near the north-east corner. They first move at the end of Turn 4. From now on every Shooter moves toward and attacks the closest character from either league."
       },
       {
         "name": "Campaign: Part 2 of 4",

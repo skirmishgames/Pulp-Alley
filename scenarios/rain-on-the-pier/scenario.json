@@ -11,7 +11,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "A working pier on the Brooklyn side, well after midnight, rain coming sideways off the harbour. At the far end a helicopter sits with its rotors turning. Between it and the street are stacked containers, a crane, a line of black SUVs and every gunman Viggo Tarasov has left.\n\nViggo has given up his son, lost his vault and run out of favours. He intends to be in the air before anyone can ask him for anything else. John Wick has lost a friend tonight and is bleeding, and he is coming down the pier anyway.\n\nThe pilot checks his watch. Headlights swing round the last container. Somebody shouts in Russian, and the floodlights come on.",
     "hooks": [
       "End it tonight. He does not get on that helicopter.",
@@ -59,8 +59,8 @@
         "text": "A scoped rifle left on a container roof. The character holding it adds one Fortune die to Shoot rolls.\n\n**Peril:** The only way up is a wet ladder in full view of the pier.\n**Challenge:** Find the rifle in the dark and get it sighted.",
         "tags": [],
         "reward": "",
-        "x": 27,
-        "y": 19
+        "x": 22,
+        "y": 23
       },
       {
         "kind": "minor",
@@ -96,12 +96,12 @@
       },
       {
         "name": "Campaign: Part 3 of 3",
-        "text": "John Wick is a three-part campaign for two players: one plays Wick's Circle in every part, the other the Tarasov Bratva. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. Carry-over: the winner of Part 2 draws one extra Fortune card before the first turn. Played on its own, ignore this rule."
+        "text": "John Wick is a three-part campaign for two players: one plays Wick's Circle in every part, the other the Tarasov Bratva. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. If still tied, the campaign is a draw. Carry-over: the winner of Part 2 draws one extra Fortune card before the first turn. Played on its own, ignore this rule."
       }
     ],
     "victory": "See Lift-Off and No Way Back.",
     "award": "",
-    "notes": "This is a race with a trapdoor under it. The Bratva Leader cannot board before Turn 4 unless they win the Pilot, so Wick has time, but only just. After the twist nobody can shoot, so position matters more than firepower from Turn 4. The Bratva should screen their Leader with bodies, and Wick should go round rather than through. Suggested leagues: John Wick against Viggo with Avi and Bratva Gunmen.",
+    "notes": "This is a race with a trapdoor under it. The Bratva Leader cannot board before Turn 4 unless they win the Pilot, so Wick has time, but only just. After the twist nobody can shoot, so position matters more than firepower from Turn 5. The Bratva should screen their Leader with bodies, and Wick should go round rather than through. Suggested leagues: John Wick against Viggo with Avi and Bratva Gunmen.",
     "playtest": {
       "status": "needs",
       "feedback": 0,

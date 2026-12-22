@@ -11,7 +11,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "On a quiet street in Little Russia stands a church with a very busy basement. Behind the altar, past a priest who never looks up, is the Tarasov vault: stacked cash, gold, and the files Viggo uses to keep judges and police captains polite. It is the real source of his power in New York.\n\nJohn Wick has missed Iosef once, and he does not intend to chase him across the city. He means to make Viggo give up his son, and the fastest way is to set fire to everything Viggo owns. The Bratva have the doors, the pews and the numbers.\n\nEvening service has just ended. The last of the faithful are leaving by the front steps when the priest sees who is walking up them, and reaches under his cassock.",
     "hooks": [
       "Burn it all, and Viggo will come to you.",
@@ -74,7 +74,7 @@
       {
         "kind": "minor",
         "name": "The Jerry Cans",
-        "text": "Fuel in the boot of a parked car. Wick's Circle may not attempt the vault in Turn 1 unless it holds the cans.\n\n**Peril:** The car has a driver asleep inside, and fumes all round him.\n**Challenge:** Haul the fuel out quietly and get the lids to seal.",
+        "text": "Fuel in the boot of a parked car. Wick's Circle may not attempt the vault before Turn 4 unless it holds the cans.\n\n**Peril:** The car has a driver asleep inside, and fumes all round him.\n**Challenge:** Haul the fuel out quietly and get the lids to seal.",
         "tags": [],
         "reward": "",
         "x": 8,
@@ -92,16 +92,16 @@
       },
       {
         "name": "Twist: Viggo Is Calling",
-        "text": "End of Turn 3. Every phone in the church rings. The set-aside Bratva character arrives touching the south edge and may activate from Turn 4. The Bratva draw one Fortune card."
+        "text": "End of Turn 3. Every phone in the church rings. The set-aside Bratva character arrives touching the south edge, at a point the Bratva choose, and may activate from Turn 4. If the Bratva have no Sidekick or Ally, set aside any one character instead. The Bratva draw one Fortune card."
       },
       {
         "name": "Campaign: Part 2 of 3",
-        "text": "John Wick is a three-part campaign for two players: one plays Wick's Circle in every part, the other the Tarasov Bratva. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. Carry-over: the winner of Part 1 draws one extra Fortune card before the first turn. Played on its own, ignore this rule."
+        "text": "John Wick is a three-part campaign for two players: one plays Wick's Circle in every part, the other the Tarasov Bratva. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. If still tied, the campaign is a draw. Carry-over: the winner of Part 1 draws one extra Fortune card before the first turn. Played on its own, ignore this rule."
       }
     ],
     "victory": "See Ashes or Empire: victory points at the end of Turn 6, with 3 for the fate of the vault.",
     "award": "",
-    "notes": "The Bratva start on the vault and Wick starts at the doors, so the first two turns are about getting up the nave. The Jerry Cans are a choice: a detour that buys a Turn 1 attempt. The twist arrives behind Wick's league, as trouble should. Suggested leagues: John Wick (with Marcus if you have the roster room) against Viggo and Avi with Bratva Gunmen.",
+    "notes": "The Bratva start on the vault and Wick starts at the doors, so the first two turns are about getting up the nave. The Jerry Cans are a choice: a detour that buys an earlier attempt. The twist arrives behind Wick's league, as trouble should. Suggested leagues: John Wick (with Marcus if you have the roster room) against Viggo and Avi with Bratva Gunmen.",
     "playtest": {
       "status": "needs",
       "feedback": 0,

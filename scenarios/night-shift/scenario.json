@@ -12,7 +12,7 @@
       "Crime",
       "Noir"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Metro West precinct, Old Detroit, the first night of the police walkout. Most of the force is on the picket line outside City Hall, and the building is running on a skeleton crew, a dead switchboard and a generator that coughs every time it rains. Down in the holding cells sits Gus Vey, the man who runs every chop shop and card game south of the river. He was booked three hours ago, and he is due in court at nine.\n\nOne league is the night shift: whoever is still inside, holding a building made for forty officers with a handful. The other is Vey's crew, or anyone he has promised enough money, and they mean to walk him out of the front door before dawn. The night shift only has to keep him. The crew has to get him out and gone.\n\nVey's ledger is in the evidence locker. The bookkeeper who gave him up is sweating in the interview room. The riot gear is in the armoury, and the door controls at the front desk still run on battery. At ten past two, three cars pull up across the street with their lights off.",
     "hooks": [
       "Gus Vey owes you money, and he cannot pay it from a cell.",
@@ -24,7 +24,7 @@
     ],
     "deployment": {
       "preset": "special",
-      "note": "One league is the night shift, the other is Vey's crew. The night shift deploys first, anywhere inside the precinct more than 6\" from the north wall. Vey's crew deploys within 6\" of the north edge."
+      "note": "One league is the night shift, the other is Vey's crew. The night shift deploys first, anywhere inside the precinct more than 6\" from the north wall. It may deploy within 6\" of plot points but not in contact with them. Vey's crew deploys within 6\" of the north edge."
     },
     "turnLimit": "7",
     "turnNote": "",
@@ -75,7 +75,7 @@
       {
         "kind": "minor",
         "name": "The Door Controls",
-        "text": "The panel at the front desk that locks the precinct's three doors on battery power. All doors start unlocked. Once per turn, the league holding the panel may lock or unlock one door. A locked door is impassable. Worth 1 victory point.\n\n**Peril:** The desk sits square in the lobby windows, lit up like a stage for anyone across the street.\n**Challenge:** Pry the panel open and work out which of forty unlabelled switches runs which door.",
+        "text": "The panel at the front desk that locks the precinct's three doors on battery power. All doors start unlocked. Once per turn, the league holding the panel may lock or unlock one door. No more than two doors may be locked at once. A locked door is impassable. Worth 1 victory point.\n\n**Peril:** The desk sits square in the lobby windows, lit up like a stage for anyone across the street.\n**Challenge:** Pry the panel open and work out which of forty unlabelled switches runs which door.",
         "tags": [],
         "reward": "",
         "x": 18,
@@ -89,7 +89,7 @@
       },
       {
         "name": "Breakout",
-        "text": "A crew character holding Gus Vey who moves off the north edge escapes with him: remove both, and the crew scores 5 victory points. At the end of Turn 7, if the night shift holds Vey or nobody does, the night shift scores 3. If the crew holds him but has not escaped, the crew scores 2. Score each minor plot point as written on it. Most victory points wins. A tie goes to the night shift."
+        "text": "A crew character holding Gus Vey who moves off the north edge escapes with him: remove both, and the crew scores 5 victory points. At the end of Turn 7, if Vey has not escaped and the night shift holds him or nobody does, the night shift scores 3. If the crew holds him but has not escaped, the crew scores 2. Score each minor plot point as written on it. Most victory points wins. A tie goes to the night shift."
       },
       {
         "name": "Twist: Blackout",

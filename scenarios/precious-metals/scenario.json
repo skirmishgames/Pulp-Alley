@@ -12,7 +12,7 @@
       "Heist",
       "Noir"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "The depository sits at the dead end of an industrial road: a squat concrete building, a guard shack, a loading dock and a chain-link fence with a fresh cut in it. Behind the vault door are pallets of platinum, gold and silver waiting for the morning armoured truck. The night guard is asleep in front of a portable TV. On paper, it is the cleanest score the crew has ever cased.\n\nThe crew are professionals. Go in, take what was planned, get out, and never get attached to anything you cannot leave behind the moment the street feels wrong. Since the drive-in, the LAPD Robbery-Homicide team has been all over them. Wiretaps, tails and a hunch have put detectives in a box truck across the street and behind every container in the yard. They have one problem. Until the crew touches the metal, nobody has committed a crime.\n\nTonight the fence comes down at the agreed minute. The crew slips through the cut and the drill starts biting into the vault door. Across the yard, rifles stay pointed at the ground and radios stay silent. The detectives need the crew holding the goods. The crew needs one good reason to leave. Both sides are waiting for the other to make a mistake.",
     "hooks": [
       "You are the crew: the metal is worth more than every score you did this year, and the inside man swears the yard is clean.",
@@ -89,7 +89,7 @@
       },
       {
         "name": "Walk Away Clean",
-        "text": "A Crew character may leave the table through the cut in the fence: any point of the south edge within 3\" of its centre. A character that leaves cannot return. At the end of Turn 6, the Crew scores every plot point carried off the table: 3 for the Vault, 2 for the Silver Pallet and 1 for each other minor. The LAPD scores the points on plot points its characters hold, plus 2 for each Crew character knocked out while holding a plot point and 1 for each other Crew character knocked out. Most victory points wins. A 0 to 0 game is a draw: the crew walked and the cops have nothing."
+        "text": "The fence can be crossed only through the cut. A Crew character may leave the table through the cut in the fence: any point of the south edge within 3\" of its centre. A character that leaves cannot return. At the end of Turn 6, the Crew scores every plot point carried off the table: 3 for the Vault, 2 for the Silver Pallet and 1 for each other minor. The LAPD scores the points on plot points its characters hold, plus 2 for each Crew character knocked out while holding a plot point and 1 for each other Crew character knocked out. Most victory points wins. A tie is a draw. At 0 to 0 the crew walked and the cops have nothing. A plot point carried off the table still counts as held by the Crew."
       },
       {
         "name": "Twist: Rifle on Sheet Metal",
@@ -97,7 +97,7 @@
       },
       {
         "name": "Campaign: Part 3 of 4",
-        "text": "Payoff Bag from Part 2: if the Crew holds it, they spent some of it well, and one Crew character of their choice starts this game holding the Police Scanner. If the LAPD holds it, they traced the money and may deploy 9\"+ from Crew characters instead of 12\"+. Carry-over: if the Crew wins or draws this game, walking away counts, and they get a head start in Part 4, Far East National. Playing standalone, ignore this rule."
+        "text": "Payoff Bag from Part 2: if the Crew holds it, they spent some of it well, and one Crew character of their choice starts this game holding the Police Scanner. Holding it this way does not end that character's protection under Probable Cause. If the LAPD holds it, they traced the money and may deploy 9\"+ from Crew characters instead of 12\"+. Carry-over: if the Crew wins or draws this game, walking away counts, and they get a head start in Part 4, Far East National. Playing standalone, ignore this rule."
       }
     ],
     "victory": "See Walk Away Clean: the Crew scores only what it carries off the table, the LAPD scores what it holds plus the Crew characters it knocks out. 0 to 0 is a draw.",

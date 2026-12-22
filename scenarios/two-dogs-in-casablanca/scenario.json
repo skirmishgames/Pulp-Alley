@@ -11,7 +11,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Casablanca: white walls, blue shutters and a Continental run by Sofia Al-Azwar, who owes John Wick a marker and resents every word of it. She takes him to Berrada, the man who mints the High Table's coins, in a fortified courtyard above the medina.\n\nBerrada can point the way to the Elder, the one man above the Table. He will, for a price. The price he has in mind is one of Sofia's dogs.\n\nTea is poured. Guards line the walls. Somebody is about to say something that cannot be taken back.",
     "hooks": [
       "Get the way to the desert, and get Sofia out.",
@@ -38,7 +38,7 @@
       {
         "kind": "major",
         "name": "The Road to the Elder",
-        "text": "Berrada's one piece of advice: where to walk into the desert until you can walk no further. A Wick character may carry it off the west edge.\n\n**Peril:** His guards close the ring as soon as you ask the question.\n**Challenge:** Make him say where to start walking, and hold every word of it.",
+        "text": "Berrada's one piece of advice: where to walk into the desert until you can walk no further. A Wick character may carry it off through the West gate.\n\n**Peril:** His guards close the ring as soon as you ask the question.\n**Challenge:** Make him say where to start walking, and hold every word of it.",
         "tags": [],
         "reward": "",
         "x": 18,
@@ -68,7 +68,7 @@
         "text": "Sofia's two Malinois. The character holding them adds one Fortune die to Brawl rolls.\n\n**Peril:** Frightened dogs bite whoever is closest.\n**Challenge:** Give the command in the right voice and have them heel.",
         "tags": [],
         "reward": "",
-        "x": 13,
+        "x": 7,
         "y": 24
       },
       {
@@ -77,14 +77,14 @@
         "text": "A pickup parked in the market. While Wick's Circle holds it, its characters may also leave from the south edge.\n\n**Peril:** The stall owner is sitting in the cab with a club.\n**Challenge:** Get it started and pointed out of town.",
         "tags": [],
         "reward": "",
-        "x": 27,
+        "x": 29,
         "y": 27
       }
     ],
     "rules": [
       {
         "name": "Out of Casablanca",
-        "text": "Wick's Circle wins if the Road to the Elder leaves the table by the end of Turn 6. The High Table wins if it does not."
+        "text": "Wick's Circle wins if one of its characters carries the Road to the Elder off the table through the West gate (or the south edge while it holds the Old Truck) by the end of Turn 6. The High Table wins if it does not."
       },
       {
         "name": "Walls Have Men",
@@ -96,12 +96,12 @@
       },
       {
         "name": "Campaign: Part 2 of 3",
-        "text": "John Wick: Chapter 3 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the High Table. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. Carry-over: the winner of Part 1 draws one extra Fortune card before the first turn. Played on its own, ignore this rule."
+        "text": "John Wick: Chapter 3 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the High Table. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. If still tied, the campaign is a draw. Carry-over: the winner of Part 1 draws one extra Fortune card before the first turn. Played on its own, ignore this rule."
       }
     ],
     "victory": "See Out of Casablanca.",
     "award": "",
-    "notes": "The answer is in the north and the gate is in the west, so plan the route before the first activation. Berrada is a strong shield for two turns and useless after. The High Table should watch the west alley and not chase into the courtyard. The dog in the twist survives, as in the film, because of the vest. Suggested leagues: John Wick with Sofia Al-Azwar and Sofia's Malinois against High Table Enforcers.",
+    "notes": "The answer is in the north and the gate is in the west, so plan the route before the first activation. Berrada is a strong shield for two turns and useless after. The High Table should watch the west alley and not chase into the courtyard. The dog in the twist survives, as in the film, because of the vest. Suggested leagues: John Wick with Sofia Al-Azwar (the Malinois are the plot point, so leave their card out) against High Table Enforcers.",
     "playtest": {
       "status": "needs",
       "feedback": 0,

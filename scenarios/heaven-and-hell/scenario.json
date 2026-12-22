@@ -11,7 +11,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "To challenge the Marquis to a duel, John Wick has to stand under a family crest, and the Ruska Roma will not give him theirs for nothing. Their price is Killa Harkan, who killed one of their own.\n\nKilla holds court in a Berlin nightclub called Heaven and Hell, where water pours from the ceiling, the floor is full of dancers who do not stop for anything and the boss deals cards at a table above it all. The Marquis's people have heard Wick is coming.\n\nKilla shuffles, grins with a gold tooth and deals the cards.",
     "hooks": [
       "Bring the Roma that tooth.",
@@ -92,11 +92,11 @@
       },
       {
         "name": "Twist: House Guards",
-        "text": "End of Turn 3. Place two Level 1 Brawler Backup characters within 6\" of the north edge. They attack the closest Wick character. The High Table treats them as friends."
+        "text": "End of Turn 3. Place two Level 1 Brawler Backup characters within 6\" of the north edge. They activate after both leagues, each moving up to 6\" toward the closest Wick character and attacking if able. They do not return once knocked out. The High Table treats them as friends."
       },
       {
         "name": "Campaign: Part 2 of 3",
-        "text": "John Wick: Chapter 4 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the High Table. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. Carry-over: the winner of Part 1 draws one extra Fortune card before the first turn. Played on its own, ignore this rule."
+        "text": "John Wick: Chapter 4 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the High Table. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. If still tied, the campaign is a draw. Carry-over: the winner of Part 1 draws one extra Fortune card before the first turn. Played on its own, ignore this rule."
       }
     ],
     "victory": "See The Price of a Crest.",

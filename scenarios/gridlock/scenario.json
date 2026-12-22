@@ -7,7 +7,7 @@
     "author": "Ivan and Claude",
     "tagline": "Four lanes of stalled cars, one garbage truck and nowhere to go.",
     "setting": "",
-    "version": "1.0",
+    "version": "1.1",
     "background": "Rush hour has turned the freeway under the overpass into a car park. Four lanes are locked solid for a mile in each direction, horns going, drivers out of their cars to see what the hold-up is. A city garbage truck sits stalled in the middle lane with its hopper full and its driver crouched behind the cab. Above, a news helicopter has already started to circle. Nobody down here is going anywhere fast, and that includes the money.\n\nMerrimen's Crew loaded the money into a stolen city garbage truck because nobody looks twice at one. Major Crimes picked the truck up on the freeway and now have it boxed in. Both sides think the only thing that matters out here is in that hopper. Neither has noticed the battered sedan idling on the off-ramp, or the two men in it who have not looked at the truck once.\n\nA tow truck blocks the last open lane and the jam closes completely. The crew bail out with rifles. Major Crimes come up the lanes on foot, badges on chains, using the stalled cars for cover. On the off-ramp the sedan's engine keeps running. Somewhere a driver screams, and the first shot echoes off the underside of the overpass.",
     "hooks": [
       "You are Merrimen's Crew: get the bags out of the truck and walk out of this jam.",
@@ -80,7 +80,7 @@
     "rules": [
       {
         "name": "Panic in the Lanes",
-        "text": "The stalled cars are difficult areas that block line-of-sight. From Turn 2, at the end of each turn, every character that is not in contact with a car, the truck or the overpass pillars encounters a peril: drivers fleeing on foot and stray rounds cross the open asphalt."
+        "text": "The stalled cars are difficult areas that block line-of-sight. From Turn 2, at the end of each turn, every character that is not in contact with a car or the truck encounters a peril: drivers fleeing on foot and stray rounds cross the open asphalt."
       },
       {
         "name": "Last Crew Standing",
@@ -88,11 +88,11 @@
       },
       {
         "name": "Twist: Shredded",
-        "text": "End of Turn 3. A bag tears open and it is full of shredded paper. The Garbage Truck is now worth 1 victory point. Place The Real Load, a major plot point worth 3, at the sedan, with two Inside Men beside it: non-player characters with Level 1 Brawler Backup stats who attack the closest character from either league within 6\". At the end of Turns 4 and 5, if it is unclaimed, move the sedan and the Real Load 6\" south. At the end of Turn 6 it drives off and nobody scores it."
+        "text": "End of Turn 3. A bag tears open and it is full of shredded paper. The Garbage Truck is now worth 1 victory point. Place The Real Load, a major plot point worth 3, at the sedan, with two Inside Men beside it: non-player characters with Level 1 Brawler Backup stats who stay beside the sedan and move with it. From Turn 4, at the end of each turn, each one that is not engaged attacks the closest character from either league within 6\". A knocked-out Inside Man is removed. They leave if the sedan drives off. At the end of Turns 4 and 5, if it is unclaimed, move the sedan and the Real Load 6\" south. At the end of Turn 6, if it is still unclaimed, the sedan drives off and nobody scores it."
       },
       {
         "name": "Campaign: Part 4 of 4",
-        "text": "This part scores 2 campaign points. Vault from Part 3: if Merrimen's Crew hold it, they loaded the truck, and before deployment they may move the Garbage Truck up to 4\" towards the north edge. If Major Crimes hold it, they followed the money and deploy within 12\" of their edge. If the Crew includes Donnie Wilson, remove him at the Twist. He is not knocked out. He was never on your side."
+        "text": "This part scores 2 campaign points. Vault from Part 3: if Merrimen's Crew hold it, they loaded the truck, and before deployment they may move the Garbage Truck up to 4\" towards the north edge. If Major Crimes hold it, they followed the money and deploy within 12\" of their edge. If the Crew includes Donnie Wilson, remove him at the Twist. He is not knocked out. He was never on your side. Anything he holds is dropped where he stood. A tied part is a draw and scores no campaign points."
       }
     ],
     "victory": "See Last Crew Standing: victory points as normal, with the Spilled Bag worth 2 and the Garbage Truck dropping to 1 after the Twist.",

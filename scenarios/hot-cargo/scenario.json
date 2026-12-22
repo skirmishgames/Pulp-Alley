@@ -11,7 +11,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Kessler Boulevard, Old Detroit, the third night of the police walkout. With no cops on the streets, Civitas Dynamics sent its own armoured transport across town with a load of military rifles for a private security contract. It did not get far. A car bomb took out the escort, the driver is dead at the wheel, and the transport is rolling east on autopilot through six lanes of gridlock toward the freeway ramp.\n\nThree leagues heard the blast on the scanner. The gang that planted the bomb wants its prize, a rival crew wants it more, and whoever is still wearing a badge tonight wants those rifles off the street. Any three leagues will do. Each one needs the crate in the back of the transport, and none of them can afford to let the other two have it.\n\nThe transport is crawling at walking pace, nudging stalled cars aside. A rifle case has already spilled across the lanes, the escort rider's waybill lies by his wrecked bike, and a delivery driver is trapped in a crushed sedan. A traffic control box at the roadside is still blinking. The leagues come over the barriers from three directions at once.",
     "hooks": [
       "The bomb was yours, and so is the crate.",
@@ -84,7 +84,7 @@
     "rules": [
       {
         "name": "Gridlock",
-        "text": "At the end of Turns 1 to 4, move the transport 4\" east along the centre lane. Move any character in its way aside to the nearest open space. While the Rifle Crate is aboard, it moves with the transport. A character holding the Rifle Crate moves at most 6\" and may not Shoot: forty rifles are heavy. The league holding the Traffic Control Box can change how far the transport moves."
+        "text": "At the end of Turns 1 to 4, move the transport 4\" east along the centre lane. Its controller moves any character in its way aside to the nearest open space. While the Rifle Crate is aboard, it moves with the transport. A character holding the Rifle Crate moves at most 6\" and may not Shoot: forty rifles are heavy. The league holding the Traffic Control Box can change how far the transport moves. The transport stops when it reaches the freeway ramp."
       },
       {
         "name": "Payday",
@@ -92,7 +92,7 @@
       },
       {
         "name": "Twist: Fuel Fire",
-        "text": "End of Turn 4. A stray round finds the transport's fuel tank. The transport stops for good, and everything within 3\" of it becomes a perilous area for the rest of the game. If the Rifle Crate is still aboard, it can still be attempted, but every character who reaches it has to cross the fire."
+        "text": "End of Turn 4, after the transport moves. A stray round finds the transport's fuel tank. The transport stops for good, and everything within 3\" of it becomes a perilous area for the rest of the game. If the Rifle Crate is still aboard, it can still be attempted, but every character who reaches it has to cross the fire."
       }
     ],
     "victory": "See Payday: the Rifle Crate is worth 4, or 5 in your home zone, and the waybill is worth 3 with it.",

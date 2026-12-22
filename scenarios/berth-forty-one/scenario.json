@@ -7,7 +7,7 @@
     "author": "Ivan and Claude",
     "tagline": "Twenty million in frozen tuna, one robot crane and a ship that sails at seven. Three crews, one box.",
     "setting": "",
-    "version": "1.0",
+    "version": "1.1",
     "background": "Berth Forty-One, San Pedro, ten minutes to dawn. Container stacks rise four high in every direction, gulls scream over the quay and a rust-red freighter idles alongside with its gangway down. An automated straddle carrier is creeping across the yard toward the ship with one refrigerated container slung under it. Inside, packed between pallets of frozen tuna, is twenty million dollars in shrink-wrapped cartel cash on its way to be washed overseas.\n\nThree leagues know about that container. The police got the tip from a dock snitch and came in without a warrant. The cartel that packed the money wants it on the ship and out of the country before customs wakes up. A third crew, hijackers or a rival outfit, heard the same rumour and plans to take the cash for themselves. Nobody here has backup coming, and everybody saw the other two cars pull in.\n\nThe carrier is on autopilot, running from the terminal's control tower. The harbourmaster's office holds a customs hold order that could keep the ship tied up. The snitch is hiding in an empty container, and the night shift's pay packets are sitting in a lock box on the quay. At seven the freighter casts off, whatever is aboard. The three leagues come round the stacks at once, and the carrier keeps rolling.",
     "hooks": [
       "You are the police: you came in on a snitch's tip and without a warrant.",
@@ -20,7 +20,7 @@
     ],
     "deployment": {
       "preset": "special",
-      "note": "Sides, 6\". The south edge is the quayside and the ship: nobody deploys there. Roll off. Highest picks the north, west or east edge first, then the next highest."
+      "note": "Sides, 6\". The south edge is the quayside and the ship: nobody deploys there. Roll off. Highest picks the north, west or east edge first, then the next highest. As you pick, also choose who plays the police, the cartel and the hijackers."
     },
     "turnLimit": "6",
     "turnNote": "",
@@ -49,8 +49,8 @@
           "Information"
         ],
         "reward": "",
-        "x": 5,
-        "y": 5
+        "x": 7,
+        "y": 7
       },
       {
         "kind": "minor",
@@ -82,22 +82,22 @@
           "Wildcard"
         ],
         "reward": "",
-        "x": 31,
-        "y": 5
+        "x": 29,
+        "y": 7
       }
     ],
     "rules": [
       {
         "name": "The Carrier",
-        "text": "Until the Reefer Container is claimed, the carrier moves at the end of every turn. Move it 4\" straight toward the ship's hold marker on the south edge. A league holding the Control Tower may instead move it 4\" in any direction or leave it where it is. Characters in its path are pushed aside. If the carrier reaches the hold marker, the Reefer Container is loaded: it may still be attempted, but only by a character standing on the ship's deck."
+        "text": "Until the Reefer Container is claimed, the carrier moves at the end of every turn. Move it 4\" straight toward the ship's hold marker on the south edge. A league holding the Control Tower may instead move it 4\" in any direction or leave it where it is. Characters in its path are pushed aside. If the carrier reaches the hold marker, the Reefer Container is loaded: it may still be attempted, but only by a character standing on the ship's deck. Once the container has been claimed, the carrier stays still for the rest of the game, and dropped cash stays where it falls."
       },
       {
         "name": "Settle at Sunrise",
-        "text": "At the end of Turn 6, each league scores 3 victory points for the Reefer Container, 2 for the Night Shift Payroll and 1 for each other minor plot point it holds. The league with the most victory points wins. If two leagues tie, the one holding the Reefer Container wins. If nobody holds it, the tied leagues share the win and the cash sails."
+        "text": "At the end of Turn 6, each league scores 3 victory points for the Reefer Container, 2 for the Night Shift Payroll and 1 for each other minor plot point it holds. The league with the most victory points wins. If leagues tie, the tied league holding the Reefer Container wins. If none of them holds it, they share the win."
       },
       {
         "name": "Twist: Casting Off (End of Turn 4)",
-        "text": "The freighter's horn sounds and the deckhands pull the gangway. Unless the league holding the Customs Hold Order chooses to keep the ship in, remove the gangway: the ship's deck can no longer be reached or left. Any character still on deck is out of the game, along with anything it holds. If the Reefer Container is aboard and unclaimed, it sails and nobody scores it."
+        "text": "Move the carrier first, then resolve this. The freighter's horn sounds and the deckhands pull the gangway. Unless the league holding the Customs Hold Order chooses to keep the ship in, remove the gangway: the ship's deck can no longer be reached or left. Any character still on deck is out of the game, along with anything it holds. If the Reefer Container is aboard and unclaimed, it sails and the cartel scores 3 victory points for it."
       }
     ],
     "victory": "See Settle at Sunrise: victory points, with the Night Shift Payroll worth 2. Ties go to the league holding the Reefer Container.",
@@ -183,8 +183,8 @@
           "label": "Harbourmaster's office",
           "w": 6,
           "h": 5,
-          "x": 5,
-          "y": 5
+          "x": 7,
+          "y": 7
         },
         {
           "shape": "circle",
@@ -192,8 +192,8 @@
           "label": "Control tower",
           "w": 3,
           "h": 3,
-          "x": 31,
-          "y": 5
+          "x": 29,
+          "y": 7
         },
         {
           "shape": "rect",
@@ -210,8 +210,8 @@
           "label": "Container stack",
           "w": 6,
           "h": 3,
-          "x": 11,
-          "y": 10
+          "x": 13,
+          "y": 11
         },
         {
           "shape": "rect",
@@ -257,6 +257,24 @@
           "h": 1.5,
           "x": 8,
           "y": 30
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Container stack",
+          "x": 9,
+          "y": 14,
+          "w": 6,
+          "h": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Container stack",
+          "x": 27,
+          "y": 14,
+          "w": 6,
+          "h": 3
         }
       ]
     },

@@ -7,7 +7,7 @@
     "author": "Ivan and Claude",
     "tagline": "One key, one crane, and a Harrier hovering far too close to the building.",
     "setting": "",
-    "version": "1.0",
+    "version": "1.1",
     "background": "Miami, the top of a tower still under construction. Bare concrete floors open to the wind, stacks of rebar, a stair core and a tower crane reaching out over the drop. Somewhere below, Salim Abu Aziz has the last of his stolen warheads and a television crew broadcasting his demands to the world. Up here is the one thing he needs to set it off: the missile control key.\n\nAziz's men hold the top floors. Faisil got in with the news crew, carrying a camera instead of a gun, and the rest of Omega Sector is coming up the construction hoist. Off the corner of the building hovers a Marine Harrier, and the man at the controls is Harry Tasker. Crimson Jihad wants the key and the detonator in the same hands. Omega Sector cannot let that happen.\n\nDana Tasker snatched the key off a table and ran. She did not stop until she was out on the crane's jib, high above the street, holding the one object everyone on this roof would kill for. Aziz has called for his helicopter. The jet's engines are loud enough to shake the girders, and the jib is swaying in the wind off the bay.",
     "hooks": [
       "You are Omega Sector, coming up the hoist with a jet on your side and a girl on a crane to bring back.",
@@ -80,7 +80,7 @@
     "rules": [
       {
         "name": "Harrier on Station",
-        "text": "The Harrier marker starts touching the centre of the south edge. At the end of each turn, the Omega Sector player may move it up to 12\" along the table edges. Then every character of either league within 6\" of the marker, except those inside the stair core, encounters a peril: jet wash and cannon fire. Harry is flying, not aiming. Keep your own people clear."
+        "text": "The Harrier marker starts touching the centre of the south edge. At the end of each turn, the Omega Sector player may move it up to 12\" along the table edges. Then every character of either league within 10\" of the marker, except those inside the stair core, encounters a peril: jet wash and cannon fire. Harry is flying, not aiming. Keep your own people clear."
       },
       {
         "name": "Armed and Ready",
@@ -183,8 +183,8 @@
           "label": "News crew",
           "w": 6,
           "h": 2.5,
-          "x": 27,
-          "y": 32
+          "x": 28,
+          "y": 26
         },
         {
           "shape": "rect",

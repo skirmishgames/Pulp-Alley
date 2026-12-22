@@ -11,7 +11,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Santino has repaid the favour by putting a seven million dollar contract on John Wick. Every phone in Manhattan's underworld buzzes at once. The violinist, the man with the broom and the woman with the pram all turn out to be working tonight.\n\nWick needs to get underground and across town, where a king who rules from the rooftops might still help him. Santino's people and a very angry bodyguard need to stop him before the doors close.\n\nThe station is packed with commuters who see nothing. The board says the next train is two minutes out.",
     "hooks": [
       "Get on the train. Every face in the station wants to be paid.",
@@ -23,7 +23,7 @@
     ],
     "deployment": {
       "preset": "special",
-      "note": "Wick's Circle deploys within 6\" of the west edge. The Camorra deploy within 6\" of the east edge, or on the north platform more than 12\" from any Wick character."
+      "note": "Wick's Circle deploys within 6\" of the west edge. The Camorra deploy within 6\" of the east edge, or within 10\" of the north edge but not on the track, more than 12\" from any Wick character."
     },
     "turnLimit": "6",
     "turnNote": "",
@@ -84,7 +84,7 @@
     "rules": [
       {
         "name": "Contract Takers",
-        "text": "At the end of each turn, place one Level 1 Brawler Backup character at a random table edge. It moves and attacks the Wick Leader and never claims plot points. The Camorra treat it as a friend."
+        "text": "At the end of each turn, place one Level 1 Brawler Backup character at a random table edge. It activates after both leagues, moving up to 6\" toward the Wick Leader and attacking if able. It never claims plot points. No more than four may be in play at once. The Camorra treat it as a friend."
       },
       {
         "name": "Mind the Doors",
@@ -92,11 +92,11 @@
       },
       {
         "name": "Twist: Bounty Doubled",
-        "text": "End of Turn 3. Place two Contract Takers at the end of each turn instead of one."
+        "text": "End of Turn 3. Starting with this turn's end, place two Contract Takers each turn instead of one."
       },
       {
         "name": "Campaign: Part 2 of 3",
-        "text": "John Wick: Chapter 2 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the Camorra. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. Carry-over: the winner of Part 1 draws one extra Fortune card before the first turn. Played on its own, ignore this rule."
+        "text": "John Wick: Chapter 2 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the Camorra. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. If still tied, the campaign is a draw. Carry-over: the winner of Part 1 draws one extra Fortune card before the first turn. Played on its own, ignore this rule."
       }
     ],
     "victory": "See Mind the Doors.",

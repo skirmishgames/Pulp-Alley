@@ -7,7 +7,7 @@
     "author": "Ivan and Claude",
     "tagline": "Somebody wants the lights off downtown tonight. The switch is right here.",
     "setting": "",
-    "version": "1.0",
+    "version": "1.1",
     "background": "The substation sits behind a chain-link fence in an industrial strip east of downtown Los Angeles, four transformer bays humming around a squat brick control house. It feeds half the financial district. Nobody guards it at night except one operator, a guard shack with a dead phone line and a sign promising high voltage. At 2 a.m. the only light comes from sodium lamps and the blue flicker of a relay that has been arcing for a week.\n\nMerrimen's Crew need the grid down for a job they will not name, and they need it to look like an accident. Bosco knows the panel layout from his years with the power company. The Major Crimes Unit have been sitting on the crew for a month. Big Nick does not know what they want with a substation, but he knows they did not come for the view, and he would rather catch them with their hands on the switch than read about it tomorrow.\n\nA Major Crimes tail car follows a crew van off the freeway and watches it kill its headlights outside the fence. Bolt cutters go through the gate chain. Nick calls the unit in and tells them to come quiet. By the time the first sedan rolls up with its lights off, the crew is already inside the yard and the relay in Bay B has started to buzz louder.",
     "hooks": [
       "You are Merrimen's Crew: throw the master breaker and make it look like an overload.",
@@ -46,7 +46,7 @@
         "text": "The night shift's clipboard, pinned up in the guard shack: which breakers feed which blocks, in the order they are meant to be thrown. A character holding it gains a +1 bonus on the challenge for the Master Breaker.\n\n**Peril:** The shack door is jammed and the window is the only way in, framed with broken glass from an old break-in.\n**Challenge:** Find tonight's sheet in a month of grease-stained orders and work out which column means what before somebody else reads it over your shoulder.",
         "tags": [],
         "reward": "",
-        "x": 5,
+        "x": 7,
         "y": 18
       },
       {
@@ -55,7 +55,7 @@
         "text": "The only employee on site, hiding in the relay room with a flashlight and a fire extinguisher. He knows exactly which bays are about to blow. While the claiming league holds him, Live Yard does not affect its characters: they treat the Transformer Bays as difficult instead of perilous and ignore the overload perils.\n\n**Peril:** He is terrified and swinging the extinguisher at the door, and the relay racks behind him are crackling.\n**Challenge:** Talk him down, or pin him and walk him out, before he hits the alarm that wakes the whole district office.",
         "tags": [],
         "reward": "",
-        "x": 31,
+        "x": 29,
         "y": 18
       },
       {
@@ -92,7 +92,7 @@
       },
       {
         "name": "Campaign: Part 2 of 4",
-        "text": "Napkin Plans from Part 1: if Merrimen's Crew hold them, one Crew character of their choice starts this game holding the Switching Orders. If Major Crimes hold them, Major Crimes deploy within 12\" of their edge instead of 6\". Carry-over: the league holding the Master Breaker at the end of this game decides whether the depot in Part 3 is dark. Playing standalone, ignore this rule."
+        "text": "Napkin Plans from Part 1: if Merrimen's Crew hold them, one Crew character of their choice starts this game holding the Switching Orders. If Major Crimes hold them, Major Crimes deploy within 12\" of their edge instead of 6\". Carry-over: the league holding the Master Breaker at the end of this game decides whether the depot in Part 3 is dark. Playing standalone, ignore this rule. A tied part is a draw and scores no campaign points."
       }
     ],
     "victory": "See Who Owns the Night: victory points as normal, with the Thermite Charges worth 2.",
@@ -160,7 +160,7 @@
           "label": "Guard Shack",
           "w": 4,
           "h": 4,
-          "x": 5,
+          "x": 7,
           "y": 18
         },
         {
@@ -169,7 +169,7 @@
           "label": "Relay Room",
           "w": 5,
           "h": 5,
-          "x": 31,
+          "x": 29,
           "y": 18
         },
         {

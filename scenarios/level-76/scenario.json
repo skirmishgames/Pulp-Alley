@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Peach Trees is two hundred storeys of concrete, misery and Slo-Mo, and every floor of it belongs to Ma-Ma. Level 76 is a corridor of cheap flats, a medic's station and a security junction, all looking out over the atrium she uses to throw people off. An hour ago Judge Dredd and a rookie psychic walked in on a triple homicide and walked out of a drug den with one of her clansmen in cuffs. Then the blast shields came down.\n\nThe Judges want Kay alive, because Kay knows where the drug is cooked and who it is sold to. Ma-Ma wants him back, or failing that, dead before he talks. Her clan owns the floor, the cameras and the residents' fear. The Judges own their Lawgivers and a flat refusal to back down. Nobody can leave: the building is sealed, and the only way off Level 76 is through the other league.\n\nKay is cuffed to a radiator in Flat 7614, where the Judges dragged him when the first shots came. Up on the atrium balcony, Ma-Ma's gunners are spinning up rotary cannons that chew through apartment walls like paper. She has also made a call. Three Judges who are a lot cheaper than Dredd are riding the service lift up to Level 76, and they are not coming to help him.",
     "hooks": [
       "You are the Judges: hold Kay, survive the floor and take Ma-Ma's clan apart on the way.",
@@ -66,7 +66,7 @@
       {
         "kind": "minor",
         "name": "The Slo-Mo Stash",
-        "text": "A crate of inhalers from the den, a week's supply for half the block. Worth 2 victory points. When a character of the Judges' league claims it, the Clan player discards one Fortune card of their choice: Ma-Ma does not forgive lost product.\n\n**Peril:** Spilled Slo-Mo hangs in the air like smoke. One breath and the world slows to a crawl while you keep falling.\n**Challenge:** Find the real crate among a dozen decoys and get it out before the den's lookouts come back with friends.",
+        "text": "A crate of inhalers from the den, a week's supply for half the block. Worth 2 victory points. The first time a character of the Judges' league claims it, the Clan player discards one Fortune card of their choice: Ma-Ma does not forgive lost product.\n\n**Peril:** Spilled Slo-Mo hangs in the air like smoke. One breath and the world slows to a crawl while you keep falling.\n**Challenge:** Find the real crate among a dozen decoys and get it out before the den's lookouts come back with friends.",
         "tags": [],
         "reward": "",
         "x": 7,
@@ -85,15 +85,15 @@
     "rules": [
       {
         "name": "Cannon Sweep",
-        "text": "Divide the table into three lanes, each 12\" wide and running north to south: west, centre and east. At the end of each turn, the Clan player names one lane, never the one named the turn before. Until the end of the next turn, that lane is a perilous area for every character, clan included, and walls inside it do not block line of sight: the cannons punch straight through them. If a league holds the Camera Relay, that league names the lane instead."
+        "text": "Divide the table into three lanes, each 12\" wide and running north to south: west, centre and east. At the end of each turn, the Clan player names one lane, never the one named the turn before. Until the end of the next turn, that lane is a perilous area for every character, clan included, and walls inside it do not block line of sight: the cannons punch straight through them. If a league holds the Camera Relay, that league names the lane instead, under the same limit."
       },
       {
         "name": "Nobody Leaves Peach Trees",
-        "text": "At the end of Turn 6, score victory points: 3 for Kay, 2 for the Slo-Mo Stash and 1 for each other minor plot point. Most victory points wins. If the leagues tie, the league holding Kay wins. If nobody holds him at the end, Ma-Ma's Clan wins: Kay walked away, and Ma-Ma is still the law on Level 76."
+        "text": "At the end of Turn 6, score victory points: 3 for Kay, 2 for the Slo-Mo Stash and 1 for each other minor plot point. If nobody holds Kay at the end, Ma-Ma's Clan wins, whatever the score: Kay walked away, and Ma-Ma is still the law on Level 76. Otherwise, most victory points wins, and a tie goes to the league holding Kay."
       },
       {
         "name": "Twist: A Million Credits",
-        "text": "End of Turn 3. Three corrupt Judges step out of the service lift. Place them touching the south edge within 6\" of its centre, behind the Judges. If the Judges' league holds the Blast Door Override, place them touching the north edge instead. They are non-player characters with Level 2 Shooter Backup stats, or use the Corrupt Judge and Judge Lex cards from the Judge Dredd set. They activate after both leagues: each moves 6\" toward the closest character of the Judges' league and attacks if able. They never attack the clan, and the clan may not attack them. A knocked-out corrupt Judge does not return."
+        "text": "End of Turn 3. Three corrupt Judges step out of the service lift. Place them touching the south edge within 6\" of its centre, behind the Judges. If the Judges' league holds the Blast Door Override, place them touching the north edge within 6\" of its centre instead. They are non-player characters with Level 2 Shooter Backup stats, or use the Corrupt Judge and Judge Lex cards from the Judge Dredd set. They activate after both leagues: each moves 6\" toward the closest character of the Judges' league and attacks if able. They never attack the clan, and the clan may not attack them. A knocked-out corrupt Judge does not return."
       }
     ],
     "victory": "See Nobody Leaves Peach Trees: victory points, with Kay worth 3 and the Slo-Mo Stash worth 2. A tie goes to the league holding Kay, and if nobody holds him the clan wins.",

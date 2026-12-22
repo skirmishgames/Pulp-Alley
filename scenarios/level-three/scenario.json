@@ -7,7 +7,7 @@
     "author": "Ivan and Claude",
     "tagline": "There is a bomb under the courthouse garage, a tape in a dead man's trunk and nobody wants to cut the wrong wire.",
     "setting": "",
-    "version": "1.0",
+    "version": "1.1",
     "background": "Level three of the county courthouse garage, eight in the morning, with the strip lights buzzing and water dripping off every pipe. In a dusty sedan parked in bay 3-14 sits the trunk of a murdered informant, and in the trunk sits a cassette tape. On it he names every officer a drug ring paid for five years. The trial starts upstairs in an hour. Someone has wired a bomb to a concrete pillar three bays away.\n\nThe Law is any police league that got the anonymous call. Half of them think it is a hoax, and the other half know better. The Crew is the ring's clean-up team. They planted the device to bury the tape under ten tons of concrete, and now they are back because the bomber dropped the detonator pager in the stairwell on the way out. The Crew wants the tape destroyed or in their hands. The Law wants it upstairs in one piece.\n\nThe bomb squad's first tech went in alone and is lying wounded behind a van. The getaway money is still in the Crew's van at the far wall, and the bomb's timer is counting down in red. Both leagues hit level three at once, one down the ramp and one up the stairs. The timer says six minutes. Nobody trusts the timer.",
     "hooks": [
       "You are the Law: defuse the bomb and get the tape upstairs to the trial in one piece.",
@@ -26,7 +26,7 @@
     "rewards": "5 random Reward cards",
     "table": "3x3",
     "setup": {
-      "terrain": "Underground parking garage, 3x3 mat. Put the bomb pillar at the dead centre and the sedan 8\" from it, so the blast covers the sedan only if the Device stays put. That puts the Crew's choice on the table: leave the bomb where it is to destroy the tape, or claim it and carry it somewhere it hurts the Law more. The Law has to decide between defusing and grabbing the tape, because it rarely has time for both. Terrain: Sedan in bay 3-14: Difficult. 8\" from the bomb pillar. The Informant's Tape placed in the trunk.; Bomb pillar: Blocks line of sight. Centre of the table. The Device placed against it.; Entry ramp: North edge. Difficult after the twist. The Law's deployment zone.; Stairwell exit: Blocks line of sight. South edge. The Detonator Pager placed on the landing.; Crew van: Blocks line of sight. East wall. The Getaway Bag placed in the back.; Delivery van: Blocks line of sight. West of centre. The Wounded Bomb Tech placed behind it.; Concrete pillars: Block line of sight. Six, in two rows across the garage.; Parked cars: Difficult. Eight, in bays along the east and west walls.; Leaking water main: Perilous. A 3\" puddle beside one pillar, live wires in the water.; Ticket booth and barrier: Obscuring. At the foot of the entry ramp.",
+      "terrain": "Underground parking garage, 3x3 mat. Put the bomb pillar at the dead centre and the sedan 8\" from it, so the blast reaches the sedan (10\") if the Device stays put. That puts the Crew's choice on the table: leave the bomb where it is to destroy the tape, or claim it and carry it somewhere it hurts the Law more. The Law has to decide between defusing and grabbing the tape, because it rarely has time for both. Terrain: Sedan in bay 3-14: Difficult. 8\" from the bomb pillar. The Informant's Tape placed in the trunk.; Bomb pillar: Blocks line of sight. Centre of the table. The Device placed against it.; Entry ramp: North edge. Difficult after the twist. The Law's deployment zone.; Stairwell exit: Blocks line of sight. South edge. The Detonator Pager placed in front of the landing.; Crew van: Blocks line of sight. South-east, near the east wall. The Getaway Bag placed in the back.; Delivery van: Blocks line of sight. West of centre. The Wounded Bomb Tech placed behind it.; Concrete pillars: Block line of sight. Six, in two rows across the garage.; Parked cars: Difficult. Eight, in bays along the east and west walls.; Leaking water main: Perilous. A 3\" puddle beside one pillar, live wires in the water.; Ticket booth and barrier: Obscuring. At the foot of the entry ramp.",
       "plotPoints": "Place the plot points as shown on the map.",
       "rewards": "Shuffle five random Reward cards."
     },
@@ -49,7 +49,7 @@
         ],
         "reward": "",
         "x": 18,
-        "y": 32
+        "y": 29
       },
       {
         "kind": "minor",
@@ -70,8 +70,8 @@
           "Contraband"
         ],
         "reward": "",
-        "x": 33,
-        "y": 8
+        "x": 29,
+        "y": 27
       },
       {
         "kind": "minor",
@@ -88,7 +88,7 @@
     "rules": [
       {
         "name": "Countdown",
-        "text": "Unless the Law has claimed the Device, it explodes at the end of Turn 6. If a Crew character holds the Detonator Pager at the end of any turn from Turn 3 onward, the Crew may announce that the Device explodes at the end of the next turn instead. When it explodes, every character within 6\" of it takes one hit and rolls a Health check. If the sedan is within 6\" and the Informant's Tape is still in it, the tape is destroyed. The game ends at the end of that turn."
+        "text": "Unless the Law has claimed the Device, it explodes at the end of Turn 6. If a Crew character holds the Detonator Pager at the end of any turn from Turn 3 onward, the Crew may announce that the Device explodes at the end of the next turn instead. When it explodes, every character within 6\" of it takes one hit and rolls a Health check. If the sedan is within 10\" of the Device and the Informant's Tape is still in it, the tape is destroyed. The game ends at the end of that turn."
       },
       {
         "name": "Verdict",
@@ -133,7 +133,7 @@
         },
         {
           "shape": "rect",
-          "kind": "difficult",
+          "kind": "zone",
           "label": "Entry ramp",
           "w": 10,
           "h": 4,
@@ -142,7 +142,7 @@
         },
         {
           "shape": "rect",
-          "kind": "blocking",
+          "kind": "zone",
           "label": "Stairwell exit",
           "w": 6,
           "h": 3,
@@ -155,8 +155,8 @@
           "label": "Crew van",
           "w": 3,
           "h": 7,
-          "x": 33,
-          "y": 8
+          "x": 29,
+          "y": 27
         },
         {
           "shape": "rect",

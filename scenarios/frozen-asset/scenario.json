@@ -12,7 +12,7 @@
       "Crime",
       "Action"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Hollow Reach is a Tibanna gas refinery hung on repulsors above a storm that never ends. Its carbon-freeze chamber is meant for cargo, but last night the platform's Baron used it on a man. Dax Orrin, the slicer who emptied three Imperial payroll accounts and hid the credits where only he can find them, now stands in a slab of carbonite on the chamber floor, waiting for the morning freighter.\n\nTwo teams want him before that freighter docks. Each team is two crews who would rather not have needed each other: smugglers and a rebel cell, say, or Hutt bounty hunters and a Mandalorian clan. Any factions will do. Each team has a ship on its own landing pad and one plan. Get the slab aboard, then thaw Dax somewhere quiet and make him talk. Nobody gets a carbonite slab across a refinery alone.\n\nThe Baron has bolted. His Ugnaught foreman is still at the cargo lifts, his ledger is in the records vault, his bribe case is in his office and the thaw controls are blinking in the booth. The slab is losing temperature fast. Hibernation sickness or not, in a few hours Dax Orrin will be on his feet and running for whoever looks least likely to shoot him. Both teams land at once.",
     "hooks": [
       "You are owed money by the Baron, and Dax's hidden credits would settle the debt twice over.",
@@ -51,7 +51,7 @@
         "text": "A datapad listing who paid to have Dax frozen, and how much. Blackmail material for whoever goes home without him. Worth 2 victory points to a team that does not hold Dax at the end, 1 to a team that does.\n\n**Peril:** The vault door runs on a timer the Baron never switched off. It will slam shut whether you are clear or not.\n**Challenge:** Slice the datapad before it wipes itself. Three wrong codes and the only proof is scrap.",
         "tags": [],
         "reward": "",
-        "x": 5,
+        "x": 7,
         "y": 14
       },
       {
@@ -66,10 +66,10 @@
       {
         "kind": "minor",
         "name": "The Baron's Bribe Case",
-        "text": "Hard credits and promissory chits, packed for a quick getaway. When a character takes it, each player on the other team discards one Fortune card of their choice. Worth 1 victory point.\n\n**Peril:** The case is wired to a blaster in the desk drawer. Lift it wrong and the drawer fires.\n**Challenge:** Crack a two-key lock with one key, a vibro-knife and very steady hands.",
+        "text": "Hard credits and promissory chits, packed for a quick getaway. The first time a character takes it, each player on the other team discards one Fortune card of their choice. Worth 1 victory point.\n\n**Peril:** The case is wired to a blaster in the desk drawer. Lift it wrong and the drawer fires.\n**Challenge:** Crack a two-key lock with one key, a vibro-knife and very steady hands.",
         "tags": [],
         "reward": "",
-        "x": 31,
+        "x": 29,
         "y": 22
       },
       {
@@ -93,7 +93,7 @@
       },
       {
         "name": "Payday",
-        "text": "At the end of Turn 7, each team adds up its victory points: 3 for Dax, or 5 if his holder is on the team's landing pad (within 6\" of its own edge), the Freeze Ledger's 2 or 1, and 1 for each other minor plot point held. The team with the most victory points wins. If the teams tie, the team holding Dax wins. If nobody holds him, the game is a draw and the freighter takes him."
+        "text": "At the end of Turn 7, each team adds up its victory points: 3 for Dax, or 5 if his holder is on the team's landing pad (within 6\" of its own edge), the Freeze Ledger's 2 or 1, and 1 for each other minor plot point held. The team with the most victory points wins. If the teams tie, the team holding Dax wins. If the teams tie and nobody holds him, the game is a draw and the freighter takes him."
       },
       {
         "name": "Twist: He's Thawing",
@@ -120,36 +120,36 @@
           "kind": "zone",
           "label": "North team",
           "w": 12,
-          "h": 6,
+          "h": 12,
           "x": 6,
-          "y": 3
+          "y": 6
         },
         {
           "shape": "rect",
           "kind": "zone",
           "label": "North team",
           "w": 12,
-          "h": 6,
+          "h": 12,
           "x": 30,
-          "y": 3
+          "y": 6
         },
         {
           "shape": "rect",
           "kind": "zone",
           "label": "South team",
           "w": 12,
-          "h": 6,
+          "h": 12,
           "x": 6,
-          "y": 33
+          "y": 30
         },
         {
           "shape": "rect",
           "kind": "zone",
           "label": "South team",
           "w": 12,
-          "h": 6,
+          "h": 12,
           "x": 30,
-          "y": 33
+          "y": 30
         },
         {
           "shape": "circle",
@@ -184,7 +184,7 @@
           "label": "Records vault",
           "w": 6,
           "h": 5,
-          "x": 5,
+          "x": 7,
           "y": 14
         },
         {
@@ -193,7 +193,7 @@
           "label": "Baron's office",
           "w": 6,
           "h": 5,
-          "x": 31,
+          "x": 29,
           "y": 22
         },
         {
@@ -309,7 +309,7 @@
         {
           "label": "Lift",
           "x": 13.5,
-          "y": 16.5
+          "y": 18
         },
         {
           "label": "Lift",

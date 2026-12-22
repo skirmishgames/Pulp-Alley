@@ -7,7 +7,7 @@
     "author": "Ivan and Claude",
     "tagline": "He has a motorbike and a head start. You have a horse.",
     "setting": "",
-    "version": "1.0",
+    "version": "1.1",
     "background": "Washington on a bright afternoon. A shopping mall on one side of the park, a grand hotel on the other, and between them lawns, hedges, joggers and a mounted police patrol. Salim Abu Aziz, leader of the Crimson Jihad, has just walked out of a meeting that went very badly for the men he brought with him. Now he is on a motorbike, and he knows exactly where he is going: up.\n\nOmega Sector has chased Aziz for weeks, and this is the first time anyone has seen his face. Harry Tasker's team wants him in cuffs before he vanishes again. Aziz's own cell has orders to cover his escape, keep the hunters off him and leave nothing behind that points to the Florida Keys. Both sides are one wrong turn away from losing him in a city of a million people.\n\nThe fight in the mall restroom left two men down, a bag of guns on the wet tiles and a pager skidding across the floor. Aziz's bike is already bouncing down the steps into the park. The hotel's lobby doors stand wide open, the express elevator is running all the way to the rooftop pool, and nobody has told the horse what is about to happen.",
     "hooks": [
       "You are Omega Sector, and the man on the motorbike is the reason you have not slept in a month.",
@@ -80,11 +80,11 @@
     "rules": [
       {
         "name": "On the Run",
-        "text": "While unclaimed, Aziz moves 6\" at the end of each turn, straight toward the elevator door on the hotel's south face and around anything in his way. When he reaches it, place him on the rooftop beside the pool. A character holding Aziz moves no more than 6\" and cannot run. If that character goes down, place Aziz in contact with them: he is unclaimed again and back on the run."
+        "text": "While unclaimed, Aziz moves 6\" at the end of each turn, straight toward the elevator door on the hotel's south face and around anything in his way. When he reaches it, place him on the rooftop beside the pool, where he stays. If he is dropped on the roof, he stays where he is. A character holding Aziz moves no more than 6\" and cannot run. If that character goes down, place Aziz in contact with them: he is unclaimed again and back on the run."
       },
       {
         "name": "Into the Pool",
-        "text": "At the end of Turn 6, score victory points: 4 for Aziz and 1 for each minor plot point. If Aziz is still unclaimed, he leaps off the roof into the pool and is gone: Crimson Jihad scores his 4 points. The league with the most victory points wins. A tie goes to Crimson Jihad."
+        "text": "At the end of Turn 6, score victory points: 4 for Aziz and 1 for each minor plot point. If Aziz is still unclaimed, he guns the bike off the roof, lands in the pool next door and is gone: Crimson Jihad scores his 4 points. The league with the most victory points wins. A tie goes to Crimson Jihad."
       },
       {
         "name": "Twist: Up the Elevator",
@@ -138,8 +138,8 @@
           "label": "Mall steps",
           "w": 5,
           "h": 2,
-          "x": 12,
-          "y": 15
+          "x": 10,
+          "y": 18
         },
         {
           "shape": "rect",
@@ -210,7 +210,7 @@
           "label": "Fire stairs",
           "w": 2,
           "h": 6,
-          "x": 34.5,
+          "x": 31,
           "y": 10
         }
       ],

@@ -11,7 +11,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "The Red Circle is a nightclub and bathhouse in lower Manhattan, owned through three shell companies by Viggo Tarasov. Under the strobe lights there is a dance floor packed wall to wall, a long bar, a VIP lounge and, behind a curtain of steam, a spa with heated pools where the Bratva do business. Tonight Viggo's son Iosef is in those pools, drinking, laughing and telling anyone who will listen about the car he stole.\n\nHe should have checked whose car it was. John Wick has found out where Iosef spends his nights, and he is not here to talk. Viggo's men have their orders: get Iosef out alive, whatever it costs. They cannot drag the boss's son anywhere he does not want to go. They can only clear his path, steer him from the camera room and stand between him and the man hunting him.\n\nThe first shot goes off at the coat check. Iosef hears it over the music, grabs a towel and runs barefoot for the back of the club. Francis the bouncer is still at the VIP door, the manager's safe is open for the night's count and the DJ has no idea anything is wrong. Somewhere across town, Kirill is already on his way.",
     "hooks": [
       "They stole the car and killed the dog. Iosef Tarasov is in the spa, and you are done talking.",
@@ -23,7 +23,7 @@
     ],
     "deployment": {
       "preset": "special",
-      "note": "Wick's Circle deploys within 6\" of the south edge (the club entrance). The Bratva deploy anywhere in the north half of the table, more than 6\" from Iosef. Before deploying, the Bratva set aside one Sidekick or Ally for the twist."
+      "note": "Wick's Circle deploys within 6\" of the south edge (the club entrance). The Bratva deploy anywhere in the north half of the table, more than 6\" from every plot point. Before deploying, the Bratva set aside one Sidekick or Ally for the twist."
     },
     "turnLimit": "6",
     "turnNote": "",
@@ -84,7 +84,7 @@
     "rules": [
       {
         "name": "Run, Iosef",
-        "text": "Iosef answers only to his father, so no Bratva character may claim him. At the end of each turn, unless a Wick's Circle character is in contact with him, move Iosef 4\" toward the nearest open exit by the shortest clear path, around terrain and never into contact with a character. If a league holds the Security Booth, it may move him instead: 0\" to 6\" in any direction, under the same limits. If he reaches an open exit, remove him: he is gone."
+        "text": "Iosef answers only to his father, so no Bratva character may claim him. At the end of each turn, unless a Wick's Circle character is in contact with him, move Iosef 4\" toward the nearest open exit by the shortest clear path, around buildings and terrain that blocks line of sight (other areas do not slow him) and never into contact with a character. If both exits are equally near, the Bratva choose. If a league holds the Security Booth, it may move him instead: 0\" to 6\" in any direction, under the same limits. A Wick's Circle character in contact stops this too. If he reaches an open exit, remove him: he is gone."
       },
       {
         "name": "The Boss's Son",
@@ -96,12 +96,12 @@
       },
       {
         "name": "Campaign: Part 1 of 3",
-        "text": "John Wick is a three-part campaign for two players: one plays Wick's Circle in every part, the other the Tarasov Bratva. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. Played on its own, ignore this rule."
+        "text": "John Wick is a three-part campaign for two players: one plays Wick's Circle in every part, the other the Tarasov Bratva. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. If still tied, the campaign is a draw. Played on its own, ignore this rule."
       }
     ],
     "victory": "See The Boss's Son: Wick's Circle wins by claiming Iosef. The Bratva win if he escapes or is still free at the end of Turn 6.",
     "award": "",
-    "notes": "Read Run, Iosef aloud before deployment, because it decides the game. Iosef starts about 22\" from either exit and runs 4\" a turn, so left alone he slips out around the end of Turn 6. The Security Booth is the swing piece: in Bratva hands it moves him 6\" toward a door, and in Wick's hands it can stop him dead. Francis closes the Back Door for Wick, which is worth a lot when Iosef is already heading north-west. The Bratva cannot touch Iosef, so their whole game is bodies in the way. Engage, block and slow the hunters while he runs. Kirill on Turn 4 lands behind Wick's league, so the Wick player has to choose between finishing the chase and turning to fight. Suggested leagues: Wick's Circle with John Wick against the Tarasov Bratva with Viggo, Kirill set aside.",
+    "notes": "Read Run, Iosef aloud before deployment, because it decides the game. Iosef starts about 22\" from either exit and runs 4\" a turn, so left alone he slips out around the end of Turn 5. The Security Booth is the swing piece: in Bratva hands it moves him 6\" toward a door, and in Wick's hands it can stop him dead. Francis closes the Back Door for Wick, which is worth a lot when Iosef is already heading north-west. The Bratva cannot touch Iosef, so their whole game is bodies in the way. Engage, block and slow the hunters while he runs. Kirill on Turn 4 lands behind Wick's league, so the Wick player has to choose between finishing the chase and turning to fight. Suggested leagues: Wick's Circle with John Wick against the Tarasov Bratva with Viggo, Kirill set aside.",
     "playtest": {
       "status": "needs",
       "feedback": 0,

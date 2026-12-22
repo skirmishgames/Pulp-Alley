@@ -11,7 +11,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "The Adjudicator gave Winston one chance to step down, and he declined over a drink. The New York Continental is now deconsecrated. Armoured High Table teams are pulling up outside in unmarked vans, and Zero's shinobi are already somewhere in the building.\n\nCharon has opened the armoury. John Wick, who was supposed to be a guest, is checking a shotgun. Winston is upstairs behind the doors of his vault with a bottle and a telephone.\n\nAt the top of the building is a room made of glass, where everything can be seen and nothing can be heard. That is where this ends.",
     "hooks": [
       "Hold the hotel until the Table is ready to talk.",
@@ -30,7 +30,7 @@
     "rewards": "5 random Reward cards",
     "table": "3x3",
     "setup": {
-      "terrain": "The hotel on a 3' x 3' table. The glass room (obscuring) is north-centre with glass cases around it. The lobby columns (block line of sight) and front desk (obscuring) fill the middle, the armoury (blocks line of sight) is north-west, the stairs (difficult) east and broken glass (perilous) lies in two patches.",
+      "terrain": "The hotel on a 3' x 3' table. The glass room (obscuring) is north-centre. The lobby columns (block line of sight) and front desk (obscuring) fill the middle, the armoury (blocks line of sight) is north-west, the stairs (difficult) east and broken glass (perilous) lies in two patches.",
       "plotPoints": "Place all five plot points openly, as shown on the map.",
       "rewards": ""
     },
@@ -74,7 +74,7 @@
       {
         "kind": "minor",
         "name": "The Service Lift",
-        "text": "Once per game, the character holding it may be placed anywhere within 6\" of the north edge or the south edge.\n\n**Peril:** The cables groan, and the doors open onto whoever is waiting.\n**Challenge:** Force the gate, work the lever and ride it blind.",
+        "text": "Once per game, when the character holding it activates, instead of moving it may be placed anywhere within 6\" of the north or south edge, not in contact with an enemy. It may still take its action.\n\n**Peril:** The cables groan, and the doors open onto whoever is waiting.\n**Challenge:** Force the gate, work the lever and ride it blind.",
         "tags": [],
         "reward": "",
         "x": 28,
@@ -92,7 +92,7 @@
       },
       {
         "name": "Campaign: Part 3 of 3",
-        "text": "John Wick: Chapter 3 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the High Table. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. Carry-over: the winner of Part 2 draws one extra Fortune card before the first turn. Played on its own, ignore this rule."
+        "text": "John Wick: Chapter 3 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the High Table. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. If still tied, the campaign is a draw. Carry-over: the winner of Part 2 draws one extra Fortune card before the first turn. Played on its own, ignore this rule."
       }
     ],
     "victory": "See Hostile Takeover.",
@@ -207,6 +207,15 @@
           "h": 3,
           "x": 24,
           "y": 13
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Wick's Circle",
+          "x": 18,
+          "y": 33,
+          "w": 36,
+          "h": 6
         }
       ],
       "extras": []

@@ -11,7 +11,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "The new exhibition at a Manhattan museum is a maze of mirrors, coloured light and recorded voices telling visitors to reflect on themselves. Tonight the galleries are full of black suits, and Santino D'Antonio is somewhere in the middle of them.\n\nSantino knows a simple rule: if he can reach the Continental, nobody can touch him there. All he has to do is walk out of the north doors. Ares, who speaks with her hands and fights with a knife, will buy him the time.\n\nThe narrator welcomes you to the installation. The lights turn red. A hundred John Wicks raise their pistols.",
     "hooks": [
       "He does not get to sanctuary.",
@@ -30,7 +30,7 @@
     "rewards": "5 random Reward cards",
     "table": "3x3",
     "setup": {
-      "terrain": "A mirror gallery on a 3' x 3' table. Eight mirror walls (block line of sight) form a staggered maze across the middle. The lit plinths (obscuring) sit between them and the reflecting pool (difficult) is central. The north doors are the Camorra's exit.",
+      "terrain": "A mirror gallery on a 3' x 3' table. Eight mirror walls (block line of sight) form a staggered maze across the middle. The lit plinths (obscuring) sit between them and the reflecting pool (difficult) is central. The North Doors plot point is the Camorra's goal; claiming it is enough, nobody has to leave the table.",
       "plotPoints": "Place all five plot points openly, as shown on the map.",
       "rewards": ""
     },
@@ -96,7 +96,7 @@
       },
       {
         "name": "Campaign: Part 3 of 3",
-        "text": "John Wick: Chapter 2 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the Camorra. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. Carry-over: the winner of Part 2 draws one extra Fortune card before the first turn. Played on its own, ignore this rule."
+        "text": "John Wick: Chapter 2 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the Camorra. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. If still tied, the campaign is a draw. Carry-over: the winner of Part 2 draws one extra Fortune card before the first turn. Played on its own, ignore this rule."
       }
     ],
     "victory": "See Sanctuary.",
@@ -229,6 +229,24 @@
           "h": 3,
           "x": 29,
           "y": 28
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Plinth",
+          "x": 6,
+          "y": 8,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Plinth",
+          "x": 30,
+          "y": 8,
+          "w": 3,
+          "h": 3
         }
       ],
       "extras": []

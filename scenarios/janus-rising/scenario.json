@@ -11,7 +11,7 @@
       "Sci-Fi",
       "Action"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Beneath the Statue of Liberty, in a laboratory the Council swore was closed twenty years ago, the Janus Project is running again. Rows of gestation vats glow across the floor, each holding a man grown from a single template. Janus was built to breed perfect Judges. Tonight it is breeding Rico, and every clone that climbs out of a vat will have his face, his hands and his idea of justice.\n\nRico is Dredd's brother, grown from the same template and sentenced once already for a massacre he still calls justice. He has the lab, Dr. Ilsa Hayden's science and an ABC Warrior with no off switch. Dredd, framed for murder and supposed to be in a prison colony, has Judge Hershey, a hacker who would rather be anywhere else, and one chance. If the clones hatch, the city has a new Council by morning.\n\nThe Judges come in through a flooded service tunnel at the bottom of the island. Rico watches them on the lab monitors and does not bother to sound an alarm. He walks to the master console and starts the hatching cycle early. The first vat drains with a hiss, and something inside it opens its eyes.",
     "hooks": [
       "You are the Judges: shut Janus down, smash the vats and prove who framed Dredd.",
@@ -30,7 +30,7 @@
     "rewards": "5 random Reward cards",
     "table": "3x3",
     "setup": {
-      "terrain": "The Janus laboratory on a 3' x 3' mat. The master console stands on a raised platform at the centre. Six gestation vats, each a 3\" circle, stand in two rows of three: one row 6\" north of the console and one 6\" south of it, with the outer vats 8\" either side of the centre line. The incubator room is against the west side, the cold store against the east side, the records station in the north-east and the open clone pod in the south-west.",
+      "terrain": "The Janus laboratory on a 3' x 3' mat. The master console stands on a raised platform at the centre. Six gestation vats, each a 3\" circle, stand in two rows of three: one row 6\" north of the console and one 6\" south of it, with the outer vats 8\" either side of the centre line. The incubator room is against the west side, the cold store against the east side, the records station in the north-east and the open clone pod in the south-west. The flooded service tunnel along the south edge is difficult.",
       "plotPoints": "The Master Console at the centre, the Janus Schematics at the records station, Technician Voss in the incubator room, the Dredd Sample in the cold store and the First Clone in its pod, as shown on the map.",
       "rewards": "Shuffle 5 Reward cards."
     },
@@ -59,7 +59,7 @@
         "text": "A lab technician who has fed the vats for Rico at gunpoint. While the Judges' league holds him, it chooses which vat hatches each turn, and no vat hatches at the end of the turn he was claimed. While the Janus Conspiracy holds him, two vats hatch each turn instead of one. Worth 1 victory point.\n\n**Peril:** Voss has locked himself in with the life-support pumps running at full pressure, and the seals are screaming.\n**Challenge:** Get the shaking technician to open the door and tell you which vats are closest to waking.",
         "tags": [],
         "reward": "",
-        "x": 6,
+        "x": 6.5,
         "y": 18
       },
       {
@@ -68,13 +68,13 @@
         "text": "The vial of Dredd's DNA that Rico used to frame his brother for murder. Proof of everything. Worth 2 victory points to the Judges' league, 1 to the Janus Conspiracy.\n\n**Peril:** The cold store's cryo vents fire without warning, and the frost burns as badly as fire.\n**Challenge:** Find the right vial among hundreds of identical samples before the cold store's seals give out.",
         "tags": [],
         "reward": "",
-        "x": 30,
+        "x": 29.5,
         "y": 18
       },
       {
         "kind": "minor",
         "name": "The First Clone",
-        "text": "A finished clone standing in an open pod, awake but not yet thinking. While unclaimed, it wanders: at the end of each turn, move it 3\" in a random direction. A character holding it cannot run, because the clone walks at its own pace. Worth 1 victory point.\n\n**Peril:** The clone is stronger than any man in the room and does not yet understand that it can hurt people.\n**Challenge:** Take the clone by the hand and lead it away before it decides which of you is its brother.",
+        "text": "A finished clone standing in an open pod, awake but not yet thinking. While unclaimed, it wanders: at the end of each turn, move it 3\" in a random direction instead of the usual 1d8\", stopping at the table edge. A character holding it cannot run, because the clone walks at its own pace. Worth 1 victory point.\n\n**Peril:** The clone is stronger than any man in the room and does not yet understand that it can hurt people.\n**Challenge:** Take the clone by the hand and lead it away before it decides which of you is its brother.",
         "tags": [
           "Wandering"
         ],
@@ -90,7 +90,7 @@
       },
       {
         "name": "Shut Janus Down",
-        "text": "At the end of Turn 6, score victory points: 3 for the Master Console and 1 for each minor plot point, with the Dredd Sample worth 2 to the Judges' league. The Judges' league also scores 1 for each broken vat. The Janus Conspiracy also scores 1 for each Janus Clone on the table. Most victory points wins. If the leagues tie, the league holding the Master Console wins."
+        "text": "At the end of Turn 6, score victory points: 3 for the Master Console and 1 for each minor plot point, with the Dredd Sample worth 2 to the Judges' league. The Judges' league also scores 1 for each broken vat. The Janus Conspiracy also scores 1 for each Janus Clone on the table. Most victory points wins. If the leagues tie, the league holding the Master Console wins. If nobody holds it, the Janus Conspiracy wins the tie."
       },
       {
         "name": "Twist: Premature Activation",

@@ -11,7 +11,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "The Osaka Continental is a tower of glass, neon and old rules, and its manager, Koji Shimazu, has just broken the one that matters to the High Table. He has taken in John Wick. Koji knows what a friendship like this costs. His daughter Akira, the hotel's concierge, has been telling him all evening.\n\nThe Marquis de Gramont has sent his right-hand man, Chidi, with a small army. He has also sent Caine, a blind assassin who was John's friend and Koji's, and who has a daughter to keep alive. Chidi wants a body. Caine wants it over with.\n\nThe visitors are at the front desk, still being polite. Akira gives the order to evacuate. Nobody on either side has drawn yet, and everybody is choosing where to stand when the hotel stops being neutral ground.",
     "hooks": [
       "Your friend is under your roof. Get him out of this building alive.",
@@ -47,7 +47,7 @@
       {
         "kind": "minor",
         "name": "The Master Key Card",
-        "text": "The concierge's card that opens every door in the hotel. The character holding it may end its move in contact with any guest-room door and be placed in contact with any other door. Its move then ends, but it may still take its action.\n\n**Peril:** Every exit on the desk's screens has a stranger standing beside it.\n**Challenge:** Pull the card from its cradle and reset the locks before they notice.",
+        "text": "The concierge's card that opens every door in the hotel. The character holding it may end its move in contact with any guest-room door and be placed in contact with any other guest-room door. Its move then ends, but it may still take its action.\n\n**Peril:** Every exit on the desk's screens has a stranger standing beside it.\n**Challenge:** Pull the card from its cradle and reset the locks before they notice.",
         "tags": [],
         "reward": "",
         "x": 18,
@@ -88,7 +88,7 @@
       },
       {
         "name": "Out the Service Door",
-        "text": "Wick's Circle wins the moment its Leader claims The Way Out. The High Table wins if the Wick Leader is knocked out, or if The Way Out is unclaimed at the end of Turn 6. Akira Lives: if Wick's Circle wins and Akira is not knocked out, it draws one further Fortune card at the start of Part 2."
+        "text": "Wick's Circle wins the moment its Leader claims The Way Out. The High Table wins if the Wick Leader is knocked out, or if The Way Out is unclaimed at the end of Turn 6. Akira Lives: if Wick's Circle wins with Akira in its league and not knocked out, it draws one further Fortune card at the start of Part 2."
       },
       {
         "name": "Twist: Deconsecrated",
@@ -96,7 +96,7 @@
       },
       {
         "name": "Campaign: Part 1 of 3",
-        "text": "John Wick: Chapter 4 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the High Table. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. Played on its own, ignore this rule."
+        "text": "John Wick: Chapter 4 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the High Table. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. If still tied, the campaign is a draw. Played on its own, ignore this rule."
       }
     ],
     "victory": "See Out the Service Door: Wick's Circle escapes, or the High Table stops him.",

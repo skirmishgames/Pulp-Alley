@@ -12,7 +12,7 @@
       "Heist",
       "Action"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Mid-morning under a freeway on the south side of Los Angeles. An armoured car takes the same service road at the same time every week, carrying, among other things, a packet of bearer bonds that belong to a money launderer named Roger Van Zant. Today a stolen tow truck is waiting at the end of the block with its engine running.\n\nThe crew have timed it to the second. They know how long dispatch takes to notice a silent truck, how long the nearest units need to get through traffic, and which way they are leaving. The only loose part is the new man they hired for the day, who talks too much and likes his gun too much. Across town, a Robbery-Homicide lieutenant is about to be handed the case of his year.\n\nThe tow truck hits broadside at speed. The armoured car goes over on its side, glass everywhere, the guards dazed and bleeding from the ears. A patrol car that happened to be two streets away swings toward the noise. The crew pull their masks down and start the clock.",
     "hooks": [
       "You are the Crew: take the bonds, leave the rest, and be gone before the street fills with cars.",
@@ -85,11 +85,11 @@
     "rules": [
       {
         "name": "Armoured Car Guards",
-        "text": "Two Guards are non-player characters with Level 1 Brawler Backup stats. They are dazed and do nothing in Turn 1. From Turn 2, at the end of each turn, each Guard that is not engaged attacks the closest Crew character within 6\". A knocked-out Guard is removed. The LAPD treat them as friends."
+        "text": "Two Guards are non-player characters with Level 1 Brawler Backup stats. They are dazed and do nothing in Turn 1. From Turn 2, at the end of each turn, each Guard never moves and, if not engaged, attacks the closest Crew character within 6\". A knocked-out Guard is removed. The LAPD treat them as friends."
       },
       {
         "name": "Clear the Scene",
-        "text": "A Crew character may leave the table from the west edge, or the north edge while a Crew character holds the Ambulance Keys. A character that leaves cannot return. At the end of Turn 6, the Crew scores the plot points it carried off: 3 for the Bearer Bonds and 1 for each minor. The LAPD scores the plot points its characters hold, 3 for the Bonds, 2 for the Man Under the Overpass and 1 for each other minor, plus 1 for each Crew character knocked out. Most victory points wins. A tie is a draw."
+        "text": "A Crew character may leave the table from the west edge, or the north edge while a Crew character holds the Ambulance Keys. A character that leaves cannot return. At the end of Turn 6, the Crew scores the plot points it carried off: 3 for the Bearer Bonds and 1 for each minor. The LAPD scores the plot points its characters hold, 3 for the Bonds, 2 for the Man Under the Overpass and 1 for each other minor, plus 1 for each Crew character knocked out. Most victory points wins. A tie is a draw. A plot point carried off the table still counts as held by the Crew."
       },
       {
         "name": "Twist: The New Man",

@@ -12,7 +12,7 @@
       "Crime",
       "Heist"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "The pleasure yacht Velvet Tusk came down hard in the Gorrak Wastes, ploughing a furrow half a kilometre long before it slammed into a canyon wall. Aboard was Maraga the Hutt, queen of three smuggling routes and owner of the most expensive vault core in the Outer Rim. Maraga did not survive. The vault did. Inside it sit her credits, her spice accounts and the codes to every cache she ever filled. Its distress beacon is still screaming.\n\nThree crews heard that beacon, and it does not matter who they are. A bounty hunter guild, a rebel cell short on funds, an Imperial salvage team, a Mandalorian clan or a rival cartel: every one of them knows that whoever walks away with that vault core walks away rich. Nobody brought enough firepower to fight two rivals at once, and nobody trusts anyone enough to share. Each crew has a ship waiting just over the dunes.\n\nThe crews come over the ridges at first light, close enough to see each other's dust. The wreck still smokes. Maraga's majordomo is staggering around the escape pod, the cockpit recorder is blinking and a coaxium tank is leaking by the engines. Inside the hull, what is left of the Hutt's own guard is cutting its way out, and those brutes answer to whoever wears their dead mistress's signet. Nobody wants to be near the hatch when it opens.",
     "hooks": [
       "You are bounty hunters, and Maraga's majordomo has a price on his head.",
@@ -96,11 +96,11 @@
       },
       {
         "name": "Salvage Rights",
-        "text": "At the end of Turn 7, score victory points: 3 for Maraga's Vault Core, 2 for Ree-Lo Vosk, 2 or 1 for the Coaxium Canister and 1 for each other minor plot point. Most victory points wins. If two leagues tie, the one holding more Scenario cards, including Wreck cards, wins."
+        "text": "At the end of Turn 7, score victory points: 3 for Maraga's Vault Core, 2 for Ree-Lo Vosk, 2 or 1 for the Coaxium Canister and 1 for each other minor plot point. Most victory points wins. If leagues tie, the tied league holding more Scenario cards, including Wreck cards, wins; if still tied, roll off."
       },
       {
         "name": "Twist: The Hatch Opens",
-        "text": "End of Turn 3. Three Enforcers burst from the wreck's north hatch. Place them touching the north table edge in front of the wreck. They are non-player characters with Level 2 Brawler Backup stats. They activate after all leagues: each moves 6\" toward the closest character and attacks if able, ignoring the league that holds Maraga's Signet. A knocked-out Enforcer returns at the hatch at the end of the next turn. Any card that deploys an NPC deploys an Enforcer."
+        "text": "End of Turn 3. Three Enforcers burst from the wreck's north hatch. Place them touching the north side of the wreck. They are non-player characters with Level 2 Brawler Backup stats. They activate after all leagues: each moves 6\" toward the closest character and attacks if able, ignoring the league that holds Maraga's Signet. A knocked-out Enforcer returns at the hatch at the end of the next turn. Any card that deploys an NPC deploys an Enforcer. Such an Enforcer appears at the hatch and follows these rules, even before Turn 3."
       }
     ],
     "victory": "See Salvage Rights: victory points, with Ree-Lo Vosk worth 2 and the Coaxium Canister worth 2 if carried home.",
@@ -257,8 +257,8 @@
       "extras": [
         {
           "label": "Hatch (turn 3)",
-          "x": 29,
-          "y": 6
+          "x": 18,
+          "y": 12
         }
       ]
     },

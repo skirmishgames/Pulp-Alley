@@ -193,7 +193,7 @@ function fcSetTile(entry) {
       status.replaceWith(ctl.status);
     };
     if (entry.kind === 'vehicles') {
-      counts.textContent = `${set.vehicles.length} vehicles: ${set.vehicles.map(v => v.formData.name).join(', ')}.`;
+      counts.remove(); // vehicle tiles rely on their summary; Preview shows the list
       done();
       return;
     }

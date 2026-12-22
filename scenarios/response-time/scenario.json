@@ -245,6 +245,7 @@
       "extras": []
     },
     "cards": [],
-    "id": "response-time"
+    "id": "response-time",
+    "art": "art.jpg"
   }
 }

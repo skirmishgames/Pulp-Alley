@@ -119,6 +119,16 @@
       "theme": "James Bond",
       "summary": "Eight vehicles under the Gadgets, Guns and Vehicles rules, from the DB5 and Little Nellie to the villains' cars and helicopter.",
       "added": "2026-12-22"
+    },
+    {
+      "id": "die-cast-garage",
+      "kind": "vehicles",
+      "title": "Die-cast Garage",
+      "file": "fancards/die-cast-garage.json",
+      "author": "Ivan and Claude",
+      "theme": "Die-cast Garage",
+      "summary": "41 vehicles to match a die-cast collection: movie and TV cars, police, delivery, off-road, street cars, a bus and a snowmobile.",
+      "added": "2026-12-22"
     }
   ]
 }

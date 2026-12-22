@@ -28,6 +28,9 @@ const VEH_PRESETS = [
     types: { classical: 'Motorcycle', modern: 'Motorbike', scifi: 'Speeder Bike' } },
   { id: 'sidecar', cat: 'ground', size: 1, pass: 2, rel: 'd6', special: ['Open'], points: 2, family: 'bike',
     types: { classical: 'Motorcycle & Sidecar', modern: 'Sidecar Bike', scifi: 'Twin-Pod Speeder' } },
+  // Snowmobile: not a Gadgets, Guns & Vehicles profile. It is the Motorcycle with a second seat.
+  { id: 'snowmobile', cat: 'ground', size: 1, pass: 2, rel: 'd6', special: ['Nimble', 'Open'], points: 2, family: 'sled',
+    types: { classical: 'Snow Machine', modern: 'Snowmobile', scifi: 'Snow Speeder' } },
   { id: 'roadster', cat: 'ground', size: 2, pass: 2, rel: 'd8', special: [], points: 2, family: 'car',
     types: { classical: 'Roadster', modern: 'Sports Car', scifi: 'Sport Landspeeder' } },
   { id: 'coupe', cat: 'ground', size: 2, pass: 4, rel: 'd8', special: [], points: 2, family: 'car',

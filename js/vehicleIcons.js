@@ -88,6 +88,16 @@ VI.classical = {
     ['l', 'M92,84 L214,84', 2],
     ['c', 160, 44, 5],
   ],
+  snowmobile: [
+    ['b', 'M24,84 Q22,74 34,72 L150,72 Q166,73 170,84 Q166,100 148,100 L42,100 Q26,99 24,84 Z'],
+    ['b', 'M54,74 L58,58 Q60,54 68,54 L112,56 Q118,58 120,66 L126,50 Q130,44 140,44 L162,46 Q196,54 214,76 L208,82 L150,80 L54,78 Z'],
+    ['g', 'M140,44 L156,26 L162,28 L156,46 Z'],
+    ['o', 'M128,48 L118,34 L108,34', 4],
+    ['o', 'M178,78 L188,98 M172,100 L222,100 Q232,99 234,90', 5],
+    ['l', 'M42,86 L150,86 M130,58 L196,70', 2],
+    ['c', 204, 72, 5],
+    ['c', 46, 86, 8], ['c', 82, 86, 8], ['c', 118, 86, 8], ['c', 150, 86, 8],
+  ],
   sled: [
     ['o', 'M14,98 L196,98 Q222,98 226,82 M48,98 L48,90 M100,98 L100,90 M152,98 L152,90', 4],
     ['b', 'M40,90 L40,62 L172,62 L184,90 Z'],
@@ -468,9 +478,9 @@ VI.scifi = {
 
 // Which drawing each profile uses, per style. Missing keys fall back to classical.
 const VEH_ICON_FOR = {
-  classical: { motorcycle: 'bike', sidecar: 'sidecar', roadster: 'sports', coupe: 'car', sedan: 'car', pickup: 'pickup', van: 'van', truck: 'truck', dogsled: 'sled', chariot: 'cart', buggy: 'cart', carriage: 'coach', wagon: 'wagon', coach: 'coach', kayak: 'paddle', canoe: 'paddle', runabout: 'motorboat', launch: 'motorboat', cruiser: 'ship', navallaunch: 'ship', zeppelin: 'blimp', rotorcraft: 'rotor', skyskiff: 'airship', cloudcruiser: 'airship', navalairship: 'airship', ultralight: 'lightplane', singleseat: 'lightplane', twoseater: 'plane2', twinengine: 'bigplane', trimotor: 'bigplane' },
-  modern: { motorcycle: 'bike', sidecar: 'sidecar', roadster: 'sports', coupe: 'sports', sedan: 'car', pickup: 'pickup', van: 'van', truck: 'truck', dogsled: 'sled', kayak: 'motorboat', canoe: 'paddle', runabout: 'motorboat', launch: 'ship', cruiser: 'ship', navallaunch: 'ship', zeppelin: 'blimp', rotorcraft: 'rotor', skyskiff: 'tiltrotor', cloudcruiser: 'rotor', navalairship: 'blimp', ultralight: 'lightplane', singleseat: 'lightplane', twoseater: 'lightplane', twinengine: 'bigplane', trimotor: 'bigplane' },
-  scifi: { motorcycle: 'bike', sidecar: 'sidecar', roadster: 'car', coupe: 'car', sedan: 'car', pickup: 'pickup', van: 'van', truck: 'truck', runabout: 'motorboat', launch: 'ship', cruiser: 'ship', navallaunch: 'ship', zeppelin: 'blimp', rotorcraft: 'rotor', skyskiff: 'airship', cloudcruiser: 'airship', navalairship: 'airship', ultralight: 'lightplane', singleseat: 'lightplane', twoseater: 'plane2', twinengine: 'bigplane', trimotor: 'bigplane' },
+  classical: { motorcycle: 'bike', sidecar: 'sidecar', snowmobile: 'snowmobile', roadster: 'sports', coupe: 'car', sedan: 'car', pickup: 'pickup', van: 'van', truck: 'truck', dogsled: 'sled', chariot: 'cart', buggy: 'cart', carriage: 'coach', wagon: 'wagon', coach: 'coach', kayak: 'paddle', canoe: 'paddle', runabout: 'motorboat', launch: 'motorboat', cruiser: 'ship', navallaunch: 'ship', zeppelin: 'blimp', rotorcraft: 'rotor', skyskiff: 'airship', cloudcruiser: 'airship', navalairship: 'airship', ultralight: 'lightplane', singleseat: 'lightplane', twoseater: 'plane2', twinengine: 'bigplane', trimotor: 'bigplane' },
+  modern: { motorcycle: 'bike', sidecar: 'sidecar', snowmobile: 'snowmobile', roadster: 'sports', coupe: 'sports', sedan: 'car', pickup: 'pickup', van: 'van', truck: 'truck', dogsled: 'sled', kayak: 'motorboat', canoe: 'paddle', runabout: 'motorboat', launch: 'ship', cruiser: 'ship', navallaunch: 'ship', zeppelin: 'blimp', rotorcraft: 'rotor', skyskiff: 'tiltrotor', cloudcruiser: 'rotor', navalairship: 'blimp', ultralight: 'lightplane', singleseat: 'lightplane', twoseater: 'lightplane', twinengine: 'bigplane', trimotor: 'bigplane' },
+  scifi: { motorcycle: 'bike', sidecar: 'sidecar', snowmobile: 'snowmobile', roadster: 'car', coupe: 'car', sedan: 'car', pickup: 'pickup', van: 'van', truck: 'truck', runabout: 'motorboat', launch: 'ship', cruiser: 'ship', navallaunch: 'ship', zeppelin: 'blimp', rotorcraft: 'rotor', skyskiff: 'airship', cloudcruiser: 'airship', navalairship: 'airship', ultralight: 'lightplane', singleseat: 'lightplane', twoseater: 'plane2', twinengine: 'bigplane', trimotor: 'bigplane' },
 };
 
 function vehIconOps(style, presetId) {

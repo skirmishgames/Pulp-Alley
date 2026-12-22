@@ -872,13 +872,13 @@ button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); 
 }
 
 @media print {
-  header.topbar, .site-footer, #backup-reminder-banner, .panel > .gallery-toolbar, main > .panel > p.hint, #tab-designer, #tab-gallery, #tab-rules-index, #tab-adventure { display: none !important; }
+  header.topbar, .site-footer, #backup-reminder-banner, .panel > .gallery-toolbar, main > .panel > p.hint, #tab-print p.hint, #tab-designer, #tab-gallery, #tab-rules-index, #tab-adventure { display: none !important; }
   body { background: white; }
   main { padding: 0; max-width: none; }
   .panel { border: none; padding: 0; background: white; }
   .sheet-stage { padding: 0; background: white; gap: 0; }
   .sheet-page-canvas {
-    width: 210mm; height: 297mm; box-shadow: none;
+    width: var(--paper-w, 210mm); height: var(--paper-h, 297mm); box-shadow: none; page: cardsheet;
     page-break-after: always;
   }
   .sheet-page-canvas:last-of-type { page-break-after: auto; }
@@ -1991,3 +1991,18 @@ button.sc-map-zoom:hover .sc-map-zoom-hint { background: #b52f28; color: #fff; }
 @media (min-width: 980px) {
   .home-hero .home-lead { max-width: 47ch; }
 }
+
+/* ===================== Paper size, phone filters, Rules Index ===================== */
+.paper-select { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; margin: 0; font-size: 13px; color: var(--text-dim); white-space: nowrap; }
+.paper-select select { width: auto; }
+#gallery-filters-btn { display: none; }
+.ri-book-short { display: none; }
+.ri-top { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 20; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+.ri-top[hidden] { display: none; }
+@media (max-width: 760px) {
+  #gallery-filters-btn { display: inline-block; }
+  .gallery-meta:not(.filters-open) > :is(#gallery-sort, #gallery-type-filter, #gallery-theme-filter, #gallery-affiliation-filter, #btn-rename-theme, #btn-rename-affiliation) { display: none; }
+  .ri-book-full { display: none; }
+  .ri-book-short { display: inline; white-space: nowrap; }
+}
+@media print { .ri-top { display: none; } }

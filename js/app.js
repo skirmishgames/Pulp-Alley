@@ -1678,6 +1678,11 @@ const galleryNoMatch = document.getElementById('gallery-no-match');
 const selectedCountEl = document.getElementById('selected-count');
 const selectAllBtn = document.getElementById('select-all-btn');
 const gallerySearchInput = document.getElementById('gallery-search');
+// Phones: sort and filters stay folded behind one button (see styles.css).
+document.getElementById('gallery-filters-btn').addEventListener('click', (e) => {
+  const open = e.currentTarget.closest('.gallery-meta').classList.toggle('filters-open');
+  e.currentTarget.setAttribute('aria-expanded', String(open));
+});
 const galleryThemeFilterSelect = document.getElementById('gallery-theme-filter');
 const galleryAffiliationFilterSelect = document.getElementById('gallery-affiliation-filter');
 const galleryTypeFilterSelect = document.getElementById('gallery-type-filter');
@@ -1931,7 +1936,7 @@ async function refreshGallery() {
 }
 
 // No cap on how many cards can be selected — the Print Sheet fits 9 per
-// physical A4 page (that's a paper-size constant, not a UI limit) and
+// physical page (that's a paper-size constant, not a UI limit) and
 // spills onto as many additional pages as needed (see renderPrintPages()).
 function toggleSelect(id) {
   if (state.selected.has(id)) {
@@ -2071,7 +2076,7 @@ async function loadCardIntoForm(record) {
 }
 
 // ---------------- Print sheet ----------------
-// One 3x3 grid (renderRosterSheet, js/roster.js) is a single physical A4
+// One 3x3 grid (renderRosterSheet, js/roster.js) is a single physical
 // page — 9 cards is a paper-size fact, not a UI cap. More than 9 selected
 // cards now spill onto additional pages instead of being blocked at 9.
 const sheetStage = document.getElementById('sheet-stage');
@@ -2109,7 +2114,7 @@ async function refreshPrintSheet() {
   const selectedIds = [...state.selected];
   const records = selectedIds.map(id => cards.find(c => c.id === id)).filter(Boolean);
   // Associate cards are landscape (see cardRenderer.js's ASSOC_CARD_W/H) —
-  // this A4 sheet's 3x3 grid (js/roster.js) is built entirely around the
+  // this sheet's 3x3 grid (js/roster.js) is built entirely around the
   // portrait Standard Playing Card size, and stretching a landscape PNG
   // into a portrait slot would badly distort it. Fitting landscape cards
   // into (or alongside) this grid is an explicit, deferred follow-up — for
@@ -2140,8 +2145,8 @@ async function refreshPrintSheet() {
   });
 
   printSheetHeading.textContent = (pages.length > 1
-    ? `Print sheet (A4): ${images.length} cards, ${pages.length} pages`
-    : 'Print sheet (A4)') + (skippedAssociates
+    ? `Print sheet (${getPaper().label}): ${images.length} cards, ${pages.length} pages`
+    : `Print sheet (${getPaper().label})`) + (skippedAssociates
       ? `. ${skippedAssociates} Associate card${skippedAssociates === 1 ? '' : 's'} not shown (landscape print sheet support is a planned follow-up)`
       : '');
 
@@ -2159,20 +2164,23 @@ async function refreshPrintSheet() {
 document.getElementById('print-download-png').addEventListener('click', () => {
   if (sheetPageCanvases.length !== 1) return; // guarded by disabling the button above
   const link = document.createElement('a');
-  link.download = 'pulp-alley-roster-a4.png';
+  link.download = `pulp-alley-roster-${getPaper().key}.png`;
   link.href = sheetPageCanvases[0].toDataURL('image/png');
   link.click();
 });
 
 document.getElementById('print-download-pdf').addEventListener('click', () => {
   const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const paper = getPaper();
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: paper.key });
   sheetPageCanvases.forEach((canvas, i) => {
     if (i > 0) doc.addPage();
-    doc.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 210, 297);
+    doc.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, paper.w, paper.h);
   });
-  doc.save('pulp-alley-roster-a4.pdf');
+  doc.save(`pulp-alley-roster-${paper.key}.pdf`);
 });
+
+document.addEventListener('paperchange', () => { if (document.querySelector('#tab-print.active')) refreshPrintSheet(); });
 
 document.getElementById('print-browser').addEventListener('click', () => {
   window.print();
@@ -2695,8 +2703,9 @@ document.getElementById('roster-download-pdf').addEventListener('click', () => {
 
 function downloadRosterPDF(data) {
   const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-  const marginX = 18, marginTop = 20, marginBottom = 18, pageW = 210, pageH = 297;
+  const paper = getPaper();
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: paper.key });
+  const marginX = 18, marginTop = 20, marginBottom = 18, pageW = paper.w, pageH = paper.h;
   const contentW = pageW - marginX * 2;
   let y = marginTop;
 

@@ -312,13 +312,14 @@ function scBannerPNG(sc) {
 async function scBuildPDF(sc, opts = {}) {
   await scLoadFonts();
   const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-  const M = 15, W = 180, BOTTOM = 280;
+  const paper = getPaper();
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: paper.key });
+  const W = 180, M = (paper.w - W) / 2, BOTTOM = paper.h - 17;
   const INK = [36, 27, 19], OLIVE = [107, 97, 36], RED = [181, 47, 40], DIM = [100, 83, 63];
   let y = M;
   const footer = () => {
     doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(...DIM);
-    doc.text(`${sc.title || 'Untitled scenario'}${sc.author ? ' by ' + sc.author : ''}, version ${sc.version || '1.0'}. Fan-made scenario for Pulp Alley (Pulp Alley © David Phipps). Made with Pulp Alley Workshop, pulpalley.skirmishgames.app`, M, 290, { maxWidth: W });
+    doc.text(`${sc.title || 'Untitled scenario'}${sc.author ? ' by ' + sc.author : ''}, version ${sc.version || '1.0'}. Fan-made scenario for Pulp Alley (Pulp Alley © David Phipps). Made with Pulp Alley Workshop, pulpalley.skirmishgames.app`, M, paper.h - 7, { maxWidth: W });
   };
   const newPage = () => { footer(); doc.addPage(); y = M; };
   const need = (h) => { if (y + h > BOTTOM) newPage(); };
@@ -422,17 +423,17 @@ async function scBuildPDF(sc, opts = {}) {
   if (sc.notes) { section("Designer's notes"); para(sc.notes, { size: 9.5 }); }
   footer();
 
-  // Card pages, 9 to an A4 page with crop marks; Adventure card backs follow, mirrored.
+  // Card pages, 9 to a page with crop marks; Adventure card backs follow, mirrored.
   const cards = sc.cards.filter(c => c.png);
   if (cards.length) {
     const imgs = await Promise.all(cards.map(c => /^data:/.test(c.png) ? c.png : scToDataURL((opts.cardsBase || '') + c.png)));
-    const CW = 63.5, CH = 88.9, X0 = (210 - CW * 3) / 2, Y0 = (297 - CH * 3) / 2;
+    const CW = 63.5, CH = 88.9, X0 = (paper.w - CW * 3) / 2, Y0 = (paper.h - CH * 3) / 2, edge = paperMarkStart(Y0);
     const marks = () => {
       doc.setDrawColor(90); doc.setLineWidth(0.2);
       for (let i = 0; i <= 3; i++) {
         const xx = X0 + i * CW, yy = Y0 + i * CH;
-        doc.line(xx, 4, xx, Y0 - 2); doc.line(xx, 293, xx, Y0 + CH * 3 + 2);
-        doc.line(4, yy, X0 - 2, yy); doc.line(206, yy, X0 + CW * 3 + 2, yy);
+        doc.line(xx, edge, xx, Y0 - 1); doc.line(xx, paper.h - edge, xx, Y0 + CH * 3 + 1);
+        doc.line(4, yy, X0 - 2, yy); doc.line(paper.w - 4, yy, X0 + CW * 3 + 2, yy);
       }
     };
     const backs = {};
@@ -558,7 +559,7 @@ function scRenderDesign() {
   if (!SC.cur) {
     root.appendChild(scH('div', { class: 'panel sc-empty' },
       scH('h3', {}, 'Write your own scenario'),
-      scH('p', {}, 'Scenario Design follows the shape of the official scenarios: background, at a glance, set-up, plot points, special rules, wrap-up and a map. It saves as you type, prints as an A4 PDF, and can be shared with other fans.'),
+      scH('p', {}, 'Scenario Design follows the shape of the official scenarios: background, at a glance, set-up, plot points, special rules, wrap-up and a map. It saves as you type, prints as a PDF, and can be shared with other fans.'),
       scH('div', { class: 'sc-row' },
         scH('button', { type: 'button', class: 'btn-primary', onclick: () => scStartNew() }, '＋ Start a new scenario'),
         scH('button', { type: 'button', class: 'btn-secondary', onclick: () => activateTab('scenario-guide') }, 'Read the design guide'),
@@ -793,6 +794,7 @@ function scRenderMapPanel(side) {
       checks.length ? scH('ul', {}, checks.map(c => scH('li', { class: c.level }, c.msg))) : scH('p', { class: 'sc-ok' }, '✓ Ready to print and share.'))));
   side.appendChild(scH('div', { class: 'panel sc-actions', style: 'order:11' },
     scH('button', { type: 'button', class: 'btn-primary', id: 'sc-pdf', onclick: async (e) => { const b = e.currentTarget; b.disabled = true; try { await scSaveNow(); await scPrint(sc); } finally { b.disabled = false; } } }, '⬇ Print PDF'),
+    paperSelect(),
     scH('button', { type: 'button', class: 'btn-secondary', id: 'sc-preview', onclick: () => scPreview(sc) }, '👁 Preview'),
     scH('button', { type: 'button', class: 'btn-secondary', onclick: () => scDownloadJSON(scPackage(sc), scSlug(sc.title) + '.pulp-scenario.json') }, '⬇ Export file'),
     scH('button', { type: 'button', class: 'btn-secondary', onclick: () => { SC.submitId = sc.id; activateTab('submit'); } }, '✉ Submit')));
@@ -1053,7 +1055,7 @@ async function scOpenFan(id) {
   root.appendChild(scH('div', { class: 'panel sc-credit' },
     scH('p', {}, scH('strong', {}, e.title), ' by ', e.author || 'unknown', '. ', e.license || 'Shared for free, personal use.'),
     e.campaign ? scH('p', {}, scCampaignBadge(e.campaign), ' ' + e.campaign.name) : null,
-    scH('div', { class: 'sc-row' }, pdfBtn, copyBtn, linkBtn)));
+    scH('div', { class: 'sc-row' }, paperSelect(), pdfBtn, copyBtn, linkBtn)));
   root.appendChild(scH('div', { class: 'panel sc-reader-panel', html: scReaderHTML(sc, { cardsBase: base }) }));
   root.appendChild(scPlaytestPanel(Object.assign({}, sc, { author: e.author })));
   window.scrollTo(0, 0);

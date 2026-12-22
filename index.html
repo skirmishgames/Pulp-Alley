@@ -36,11 +36,11 @@
         <button class="tab-btn" data-tab="designer">Character Cards</button>
         <button class="tab-btn" data-tab="adventure">Adventure Cards</button>
         <button class="tab-btn" data-tab="vehicles">Vehicle Cards</button>
-        <button class="tab-btn" data-tab="fan-cards">Fan Made Cards</button>
         <button class="tab-btn" data-tab="dividers">Binder Dividers</button>
       </div>
     </div>
     <button class="tab-btn top-tab" data-tab="gallery">My Cards</button>
+    <button class="tab-btn top-tab" data-tab="fan-cards">Fan Made Cards</button>
     <button class="tab-btn top-tab" data-tab="roster">League Roster</button>
     <div class="menu" data-menu="scenarios">
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-scenarios">Scenarios</button>
@@ -100,7 +100,7 @@
       <li><span><strong>Make your cast.</strong> Leaders, Sidekicks, Allies, Followers, Gangs and villains, with stats and abilities filled in from the Core Rules.</span></li>
       <li><span><strong>Build your league.</strong> Pick colleagues and perks, and the roster checks the slots for you.</span></li>
       <li><span><strong>Pick a scenario.</strong> Play one shared by other fans, or write your own with a map, plot points and twists.</span></li>
-      <li><span><strong>Print and play.</strong> Cards print at real size, 9 to an A4 page with crop marks.</span></li>
+      <li><span><strong>Print and play.</strong> Cards print at real size, 9 to an A4 or US Letter page with crop marks.</span></li>
     </ol>
   </div>
 
@@ -121,7 +121,7 @@
         <a class="home-tile" href="#roster"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17.5" rx="1.5"/><path d="M9 4V2.5h6V4"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4.5"/></svg><span class="home-tile-title">League Roster</span><span class="home-tile-text">Build a league from your cards and check the 10 roster slots.</span></a>
         <a class="home-tile" href="#fan-cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="11" height="15" rx="1.5"/><rect x="9.5" y="3" width="11" height="15" rx="1.5"/><path d="M15 8.5l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/></svg><span class="home-tile-title">Fan Made Cards</span><span class="home-tile-text">Ready-made card sets to add to My Cards.</span></a>
         <a class="home-tile" href="#dividers"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="13" height="18" rx="1.5"/><path d="M17 6h3v4h-3M17 12h3v4h-3"/></svg><span class="home-tile-title">Binder Dividers</span><span class="home-tile-text">Divider cards in four themes, as a PDF.</span></a>
-        <a class="home-tile" href="#print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="1.5"/><rect x="7" y="13" width="10" height="8"/></svg><span class="home-tile-title">Print</span><span class="home-tile-text">Lay saved cards out 9 to an A4 page.</span></a>
+        <a class="home-tile" href="#print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="1.5"/><rect x="7" y="13" width="10" height="8"/></svg><span class="home-tile-title">Print</span><span class="home-tile-text">Lay saved cards out 9 to a page.</span></a>
       </div>
     </section>
     <section class="panel home-group home-g-scen">
@@ -346,12 +346,12 @@
              Might/Finesse/Cunning — matching the two colour-banded groups
              on the printed card instead of splitting that grouping across
              both columns. -->
-        <div class="stat-row" data-stat="brawl"><span>Brawl</span><select class="stat-n"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select><span class="d">d</span><select class="stat-d"><option>0</option><option>6</option><option selected>8</option><option>10</option><option>12</option></select></div>
-        <div class="stat-row" data-stat="might"><span>Might</span><select class="stat-n"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select><span class="d">d</span><select class="stat-d"><option>0</option><option>6</option><option selected>8</option><option>10</option><option>12</option></select></div>
-        <div class="stat-row" data-stat="shoot"><span>Shoot</span><select class="stat-n"><option>0</option><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select><span class="d">d</span><select class="stat-d"><option>0</option><option>6</option><option>8</option><option selected>10</option><option>12</option></select></div>
-        <div class="stat-row" data-stat="finesse"><span>Finesse</span><select class="stat-n"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select><span class="d">d</span><select class="stat-d"><option>0</option><option>6</option><option>8</option><option selected>10</option><option>12</option></select></div>
-        <div class="stat-row" data-stat="dodge"><span>Dodge</span><select class="stat-n"><option>0</option><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select><span class="d">d</span><select class="stat-d"><option>0</option><option>6</option><option>8</option><option selected>10</option><option>12</option></select></div>
-        <div class="stat-row" data-stat="cunning"><span>Cunning</span><select class="stat-n"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select><span class="d">d</span><select class="stat-d"><option>0</option><option>6</option><option>8</option><option selected>10</option><option>12</option></select></div>
+        <div class="stat-row" data-stat="brawl"><span>Brawl</span><select class="stat-n" aria-label="Brawl number of dice"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select><span class="d">d</span><select class="stat-d" aria-label="Brawl die type"><option>0</option><option>6</option><option selected>8</option><option>10</option><option>12</option></select></div>
+        <div class="stat-row" data-stat="might"><span>Might</span><select class="stat-n" aria-label="Might number of dice"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select><span class="d">d</span><select class="stat-d" aria-label="Might die type"><option>0</option><option>6</option><option selected>8</option><option>10</option><option>12</option></select></div>
+        <div class="stat-row" data-stat="shoot"><span>Shoot</span><select class="stat-n" aria-label="Shoot number of dice"><option>0</option><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select><span class="d">d</span><select class="stat-d" aria-label="Shoot die type"><option>0</option><option>6</option><option>8</option><option selected>10</option><option>12</option></select></div>
+        <div class="stat-row" data-stat="finesse"><span>Finesse</span><select class="stat-n" aria-label="Finesse number of dice"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select><span class="d">d</span><select class="stat-d" aria-label="Finesse die type"><option>0</option><option>6</option><option>8</option><option selected>10</option><option>12</option></select></div>
+        <div class="stat-row" data-stat="dodge"><span>Dodge</span><select class="stat-n" aria-label="Dodge number of dice"><option>0</option><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select><span class="d">d</span><select class="stat-d" aria-label="Dodge die type"><option>0</option><option>6</option><option>8</option><option selected>10</option><option>12</option></select></div>
+        <div class="stat-row" data-stat="cunning"><span>Cunning</span><select class="stat-n" aria-label="Cunning number of dice"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select><span class="d">d</span><select class="stat-d" aria-label="Cunning die type"><option>0</option><option>6</option><option>8</option><option selected>10</option><option>12</option></select></div>
         <div id="stat-warnings" class="roster-warnings" role="status"></div>
         <div class="stat-grid-actions fieldset-tools">
           <button type="button" id="reset-stats" class="btn-ghost stat-reset-btn">↺ Reset</button>
@@ -413,18 +413,19 @@
     <div class="gallery-toolbar">
       <h2>My Cards</h2>
       <div class="gallery-meta">
-        <input type="text" id="gallery-search" class="gallery-search" placeholder="🔍 Search by name…">
-        <select id="gallery-sort" class="theme-filter-select" title="Sort My Cards">
+        <input type="text" id="gallery-search" class="gallery-search" placeholder="🔍 Search by name…" aria-label="Search by name">
+        <button type="button" id="gallery-filters-btn" class="btn-secondary" aria-expanded="false">Filters</button>
+        <select id="gallery-sort" class="theme-filter-select" aria-label="Sort" title="Sort My Cards">
           <option value="name">Sort: Name</option>
           <option value="latest">Sort: Latest</option>
         </select>
         <select id="gallery-type-filter" class="theme-filter-select" aria-label="Filter by card type"></select>
-        <select id="gallery-theme-filter" class="theme-filter-select">
+        <select id="gallery-theme-filter" class="theme-filter-select" aria-label="Filter by theme">
           <option value="">All Themes</option>
         </select>
         <button id="btn-rename-theme" class="btn-secondary" type="button" disabled title="Pick a Theme above first">✎ Rename Theme</button>
         <span id="theme-rename-status" class="hint" style="margin:0"></span>
-        <select id="gallery-affiliation-filter" class="theme-filter-select" title="Follows the Theme filter. Pick a Theme first to narrow this to its Affiliations">
+        <select id="gallery-affiliation-filter" class="theme-filter-select" aria-label="Filter by affiliation" title="Follows the Theme filter. Pick a Theme first to narrow this to its Affiliations">
           <option value="">All Affiliations</option>
         </select>
         <button id="btn-rename-affiliation" class="btn-secondary" type="button" disabled title="Pick an Affiliation above first">✎ Rename Affiliation</button>
@@ -525,7 +526,7 @@
       <div class="print-head">
         <button type="button" id="btn-print-back" class="btn-ghost" title="Back to My Cards to change the selection">← My Cards</button>
         <button class="tab-btn" data-tab="print" style="display:none" tabindex="-1" aria-hidden="true">Print</button>
-        <h2 id="print-sheet-heading">Print sheet (A4)</h2>
+        <h2 id="print-sheet-heading">Print sheet</h2>
       </div>
       <div class="gallery-meta">
         <button id="print-download-png" class="btn-secondary">⬇ Download PNG</button>
@@ -534,7 +535,7 @@
         <a id="print-dividers" class="btn-secondary about-link" href="#dividers" title="Divider cards for every card type, in four themes">Binder dividers</a>
       </div>
     </div>
-    <p class="hint">Cards render at true Standard Playing Card size (2.5″ × 3.5″) on A4 pages with crop marks, 9 per page. Select more than 9 in My Cards and they spill onto more pages. Print at 100% scale (“Actual size”), not “Fit to page”.</p>
+    <p class="hint">Cards render at true Standard Playing Card size (2.5″ × 3.5″) with crop marks, 9 per page. Select more than 9 in My Cards and they spill onto more pages. Print at 100% scale (“Actual size”), not “Fit to page”.</p>
     <p class="hint">Binder dividers (PDF): one card for each character type (Leader, Sidekick, Ally, Follower, Villain, Creature, Gang, Fireteam, Custom and Associate) to separate your cards in a binder. Same size and printing as above.</p>
     <div class="sheet-stage" id="sheet-stage"></div>
   </div>
@@ -681,7 +682,7 @@
         <button type="button" id="ac-select-all" class="btn-secondary">Select all</button>
         <button type="button" id="ac-pdf" class="btn-primary">Print selected (PDF)</button>
       </div>
-      <p class="hint">PDF: A4, 9 cards per page with crop marks. Fronts first, then backs (flipped for double-sided printing). Print at 100%.</p>
+      <p class="hint">PDF: A4 or US Letter, 9 cards per page with crop marks. Fronts first, then backs (flipped for double-sided printing). Print at 100%.</p>
       <div id="ac-list" class="ac-list"></div>
       <p id="ac-empty" class="hint">No Adventure cards yet. Build one and press Save.</p>
     </div>
@@ -840,7 +841,7 @@
         <button type="button" id="vc-select-all" class="btn-secondary">Select all</button>
         <button type="button" id="vc-pdf" class="btn-primary">Print selected (PDF)</button>
       </div>
-      <p class="hint">PDF: A4 with crop marks. Standard cards 9 to a page, Tarot and Large 4 to a page. Each size gets its own pages. Print at 100%.</p>
+      <p class="hint">PDF: A4 or US Letter with crop marks. Standard cards 9 to a page, Tarot and Large 4 to a page. Each size gets its own pages. Print at 100%.</p>
       <div id="vc-list" class="ac-list"></div>
       <p id="vc-empty" class="hint">No vehicles yet. Build one and press Save.</p>
     </div>
@@ -865,7 +866,7 @@
         <button id="btn-qr-save-pdf" class="btn-primary">⬇ Save as PDF</button>
       </div>
     </div>
-    <p class="hint">A two-page cheat sheet distilled from the Core Rules, Terms &amp; Flow, and the official Action Sequence reference: everything you need at the table without opening the rulebook. Save as PDF and print on two sheets of US Letter.</p>
+    <p class="hint">A two-page cheat sheet distilled from the Core Rules, Terms &amp; Flow, and the official Action Sequence reference: everything you need at the table without opening the rulebook. Save as PDF and print on two sheets.</p>
 
     <div id="qr-sheets"></div>
   </div>
@@ -898,6 +899,7 @@
         <tbody id="ri-body"></tbody>
       </table>
     </div>
+    <button type="button" id="ri-top" class="btn-primary ri-top" hidden>↑ Top</button>
     <p id="ri-empty" class="hint" style="display:none">No keywords match. Try a shorter word or clear the book and type filters.</p>
   </div>
 </section>
@@ -1147,7 +1149,7 @@
       <h2>About Pulp Alley Workshop</h2>
       <p>Pulp Alley Workshop is a free, unofficial toolkit for <strong>Pulp Alley 2nd Edition</strong>, the pulp adventure skirmish game by David Phipps. Make Leaders, Sidekicks, Allies, Followers and Gangs, plus Associates and Villain or Creature NPCs. Picking a Card Type fills in Level, Health and starting dice under the Core Rules (pp. 8-9), and the Ability Library holds 153 abilities and 41 Background Perks to build from.</p>
       <p>League Roster checks your league against the Core Rules roster slots (p. 8), Print lays saved cards out for cutting, Adventure Cards lets you design your own Challenge, Peril, Reward and Spoiler cards for scenarios, and Quick Reference gives you a two-page cheat sheet for the table.</p>
-      <p>Scenarios lets you write your own scenarios in the shape of the official ones, with a map, plot points, special rules and attached NPC and Reward cards, then print them as an A4 PDF. Fan scenarios holds scenarios shared by other players, and Submit explains how to send yours in.</p>
+      <p>Scenarios lets you write your own scenarios in the shape of the official ones, with a map, plot points, special rules and attached NPC and Reward cards, then print them as a PDF. Fan scenarios holds scenarios shared by other players, and Submit explains how to send yours in.</p>
     </div>
 
     <div class="about-block">
@@ -1178,7 +1180,7 @@
       <h2>Good to know</h2>
       <ul class="about-list">
         <li>Your cards and rosters are saved in this browser only. Nothing is uploaded. Use Export Backup to keep a copy or move to another computer, and Recently Deleted to restore anything removed in the last 30 days.</li>
-        <li>Cards print at standard playing card size, 2.5 x 3.5 in (63.5 x 88.9 mm), nine to an A4 page with crop marks. Print the PDF at 100% (actual size), not "Fit to page".</li>
+        <li>Cards print at standard playing card size, 2.5 x 3.5 in (63.5 x 88.9 mm), nine to an A4 or US Letter page with crop marks. Print the PDF at 100% (actual size), not "Fit to page".</li>
         <li>Fonts and the PDF library ship with the app, so nothing loads from an outside server.</li>
         <li>The roster check applies the Core Rules roster slots as written. Agree custom characters with your opponent before play.</li>
       </ul>
@@ -1354,6 +1356,7 @@
 <script src="js/vendor/jspdf.umd.min.js"></script>
 <script src="js/cardRenderer.js"></script>
 <script src="js/db.js"></script>
+<script src="js/paper.js"></script>
 <script src="js/roster.js"></script>
 <script src="js/abilitiesData.js"></script>
 <script src="js/abilityTags.js"></script>

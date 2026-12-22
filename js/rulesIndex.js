@@ -22,6 +22,7 @@
   }
 
   const BOOK_ORDER = ['core', 'ggv', 'vice'];
+  const BOOK_SHORT = { core: 'Core', ggv: 'GG&amp;V', vice: 'Vice Alley' };
   const QS = (typeof RULES_QUICKSTART !== 'undefined') ? RULES_QUICKSTART : {};
   // Only Core Rules rows carry Quickstart text, so the Core page is always
   // there to send the reader to the full rule.
@@ -155,7 +156,7 @@
       const also = r.also && r.also.length ? `<span class="ri-also">also p. ${r.also.join(', ')}</span>` : '';
       return `<tr data-book="${r.book}"${qs ? ' data-qs="1"' : ''}><td><span class="ri-term">${highlight(r.term, tokens)}</span>` +
         `<span class="ri-type-tag">${escapeHtml(r.type)}</span>${qsBtn}</td>` +
-        `<td>${escapeHtml(RULES_INDEX_BOOKS[r.book])}</td>` +
+        `<td><span class="ri-book-full">${escapeHtml(RULES_INDEX_BOOKS[r.book])}</span><span class="ri-book-short">${BOOK_SHORT[r.book]}</span></td>` +
         `<td class="ri-page">p. <strong>${r.page}</strong>${also}</td>` +
         `<td class="ri-section">${escapeHtml(r.section)}</td></tr>` + (open ? detailHtml(r, qs) : '');
     }).join('');
@@ -193,6 +194,11 @@
     render();
   });
   bookEl.addEventListener('change', render);
+  const topBtn = document.getElementById('ri-top');
+  const showTop = () => { topBtn.hidden = !(window.scrollY > 700 && document.querySelector('#tab-rules-index.active')); };
+  topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  window.addEventListener('scroll', showTop, { passive: true });
+  document.addEventListener('tabchange', showTop);
   typeEl.addEventListener('change', render);
   render();
 })();

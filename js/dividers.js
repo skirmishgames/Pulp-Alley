@@ -1,5 +1,5 @@
 // dividers.js: the Binder Dividers page. Pick a theme and a style, tick the
-// dividers you want, and download them as an A4 PDF: 3 x 3 cards of
+// dividers you want, and download them as an A4 or US Letter PDF: 3 x 3 cards of
 // 63.5 x 88.9 mm with crop marks, printed at 100%. Everything is drawn in the
 // browser from dividerData.js, dividerIcons.js and dividerRenderer.js.
 // The last theme, style and selection are remembered in this browser.
@@ -32,7 +32,7 @@ function dvBuild() {
   <div class="panel about-panel dv-panel">
     <div class="about-block">
       <h2>Binder dividers</h2>
-      <p>Divider cards for keeping your printed cards in a binder or deck box. Pick a theme and a style, tick the dividers you want, then download a PDF. Cards are standard size, 2.5 x 3.5 in (63.5 x 88.9 mm), nine to an A4 page with crop marks. Print at 100% (actual size).</p>
+      <p>Divider cards for keeping your printed cards in a binder or deck box. Pick a theme and a style, tick the dividers you want, then download a PDF. Cards are standard size, 2.5 x 3.5 in (63.5 x 88.9 mm), nine to an A4 or US Letter page with crop marks. Print at 100% (actual size).</p>
     </div>
     <div class="about-block dv-controls">
       <div class="dv-row"><span class="dv-label">Theme</span><div class="dv-chips" id="dv-themes" role="radiogroup" aria-label="Theme"></div></div>
@@ -126,14 +126,15 @@ async function dvDownloadPDF() {
   status.textContent = 'Making the PDF…';
   await loadDividerFonts().catch(() => null);
   const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-  const CW = 63.5, CH = 88.9, X0 = (210 - CW * 3) / 2, Y0 = (297 - CH * 3) / 2;
+  const paper = getPaper();
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: paper.key });
+  const CW = 63.5, CH = 88.9, X0 = (paper.w - CW * 3) / 2, Y0 = (paper.h - CH * 3) / 2;
   const marks = () => {
     doc.setDrawColor(90); doc.setLineWidth(0.2);
     for (let i = 0; i <= 3; i++) {
       const x = X0 + i * CW, y = Y0 + i * CH;
-      doc.line(x, 4, x, Y0 - 2); doc.line(x, 297 - 4, x, Y0 + CH * 3 + 2);
-      doc.line(4, y, X0 - 2, y); doc.line(210 - 4, y, X0 + CW * 3 + 2, y);
+      doc.line(x, paperMarkStart(Y0), x, Y0 - 1); doc.line(x, paper.h - paperMarkStart(Y0), x, Y0 + CH * 3 + 1);
+      doc.line(4, y, X0 - 2, y); doc.line(paper.w - 4, y, X0 + CW * 3 + 2, y);
     }
   };
   const cv = document.createElement('canvas');

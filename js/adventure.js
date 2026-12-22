@@ -1,7 +1,7 @@
 // adventure.js
 // Adventure Cards tab: build Challenge / Peril / Reward / Spoiler cards,
 // save them to an Adventure Deck (own IndexedDB store, see
-// db.js), download PNGs and print a double-sided A4 PDF.
+// db.js), download PNGs and print a double-sided PDF.
 // Rendering lives in adventureRenderer.js. Loaded after app.js so it can
 // use escapeHtml / escapeAttr / slugify / refreshTrashBadge from there.
 
@@ -252,21 +252,22 @@ async function advDownloadPNG(side) {
   advDownloadCanvas(c, `${base}-${side}.png`);
 }
 
-// A4, 3 x 3 cards of 63.5 x 88.9 mm. Page 1 fronts, page 2 backs mirrored
+// 3 x 3 cards of 63.5 x 88.9 mm. Page 1 fronts, page 2 backs mirrored
 // left to right so a long-edge duplex print lines up with the fronts.
 async function advDownloadPDF() {
   const picked = advState.records.filter(r => advState.selected.has(r.id));
   if (!picked.length) { advFlash('Select at least one card in the deck first.'); return; }
   await advLoadFonts();
   const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-  const CW = 63.5, CH = 88.9, X0 = (210 - CW * 3) / 2, Y0 = (297 - CH * 3) / 2;
+  const paper = getPaper();
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: paper.key });
+  const CW = 63.5, CH = 88.9, X0 = (paper.w - CW * 3) / 2, Y0 = (paper.h - CH * 3) / 2;
   const marks = () => {
     doc.setDrawColor(90); doc.setLineWidth(0.2);
     for (let i = 0; i <= 3; i++) {
       const x = X0 + i * CW, y = Y0 + i * CH;
-      doc.line(x, 4, x, Y0 - 2); doc.line(x, 297 - 4, x, Y0 + CH * 3 + 2);
-      doc.line(4, y, X0 - 2, y); doc.line(210 - 4, y, X0 + CW * 3 + 2, y);
+      doc.line(x, paperMarkStart(Y0), x, Y0 - 1); doc.line(x, paper.h - paperMarkStart(Y0), x, Y0 + CH * 3 + 1);
+      doc.line(4, y, X0 - 2, y); doc.line(paper.w - 4, y, X0 + CW * 3 + 2, y);
     }
   };
   const backCache = {};

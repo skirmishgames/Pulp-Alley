@@ -2,7 +2,7 @@
 // Vehicle Cards tab: build a vehicle from a Gadgets, Guns & Vehicles
 // profile, add armor, guns and modifications, pick a style (Classical
 // pulp, Modern, Sci-fi) and a card size, save to My Vehicles (own
-// IndexedDB store, see db.js), download a PNG and print an A4 PDF.
+// IndexedDB store, see db.js), download a PNG and print a PDF.
 // Data and rules: vehicleData.js. Drawing: vehicleRenderer.js.
 // Loaded after app.js and adventure.js (uses escapeHtml, escapeAttr,
 // slugify, refreshTrashBadge, advLoadImageFile).
@@ -351,7 +351,7 @@ async function vehDownloadPNG() {
   }, 'image/png');
 }
 
-// A4 pages, one card size per page, with crop marks. Standard: 3 x 3,
+// One card size per page, with crop marks. Standard: 3 x 3,
 // Tarot and Large: 2 x 2. Cards are re-drawn from their form data so the
 // PDF always matches the current renderer.
 async function vehDownloadPDF() {
@@ -359,7 +359,8 @@ async function vehDownloadPDF() {
   if (!picked.length) { vehFlash('Select at least one vehicle first.'); return; }
   await vehLoadFonts();
   const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const paper = getPaper();
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: paper.key });
   const groups = { standard: [], tarot: [], large: [] };
   for (const r of picked) {
     let imgEl = null;
@@ -372,13 +373,13 @@ async function vehDownloadPDF() {
     if (!list.length) return;
     const S = VEH_CARD_SIZES[key];
     const per = S.perRow * S.perCol;
-    const X0 = (210 - S.mmW * S.perRow) / 2, Y0 = (297 - S.mmH * S.perCol) / 2;
+    const X0 = (paper.w - S.mmW * S.perRow) / 2, Y0 = (paper.h - S.mmH * S.perCol) / 2;
     for (let i = 0; i < list.length; i += per) {
       if (!first) doc.addPage();
       first = false;
       doc.setDrawColor(90); doc.setLineWidth(0.2);
-      for (let c = 0; c <= S.perRow; c++) { const x = X0 + c * S.mmW; doc.line(x, 4, x, Y0 - 2); doc.line(x, 297 - 4, x, Y0 + S.mmH * S.perCol + 2); }
-      for (let rr = 0; rr <= S.perCol; rr++) { const y = Y0 + rr * S.mmH; doc.line(4, y, X0 - 2, y); doc.line(210 - 4, y, X0 + S.mmW * S.perRow + 2, y); }
+      for (let c = 0; c <= S.perRow; c++) { const x = X0 + c * S.mmW; doc.line(x, paperMarkStart(Y0), x, Y0 - 1); doc.line(x, paper.h - paperMarkStart(Y0), x, Y0 + S.mmH * S.perCol + 1); }
+      for (let rr = 0; rr <= S.perCol; rr++) { const y = Y0 + rr * S.mmH; doc.line(4, y, X0 - 2, y); doc.line(paper.w - 4, y, X0 + S.mmW * S.perRow + 2, y); }
       list.slice(i, i + per).forEach((url, n) => doc.addImage(url, 'PNG', X0 + (n % S.perRow) * S.mmW, Y0 + Math.floor(n / S.perRow) * S.mmH, S.mmW, S.mmH, undefined, 'FAST'));
     }
   });

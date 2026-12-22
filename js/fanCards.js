@@ -8,7 +8,7 @@
 // Sets ship without art: each card is drawn here, on the reader's own
 // browser, as it is added.
 
-const FC_TYPE_ORDER = ['Leader', 'Sidekick', 'Ally', 'Follower', 'Gang'];
+const FC_TYPE_ORDER = ['Leader', 'Sidekick', 'Ally', 'Follower', 'Gang', 'Creature', 'Villain', 'Associate', 'Custom'];
 let fcIndexCache = null;
 const fcSetCache = {};
 // Card images drawn for the preview, reused when the set is added.

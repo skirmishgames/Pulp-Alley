@@ -24,16 +24,14 @@
 // surrounding white margin if the user wants to — an optional 5th/6th cut,
 // not one of the required four.
 
-const A4_W = 2480; // 210mm @ 300dpi
-const A4_H = 3508; // 297mm @ 300dpi
 const GAP = 0;
 const COLS = 3, ROWS = 3;
 
 function gridSlots() {
   const totalW = COLS * CARD_W + (COLS - 1) * GAP;
   const totalH = ROWS * CARD_H + (ROWS - 1) * GAP;
-  const marginX = (A4_W - totalW) / 2;
-  const marginY = (A4_H - totalH) / 2;
+  const marginX = (getPaper().pxW - totalW) / 2;
+  const marginY = (getPaper().pxH - totalH) / 2;
   const slots = [];
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
@@ -54,8 +52,8 @@ function gridSlots() {
 function gridLines() {
   const totalW = COLS * CARD_W + (COLS - 1) * GAP;
   const totalH = ROWS * CARD_H + (ROWS - 1) * GAP;
-  const marginX = (A4_W - totalW) / 2;
-  const marginY = (A4_H - totalH) / 2;
+  const marginX = (getPaper().pxW - totalW) / 2;
+  const marginY = (getPaper().pxH - totalH) / 2;
   const xs = [];
   for (let c = 0; c <= COLS; c++) xs.push(marginX + c * (CARD_W + GAP));
   const ys = [];
@@ -107,11 +105,11 @@ function cropMarks(ctx) {
 }
 
 function renderRosterSheet(canvas, images) {
-  canvas.width = A4_W;
-  canvas.height = A4_H;
+  canvas.width = getPaper().pxW;
+  canvas.height = getPaper().pxH;
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, A4_W, A4_H);
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   const slots = gridSlots();
 

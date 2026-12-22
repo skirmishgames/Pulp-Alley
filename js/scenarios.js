@@ -920,11 +920,16 @@ function scFanItem(e) {
       scGenresOf(e).length ? scH('div', { class: 'sc-genre-tags' }, scGenresOf(e).map(g => scH('span', { class: 'sc-chip' }, g))) : null,
       scFanBadges(e)));
 }
-function scThemeCard(t, ents, about) {
+// A movie's optional cover picture: a file path relative to scenarios/, from themes.json.
+function scThemeArt(t, about) {
+  return about && about.art ? scH('img', { class: 'sc-theme-art', src: 'scenarios/' + about.art, alt: 'Cover art for ' + t }) : null;
+}
+function scThemeCard(t, ents, about = {}) {
   const campaigns = [...new Set(ents.filter(e => e.campaign).map(e => e.campaign.name))];
   return scH('a', { class: 'sc-theme-card', href: scThemeHref(t) },
+    scThemeArt(t, about),
     scH('h3', {}, t),
-    about ? scH('p', { class: 'sc-fan-sum' }, about) : null,
+    about.description ? scH('p', { class: 'sc-fan-sum' }, about.description) : null,
     scH('div', { class: 'sc-row' },
       scH('span', { class: 'sc-badge grey' }, ents.length === 1 ? '1 scenario' : ents.length + ' scenarios'),
       campaigns.length ? scH('span', { class: 'sc-badge sc-campaign' }, campaigns.length === 1 ? 'Campaign' : campaigns.length + ' campaigns') : null));
@@ -934,7 +939,7 @@ function scRenderThemePage(root, idx, about, slug) {
   const theme = [...new Set((idx.entries || []).map(scThemeOf))].find(t => scThemeSlug(t) === slug);
   if (!theme) { root.append(back, scH('div', { class: 'panel' }, scH('p', {}, 'There are no scenarios under that movie.'))); return; }
   const ents = idx.entries.filter(e => scThemeOf(e) === theme).sort(scPlayOrder);
-  const panel = scH('div', { class: 'panel' }, scH('h2', {}, theme), about[theme] ? scH('p', { class: 'hint' }, about[theme].description) : null);
+  const panel = scH('div', { class: 'panel' }, scH('h2', {}, theme), about[theme] ? scH('p', { class: 'hint' }, about[theme].description) : null, scThemeArt(theme, about[theme]));
   const section = (title, list) => panel.append(...(title ? [scH('h3', { class: 'sc-theme-sec' }, title)] : []), scH('div', { class: 'sc-fan-list' }, list.map(scFanItem)));
   const campaigns = [...new Set(ents.filter(e => e.campaign).map(e => e.campaign.name))];
   campaigns.forEach(name => section(`${name} campaign, in play order`, ents.filter(e => e.campaign && e.campaign.name === name)));
@@ -988,7 +993,7 @@ async function scRenderFanList(slug) {
     const term = q.value.trim().toLowerCase();
     // Nothing searched or filtered: show the movie cards.
     if (!term && !genre.value && !players.value && !mode.value && !played.value) {
-      list.append(...usedThemes.map(t => scThemeCard(t, (idx.entries || []).filter(e => scThemeOf(e) === t), (about[t] || {}).description)));
+      list.append(...usedThemes.map(t => scThemeCard(t, (idx.entries || []).filter(e => scThemeOf(e) === t), about[t])));
       return;
     }
     const items = (idx.entries || []).filter(e => (!genre.value || scGenresOf(e).includes(genre.value)) && (!players.value || scPlayerCounts(e.players).includes(+players.value)) && (!mode.value || (e.modes || []).includes(mode.value)) && (!played.value || (played.value === 'yes') === !!e.playtested) &&

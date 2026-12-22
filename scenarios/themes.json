@@ -4,7 +4,8 @@
       "description": "Merrimen's Crew plan to rob the Federal Reserve while Big Nick's Major Crimes unit closes in. Four linked heists for two players."
     },
     "Heat": {
-      "description": "A professional crew against the LAPD detectives hunting them: an armoured car, a double-cross at a drive-in, a stakeout and a downtown bank job. Four linked parts for two players."
+      "description": "A professional crew against the LAPD detectives hunting them: an armoured car, a double-cross at a drive-in, a stakeout and a downtown bank job. Four linked parts for two players.",
+      "art": "covers/heat.jpg"
     },
     "John Wick": {
       "description": "Assassins, contracts and the rules of the Continental, from a New York spa to the steps of Sacre-Coeur."

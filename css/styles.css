@@ -1542,6 +1542,8 @@ a.sc-linkbtn { display: inline-flex; align-items: center; text-decoration: none;
 .sc-theme-card:hover, .sc-theme-card:focus-visible { border-color: var(--accent); }
 .sc-theme-card h3 { margin: 0; font-family: var(--font-display); font-size: 20px; letter-spacing: .02em; }
 .sc-theme-card .sc-fan-sum { flex: 1; margin: 0; }
+.sc-theme-art { display: block; width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--border); }
+.panel > .sc-theme-art { max-width: 760px; margin: 14px auto 8px; }
 .sc-theme-sec { margin: 16px 0 8px; font-family: var(--font-display); letter-spacing: .02em; }
 .sc-badge.sc-campaign { border: 1px solid var(--accent); color: var(--accent); }
 .sc-fan-note { margin: 4px 0 6px; font-size: 13.5px; font-weight: 600; }

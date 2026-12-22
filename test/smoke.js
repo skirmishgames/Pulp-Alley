@@ -42,6 +42,7 @@ function checkData() {
   const themes = [...new Set(sc.entries.map(e => String(e.theme).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')))];
   const about = readJSON('scenarios/themes.json').themes;
   for (const t of new Set(sc.entries.map(e => e.theme))) if (!about[t]) fail('scenarios/themes.json', `no description for ${t}`);
+  for (const [t, a] of Object.entries(about)) if (a.art && !fs.existsSync(path.join(ROOT, 'scenarios', a.art))) fail('scenarios/themes.json', `${t} cover ${a.art} is missing`);
   return { scenarios: sc.entries.map(e => e.id), themes };
 }
 

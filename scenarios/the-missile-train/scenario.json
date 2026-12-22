@@ -93,6 +93,10 @@
       {
         "name": "Campaign: Part 3 of 4",
         "text": "Part 3 is worth 1 campaign point. If MI6 won Part 2, MI6 may deploy one character up to 6\" further forward. If Janus won Part 2, Janus places the Limpet Charge anywhere outside the MI6 zone. Playing standalone, ignore this rule."
+      },
+      {
+        "name": "Optional: Q Branch",
+        "text": "Before deployment, each league receives 3 Gear points to spend on Gear and Gadgets (Core Rules p. 95-96, using James Bond names if you have the cards). Assign each to one character. A league cannot pick the same item twice, Gadget X cannot be used on the Major plot point, and unspent points are lost."
       }
     ],
     "victory": "After Turn 6 the side with more victory points wins. On a tie, the side holding the Sealed Carriage wins; if nobody holds it, Janus wins.",

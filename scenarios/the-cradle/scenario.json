@@ -93,6 +93,10 @@
       {
         "name": "Campaign: Part 4 of 4",
         "text": "Part 4 is worth 2 campaign points, and the most campaign points wins. The side with more points from Parts 1 to 3 starts with one extra Fortune card. Playing standalone, ignore this rule."
+      },
+      {
+        "name": "Optional: Q Branch",
+        "text": "Before deployment, each league receives 3 Gear points to spend on Gear and Gadgets (Core Rules p. 95-96, using James Bond names if you have the cards). Assign each to one character. A league cannot pick the same item twice, Gadget X cannot be used on the Major plot point, and unspent points are lost."
       }
     ],
     "victory": "See Race the Orbit: the first side to claim the Antenna wins at once; Janus wins if nobody has by the end of Turn 7.",

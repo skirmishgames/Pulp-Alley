@@ -5,7 +5,7 @@
   "scenario": {
     "title": "Last Stand at Skyfall",
     "author": "Ivan and Claude",
-    "tagline": "No backup, no gadgets and an old house full of bad memories.",
+    "tagline": "No backup, few gadgets and an old house full of bad memories.",
     "setting": "Skyfall (2012)",
     "genres": [
       "Espionage",
@@ -94,6 +94,10 @@
       {
         "name": "Twist: The House Burns",
         "text": "End of Turn 4. The house is ablaze. The house becomes perilous for the rest of the game and Home Ground no longer applies to it."
+      },
+      {
+        "name": "Optional: Q Branch",
+        "text": "Before deployment, each league receives 1 Gear point to spend on Gear and Gadgets (Core Rules p. 95-96, using James Bond names if you have the cards). Assign each to one character. A league cannot pick the same item twice, Gadget X cannot be used on the Major plot point, and unspent points are lost."
       }
     ],
     "victory": "Silva wins at once if he claims M. MI6 wins if Silva has not claimed M by the end of Turn 7, or at once if Silva himself is knocked out. Victory points only break a tie if both happen in the same moment.",

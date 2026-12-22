@@ -94,6 +94,10 @@
       {
         "name": "Twist: The Solar Plant Overheats",
         "text": "End of Turn 4. Alarms sound. All difficult terrain becomes perilous for the rest of the game."
+      },
+      {
+        "name": "Optional: Q Branch",
+        "text": "Before deployment, each league receives 2 Gear points to spend on Gear and Gadgets (Core Rules p. 95-96, using James Bond names if you have the cards). Assign each to one character. A league cannot pick the same item twice, Gadget X cannot be used on the Major plot point, and unspent points are lost."
       }
     ],
     "victory": "After Turn 6 the side with more victory points wins. It also wins at once, at any time, if the enemy Leader is knocked out. On a tie on points, the side holding the Golden Gun wins; if nobody holds it, Scaramanga wins.",

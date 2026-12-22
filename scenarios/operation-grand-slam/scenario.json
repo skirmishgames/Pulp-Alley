@@ -94,6 +94,10 @@
       {
         "name": "Twist: They Were Only Pretending",
         "text": "End of Turn 3. The garrison gets up shooting. The parade ground becomes perilous and stops being difficult, and the MI6 player draws one Fortune card."
+      },
+      {
+        "name": "Optional: Q Branch",
+        "text": "Before deployment, each league receives 3 Gear points to spend on Gear and Gadgets (Core Rules p. 95-96, using James Bond names if you have the cards). Assign each to one character. A league cannot pick the same item twice, Gadget X cannot be used on the Major plot point, and unspent points are lost."
       }
     ],
     "victory": "See Zero Zero Seven. If nobody has claimed the Device by the end of Turn 6, Goldfinger wins.",

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "entries": [
     {
       "id": "ghost-in-the-vault",
@@ -1893,12 +1893,12 @@
       "id": "precious-metals",
       "title": "Precious Metals",
       "author": "Ivan and Claude",
-      "theme": "Heat",
       "genres": [
         "Crime",
         "Heist",
         "Noir"
       ],
+      "theme": "Heat",
       "summary": "The vault is open, the yard is quiet, and somebody out there is holding their breath.",
       "players": "2",
       "modes": [
@@ -1907,9 +1907,9 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-21",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -2064,18 +2064,23 @@
             "h": 14
           }
         ]
+      },
+      "campaign": {
+        "name": "Heat",
+        "part": 3,
+        "of": 4
       }
     },
     {
       "id": "payoff-at-the-drive-in",
       "title": "Payoff at the Drive-In",
       "author": "Ivan and Claude",
-      "theme": "Heat",
       "genres": [
         "Crime",
         "Action",
         "Noir"
       ],
+      "theme": "Heat",
       "summary": "Van Zant agreed to pay. He never said what with.",
       "players": "2",
       "modes": [
@@ -2084,16 +2089,16 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-21",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
-        "Does Counter-Ambush give the Crew too big a start?",
+        "Does the LAPD have enough reason to go in, or do they wait at the fence?",
+        "Do four Shooters give the Crew a real fight after Counter-Ambush?",
         "Does anyone take the Lot Lights, and does it change who hides?",
-        "Do the patrol officers on turn 3 break up the fight over the Payoff Bag?",
-        "Is the bounty on the Crew's Leader worth chasing for Van Zant's league?"
+        "Does the second car on Turn 3 hurt both sides fairly?"
       ],
       "license": "Shared for free, personal use.",
       "file": "payoff-at-the-drive-in/scenario.json",
@@ -2143,6 +2148,14 @@
             "y": 12,
             "w": 36,
             "h": 24
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 33,
+            "y": 18,
+            "w": 6,
+            "h": 36
           },
           {
             "shape": "rect",
@@ -2249,18 +2262,23 @@
             "h": 3
           }
         ]
+      },
+      "campaign": {
+        "name": "Heat",
+        "part": 2,
+        "of": 4
       }
     },
     {
       "id": "far-east-national",
       "title": "Far East National",
       "author": "Ivan and Claude",
-      "theme": "Heat",
       "genres": [
         "Crime",
         "Heist",
         "Action"
       ],
+      "theme": "Heat",
       "summary": "The money is in the bags, the bags are on your backs, and every cop downtown is between you and the car.",
       "players": "2",
       "modes": [
@@ -2269,9 +2287,9 @@
       "turnLimit": "6 turns",
       "deployment": "Special",
       "plotPoints": "1 major + 4 minor",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-21",
-      "updated": "2026-12-21",
+      "updated": "2026-12-22",
       "playtested": false,
       "feedback": 0,
       "focus": [
@@ -2418,6 +2436,11 @@
             "h": 2
           }
         ]
+      },
+      "campaign": {
+        "name": "Heat",
+        "part": 4,
+        "of": 4
       }
     },
     {
@@ -4571,6 +4594,189 @@
             "h": 2
           }
         ]
+      }
+    },
+    {
+      "id": "response-time",
+      "title": "Response Time",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Crime",
+        "Heist",
+        "Action"
+      ],
+      "theme": "Heat",
+      "summary": "Cracking the truck takes ninety seconds. The police take a little longer.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-22",
+      "updated": "2026-12-22",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Do the two early LAPD characters have something useful to do before the Twist?",
+        "Is the Crew gone before the LAPD league can reach them?",
+        "Is the Dispatch Radio worth the detour for one extra turn?",
+        "Does doubling the knockout points after the Twist change how the Crew retreats?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "response-time/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 12,
+            "y": 17
+          },
+          {
+            "kind": "minor",
+            "x": 24,
+            "y": 6
+          },
+          {
+            "kind": "minor",
+            "x": 26,
+            "y": 26
+          },
+          {
+            "kind": "minor",
+            "x": 14,
+            "y": 7
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 3,
+            "y": 18,
+            "w": 6,
+            "h": 36
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 33,
+            "y": 18,
+            "w": 6,
+            "h": 36
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 18,
+            "y": 18,
+            "w": 4,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 13,
+            "y": 17,
+            "w": 3,
+            "h": 7
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 11,
+            "y": 10,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 25,
+            "y": 10,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 11,
+            "y": 27,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 21,
+            "y": 27,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 23,
+            "y": 23,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 23,
+            "y": 4,
+            "w": 10,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 14,
+            "y": 6,
+            "w": 3,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 16,
+            "y": 32,
+            "w": 5,
+            "h": 2.5
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 27,
+            "y": 31,
+            "w": 5,
+            "h": 2.5
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 18,
+            "y": 35.5,
+            "w": 24,
+            "h": 1
+          }
+        ]
+      },
+      "campaign": {
+        "name": "Heat",
+        "part": 1,
+        "of": 4,
+        "note": "Start here. Two players, four parts."
       }
     }
   ]

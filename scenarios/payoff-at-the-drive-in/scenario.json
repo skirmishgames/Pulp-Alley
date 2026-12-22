@@ -12,11 +12,11 @@
       "Action",
       "Noir"
     ],
-    "version": "1.0",
-    "background": "The drive-in on the edge of the city closed years ago. The screen still stands, peeling white over a lot full of rusted speaker posts, a dead projection booth and a snack bar with its shutters down. Nobody comes out here after dark. That is exactly why Roger Van Zant's people picked it for the handover.\n\nThe crew took Van Zant's bearer bonds in an armoured car job and offered to sell them back to him. Van Zant said yes on the phone, then hired men with guns. The crew's leader smelled it the moment the meet was set and put his best shot on high ground an hour early. Van Zant's shooters think they are the ambush. They are about to find out they are the target.\n\nHeadlights crawl into the lot. A car rolls to a stop under the screen with a bag on its hood, and a pickup idles in the dark behind it. Van Zant's bagman steps out, looks around and walks very fast toward the snack bar. Up on the embankment, someone breathes out slowly and puts an eye to a scope. Everybody in this lot is about to stop pretending.",
+    "version": "1.1",
+    "background": "The drive-in on the edge of the city closed years ago. The screen still stands, peeling white over a lot full of rusted speaker posts, a dead projection booth and a snack bar with its shutters down. Nobody comes out here after dark. That is exactly why Roger Van Zant picked it for the handover.\n\nThe Crew hit an armoured car and offered Van Zant his own bonds back at a discount. Van Zant said yes on the phone, then hired men with guns. The Crew's leader smelled it the moment the meet was set and put his best shot on high ground an hour early. Robbery-Homicide smelled something too. They have been sitting on one of Van Zant's shooters all afternoon, and he has driven them straight here.\n\nHeadlights crawl into the lot. A car rolls to a stop under the screen with a bag on its hood, and a pickup idles in the dark behind it. Van Zant's bagman steps out, looks around and walks very fast toward the snack bar. Up on the embankment, someone breathes out slowly and puts an eye to a scope. Out past the east fence, two unmarked cars switch off their engines.",
     "hooks": [
-      "You are the crew: you came for the money, and you brought insurance.",
-      "You are Van Zant's men: the contract is on the crew's leader, and the money was never meant to leave the lot."
+      "You are the Crew: you came for the money, and you brought insurance.",
+      "You are the LAPD: somebody else set this trap. Walk in, take the evidence and see who is left."
     ],
     "players": "2",
     "modes": [
@@ -24,15 +24,15 @@
     ],
     "deployment": {
       "preset": "special",
-      "note": "Van Zant's league first, anywhere 12\"+ from the south edge, all hidden. Crew: one character anywhere 12\"+ from enemies, hidden; the rest within 6\" of the south edge."
+      "note": "Shooters first, hidden, 12\"+ from the south edge. LAPD within 6\" of the east edge. Then Crew: one hidden 12\"+ from enemies, the rest within 6\" of the south edge."
     },
     "turnLimit": "6",
     "turnNote": "",
     "rewards": "5 random Reward cards",
     "table": "3x3",
     "setup": {
-      "terrain": "An abandoned drive-in at night. The screen (building) fills the middle of the north edge, with the Lot Lights switch at its foot. The meeting car (obscuring) is parked in the open lot dead centre, between two rows of speaker posts (difficult). The projection booth and the snack bar (buildings) sit south of centre. Abandoned cars (block line of sight) stand to the north-west and south-east, the shooters' pickup (blocks line of sight) idles in the north-east, and a burning oil drum (perilous, 2.5\" across) glows east of the meeting car. An overgrown embankment (difficult) runs down the west edge, weeds along the east fence are obscuring, and the ticket booth (blocks line of sight) stands on the south edge by the entrance road.",
-      "plotPoints": "Place the plot points as shown on the map: the Payoff Bag on the meeting car, the Lot Lights at the foot of the screen, the Walkie-Talkie by the north-west car, the Bagman behind the snack bar and the Rifle in the projection booth.",
+      "terrain": "An abandoned drive-in at night. The screen (building) fills the middle of the north edge, with the Lot Lights switch at its foot. The meeting car (obscuring) is parked in the open lot dead centre, between two rows of speaker posts (difficult). The projection booth and the snack bar (buildings) sit south of centre. Abandoned cars (block line of sight) stand to the north-west and south-east, Van Zant's pickup (blocks line of sight) idles in the north-east, and a burning oil drum (perilous, 2.5\" across) glows east of the meeting car. An overgrown embankment (difficult) runs down the west edge, weeds along the east fence are obscuring, and the ticket booth (blocks line of sight) stands on the south edge by the entrance road.",
+      "plotPoints": "Place the plot points as shown on the map: the Payoff Bag on the meeting car, the Lot Lights at the foot of the screen, the Walkie-Talkie by the north-west car, the Bagman behind the snack bar and the Rifle in the projection booth. The LAPD player places four Van Zant Shooters.",
       "rewards": ""
     },
     "plotPoints": [
@@ -57,7 +57,7 @@
       {
         "kind": "minor",
         "name": "Van Zant's Bagman",
-        "text": "The nervous accountant who drove the payoff car, now hiding behind the snack bar. Worth 1 victory point. If the Crew holds him at the end, the Crew also wins a tied game: he knows where Van Zant lives.\n\n**Peril:** He is crouched behind the snack-bar fryers with the gas still on and a lit cigarette shaking in his hand.\n**Challenge:** Drag him out by the collar and make him understand which side of this he wants to be on.",
+        "text": "The nervous accountant who drove the payoff car, now hiding behind the snack bar. Worth 2 victory points to the LAPD as a witness, or 1 to the Crew. If the Crew holds him at the end, the Crew also wins a tied game: he knows where Van Zant lives.\n\n**Peril:** He is crouched behind the snack-bar fryers with the gas still on and a lit cigarette shaking in his hand.\n**Challenge:** Drag him out by the collar and make him understand which side of this he wants to be on.",
         "tags": [],
         "reward": "",
         "x": 12,
@@ -84,29 +84,37 @@
     ],
     "rules": [
       {
+        "name": "Van Zant's Shooters",
+        "text": "Four non-player characters with Level 1 Shooter Backup stats, placed hidden by the LAPD player. They wait through Turn 1 and do not move or attack. From Turn 2, at the end of each turn, each Shooter that is not engaged moves 6\" toward the closest Crew character and attacks if able. They ignore the LAPD until the Twist. A knocked-out Shooter is removed."
+      },
+      {
         "name": "Counter-Ambush",
-        "text": "The crew was in position first. Before Turn 1 begins, the Crew player may pick up to two hidden enemy characters within 24\" of the Crew's hidden overwatch character: they are no longer hidden. On Turn 1 only, Van Zant's characters may not attempt plot points: they are waiting for the crew to walk into the open."
+        "text": "The Crew were in position first. Before Turn 1 begins, the Crew player may pick up to two hidden Shooters within 24\" of the Crew's hidden overwatch character: they are no longer hidden."
       },
       {
-        "name": "The Contract",
-        "text": "At the end of Turn 6, each league scores 3 for the Payoff Bag and 1 for each minor plot point its characters hold. Van Zant's league also scores 3 if the Crew's Leader is knocked out: that was the job. The Crew scores 1 for each enemy character it knocked out, up to 3 (a Gang counts as one character). Most victory points wins. On a tie, the Crew wins if it holds the Bagman; otherwise the game is a draw."
+        "name": "The Handover",
+        "text": "At the end of Turn 6, each league scores 3 for the Payoff Bag and 1 for each minor plot point its characters hold, except that the Bagman is worth 2 to the LAPD. The LAPD also scores 1 for each Crew character knocked out, by anyone. The Crew also scores 1 for each Shooter or LAPD character it knocked out, up to 3 (a Gang counts as one character). Most victory points wins. On a tie, the Crew wins if it holds the Bagman; otherwise the game is a draw."
       },
       {
-        "name": "Twist: Headlights on the Frontage Road",
-        "text": "End of Turn 3. A patrol car slows at the gate, and two officers get out to see what the noise is. Place two Patrol Officers touching the centre of the south edge: non-player characters with Level 1 Shooter Backup stats. They activate after both leagues. Unless engaged, each moves 6\" toward the character holding the Payoff Bag, or the closest character if nobody holds it, and attacks if able. A knocked-out officer returns at the centre of the south edge at the end of the next turn."
+        "name": "Twist: No Witnesses",
+        "text": "End of Turn 3. A second car pulls in with its headlights off and Van Zant's orders are simple. Place two more Shooters touching the north edge near the north-east corner. From now on every Shooter moves toward and attacks the closest character from either league."
+      },
+      {
+        "name": "Campaign: Part 2 of 4",
+        "text": "Bonds from Part 1: if the Crew did not carry them off the table, they are bluffing with cut newspaper and Van Zant knows it. Counter-Ambush then reveals only one Shooter. Carry-over: the league holding the Payoff Bag at the end of this game gets help in Part 3, Precious Metals. Playing standalone, ignore this rule."
       }
     ],
-    "victory": "See The Contract: victory points for plot points held, plus 3 to Van Zant's league if the Crew's Leader is knocked out and up to 3 to the Crew for enemies knocked out.",
+    "victory": "See The Handover: victory points for plot points held, plus points for characters knocked out.",
     "award": "",
-    "notes": "Deploy Van Zant's league first and let its player spend real time hiding everyone, then place the Crew's overwatch and watch the face across the table. Counter-Ambush turns the trap inside out on Turn 1, but only for two shooters: the rest are still in the dark, and the Payoff Bag is still in the open. The Lot Lights are the hidden decider. Whoever holds them chooses whether this is a game of hiding or a game of shooting, so expect a sprint for the screen. The bounty on the Crew's Leader means Van Zant's league can lose the money and still win, so the Crew's Leader should not be the one carrying the bag. Announce the patrol car at the end of Turn 3 with a flash of headlights: from then on the bag carrier draws fire from three directions. Leagues of four or five characters each work best, with Van Zant's league heavy on Followers and Gangs.",
+    "notes": "Part 2 of the Heat campaign, after Response Time and before Precious Metals. The LAPD player wears two hats: their own league, and the hiding places of Van Zant's men. Place the Shooters where they hurt the Crew most, then bring your detectives in from the east and let the Crew take the first volley. Counter-Ambush turns the trap inside out, but only for two Shooters. The Lot Lights are the hidden decider: whoever holds them chooses whether this is a game of hiding or shooting, so expect a sprint for the screen. After the Twist the Shooters stop caring about badges, and an LAPD league that has been waiting at the edge suddenly has its own problem.",
     "playtest": {
       "status": "needs",
       "feedback": 0,
       "focus": [
-        "Does Counter-Ambush give the Crew too big a start?",
+        "Does the LAPD have enough reason to go in, or do they wait at the fence?",
+        "Do four Shooters give the Crew a real fight after Counter-Ambush?",
         "Does anyone take the Lot Lights, and does it change who hides?",
-        "Do the patrol officers on turn 3 break up the fight over the Payoff Bag?",
-        "Is the bounty on the Crew's Leader worth chasing for Van Zant's league?"
+        "Does the second car on Turn 3 hurt both sides fairly?"
       ]
     },
     "map": {
@@ -123,11 +131,20 @@
         {
           "shape": "rect",
           "kind": "zone",
-          "label": "Van Zant's men (hidden)",
+          "label": "Shooters (hidden)",
           "w": 36,
           "h": 24,
           "x": 18,
           "y": 12
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "LAPD",
+          "w": 6,
+          "h": 36,
+          "x": 33,
+          "y": 18
         },
         {
           "shape": "rect",
@@ -249,9 +266,9 @@
       ],
       "extras": [
         {
-          "label": "Patrol car (turn 3)",
-          "x": 18,
-          "y": 31
+          "label": "Second car (turn 3)",
+          "x": 30,
+          "y": 2
         }
       ]
     },

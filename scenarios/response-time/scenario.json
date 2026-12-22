@@ -1,0 +1,250 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Response Time",
+    "author": "Ivan and Claude",
+    "tagline": "Cracking the truck takes ninety seconds. The police take a little longer.",
+    "setting": "Heat (1995)",
+    "genres": [
+      "Crime",
+      "Heist",
+      "Action"
+    ],
+    "version": "1.0",
+    "background": "Mid-morning under a freeway on the south side of Los Angeles. An armoured car takes the same service road at the same time every week, carrying, among other things, a packet of bearer bonds that belong to a money launderer named Roger Van Zant. Today a stolen tow truck is waiting at the end of the block with its engine running.\n\nThe crew have timed it to the second. They know how long dispatch takes to notice a silent truck, how long the nearest units need to get through traffic, and which way they are leaving. The only loose part is the new man they hired for the day, who talks too much and likes his gun too much. Across town, a Robbery-Homicide lieutenant is about to be handed the case of his year.\n\nThe tow truck hits broadside at speed. The armoured car goes over on its side, glass everywhere, the guards dazed and bleeding from the ears. A patrol car that happened to be two streets away swings toward the noise. The crew pull their masks down and start the clock.",
+    "hooks": [
+      "You are the Crew: take the bonds, leave the rest, and be gone before the street fills with cars.",
+      "You are the LAPD: one patrol car is close. Slow them down until Robbery-Homicide gets there."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Crew within 6\" of the west edge. Two LAPD characters within 6\" of the east edge. The rest of the LAPD arrive at the Twist."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A service road under a freeway on a 3' x 3' table. The overturned armoured car (obscuring) lies dead centre with the tow truck (blocks line of sight) against its west side. Four overpass pillars (block line of sight) stand in two rows. Spilled diesel (perilous, 4\" across) spreads south-east of the armoured car. A homeless camp (difficult) sits against the north edge, a parked ambulance (obscuring) waits in the north-west, parked cars (obscuring) line the south side and a chain-link fence (obscuring) runs along the south edge.",
+      "plotPoints": "Place the plot points as shown on the map: the Bearer Bonds at the armoured car, the Dispatch Radio at the tow truck, the Man Under the Overpass in the camp, the Spare Charge beside the diesel and the Ambulance Keys at the ambulance. Place two Armoured Car Guards beside the overturned car.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Bearer Bonds",
+        "text": "A flat packet of negotiable bonds in the back of the overturned car. The Crew scores 3 victory points for them only once carried off the table. The LAPD scores 3 if an LAPD character holds them at the end. They cannot be attempted in Turn 1 unless the attempting character's league holds the Spare Charge.\n\n**Peril:** The rear door is buckled and hanging by one hinge, with a guard's hand still on the other side of it.\n**Challenge:** Get through the door, find the one packet that matters among the sacks and leave the rest where they lie.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Dispatch Radio",
+        "text": "A radio in the tow truck cab tuned to the police band. While a Crew character holds it, the rest of the LAPD arrive one turn later. When an LAPD character claims it, the LAPD player draws one Fortune card. Worth 1 victory point.\n\n**Peril:** The cab door is jammed against the wreck, and broken glass covers the only step up.\n**Challenge:** Pick the police traffic out of the noise and work out how close the nearest unit really is.",
+        "tags": [],
+        "reward": "",
+        "x": 12,
+        "y": 17
+      },
+      {
+        "kind": "minor",
+        "name": "The Man Under the Overpass",
+        "text": "A man who sleeps by the pillars and saw the whole thing. He heard one robber call another by a nickname. Worth 2 victory points to the LAPD, or 1 to the Crew.\n\n**Peril:** His dog is loose among the bedding and does not care who is carrying a rifle.\n**Challenge:** Get him to say what he heard, or get him far enough away that he never says it to anyone.",
+        "tags": [],
+        "reward": "",
+        "x": 24,
+        "y": 6
+      },
+      {
+        "kind": "minor",
+        "name": "The Spare Charge",
+        "text": "A second shaped charge, set down by the diesel and nearly forgotten. It opens the Bearer Bonds to its holder's league in Turn 1. Worth 1 victory point.\n\n**Peril:** Diesel is still spreading across the asphalt toward a road flare somebody dropped.\n**Challenge:** Lift the charge clear and pull its wires without giving it a reason to go off.",
+        "tags": [],
+        "reward": "",
+        "x": 26,
+        "y": 26
+      },
+      {
+        "kind": "minor",
+        "name": "The Ambulance Keys",
+        "text": "The crew's second vehicle, parked and waiting. While a Crew character holds the keys, Crew characters may also leave the table from the north edge. Worth 1 victory point.\n\n**Peril:** The back doors are open and loose equipment rolls out under anyone who gets close.\n**Challenge:** Find the keys where the last man left them and get the engine to catch first time.",
+        "tags": [],
+        "reward": "",
+        "x": 14,
+        "y": 7
+      }
+    ],
+    "rules": [
+      {
+        "name": "Armoured Car Guards",
+        "text": "Two Guards are non-player characters with Level 1 Brawler Backup stats. They are dazed and do nothing in Turn 1. From Turn 2, at the end of each turn, each Guard that is not engaged attacks the closest Crew character within 6\". A knocked-out Guard is removed. The LAPD treat them as friends."
+      },
+      {
+        "name": "Clear the Scene",
+        "text": "A Crew character may leave the table from the west edge, or the north edge while a Crew character holds the Ambulance Keys. A character that leaves cannot return. At the end of Turn 6, the Crew scores the plot points it carried off: 3 for the Bearer Bonds and 1 for each minor. The LAPD scores the plot points its characters hold, 3 for the Bonds, 2 for the Man Under the Overpass and 1 for each other minor, plus 1 for each Crew character knocked out. Most victory points wins. A tie is a draw."
+      },
+      {
+        "name": "Twist: The New Man",
+        "text": "End of Turn 2. The crew's new hire shoots a guard who only looked at him. Remove both Guards. From now on the LAPD scores 2, not 1, for each Crew character knocked out, including any already knocked out. The rest of the LAPD league deploys within 6\" of the east edge. If a Crew character holds the Dispatch Radio, they deploy at the end of Turn 3 instead."
+      },
+      {
+        "name": "Campaign: Part 1 of 4",
+        "text": "Heat is a four-part campaign for two players: one plays the Crew in every part, the other the LAPD. Bring the same two leagues to each part, at full strength. The winner of each part scores 1 campaign point and Part 4 scores 2. A drawn part scores nothing. Most campaign points wins; on a tie, most victory points across all four parts. Carry-over: if the Crew carries the Bearer Bonds off the table, they have something real to sell in Part 2, Payoff at the Drive-In."
+      }
+    ],
+    "victory": "See Clear the Scene: the Crew scores what it carries off the table, the LAPD scores what it holds plus Crew characters knocked out, worth double after the Twist.",
+    "award": "",
+    "notes": "Part 1 of the Heat campaign, followed by Payoff at the Drive-In. For two turns the Crew have the street almost to themselves and the LAPD have two characters to spend. Those two should not try to win a gunfight. Stand on the Crew's way to the Bonds, take the Man Under the Overpass and stay alive. The Twist brings the whole LAPD league on and doubles the price of every Crew casualty, so a Crew that stays to sweep up minor plot points is gambling. The Dispatch Radio buys one more quiet turn and is the best first move if the Crew are feeling greedy. Run the Crew as fast and precise. The New Man is fiction: he is not a character either player controls.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Do the two early LAPD characters have something useful to do before the Twist?",
+        "Is the Crew gone before the LAPD league can reach them?",
+        "Is the Dispatch Radio worth the detour for one extra turn?",
+        "Does doubling the knockout points after the Twist change how the Crew retreats?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Crew",
+          "w": 6,
+          "h": 36,
+          "x": 3,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "LAPD",
+          "w": 6,
+          "h": 36,
+          "x": 33,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Armoured car",
+          "w": 4,
+          "h": 6,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Tow truck",
+          "w": 3,
+          "h": 7,
+          "x": 13,
+          "y": 17
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 3,
+          "h": 3,
+          "x": 11,
+          "y": 10
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 3,
+          "h": 3,
+          "x": 25,
+          "y": 10
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 3,
+          "h": 3,
+          "x": 11,
+          "y": 27
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 3,
+          "h": 3,
+          "x": 21,
+          "y": 27
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Diesel",
+          "w": 4,
+          "h": 4,
+          "x": 23,
+          "y": 23
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Homeless camp",
+          "w": 10,
+          "h": 6,
+          "x": 23,
+          "y": 4
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Ambulance",
+          "w": 3,
+          "h": 6,
+          "x": 14,
+          "y": 6
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Parked car",
+          "w": 5,
+          "h": 2.5,
+          "x": 16,
+          "y": 32
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Parked car",
+          "w": 5,
+          "h": 2.5,
+          "x": 27,
+          "y": 31
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Fence",
+          "w": 24,
+          "h": 1,
+          "x": 18,
+          "y": 35.5
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "response-time"
+  }
+}

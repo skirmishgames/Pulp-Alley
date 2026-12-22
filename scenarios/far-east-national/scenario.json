@@ -12,7 +12,7 @@
       "Heist",
       "Action"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Far East National Bank, downtown Los Angeles, a weekday lunch hour. The vault gave up twelve million dollars in a few minutes, exactly as planned. The duffel bags went over the crew's shoulders, they walked out through the front doors into the sunshine, and the getaway car was idling at the end of the block. For one long second it looked like the best day of their lives.\n\nSomebody talked. The LAPD has had the street since before the crew went in: detectives behind parked cars, patrol units at the corners and rifles on the crew's only way out. Their orders are simple. Nobody leaves the block with that money. The crew's are simpler. Get to the car. If the car is gone, get anywhere that isn't here, and take the bags.\n\nA detective shouts from behind a cruiser. The crew stops on the bank steps, weighs it for half a heartbeat and brings up their rifles. Glass sprays across the sidewalk. Shoppers dive behind mailboxes, a city bus stalls in the middle of the street, and at the end of the block the getaway driver keeps the engine running. Downtown is about to find out what a firefight sounds like at noon.",
     "hooks": [
       "You are the crew: the money is already yours. You only have to carry it a few hundred feet.",
@@ -94,11 +94,15 @@
       {
         "name": "Twist: The Wheelman Is Down",
         "text": "End of Turn 2. A burst comes through the getaway car's windshield and it rolls into a lamppost. It is no longer an exit: it becomes a perilous area 3\" across, leaking fuel and glass. From Turn 3 the way out is the north edge, or the east edge for a Crew holding the Station Wagon Keys. Any Crew character still near the bank now has a long walk under fire."
+      },
+      {
+        "name": "Campaign: Part 4 of 4",
+        "text": "This part scores 2 campaign points. Part 3 result: if the Crew won or drew Precious Metals, the LAPD had less time to set up and must deploy 12\"+ from the bank front instead of 8\"+. If the LAPD won, or playing standalone, deploy as written."
       }
     ],
     "victory": "See Off the Street: the Crew scores what it carries off the table (5 for the duffels), the LAPD scores what it holds plus 1 for each Crew character knocked out.",
     "award": "",
-    "notes": "This is a heist run backwards: the Crew starts with the money and the LAPD has to take it off them. Before deployment, point at the getaway car and say it leaves at the end of Turn 2. The Crew needs two full moves to reach it, so the LAPD's first job is to stand in the way, and the Crew's first choice is whether to make that run or start the long walk north straight away. Fire and Movement is how the Crew crosses the street, so expect it to move in pairs: one character shoots, the other runs. The Bystander is the cruellest card on the table. A Crew character holding them can only be shot by the LAPD Leader, so the Leader has to be in the right place to take the shot. Give the Crew three or four strong characters and the LAPD five or six, with at least one Gang of patrol officers.",
+    "notes": "Part 4 and the finale of the Heat campaign. This is a heist run backwards: the Crew starts with the money and the LAPD has to take it off them. Before deployment, point at the getaway car and say it leaves at the end of Turn 2. The Crew needs two full moves to reach it, so the LAPD's first job is to stand in the way, and the Crew's first choice is whether to make that run or start the long walk north straight away. Fire and Movement is how the Crew crosses the street, so expect it to move in pairs: one character shoots, the other runs. The Bystander is the cruellest card on the table. A Crew character holding them can only be shot by the LAPD Leader, so the Leader has to be in the right place to take the shot. Give the Crew three or four strong characters and the LAPD five or six, with at least one Gang of patrol officers.",
     "playtest": {
       "status": "needs",
       "feedback": 0,

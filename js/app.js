@@ -34,7 +34,7 @@ function activateTab(tab, opts = {}) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tab}`));
   // A menu button lights up when one of the pages inside it is open.
-  document.querySelectorAll('.menu').forEach(m => m.classList.toggle('active', !!m.querySelector(`.tab-btn[data-tab="${tab}"]`)));
+  document.querySelectorAll('.menu').forEach(m => m.classList.toggle('active', !!menuPanel(m).querySelector(`.tab-btn[data-tab="${tab}"]`)));
   // The Print page is opened from My Cards, so My Cards stays lit there.
   if (tab === 'print') document.querySelectorAll('nav.tabs .tab-btn[data-tab="gallery"]').forEach(b => b.classList.add('active'));
   closeMenus();
@@ -47,8 +47,10 @@ function activateTab(tab, opts = {}) {
   // every time the tab opens, so only do it with a mouse or trackpad.
   if (tab === 'rules-index' && !isTouchScreen()) { const ri = document.getElementById('ri-search'); if (ri) ri.focus(); }
   // On phones the tab menu is a swipeable row: keep the active item in view.
-  const btn = document.querySelector(`nav.tabs .tab-btn[data-tab="${tab === 'print' ? 'gallery' : tab}"]`);
-  const top = btn && (btn.closest('.menu') || btn);
+  // Menu pages scroll to their menu button: the panel itself is not in the row.
+  const btn = document.querySelector(`.tab-btn[data-tab="${tab === 'print' ? 'gallery' : tab}"]`);
+  const panel = btn && btn.closest('.menu-panel');
+  const top = panel ? document.querySelector(`.menu-btn[aria-controls="${panel.id}"]`).closest('.menu') : btn;
   if (top && top.scrollIntoView && top.parentElement.scrollWidth > top.parentElement.clientWidth) {
     top.scrollIntoView({ block: 'nearest', inline: 'center' });
   }
@@ -61,15 +63,22 @@ function activateTab(tab, opts = {}) {
 }
 
 // ---------------- Header menus (Cards, Scenarios, Rules) ----------------
+function menuPanel(m) {
+  return document.getElementById(m.querySelector('.menu-btn').getAttribute('aria-controls'));
+}
+// iOS Safari clips a fixed panel that sits inside a sideways-scrolling row
+// (the phone tab menu), so the panels live in the header, outside that row.
+// Done before anything asks for a panel.
+document.querySelectorAll('.menu-panel').forEach(p => document.querySelector('header.topbar').appendChild(p));
 function closeMenus(except) {
   document.querySelectorAll('.menu').forEach(m => {
     if (m === except) return;
-    const b = m.querySelector('.menu-btn'), p = m.querySelector('.menu-panel');
+    const b = m.querySelector('.menu-btn'), p = menuPanel(m);
     b.setAttribute('aria-expanded', 'false'); p.hidden = true;
   });
 }
 document.querySelectorAll('.menu').forEach(m => {
-  const b = m.querySelector('.menu-btn'), p = m.querySelector('.menu-panel');
+  const b = m.querySelector('.menu-btn'), p = menuPanel(m);
   b.addEventListener('click', (e) => {
     e.stopPropagation();
     const open = p.hidden;
@@ -86,15 +95,19 @@ document.querySelectorAll('.menu').forEach(m => {
       const first = p.querySelector('.tab-btn'); if (first && e.detail === 0) first.focus();
     }
   });
-  m.addEventListener('keydown', (e) => {
+  const onKey = (e) => {
     const items = [...p.querySelectorAll('.tab-btn')];
     const i = items.indexOf(document.activeElement);
     if (e.key === 'Escape') { closeMenus(); b.focus(); }
     else if (e.key === 'ArrowDown' && !p.hidden) { e.preventDefault(); items[(i + 1) % items.length].focus(); }
     else if (e.key === 'ArrowUp' && !p.hidden) { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
-  });
+    // Tab leaves the menu from its button, as if the panel were still beside it.
+    else if (e.key === 'Tab' && i >= 0) { closeMenus(); b.focus(); }
+  };
+  m.addEventListener('keydown', onKey);
+  p.addEventListener('keydown', onKey);
 });
-document.addEventListener('click', (e) => { if (!e.target.closest('.menu')) closeMenus(); });
+document.addEventListener('click', (e) => { if (!e.target.closest('.menu, .menu-panel')) closeMenus(); });
 window.addEventListener('resize', () => closeMenus());
 window.addEventListener('scroll', () => closeMenus(), { passive: true });
 

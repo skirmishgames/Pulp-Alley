@@ -17,17 +17,21 @@
     "Lethal Weapon": {
       "description": "Buddy cops in Los Angeles: a sunken evidence truck, a dockside container job and a bomb under the courthouse."
     },
+    "Original": {
+      "description": "Stand-alone scenarios that are not based on any film."
+    },
     "RoboCop": {
       "description": "Old Detroit, where the police are stretched thin and the hardware is deadly: a droid test, a rifle shipment and a long night at the precinct."
     },
     "Star Wars": {
       "description": "Scoundrels and crews after sealed vaults, a wrecked Hutt ship and a man frozen in carbonite."
     },
+    "They Live": {
+      "description": "The resistance puts on the glasses: a police raid on a shantytown, then a last run at the Cable 54 transmitter. Two linked parts for two players.",
+      "art": "covers/they-live.jpg"
+    },
     "True Lies": {
       "description": "A secret agent's double life: a black-tie infiltration, a horseback chase and a fight on a crane."
-    },
-    "Original": {
-      "description": "Stand-alone scenarios that are not based on any film."
     }
   }
 }

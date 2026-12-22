@@ -1,0 +1,234 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Cable 54",
+    "author": "Ivan and Claude",
+    "tagline": "One dish on one roof is all that stands between them and everyone seeing their faces.",
+    "setting": "They Live (1988)",
+    "genres": [
+      "Sci-Fi",
+      "Action",
+      "Horror"
+    ],
+    "version": "1.0",
+    "background": "Cable 54 broadcasts news, game shows and soap operas around the clock. Underneath the picture it sends something else: the signal that keeps eight million people from noticing who is running their city. The dish that sends it sits on the station roof.\n\nWhat is left of the resistance has found a way inside. They know the dish has to go, and they know nobody is walking out of this building unnoticed. The aliens and their well-paid friends are downstairs celebrating the end of the terrorist problem.\n\nThen a guard looks twice at a visitor's shoes. The party stops, the alarm starts and the roof is suddenly the only direction that matters.",
+    "hooks": [
+      "You are the Resistance: reach the roof and wreck the transmitter. Nothing else needs to survive.",
+      "You are the Aliens: hold the station until the backup lands and keep the world asleep."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Resistance first, within 6\" of the south edge. Then the Aliens, within 6\" of the east or west edge in the northern half of the table. Lenses on or off is chosen as each Resistance character is placed."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A television station and its roof. The roof deck (perilous at the edges) fills the north with the dish at its centre. The control room (building) and the banquet hall (difficult) sit mid-table, the lobby to the south-east is open, studio flats (obscuring) stand to the south-west, and two air units (block line of sight) guard the approach to the roof.",
+      "plotPoints": "Place the plot points as shown: the Transmitter on the roof, the Control Desk in the control room, the Collaborators' Payroll in the banquet hall, the Security Pass by the studio flats and the News Anchor near the lobby.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Transmitter",
+        "text": "The satellite dish that carries the signal. Only the Resistance may attempt it, and only once a Resistance character holds the Security Pass or Turn 3 has begun. Claiming it destroys it: every alien is exposed for the rest of the game and lenses no longer matter. Worth 3 victory points.",
+        "peril": "Wind tears across the open roof, and a searchlight from above pins anything that moves near the dish.",
+        "challenge": "Wreck the feed horn and tear out the cables while the whole station screams about it.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 9
+      },
+      {
+        "kind": "minor",
+        "name": "The Security Pass",
+        "text": "A laminated staff card that opens the roof door early: see Locked Roof. Worth 1 victory point.",
+        "peril": "The metal detector by the studio door is live, and the man beside it has stopped smiling.",
+        "challenge": "Lift the card off its lanyard and walk on as if you work here.",
+        "tags": [],
+        "reward": "",
+        "x": 12,
+        "y": 23
+      },
+      {
+        "kind": "minor",
+        "name": "The News Anchor",
+        "text": "A familiar face who has started to suspect. Worth 2 victory points to the Resistance if held at the end, or 1 to the Aliens.",
+        "peril": "A hot studio lamp swings loose on its chain above the anchor desk.",
+        "challenge": "Convince a professional liar to tell the truth on camera before the producer cuts the feed.",
+        "tags": [],
+        "reward": "",
+        "x": 24,
+        "y": 23
+      },
+      {
+        "kind": "minor",
+        "name": "The Collaborators' Payroll",
+        "text": "A ledger of who sold out and for how much. Worth 2 victory points to whoever holds it at the end.",
+        "peril": "Guests in black tie close in around the head table, holding champagne and reaching into jackets.",
+        "challenge": "Slip the ledger off the table while everyone is toasting their own good fortune.",
+        "tags": [],
+        "reward": "",
+        "x": 23,
+        "y": 16
+      },
+      {
+        "kind": "minor",
+        "name": "The Control Desk",
+        "text": "Every screen in the building answers to it. Worth 1 victory point. A Resistance holder may expose every disguised alien within 12\" at the start of each turn. While an alien-side character holds it, the headache applies with two or more lensed characters instead of three.",
+        "peril": "The banks of monitors flash OBEY and the floor cables are arcing under the desk.",
+        "challenge": "Find the right switches on a board of hundreds before the technician gets back.",
+        "tags": [],
+        "reward": "",
+        "x": 13,
+        "y": 15
+      }
+    ],
+    "rules": [
+      {
+        "name": "Hoffman Lenses",
+        "text": "Choose lenses on or off for each Resistance character as it deploys, and again at the start of each of its activations. Mark it with a token. The choice lasts until its next activation. A Gang counts as one character.\n\nLenses on: it may attack and target disguised aliens. Lenses off: it may not shoot, rush, move into contact with or target a disguised alien, and ignores them when working out the nearest enemy.\n\nHeadache: at the end of a turn, if three or more Resistance characters have had lenses on at the end of both this turn and the last, the Resistance discards one Fortune card. Only one, however many are wearing them."
+      },
+      {
+        "name": "Human Skin",
+        "text": "Alien Elite, Alien Police, Alien Yuppies and Surveillance Drones start each turn disguised. All other alien-side characters are human and can be targeted by anyone. A disguised alien moves, fights and claims plot points as normal. Once it attacks or targets a Resistance character, it is exposed until the end of the turn, and anyone may attack it.\n\nCaught Off Guard: the first attack each turn by a lensed Resistance character against a still-disguised alien adds one Fortune die."
+      },
+      {
+        "name": "Twist: Backup Lands",
+        "text": "End of Turn 3. The Alien player returns one knocked-out character, not the Leader, at full Health within 3\" of the north edge. If none is knocked out, the Alien player draws two Fortune cards instead. The area within 3\" of the Transmitter becomes perilous."
+      },
+      {
+        "name": "Campaign: Part 2 of 2",
+        "text": "Lens Grinder saved: the Resistance Leader and Sidekick wear contacts. They always count as lenses on and never count toward the headache. Safe House List saved: the Resistance may deploy within 9\" of the south edge. Aliens won Part 1: the Alien player starts with four Fortune cards. Playing standalone, ignore this rule."
+      }
+    ],
+    "victory": "At the end of Turn 6, the Resistance scores 3 for a destroyed Transmitter, 2 for the News Anchor and Payroll and 1 for each other minor it holds. The Aliens score 3 if the Transmitter still stands, 2 for the Payroll, 1 for any other minor they hold and 1 for each Resistance Leader or Sidekick knocked out. Most victory points wins. The winner takes the campaign; after a draw, the winner of Part 1 does.",
+    "award": "",
+    "notes": "The Pass is worth a detour: it can open the roof in Turn 1 or 2, before the aliens have set their guard. The Resistance does not get the extra starting card here. Once the dish goes, say so out loud and flip every alien model or token at once. That is the moment the campaign has been building to.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Does the Resistance reach the roof often enough?",
+        "Is the Security Pass worth going for, or do players wait for Turn 3?",
+        "Do contact lenses make Part 2 too easy?",
+        "Does Backup Lands change the alien plan?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Resistance",
+          "w": 36,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Aliens",
+          "w": 6,
+          "h": 18,
+          "x": 3,
+          "y": 9
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Aliens",
+          "w": 6,
+          "h": 18,
+          "x": 33,
+          "y": 9
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Control room",
+          "w": 7,
+          "h": 5,
+          "x": 13,
+          "y": 15
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Banquet hall",
+          "w": 8,
+          "h": 6,
+          "x": 23,
+          "y": 17
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Air unit",
+          "w": 3,
+          "h": 4,
+          "x": 12,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Air unit",
+          "w": 3,
+          "h": 4,
+          "x": 25,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Studio flats",
+          "w": 9,
+          "h": 1.5,
+          "x": 8,
+          "y": 25
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Lobby",
+          "w": 8,
+          "h": 4,
+          "x": 27,
+          "y": 26
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Roof edge",
+          "w": 22,
+          "h": 3,
+          "x": 18,
+          "y": 2
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Loose cables",
+          "w": 3,
+          "h": 3,
+          "x": 18,
+          "y": 22
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "cable-54",
+    "art": "art.jpg"
+  }
+}

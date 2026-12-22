@@ -1,0 +1,234 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Justiceville",
+    "author": "Ivan and Claude",
+    "tagline": "The bulldozers are coming, and the only way to see who sent them is in a cardboard box.",
+    "setting": "They Live (1988)",
+    "genres": [
+      "Sci-Fi",
+      "Action",
+      "Horror"
+    ],
+    "version": "1.0",
+    "background": "Justiceville is a shantytown on a dirt lot: tents, plywood shacks, a soup kitchen and, across the way, a little church where the choir never seems to stop singing. The singing is a tape. Behind it, Gilbert's people have been grinding lenses that show the world as it is, and they have boxes of them ready to go.\n\nThe resistance needs those glasses on the street. They need their lens grinder alive and their list of safe houses out of the wrong hands. Every one of those things is sitting in or around the camp.\n\nTonight a helicopter hangs over the lot and the riot line is forming. Some of the officers are human and only following orders. Some of them are not human at all, and without the lenses nobody can tell which is which.",
+    "hooks": [
+      "You are the Resistance: get the glasses, the grinder and the list out through the south side before the camp is flattened.",
+      "You are the Aliens: seize the stock, take the names and make sure Justiceville is gone by morning."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Resistance first, within 6\" of the south edge. Then the Aliens, within 6\" of the north edge. Lenses on or off is chosen as each Resistance character is placed."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A dirt lot at night. The church (building) stands north of centre. Shacks (difficult) lie to the west, tents (difficult) to the east, the soup kitchen (building) south-east. A broken chain-link fence (obscuring) crosses the west side, two police cruisers (block line of sight) sit to the north, a burning oil drum (perilous) stands mid-lot and a junk pile (blocks line of sight) lies to the south.",
+      "plotPoints": "Place the plot points as shown: the Box of Lenses in the church, the Safe House List among the shacks, the Lens Grinder among the tents, the Alien Wristwatch by the soup kitchen and the Pirate Broadcast Rig to the south-west.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Box of Hoffman Lenses",
+        "text": "A cardboard box of cheap black sunglasses behind a false wall in the church. Worth 3 victory points to the Resistance if carried off the table, or 3 to the Aliens if held at the end.",
+        "peril": "The choir tape snaps off and riot boots hit the church door while the false wall sticks halfway.",
+        "challenge": "Drag the boxes out from the hidden space and find the one that is not just hymn books.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 13
+      },
+      {
+        "kind": "minor",
+        "name": "The Safe House List",
+        "text": "Addresses Gilbert made everyone memorise, and one fool wrote down. Worth 1 victory point. Carried off the table by the Resistance, it helps them in Part 2.",
+        "peril": "A lantern tips in the dark shack and the flames start climbing the tarp walls.",
+        "challenge": "Find the scrap of paper among the bedding before the fire does.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Lens Grinder",
+        "text": "The only person who knows how to make contact lenses from the same stuff. Worth 1 victory point. Carried off the table by the Resistance, the grinder supplies contacts for Part 2.",
+        "peril": "The crowd stampedes between the tents, dragging ropes and poles down on anyone in the way.",
+        "challenge": "Talk a terrified craftsman into leaving the workbench and running.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 15
+      },
+      {
+        "kind": "minor",
+        "name": "The Alien Wristwatch",
+        "text": "A chunky two-way watch lifted from someone who was not what they looked like. Worth 1 victory point. Once per game, its holder may be placed anywhere over 6\" from every enemy and plot point instead of moving.",
+        "peril": "The watch is chirping for backup, and something is walking toward the sound.",
+        "challenge": "Prise it loose and work out which button keeps it quiet.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 23
+      },
+      {
+        "kind": "minor",
+        "name": "The Pirate Broadcast Rig",
+        "text": "A homemade transmitter that can punch through the signal for a few seconds. Worth 1 victory point. At the start of each turn, a Resistance holder may expose every disguised alien within 12\" until the end of the turn.",
+        "peril": "Bare cables spit on wet ground and the whole rig hums like it wants to bite.",
+        "challenge": "Patch the feed and get a voice on the air before the signal drowns it.",
+        "tags": [],
+        "reward": "",
+        "x": 12,
+        "y": 23
+      }
+    ],
+    "rules": [
+      {
+        "name": "Hoffman Lenses",
+        "text": "Choose lenses on or off for each Resistance character as it deploys, and again at the start of each of its activations. Mark it with a token. The choice lasts until its next activation. A Gang counts as one character.\n\nLenses on: it may attack and target disguised aliens. Lenses off: it may not shoot, rush, move into contact with or target a disguised alien, and ignores them when working out the nearest enemy.\n\nHeadache: at the end of a turn, if three or more Resistance characters have had lenses on at the end of both this turn and the last, the Resistance discards one Fortune card. Only one, however many are wearing them.\n\nThe Resistance starts this scenario with four Fortune cards instead of three."
+      },
+      {
+        "name": "Human Skin",
+        "text": "Alien Elite, Alien Police, Alien Yuppies and Surveillance Drones start each turn disguised. All other alien-side characters are human and can be targeted by anyone. A disguised alien moves, fights and claims plot points as normal. Once it attacks or targets a Resistance character, it is exposed until the end of the turn, and anyone may attack it.\n\nCaught Off Guard: the first attack each turn by a lensed Resistance character against a still-disguised alien adds one Fortune die."
+      },
+      {
+        "name": "Twist: Bulldozers",
+        "text": "End of Turn 2. The bulldozers roll in from the north. The shacks, the tents and the church become perilous areas for both sides for the rest of the game."
+      },
+      {
+        "name": "Campaign: Part 1 of 2",
+        "text": "Note three things for Cable 54: who won, whether the Resistance carried off the Lens Grinder and whether it carried off the Safe House List."
+      }
+    ],
+    "victory": "A Resistance character may leave the table from any point of the south edge and cannot return. A plot point carried off stays held. At the end of Turn 6, the Resistance scores only what it has carried off the table: 3 for the Box and 1 for each minor. The Aliens score 3 for the Box and 1 for each minor their characters hold, plus 1 for each Resistance Leader or Sidekick knocked out. Most victory points wins. A tie is a draw.",
+    "award": "",
+    "notes": "Read Hoffman Lenses and Human Skin aloud before deployment. Two spotters with lenses on cost nothing, so the Resistance should pick who sees and who carries. The alien player does best by walking disguised models past blind ones to sit on plot points, and by attacking only when it is worth being seen. Play the choir tape and cut it dead when the Bulldozers arrive.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Is the two-free-pairs headache too cheap or too harsh?",
+        "Are four starting cards right for the Resistance?",
+        "Can disguised aliens win without ever attacking?",
+        "Is the south exit too close to the plot points?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Resistance",
+          "w": 36,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Aliens",
+          "w": 36,
+          "h": 6,
+          "x": 18,
+          "y": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Church",
+          "w": 9,
+          "h": 7,
+          "x": 18,
+          "y": 13
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Shacks",
+          "w": 6,
+          "h": 7,
+          "x": 7,
+          "y": 17
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Tents",
+          "w": 6,
+          "h": 7,
+          "x": 28,
+          "y": 15
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Soup kitchen",
+          "w": 6,
+          "h": 5,
+          "x": 31,
+          "y": 26
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Fence",
+          "w": 10,
+          "h": 1,
+          "x": 5,
+          "y": 26
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Cruiser",
+          "w": 6,
+          "h": 2.5,
+          "x": 9,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Cruiser",
+          "w": 6,
+          "h": 2.5,
+          "x": 27,
+          "y": 7
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Oil drum",
+          "w": 3,
+          "h": 3,
+          "x": 19,
+          "y": 21
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Junk pile",
+          "w": 7,
+          "h": 3,
+          "x": 18,
+          "y": 27
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "justiceville",
+    "art": "art.jpg"
+  }
+}

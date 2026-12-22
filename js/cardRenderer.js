@@ -1765,9 +1765,30 @@ function renderAssetCard(canvas, data, opts = {}) {
   // Enter twice in the Description textarea) becomes a paragraph gap. ----
   const descLeft = 28, descRight = CARD_W - 28;
   const descTop = ASSET_PORTRAIT.y + ASSET_PORTRAIT.h + 26;
-  const descBottom = CARD_H - 36;
   const descMaxWidth = descRight - descLeft;
-  const description = (data.assetDescription || '').trim();
+  let description = (data.assetDescription || '').trim();
+
+  // A closing "<film>. Official: <rulebook name>." paragraph is a credit
+  // line, not rules text: it is drawn small and centred at the card's foot.
+  let footer = '';
+  const credit = description.match(/\n\s*([^\n]*\bOfficial: [^\n]+)$/);
+  if (credit) {
+    footer = credit[1].trim();
+    description = description.slice(0, credit.index).trim();
+  }
+  const descBottom = CARD_H - (footer ? 62 : 36);
+  if (footer) {
+    let footSize = 20;
+    ctx.font = `italic 400 ${footSize}px Inter, sans-serif`;
+    while (ctx.measureText(footer).width > descMaxWidth && footSize > 14) {
+      footSize -= 1;
+      ctx.font = `italic 400 ${footSize}px Inter, sans-serif`;
+    }
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = T.textSecondary;
+    ctx.fillText(footer, CARD_W / 2, CARD_H - 24);
+  }
 
   if (T.skullWatermark) {
     drawSkullWatermark(ctx, CARD_W / 2, (descTop + descBottom) / 2, 260, T.skullWatermark);

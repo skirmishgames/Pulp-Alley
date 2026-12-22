@@ -1021,7 +1021,15 @@ async function scRenderFanList(slug) {
   q.addEventListener('input', draw); genre.addEventListener('change', draw); players.addEventListener('change', draw); mode.addEventListener('change', draw); played.addEventListener('change', draw);
   draw();
 }
+// A failure here says so on the page, never a blank one.
 async function scOpenFan(id) {
+  try { await scShowFan(id); } catch (err) {
+    console.error(err);
+    const root = scRoot('sc-fan');
+    if (root) root.appendChild(scH('p', { role: 'alert' }, 'This scenario could not be shown. Reload the page. If it happens again, report this message: ' + (err && err.message || err)));
+  }
+}
+async function scShowFan(id) {
   const root = scRoot('sc-fan'); if (!root) return;
   root.innerHTML = '';
   const status = scH('p', { class: 'hint' }, 'Loading…');
@@ -1055,7 +1063,7 @@ async function scOpenFan(id) {
   root.appendChild(scH('div', { class: 'panel sc-credit' },
     scH('p', {}, scH('strong', {}, e.title), ' by ', e.author || 'unknown', '. ', e.license || 'Shared for free, personal use.'),
     e.campaign ? scH('p', {}, scCampaignBadge(e.campaign), ' ' + e.campaign.name) : null,
-    scH('div', { class: 'sc-row' }, paperSelect(), pdfBtn, copyBtn, linkBtn)));
+    scH('div', { class: 'sc-row' }, typeof paperSelect === 'function' ? paperSelect() : null, pdfBtn, copyBtn, linkBtn)));
   root.appendChild(scH('div', { class: 'panel sc-reader-panel', html: scReaderHTML(sc, { cardsBase: base }) }));
   root.appendChild(scPlaytestPanel(Object.assign({}, sc, { author: e.author })));
   window.scrollTo(0, 0);
@@ -1187,7 +1195,13 @@ document.addEventListener('tabchange', (e) => {
   if (e.detail === 'submit') scRenderSubmit();
   if (e.detail === 'scenario-guide' && !scRoot('sc-guide').childElementCount) scRenderGuide();
 });
-(async () => {
+// Saved scenarios load from browser storage, which can be slow or never answer
+// (seen in Safari). Only the pages that list them wait for it.
+const scMineReady = (async () => {
   try { SC.mine = (await getAllScenarios()).map(scNormalize); } catch (e) { SC.mine = []; }
-  routeFromHash();
 })();
+// After every script on the page has run.
+document.addEventListener('DOMContentLoaded', () => {
+  if (/^#\/?(scenario-design|submit)\b/.test(location.hash)) scMineReady.then(routeFromHash);
+  else routeFromHash();
+});

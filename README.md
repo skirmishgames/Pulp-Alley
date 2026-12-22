@@ -588,3 +588,7 @@ devices, to avoid losing your work.
 Card fields follow the *Pulp Alley 2nd Edition Core Rules* character profile
 (Brawl, Shoot, Dodge, Might, Finesse, Cunning, Abilities, Health) and the
 Health track (starting die → ... → d6 → Down → Out).
+
+## After changing js/ or css/
+
+Run `npm run stamp` before committing. It updates the version on each script and stylesheet link in `index.html`, so browsers don't mix old and new files. `npm test` fails if you forget.

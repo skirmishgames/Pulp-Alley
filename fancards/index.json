@@ -3,7 +3,7 @@
   "sets": [
     {
       "id": "star-wars",
-      "title": "Star Wars Cards",
+      "title": "Star Wars",
       "file": "fancards/star-wars.json",
       "author": "Ivan and Claude",
       "theme": "Star Wars",
@@ -12,7 +12,7 @@
     },
     {
       "id": "die-hard",
-      "title": "Die Hard Cards",
+      "title": "Die Hard",
       "file": "fancards/die-hard.json",
       "author": "Ivan and Claude",
       "theme": "Die Hard",
@@ -21,7 +21,7 @@
     },
     {
       "id": "heat",
-      "title": "Heat Cards",
+      "title": "Heat",
       "file": "fancards/heat.json",
       "author": "Ivan and Claude",
       "theme": "Heat",
@@ -30,7 +30,7 @@
     },
     {
       "id": "den-of-thieves",
-      "title": "Den of Thieves Cards",
+      "title": "Den of Thieves",
       "file": "fancards/den-of-thieves.json",
       "author": "Ivan and Claude",
       "theme": "Den of Thieves",
@@ -39,7 +39,7 @@
     },
     {
       "id": "john-wick",
-      "title": "John Wick Cards",
+      "title": "John Wick",
       "file": "fancards/john-wick.json",
       "author": "Ivan and Claude",
       "theme": "John Wick",
@@ -48,7 +48,7 @@
     },
     {
       "id": "judge-dredd",
-      "title": "Judge Dredd Cards",
+      "title": "Judge Dredd",
       "file": "fancards/judge-dredd.json",
       "author": "Ivan and Claude",
       "theme": "Judge Dredd",
@@ -57,7 +57,7 @@
     },
     {
       "id": "lethal-weapon",
-      "title": "Lethal Weapon Cards",
+      "title": "Lethal Weapon",
       "file": "fancards/lethal-weapon.json",
       "author": "Ivan and Claude",
       "theme": "Lethal Weapon",
@@ -66,7 +66,7 @@
     },
     {
       "id": "robocop",
-      "title": "RoboCop Cards",
+      "title": "RoboCop",
       "file": "fancards/robocop.json",
       "author": "Ivan and Claude",
       "theme": "RoboCop",
@@ -75,7 +75,7 @@
     },
     {
       "id": "true-lies",
-      "title": "True Lies Cards",
+      "title": "True Lies",
       "file": "fancards/true-lies.json",
       "author": "Ivan and Claude",
       "theme": "True Lies",
@@ -84,7 +84,7 @@
     },
     {
       "id": "they-live",
-      "title": "They Live Cards",
+      "title": "They Live",
       "file": "fancards/they-live.json",
       "author": "Ivan and Claude",
       "theme": "They Live",
@@ -93,7 +93,7 @@
     },
     {
       "id": "james-bond",
-      "title": "James Bond Cards",
+      "title": "James Bond",
       "file": "fancards/james-bond.json",
       "author": "Ivan and Claude",
       "theme": "James Bond",
@@ -152,7 +152,7 @@
     },
     {
       "id": "miami-vice",
-      "title": "Miami Vice Cards",
+      "title": "Miami Vice",
       "file": "fancards/miami-vice.json",
       "author": "Ivan and Claude",
       "theme": "Miami Vice",

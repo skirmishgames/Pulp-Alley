@@ -9105,6 +9105,626 @@
         "part": 4,
         "of": 4
       }
+    },
+    {
+      "id": "glider-down",
+      "title": "Glider Down",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Action",
+        "Crime",
+        "Sci-Fi"
+      ],
+      "theme": "Escape from New York",
+      "summary": "Twenty-two hours, one President and a city that eats visitors.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Sides: 6\"",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-25",
+      "updated": "2026-12-25",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Do the Crazies pull their weight or just stall the game?",
+        "Is gating the Bracelet behind a minor enough to stop a rush?",
+        "Does holding the Manhole decide the game?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "glider-down/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "sides",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 13
+          },
+          {
+            "kind": "minor",
+            "x": 27,
+            "y": 13
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 23
+          },
+          {
+            "kind": "minor",
+            "x": 27,
+            "y": 23
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 33,
+            "w": 36,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 3,
+            "w": 36,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 5,
+            "y": 8,
+            "w": 7,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 31,
+            "y": 13,
+            "w": 8,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 15,
+            "y": 12,
+            "w": 5,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 22,
+            "y": 25,
+            "w": 5,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 17,
+            "y": 24,
+            "w": 6,
+            "h": 5
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 24,
+            "y": 18,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "circle",
+            "kind": "exit",
+            "x": 4,
+            "y": 18,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "circle",
+            "kind": "exit",
+            "x": 32,
+            "y": 22,
+            "w": 3,
+            "h": 3
+          }
+        ]
+      },
+      "campaign": {
+        "name": "Escape from New York",
+        "part": 1,
+        "of": 4
+      }
+    },
+    {
+      "id": "the-library",
+      "title": "The Library",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Action",
+        "Crime",
+        "Sci-Fi"
+      ],
+      "theme": "Escape from New York",
+      "summary": "Brain has the only map of the bridge. Everybody wants a word.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Sides: 6\"",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-25",
+      "updated": "2026-12-25",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Is Maggie's Trust too strong a shortcut?",
+        "Is the map bonus worth splitting your crew for?",
+        "Does the late gunman change anything?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "the-library/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "sides",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 14
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 14
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 24
+          },
+          {
+            "kind": "minor",
+            "x": 27,
+            "y": 23
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 33,
+            "w": 36,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 3,
+            "w": 36,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 18,
+            "y": 10,
+            "w": 10,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 13,
+            "y": 18,
+            "w": 2,
+            "h": 7
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 23,
+            "y": 18,
+            "w": 2,
+            "h": 7
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 5,
+            "y": 23,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 31,
+            "y": 23,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 24,
+            "w": 7,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 18,
+            "y": 28,
+            "w": 8,
+            "h": 1
+          }
+        ]
+      },
+      "campaign": {
+        "name": "Escape from New York",
+        "part": 2,
+        "of": 4
+      }
+    },
+    {
+      "id": "the-ring",
+      "title": "The Ring",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Action",
+        "Crime",
+        "Sci-Fi"
+      ],
+      "theme": "Escape from New York",
+      "summary": "Two men climb in. The crowd expects one to climb out.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-25",
+      "updated": "2026-12-25",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Is the fight over too fast to matter?",
+        "Is Snake's side helpless without him?",
+        "Do players use the Bell?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "the-ring/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 27,
+            "y": 14
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 12
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 14
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 23
+          },
+          {
+            "kind": "minor",
+            "x": 27,
+            "y": 23
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 33,
+            "w": 36,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 3,
+            "w": 36,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "x": 18,
+            "y": 19,
+            "w": 7,
+            "h": 7
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 8,
+            "y": 19,
+            "w": 6,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 28,
+            "y": 19,
+            "w": 6,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 28,
+            "y": 9,
+            "w": 10,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 12,
+            "y": 27,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 24,
+            "y": 27,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 11,
+            "y": 9,
+            "w": 10,
+            "h": 3
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 18,
+            "y": 26,
+            "w": 3,
+            "h": 3
+          }
+        ]
+      },
+      "campaign": {
+        "name": "Escape from New York",
+        "part": 3,
+        "of": 4
+      }
+    },
+    {
+      "id": "69th-street-bridge",
+      "title": "69th Street Bridge",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Action",
+        "Crime",
+        "Sci-Fi"
+      ],
+      "theme": "Escape from New York",
+      "summary": "The mines are real, the clock is real and the Cadillac is right behind you.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-25",
+      "updated": "2026-12-25",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "How often does the President get over the wall?",
+        "Is the Winch a fair gate or a dead end?",
+        "Are the minefields too punishing for the Duke's chase?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "69th-street-bridge/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 30
+          },
+          {
+            "kind": "minor",
+            "x": 12,
+            "y": 30
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 22
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 14
+          },
+          {
+            "kind": "minor",
+            "x": 27,
+            "y": 10
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 32,
+            "w": 16,
+            "h": 8
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 3,
+            "y": 33,
+            "w": 6,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 33,
+            "y": 33,
+            "w": 6,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "x": 18,
+            "y": 1,
+            "w": 36,
+            "h": 2
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 10,
+            "y": 24,
+            "w": 5,
+            "h": 4
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 26,
+            "y": 25,
+            "w": 5,
+            "h": 4
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 18,
+            "y": 15,
+            "w": 5,
+            "h": 4
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 28,
+            "y": 17,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 8,
+            "y": 8,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 14,
+            "y": 19,
+            "w": 8,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 23,
+            "y": 20,
+            "w": 4,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 20,
+            "y": 7,
+            "w": 8,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 2,
+            "y": 16,
+            "w": 1,
+            "h": 20
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 34,
+            "y": 16,
+            "w": 1,
+            "h": 20
+          }
+        ]
+      },
+      "campaign": {
+        "name": "Escape from New York",
+        "part": 4,
+        "of": 4
+      }
     }
   ]
 }

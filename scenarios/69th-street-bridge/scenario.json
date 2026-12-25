@@ -1,0 +1,259 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "69th Street Bridge",
+    "author": "Ivan and Claude",
+    "tagline": "The mines are real, the clock is real and the Cadillac is right behind you.",
+    "setting": "Escape from New York (1981)",
+    "genres": [
+      "Action",
+      "Crime",
+      "Sci-Fi"
+    ],
+    "version": "1.0",
+    "background": "The bridge stretches into the dark, littered with wrecks. Somewhere at the far end is a wall, a winch and a way out.\n\nThe President is alive. The tape is in one piece. Brain thinks he remembers where the mines are.\n\nThen chandeliers appear in the rear window.",
+    "hooks": [
+      "You are Snake: get the President to the wall.",
+      "You are the Duke: run them down before they reach it."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Snake's side within 8\" of the middle of the south side, holding the President and the Tape. Then the Duke's side within 4\" of the south corners."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A long bridge running south to north. Wrecked cars and buses (block line of sight), five minefields (perilous), fallen girders (difficult) and guard rails (obscuring). The wall is the north side. Use the two vehicle cards if you have the models.",
+      "plotPoints": "Place the plot points as shown on the map.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The President",
+        "text": "Starts held by one of Snake's characters. The marker stands for that character.",
+        "peril": "He stops to complain exactly where nobody should stand still.",
+        "challenge": "Seize him by the collar and keep him moving.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 30
+      },
+      {
+        "kind": "minor",
+        "name": "The Tape",
+        "text": "Starts held by another of Snake's characters.",
+        "peril": "The cassette has slipped into a pocket full of broken glass.",
+        "challenge": "Secure it before it goes over the rail.",
+        "tags": [],
+        "reward": "",
+        "x": 12,
+        "y": 30
+      },
+      {
+        "kind": "minor",
+        "name": "The Safe Lane",
+        "text": "Brain's markings. Its holder's league ignores one minefield per turn.",
+        "peril": "The paint has washed away and the next step could be the last.",
+        "challenge": "Read the road from the scorch marks.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 22
+      },
+      {
+        "kind": "minor",
+        "name": "The Flare",
+        "text": "Its holder may stop the Duke's side shooting at one character until the end of the turn.",
+        "peril": "It lies under a bus that rocks in the wind.",
+        "challenge": "Get it lit without setting yourself alight.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 14
+      },
+      {
+        "kind": "minor",
+        "name": "The Winch",
+        "text": "The line up the wall. A President carrier may only leave north once their league holds the Winch.",
+        "peril": "The motor housing is mined by someone with a sense of humour.",
+        "challenge": "Start the winch and keep the cable from fouling.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 10
+      }
+    ],
+    "rules": [
+      {
+        "name": "Mines",
+        "text": "The five marked minefields are perilous for everyone."
+      },
+      {
+        "name": "Over the Wall",
+        "text": "From Turn 3, the President's carrier may move off the north side if Snake's league holds the Winch. A character carrying the President moves no more than 8\" per activation."
+      },
+      {
+        "name": "Run Them Down",
+        "text": "The President drops if his carrier goes down or out. The Duke's side may claim him with the usual peril and challenge."
+      },
+      {
+        "name": "Campaign: Part 4 of 4",
+        "text": "The Part 3 winner draws one extra Fortune card on turn 1. The winner of this game takes the campaign. Playing standalone, ignore this rule."
+      }
+    ],
+    "victory": "If the President goes over the wall, Snake's side scores 5. Otherwise whoever holds him at the end of Turn 6 scores 5 (the Duke scores 5 if nobody does). 2 for the Tape and 1 for each other minor held or carried off. Most victory points wins.",
+    "award": "",
+    "notes": "Snake's side has a long way to go and must stop for the Winch. The Duke should use the Cadillac to get between the carrier and the wall.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "How often does the President get over the wall?",
+        "Is the Winch a fair gate or a dead end?",
+        "Are the minefields too punishing for the Duke's chase?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Snake",
+          "w": 16,
+          "h": 8,
+          "x": 18,
+          "y": 32
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Duke",
+          "w": 6,
+          "h": 6,
+          "x": 3,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Duke",
+          "w": 6,
+          "h": 6,
+          "x": 33,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "exit",
+          "label": "The wall",
+          "w": 36,
+          "h": 2,
+          "x": 18,
+          "y": 1
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Mines",
+          "w": 5,
+          "h": 4,
+          "x": 10,
+          "y": 24
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Mines",
+          "w": 5,
+          "h": 4,
+          "x": 26,
+          "y": 25
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Mines",
+          "w": 5,
+          "h": 4,
+          "x": 18,
+          "y": 15
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Mines",
+          "w": 4,
+          "h": 4,
+          "x": 28,
+          "y": 17
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Mines",
+          "w": 4,
+          "h": 4,
+          "x": 8,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Bus",
+          "w": 8,
+          "h": 3,
+          "x": 14,
+          "y": 19
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Wreck",
+          "w": 4,
+          "h": 3,
+          "x": 23,
+          "y": 20
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Girders",
+          "w": 8,
+          "h": 3,
+          "x": 20,
+          "y": 7
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Guard rail",
+          "w": 1,
+          "h": 20,
+          "x": 2,
+          "y": 16
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Guard rail",
+          "w": 1,
+          "h": 20,
+          "x": 34,
+          "y": 16
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "69th-street-bridge"
+  }
+}

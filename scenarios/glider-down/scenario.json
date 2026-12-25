@@ -1,0 +1,219 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Glider Down",
+    "author": "Ivan and Claude",
+    "tagline": "Twenty-two hours, one President and a city that eats visitors.",
+    "setting": "Escape from New York (1981)",
+    "genres": [
+      "Action",
+      "Crime",
+      "Sci-Fi"
+    ],
+    "version": "1.0",
+    "background": "Manhattan is a prison. A wall rings the island, the bridges are mined and nobody who goes in comes out. Tonight the President's escape pod came down inside it.\n\nA black glider drops onto a dead skyscraper. Its pilot has a gun, a clock and very little patience. Somewhere below, the President's tracer bracelet is still beeping.\n\nThe Duke's people heard the crash too. Under the streets, something else did.",
+    "hooks": [
+      "You are Snake: follow the signal and find the man.",
+      "You are the Duke: the President is your ticket off the island. Keep the intruder from finding him."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "sides",
+      "note": "Snake's side within 6\" of the south side, the Duke's within 6\" of the north side."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A ruined street at night. Wrecked tower base (building) north-west, boarded theatre (building) east, burnt-out cars (block line of sight), rubble (difficult), a steam vent (perilous) and two manholes.",
+      "plotPoints": "Place the plot points as shown on the map.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Tracer Bracelet",
+        "text": "The signal is strong here. It may not be attempted until your league holds a minor plot point.",
+        "peril": "The arm wearing it belongs to a raving old man with a broken bottle.",
+        "challenge": "Get the bracelet off him and read what it tells you before the signal drifts.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Escape Pod",
+        "text": "Torn open and empty, except for what was left behind.",
+        "peril": "The hull is still hot and leaking something that stings the eyes.",
+        "challenge": "Search the wreck before the scavengers come back for it.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 13
+      },
+      {
+        "kind": "minor",
+        "name": "The Old Vaudeville",
+        "text": "Someone inside is still singing. He has seen who passed.",
+        "peril": "The balcony groans and drops plaster on the stalls.",
+        "challenge": "Cut through the show and get a straight answer.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 13
+      },
+      {
+        "kind": "minor",
+        "name": "The Radio",
+        "text": "A line to the wall. Its holder's league draws one extra Fortune card at the start of each turn.",
+        "peril": "The battery pack is sitting in a pool of rainwater and bare wire.",
+        "challenge": "Raise a voice through the static before the channel closes.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 23
+      },
+      {
+        "kind": "minor",
+        "name": "The Manhole",
+        "text": "A way under the street. Its holder's league chooses which manhole the Crazies use each turn.",
+        "peril": "The cover is loose and something underneath is pushing back.",
+        "challenge": "Drag it shut and jam it with whatever is to hand.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 23
+      }
+    ],
+    "rules": [
+      {
+        "name": "The Crazies",
+        "text": "From the end of Turn 1, place one Crazies gang at a manhole, chosen at random, if none is on the table. It activates last, moves 6\" toward the closest character of either side and attacks if able. It never claims plot points."
+      },
+      {
+        "name": "Night in the City",
+        "text": "No character can shoot further than 18\"."
+      },
+      {
+        "name": "Campaign: Part 1 of 4",
+        "text": "The winner starts one character of their choice hidden in Part 2. A draw gives neither side anything. Playing standalone, ignore this rule."
+      }
+    ],
+    "victory": "3 victory points for the Tracer Bracelet, 1 for each other plot point held. Most victory points wins.",
+    "award": "",
+    "notes": "Both sides need a minor before the major, so the first two turns decide position. The Manhole is the sharpest tool on the table. Use the Crazies card for the gang.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Do the Crazies pull their weight or just stall the game?",
+        "Is gating the Bracelet behind a minor enough to stop a rush?",
+        "Does holding the Manhole decide the game?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Snake",
+          "w": 36,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Duke",
+          "w": 36,
+          "h": 6,
+          "x": 18,
+          "y": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Tower base",
+          "w": 7,
+          "h": 6,
+          "x": 5,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Theatre",
+          "w": 8,
+          "h": 6,
+          "x": 31,
+          "y": 13
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Wrecks",
+          "w": 5,
+          "h": 3,
+          "x": 15,
+          "y": 12
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Wrecks",
+          "w": 5,
+          "h": 3,
+          "x": 22,
+          "y": 25
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Rubble",
+          "w": 6,
+          "h": 5,
+          "x": 17,
+          "y": 24
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Steam vent",
+          "w": 4,
+          "h": 4,
+          "x": 24,
+          "y": 18
+        },
+        {
+          "shape": "circle",
+          "kind": "exit",
+          "label": "Manhole",
+          "w": 3,
+          "h": 3,
+          "x": 4,
+          "y": 18
+        },
+        {
+          "shape": "circle",
+          "kind": "exit",
+          "label": "Manhole",
+          "w": 3,
+          "h": 3,
+          "x": 32,
+          "y": 22
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "glider-down"
+  }
+}

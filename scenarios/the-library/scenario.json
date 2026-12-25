@@ -1,0 +1,210 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "The Library",
+    "author": "Ivan and Claude",
+    "tagline": "Brain has the only map of the bridge. Everybody wants a word.",
+    "setting": "Escape from New York (1981)",
+    "genres": [
+      "Action",
+      "Crime",
+      "Sci-Fi"
+    ],
+    "version": "1.0",
+    "background": "The public library still has its stone steps and its reading room. It also has an oil pump working in the basement, which makes its tenant the most useful man on the island.\n\nHarold Hellman, called Brain, advises the Duke. He also knows where every mine on the 69th Street Bridge is buried, and he once left a friend behind to save his own skin.\n\nThat friend has just walked up the steps.",
+    "hooks": [
+      "You are Snake: take Brain and his map, willing or not.",
+      "You are the Duke: your adviser is wavering. Bring him home."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "sides",
+      "note": "Snake's side within 6\" of the south side, the Duke's within 6\" of the north side."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A grand library. Reading room (building) at the centre north, book stacks (block line of sight), an oil pump (perilous), fuel drums (perilous), overturned tables (difficult) and a barricade (obscuring).",
+      "plotPoints": "Place the plot points as shown on the map.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "Brain",
+        "text": "He goes with whoever holds him, and argues the whole way. Worth more if the map comes too.",
+        "peril": "He has booby-trapped his own front room and forgotten half of it.",
+        "challenge": "Make him an offer he believes before he finds a way out the back.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Bridge Map",
+        "text": "Hand drawn, mine by mine. Its holder's characters may re-roll one peril die per turn.",
+        "peril": "The drawer is wired to something that ticks.",
+        "challenge": "Copy the line of safe ground before the lamp runs dry.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 14
+      },
+      {
+        "kind": "minor",
+        "name": "Maggie's Trust",
+        "text": "Win her over and Brain follows. A league holding her may claim Brain without his peril.",
+        "peril": "She has a large revolver and no reason to like you.",
+        "challenge": "Give her a reason before her patience runs out.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 14
+      },
+      {
+        "kind": "minor",
+        "name": "The Oil Pump",
+        "text": "Its holder may refuel: one of their vehicles gains one extra passenger in Part 4.",
+        "peril": "The floor is slick with crude and the drive belt is frayed.",
+        "challenge": "Keep the pump running while the pressure needle climbs.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 24
+      },
+      {
+        "kind": "minor",
+        "name": "The Fuel Cans",
+        "text": "Once per game, the holder may make a 3\" area within 6\" perilous.",
+        "peril": "Someone has left a lit candle on the next shelf.",
+        "challenge": "Haul them clear without spilling a trail behind you.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 23
+      }
+    ],
+    "rules": [
+      {
+        "name": "Old Scores",
+        "text": "Once Brain is claimed he is no-drop unless his holder goes out."
+      },
+      {
+        "name": "Twist: The Duke Is Coming",
+        "text": "End of Turn 4. Headlights fill the windows. The Duke's side places one extra Duke's Gunman on the north side. Snake's side may immediately move each character up to 3\"."
+      },
+      {
+        "name": "Campaign: Part 2 of 4",
+        "text": "The Part 1 winner starts one character hidden. The winner of this game draws one extra Fortune card on turn 1 of Part 3. Playing standalone, ignore this rule."
+      }
+    ],
+    "victory": "3 victory points for Brain, plus 2 if the same league also holds the Bridge Map. 1 for each other plot point held. Most victory points wins.",
+    "award": "",
+    "notes": "Maggie is the shortcut and the Map is the bonus, so neither side can do everything. Snake's player should pick one of them early.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Is Maggie's Trust too strong a shortcut?",
+        "Is the map bonus worth splitting your crew for?",
+        "Does the late gunman change anything?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Snake",
+          "w": 36,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Duke",
+          "w": 36,
+          "h": 6,
+          "x": 18,
+          "y": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Reading room",
+          "w": 10,
+          "h": 5,
+          "x": 18,
+          "y": 10
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Stacks",
+          "w": 2,
+          "h": 7,
+          "x": 13,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Stacks",
+          "w": 2,
+          "h": 7,
+          "x": 23,
+          "y": 18
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Oil pump",
+          "w": 4,
+          "h": 4,
+          "x": 5,
+          "y": 23
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Fuel drums",
+          "w": 3,
+          "h": 3,
+          "x": 31,
+          "y": 23
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Tables",
+          "w": 7,
+          "h": 4,
+          "x": 18,
+          "y": 24
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Barricade",
+          "w": 8,
+          "h": 1,
+          "x": 18,
+          "y": 28
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "the-library"
+  }
+}

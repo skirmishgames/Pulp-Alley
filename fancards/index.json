@@ -168,6 +168,25 @@
       "theme": "Miami Vice",
       "added": "2026-12-25",
       "summary": "Crockett's Ferrari under the Gadgets, Guns and Vehicles rules."
+    },
+    {
+      "id": "escape-from-new-york",
+      "title": "Escape from New York",
+      "file": "fancards/escape-from-new-york.json",
+      "author": "Ivan and Claude",
+      "theme": "Escape from New York",
+      "added": "2026-12-25",
+      "summary": "Snake Plissken and his reluctant allies against the Duke, his Gypsies and the Crazies, built from the official Pulp Alley abilities with names to match."
+    },
+    {
+      "id": "escape-from-new-york-vehicles",
+      "kind": "vehicles",
+      "title": "Escape from New York Vehicles",
+      "file": "fancards/escape-from-new-york-vehicles.json",
+      "author": "Ivan and Claude",
+      "theme": "Escape from New York",
+      "added": "2026-12-25",
+      "summary": "Cabbie's armoured taxi and the Duke's chandelier sedan under the Gadgets, Guns and Vehicles rules."
     }
   ]
 }

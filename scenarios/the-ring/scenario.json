@@ -1,0 +1,219 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "The Ring",
+    "author": "Ivan and Claude",
+    "tagline": "Two men climb in. The crowd expects one to climb out.",
+    "setting": "Escape from New York (1981)",
+    "genres": [
+      "Action",
+      "Crime",
+      "Sci-Fi"
+    ],
+    "version": "1.0",
+    "background": "Grand Central has not seen a train in years. It has a boxing ring, a few hundred howling inmates and a throne made from whatever the Duke liked.\n\nSnake went in after the President and came out in chains. Now he stands in the ring across from Slag, who has a bat with nails in it and no interest in points.\n\nWhile the crowd watches the fight, someone is working on the lock of an old rail car.",
+    "hooks": [
+      "You are Snake's friends: get the President out while every eye is on the ring.",
+      "You are the Duke: enjoy the fight and count your prisoner twice."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Snake and Slag start in contact in the ring. Then Snake's side within 6\" of the south side, the Duke's within 6\" of the north side."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A ruined rail terminal. The ring (raised, open) at the centre, two crowd stands (obscuring), a rail car (building) to the north-east, pillars (block line of sight), track beds (difficult) and fire barrels (perilous).",
+      "plotPoints": "Place the plot points as shown on the map.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The President",
+        "text": "Chained in a rail car with a case of papers he will not discuss.",
+        "peril": "His guards have been drinking and will fire at anything that rattles.",
+        "challenge": "Break the chain and get him walking before he starts a speech.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 14
+      },
+      {
+        "kind": "minor",
+        "name": "The Bell",
+        "text": "Its holder may end the current round: Snake and Slag each move 3\" apart.",
+        "peril": "The ringside is packed with people who have bet everything.",
+        "challenge": "Reach the hammer and sound it over the noise.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 12
+      },
+      {
+        "kind": "minor",
+        "name": "The Keys",
+        "text": "A league holding the Keys ignores the President's peril.",
+        "peril": "The man wearing them is asleep on a pile of weapons.",
+        "challenge": "Lift the ring off his belt without a single clink.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 14
+      },
+      {
+        "kind": "minor",
+        "name": "Snake's Gear",
+        "text": "If Snake's side holds it, Snake re-rolls one combat die per turn.",
+        "peril": "The crate sits under the Duke's own banner.",
+        "challenge": "Sort the right kit from a heap of trophies.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 23
+      },
+      {
+        "kind": "minor",
+        "name": "The Tape",
+        "text": "The cassette the whole world is waiting for. Worth 2 victory points to Snake's side.",
+        "peril": "It is in a coat pocket, and the coat is moving.",
+        "challenge": "Get it out and check it is the right side up and unbroken.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 23
+      }
+    ],
+    "rules": [
+      {
+        "name": "The Fight",
+        "text": "Snake and Slag may only attack each other until one goes down or out. Neither may leave the ring, and no one else may target them. When one goes down or out, both are free of this rule."
+      },
+      {
+        "name": "Blood on the Canvas",
+        "text": "If Snake wins the fight, Snake's side draws two Fortune cards. If Slag wins, the Duke's side does."
+      },
+      {
+        "name": "Campaign: Part 3 of 4",
+        "text": "The Part 2 winner draws one extra Fortune card on turn 1. The winner of this game draws one extra Fortune card on turn 1 of Part 4. Playing standalone, ignore this rule."
+      }
+    ],
+    "victory": "3 victory points for the President, 2 for the Tape to Snake's side, 2 for winning the ring fight, 1 for each other plot point held. Most victory points wins.",
+    "award": "",
+    "notes": "Snake is stuck in the ring, so his side plays without its Leader at first. That is the point. The Bell lets either side stretch the fight or break it up.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Is the fight over too fast to matter?",
+        "Is Snake's side helpless without him?",
+        "Do players use the Bell?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Snake",
+          "w": 36,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Duke",
+          "w": 36,
+          "h": 6,
+          "x": 18,
+          "y": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "exit",
+          "label": "Ring",
+          "w": 7,
+          "h": 7,
+          "x": 18,
+          "y": 19
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Stand",
+          "w": 6,
+          "h": 3,
+          "x": 8,
+          "y": 19
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Stand",
+          "w": 6,
+          "h": 3,
+          "x": 28,
+          "y": 19
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Rail car",
+          "w": 10,
+          "h": 4,
+          "x": 28,
+          "y": 9
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 12,
+          "y": 27
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 24,
+          "y": 27
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Track bed",
+          "w": 10,
+          "h": 3,
+          "x": 11,
+          "y": 9
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Fire barrel",
+          "w": 3,
+          "h": 3,
+          "x": 18,
+          "y": 26
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "the-ring"
+  }
+}

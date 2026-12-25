@@ -1,0 +1,273 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Open Till Sunrise",
+    "author": "Ivan and Claude",
+    "tagline": "Cheap drinks, loud band, and nobody checks out before dawn.",
+    "setting": "",
+    "genres": [
+      "Horror",
+      "Action"
+    ],
+    "version": "1.0",
+    "background": "La Boca Roja sits alone at the end of a dirt road, forty miles past the last gas station and a short drive from the border. The neon mouth over the door stays lit from sundown to sunrise. Truckers, bikers and people with good reasons not to be found drink here. The band is loud, the dancers are very good, and the lot out back is full of rigs that have not moved in years.\n\nThe house keeps what its guests leave behind: watches, cash, wedding rings and worse, decades of it, locked in a strongroom behind the stage. Two outfits have heard about it. One is on the run and needs a stake to disappear south. The other has a client who wants one particular thing out of that room and has not said why. Both walk in tonight, order a drink and start looking around.\n\nThen the two crews spot each other. A chair goes over, the band plays louder and nobody behind the bar reaches for a telephone. The regulars keep dancing. They have seen fights before, and they are in no hurry at all. Somebody has just barred the front door from the outside, and sunrise is a long way off.",
+    "hooks": [
+      "Your crew is on the run: take enough from the strongroom to disappear south.",
+      "Your client wants one thing out of that room: get it, and be there at sunrise."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "sides",
+      "note": "One league uses the west side (front door), the other the east side (loading door). Roll off to pick."
+    },
+    "turnLimit": "6",
+    "turnNote": "Or 8 for a long game, chosen before set-up.",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "Roadside nightclub, 3x3 table. The stage is at the north end with the strongroom behind it. The stage: Difficult. North centre. The Queen appears here. Strongroom: Blocks line of sight. Behind the stage. The Dead Man's Hoard. The long bar: Difficult. West of centre. The Tab Book. Lighting booth: Perilous. East of centre. The Spotlight Rig. Corner booths: Difficult. South-west. Padre Soto. Back office: Blocks line of sight. South-east. The Run Money. Dance floor: Open ground, table centre. No cover at all. Pool tables, x2: Difficult. Flank the dance floor. Roof pillars, x4: Block line of sight. Break up long shots. Fire pits, x2: Perilous. Either side of the stage.",
+      "plotPoints": "Place the plot points as shown on the map. Set out 8 patrons around the dance floor, bar and booths. Have 4 skull tokens, 4 blank discs and an opaque bag ready.",
+      "rewards": "Shuffle five random Reward cards. If using the Horror deck, shuffle it and place it by the table."
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Dead Man's Hoard",
+        "text": "Everything the house has ever taken from a guest, stacked in the strongroom behind the stage. Claiming it wakes the club early: see the twist. Worth 3 victory points.",
+        "peril": "The backstage boards are spongy and the smell coming up between them is old. Something underneath is keeping pace with your steps.",
+        "challenge": "Break into the strongroom and stuff the best of it into a bag while the band stops playing, one instrument at a time.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 7
+      },
+      {
+        "kind": "minor",
+        "name": "The Tab Book",
+        "text": "The bartender's ledger of who never settled up, with the strongroom combination inside the cover. Its holder adds one Fortune die when attempting the Dead Man's Hoard. Worth 1 victory point.",
+        "peril": "The bartender keeps a sawn-off under the taps and smiles with too much of his mouth.",
+        "challenge": "Get the book off the shelf and find the right page among decades of crossed-out names.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 14
+      },
+      {
+        "kind": "minor",
+        "name": "Padre Soto",
+        "text": "A preacher who lost his faith and is looking for it at the bottom of a bottle. While a league holds him, its characters add one Fortune die to Horror checks. Worth 1 victory point.",
+        "peril": "The Padre's drinking companions do not like strangers taking him away from the table.",
+        "challenge": "Sober him up enough to remember a blessing before he slides under the booth.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 27
+      },
+      {
+        "kind": "minor",
+        "name": "The Run Money",
+        "text": "A courier's satchel, left in the back office by a man who went to wash his hands. Worth 2 victory points instead of 1.",
+        "peril": "The office floor is slick and the light bulb swings on its own. The door wants to close behind you.",
+        "challenge": "Fish the satchel out from behind the pipes before whatever is knocking inside the wall gets through.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 27
+      },
+      {
+        "kind": "minor",
+        "name": "The Spotlight Rig",
+        "text": "The lighting desk in the booth. Once per turn its holder may move one patron 6\", or after Feeding Time stop one vampire or the Queen from activating this turn. Worth 1 victory point.",
+        "peril": "Frayed cables snake across the booth and one of them is spitting sparks into a pool of spilled mescal.",
+        "challenge": "Work out which fader runs the big lamps and swing them round before the fuses blow.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 14
+      }
+    ],
+    "rules": [
+      {
+        "name": "The Regulars",
+        "text": "Place 8 patrons around the dance floor, bar and booths. Each moves 1d8\" in a random direction at the end of every turn and stops at the table edge. They cannot be attacked before Feeding Time. Leagues may recruit them using the Bystander rules (Core Rules p. 91). A recruit is a free body, and may also be one of them."
+      },
+      {
+        "name": "Horrors of the House",
+        "text": "Vampires and the Queen are horrific (Core Rules p. 90). Characters roll Horror checks against horrific enemies of equal or higher level: one Health die, 4+ passes. Recommended: use the Horror deck. Without it, a character who fails discards 1 random Fortune card from their league's hand."
+      },
+      {
+        "name": "Sunrise",
+        "text": "Play 6 turns (short) or 8 turns (long), chosen before set-up. At the end of the last turn score 3 victory points for the Hoard, 2 for the Run Money, 1 for each other plot point and 1 for the league that knocks out the Queen. Only plot points held by characters still on the table count. Most points wins. A tie goes to the league with more characters standing, then to a roll-off. If no league has a character standing, the house wins."
+      },
+      {
+        "name": "Twist: Feeding Time (End of Turn 3, or 4 in a long game)",
+        "text": "This happens at the end of Turn 3 (short game) or Turn 4 (long game), or as soon as the Dead Man's Hoard is claimed, whichever comes first. Put 4 skull tokens and 4 blank tokens in an opaque bag. Draw one for each patron, nearest the stage first, recruits included. A skull turns that patron into a vampire and it leaves its league. A blank stays human and behaves as before.\n\nThe Queen takes the stage: place her at its front edge.\n\nVampire: Level 2, Health d6, Brawl 3d6, Dodge 2d6, all else 1d6.\nQueen: Level 3, Health d8, Brawl 4d8, Dodge 3d8, all else 2d6.\n\nThey are non-player characters and never shoot. They activate after all leagues, move 6\" toward the closest character and attack if able. A knocked-out vampire is gone for good. At the end of each turn, roll 1d6 for each league character knocked out that turn: on a 4+ a new vampire rises where they fell."
+      }
+    ],
+    "victory": "See Sunrise: most victory points at the end of the last turn. If no league has a character standing, the house wins.",
+    "award": "",
+    "notes": "Nobody knows who the vampires are, including you, until the bag comes out. That is why the draw happens at the reveal and not at set-up. Before then, watch where patrons drift and decide whether a free recruit is worth a coin flip. Claiming the Hoard early is a real weapon: a league that is out in front can drop Feeding Time on a rival caught in the open. For a gentler game use 3 skulls and 5 blanks. For a massacre use 5 and 3. No bag? Roll 1d6 for each patron: 4+ is a vampire.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Do 4 vampires and the Queen wipe out both leagues?",
+        "Is Turn 3 or 4 the better reveal?",
+        "Does anyone risk recruiting a patron?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Strongroom",
+          "w": 6,
+          "h": 4,
+          "x": 18,
+          "y": 7
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Stage",
+          "w": 12,
+          "h": 4,
+          "x": 18,
+          "y": 11.5
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Long bar",
+          "w": 3,
+          "h": 10,
+          "x": 8,
+          "y": 14
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Lighting booth",
+          "w": 4,
+          "h": 4,
+          "x": 28,
+          "y": 14
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Corner booths",
+          "w": 6,
+          "h": 4,
+          "x": 9,
+          "y": 27
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Back office",
+          "w": 6,
+          "h": 5,
+          "x": 27,
+          "y": 27
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Dance floor",
+          "w": 12,
+          "h": 10,
+          "x": 18,
+          "y": 21
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Pool table",
+          "w": 3,
+          "h": 5,
+          "x": 10,
+          "y": 21
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Pool table",
+          "w": 3,
+          "h": 5,
+          "x": 26,
+          "y": 21
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Fire pit",
+          "w": 2,
+          "h": 2,
+          "x": 10,
+          "y": 9
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Fire pit",
+          "w": 2,
+          "h": 2,
+          "x": 26,
+          "y": 9
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 13,
+          "y": 16
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 13,
+          "y": 27
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 23,
+          "y": 16
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 23,
+          "y": 27
+        }
+      ],
+      "extras": [
+        {
+          "label": "Queen appears",
+          "x": 18,
+          "y": 13
+        }
+      ]
+    },
+    "cards": [],
+    "id": "open-till-sunrise"
+  }
+}

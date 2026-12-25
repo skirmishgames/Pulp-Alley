@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-25",
   "sets": [
     {
       "id": "star-wars",
@@ -149,6 +149,25 @@
       "theme": "John Wick",
       "summary": "A house rule: weapons lie on the table and characters pick them up. Eight Gear cards using the optional weapon rules (Core Rules p. 115-116), plus a pick-up rules card. Matching 3D-printable tokens are on the Resources page.",
       "added": "2026-12-22"
+    },
+    {
+      "id": "miami-vice",
+      "title": "Miami Vice Cards",
+      "file": "fancards/miami-vice.json",
+      "author": "Ivan and Claude",
+      "theme": "Miami Vice",
+      "added": "2026-12-25",
+      "summary": "Miami, 1984: Crockett, Tubbs and the vice squad against Calderone's cartel, built from the official Pulp Alley abilities with names to match."
+    },
+    {
+      "id": "miami-vice-vehicles",
+      "kind": "vehicles",
+      "title": "Miami Vice Vehicles",
+      "file": "fancards/miami-vice-vehicles.json",
+      "author": "Ivan and Claude",
+      "theme": "Miami Vice",
+      "added": "2026-12-25",
+      "summary": "Crockett's Ferrari under the Gadgets, Guns and Vehicles rules."
     }
   ]
 }

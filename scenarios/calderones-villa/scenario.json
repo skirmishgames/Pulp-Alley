@@ -1,0 +1,220 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Calderone's Villa",
+    "author": "Ivan and Claude",
+    "tagline": "He has a passport, a plane and about six turns.",
+    "setting": "Miami Vice (1984)",
+    "genres": [
+      "Crime",
+      "Action",
+      "Espionage"
+    ],
+    "version": "1.0",
+    "background": "White walls, a turquoise pool, palms bending in the wind and a study with its blinds drawn. Esteban Calderone is packing.\n\nThe shipment is accounted for and the ledger is in an evidence locker. By morning there will be warrants. Calderone does not intend to be here in the morning.\n\nVice has no time for a second team. Crockett kicks the gate. Somewhere behind those walls, a man who put his name on a hit list is deciding which way to run.",
+    "hooks": [
+      "You are Vice: Calderone leaves in handcuffs or not at all.",
+      "You are the Cartel: get the boss through the gate with his papers."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Cartel first, anywhere north of the pool, over 12\" from the south side. Cartel characters may start next to plot points. Then Vice, within 6\" of the south side."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A walled estate. Villa (building) in the north with the study inside, pool (deep water) in the centre, garden walls (obscuring), palm clumps (block line of sight), a garage (building) and a cactus garden (perilous). The front gate is the middle 6\" of the south side.",
+      "plotPoints": "Place the plot points as shown on the map.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Passport Case",
+        "text": "Three passports and a key to a numbered account, in the study safe. It cannot be attempted until Turn 2.",
+        "peril": "The study floor is all polished marble, broken glass and a guard behind the door.",
+        "challenge": "Open the safe while the man who owns it is shouting down the hall.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 11
+      },
+      {
+        "kind": "minor",
+        "name": "The Alarm Panel",
+        "text": "While Vice holds it, Cartel characters cannot start a turn hidden. While the Cartel holds it, Vice characters cannot become hidden.",
+        "peril": "The dogs are loose on this side of the house.",
+        "challenge": "Pick the right wires before the siren finds its voice.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 13
+      },
+      {
+        "kind": "minor",
+        "name": "The Accountant",
+        "text": "He knows where every dollar went and wants a deal.",
+        "peril": "He has locked himself in the pool house with a very small, very loaded pistol.",
+        "challenge": "Make him a better offer than Calderone did.",
+        "tags": [],
+        "reward": "",
+        "x": 29,
+        "y": 14
+      },
+      {
+        "kind": "minor",
+        "name": "The Car Keys",
+        "text": "Keys to the car in the garage. A Cartel Calderone holding these may move 12\" while carrying the case.",
+        "peril": "The garage door is stuck half open and the floor is slick with oil.",
+        "challenge": "Find the right set on a board of twenty.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 24
+      },
+      {
+        "kind": "minor",
+        "name": "The Gate Control",
+        "text": "While Vice holds it, the front gate is shut.",
+        "peril": "The gatehouse man is awake, armed and unhappy.",
+        "challenge": "Jam the mechanism so it cannot be reversed from the house.",
+        "tags": [],
+        "reward": "",
+        "x": 10,
+        "y": 25
+      }
+    ],
+    "rules": [
+      {
+        "name": "The Boss Runs",
+        "text": "Calderone may leave the table through the front gate from Turn 3, if his league holds the Passport Case and the gate is not shut. While carrying the case he moves no more than 8\" per activation."
+      },
+      {
+        "name": "Warrant",
+        "text": "If Vice has Calderone down or out in contact with a Vice character, he is arrested: remove him. He cannot leave the table after that. If he escapes with the Passport Case, the Cartel still holds it."
+      },
+      {
+        "name": "Campaign: Part 4 of 4",
+        "text": "Apply the Part 3 result: either the Cartel leaves one Follower out, or Vice draws one Fortune card fewer on turn 1. The winner of this game takes the campaign. Playing standalone, ignore this rule."
+      }
+    ],
+    "victory": "Calderone escapes: Cartel scores 5. Calderone arrested: Vice scores 5. Otherwise neither scores it. The Passport Case is worth 3 to whoever holds it at the end, and each minor plot point 1. Most victory points wins.",
+    "award": "",
+    "notes": "The Cartel starts closer to everything and has to choose between defending and running. Vice should take the Gate Control early. Use your leader figure for Calderone with the Calderone card.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Can the Cartel get the case and run too easily on turn 3?",
+        "Is the Gate Control too strong for Vice?",
+        "Is arresting Calderone achievable?",
+        "How often does Calderone get out, and on which turn?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Vice",
+          "w": 36,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "exit",
+          "label": "Front gate",
+          "w": 6,
+          "h": 2,
+          "x": 18,
+          "y": 35
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Villa",
+          "w": 16,
+          "h": 8,
+          "x": 18,
+          "y": 8
+        },
+        {
+          "shape": "circle",
+          "kind": "water",
+          "label": "Pool",
+          "w": 8,
+          "h": 5,
+          "x": 18,
+          "y": 20
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Garden wall",
+          "w": 9,
+          "h": 1,
+          "x": 9,
+          "y": 19
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Garden wall",
+          "w": 9,
+          "h": 1,
+          "x": 27,
+          "y": 19
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Palms",
+          "w": 3,
+          "h": 3,
+          "x": 12,
+          "y": 29
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Palms",
+          "w": 3,
+          "h": 3,
+          "x": 23,
+          "y": 28
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Garage",
+          "w": 6,
+          "h": 5,
+          "x": 31,
+          "y": 27
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Cactus garden",
+          "w": 4,
+          "h": 4,
+          "x": 4,
+          "y": 19
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "calderones-villa"
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "The Airstrip Run",
+    "author": "Ivan and Claude",
+    "tagline": "The plane leaves at dawn, with or without the law's permission.",
+    "setting": "Miami Vice (1984)",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "version": "1.0",
+    "background": "A two-lane road through cane fields, past a shuttered gas station and a roadside motel, to a grass airstrip where a twin-engine plane sits with its door open.\n\nThe ledger from the club gave up the date. Calderone's shipment is moving tonight, and Mendez knows every back road between here and the strip.\n\nCrockett has the Ferrari. The Cartel has a head start. If those cases get on the plane, nobody in Miami will see them again.",
+    "hooks": [
+      "You are Vice: stop the shipment before it reaches the plane.",
+      "You are the Cartel: deliver, or explain to Calderone why you did not."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Cartel first, within 12\" of the centre of the south side. Then Vice, within 6\" of the west or east side, 12\"+ from the carrier. See Setting Up."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A country road running south to north (open ground). Gas station (building) west, motel (building) east, cane fields (obscuring), a drainage ditch (perilous), a roadblock of parked cars (blocks line of sight) and soft shoulder sand (difficult). Use the Ferrari vehicle card for Vice. A cartel car is optional.",
+      "plotPoints": "Place the plot points as shown on the map.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Shipment",
+        "text": "Starts held by one Cartel character. The Cartel chooses which. Treat the map marker as the carrier.",
+        "peril": "The cases are heavy, the straps are fraying and the road is all potholes.",
+        "challenge": "Get a grip on them and keep hold while somebody else is pulling.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 28
+      },
+      {
+        "kind": "minor",
+        "name": "The Pay Phone",
+        "text": "Outside the gas station. Its holder's league draws one extra Fortune card at the start of each turn.",
+        "peril": "The receiver cord is the only thing on this forecourt not soaked in fuel.",
+        "challenge": "Get through to the right number before your coins run out.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 13
+      },
+      {
+        "kind": "minor",
+        "name": "The Pilot",
+        "text": "He has not been paid enough for this. If Vice holds him, the carrier cannot leave the table until the end of Turn 5.",
+        "peril": "He is sitting in the cockpit with a flare gun across his knees.",
+        "challenge": "Convince him the engines have a fault.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 12
+      },
+      {
+        "kind": "minor",
+        "name": "The Motel Key",
+        "text": "Room 9 holds Armstrong's spare hardware. Its holder may re-roll one shooting die per turn.",
+        "peril": "The motel owner keeps a shotgun under the counter and poor eyesight.",
+        "challenge": "Turn the room over and find the bag before the neighbours call it in.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Road Flares",
+        "text": "Once per game, the holder places a 3\" perilous area within 12\".",
+        "peril": "The crate is rusted shut beside a ditch full of something that moves.",
+        "challenge": "Pry it open and strike one that still works.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 23
+      }
+    ],
+    "rules": [
+      {
+        "name": "Setting Up",
+        "text": "Apart from the carrier, every character deploys over 6\" from plot points. The airstrip is the north side of the table."
+      },
+      {
+        "name": "Run for the Plane",
+        "text": "A character carrying the Shipment moves no more than 8\" per activation. From Turn 4, a Cartel carrier that moves off the north side escapes with it."
+      },
+      {
+        "name": "Stop the Run",
+        "text": "The Shipment drops if its carrier goes down or out. Vice may then claim it with the usual peril and challenge. The Cartel may pick up a dropped Shipment the same way."
+      },
+      {
+        "name": "Drivers",
+        "text": "Use the vehicle rules for the Ferrari. A character cannot carry the Shipment in the Ferrari and leave the table north."
+      },
+      {
+        "name": "Campaign: Part 3 of 4",
+        "text": "The winner of Part 2 draws one extra Fortune card on turn 1. If Vice wins this game, the Cartel leaves one Follower out of Part 4. If the Cartel wins, Vice draws one Fortune card fewer on turn 1 of Part 4. Playing standalone, ignore this rule."
+      }
+    ],
+    "victory": "If the Shipment leaves the north side, the Cartel scores 5. If it does not, whoever holds it at the end of Turn 6 scores 5 (Vice scores 5 if nobody holds it). Each minor plot point held is worth 1. Most victory points wins.",
+    "award": "",
+    "notes": "The Cartel needs about four activations of the carrier to cross the table, so body-blocking matters more than speed. Vice should use the Ferrari to get ahead of the carrier, not to chase from behind.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Can the carrier ever be caught?",
+        "Is the Ferrari too strong?",
+        "Does the Pilot delay matter?",
+        "Does the carrier escape more than half the time? If so, cut its move to 6\".",
+        "Does the wording on picking up a dropped Shipment cause arguments?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "exit",
+          "label": "Airstrip",
+          "w": 36,
+          "h": 2,
+          "x": 18,
+          "y": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Cartel",
+          "w": 12,
+          "h": 10,
+          "x": 18,
+          "y": 31
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Vice",
+          "w": 6,
+          "h": 36,
+          "x": 3,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Vice",
+          "w": 6,
+          "h": 36,
+          "x": 33,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Gas station",
+          "w": 6,
+          "h": 5,
+          "x": 9,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Motel",
+          "w": 9,
+          "h": 5,
+          "x": 27,
+          "y": 23
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Cane",
+          "w": 6,
+          "h": 8,
+          "x": 26,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Cane",
+          "w": 6,
+          "h": 8,
+          "x": 11,
+          "y": 30
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Ditch",
+          "w": 10,
+          "h": 2,
+          "x": 13,
+          "y": 19
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Parked cars",
+          "w": 6,
+          "h": 2,
+          "x": 20,
+          "y": 17
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Sand",
+          "w": 4,
+          "h": 6,
+          "x": 23,
+          "y": 29
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "the-airstrip-run"
+  }
+}

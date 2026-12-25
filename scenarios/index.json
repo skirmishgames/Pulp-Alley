@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-25",
   "entries": [
     {
       "id": "ghost-in-the-vault",
@@ -8511,6 +8511,599 @@
             "h": 3
           }
         ]
+      }
+    },
+    {
+      "id": "the-marina-buy",
+      "title": "The Marina Buy",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Crime",
+        "Espionage",
+        "Action"
+      ],
+      "theme": "Miami Vice",
+      "summary": "Smile, count the money and pray nobody recognises you.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Sides: 6\"",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-25",
+      "updated": "2026-12-25",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Is cover blown too early or never?",
+        "Is five points for a clean buy worth chasing?",
+        "Do the no-attack turns drag?",
+        "How often does Vice blow cover before turn 4, and is it ever worth avoiding plot points to keep it?",
+        "Can the Cartel do anything useful while cover holds?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "the-marina-buy/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "sides",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 13
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 23
+          },
+          {
+            "kind": "minor",
+            "x": 27,
+            "y": 13
+          },
+          {
+            "kind": "minor",
+            "x": 27,
+            "y": 23
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 33,
+            "w": 36,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 3,
+            "w": 36,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 18,
+            "y": 18,
+            "w": 26,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 5,
+            "y": 22,
+            "w": 6,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 31,
+            "y": 13,
+            "w": 6,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 14,
+            "y": 11,
+            "w": 5,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 22,
+            "y": 25,
+            "w": 5,
+            "h": 3
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 27,
+            "y": 23,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 13,
+            "y": 23,
+            "w": 5,
+            "h": 4
+          }
+        ]
+      },
+      "campaign": {
+        "name": "Miami Vice",
+        "part": 1,
+        "of": 4
+      }
+    },
+    {
+      "id": "neon-nights",
+      "title": "Neon Nights",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Crime",
+        "Espionage",
+        "Mystery"
+      ],
+      "theme": "Miami Vice",
+      "summary": "The music is loud enough to hide anything except a gunshot.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Sides: 6\"",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-25",
+      "updated": "2026-12-25",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does the Wandering major escape brawlers too easily?",
+        "Is three turns without guns right?",
+        "Is the Sound Booth worth a trip?",
+        "Does holding the Bartender decide who gets the Middleman?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "neon-nights/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "sides",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 16
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 24
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 12
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 24
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 33,
+            "w": 36,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 3,
+            "w": 36,
+            "h": 6
+          },
+          {
+            "shape": "circle",
+            "kind": "difficult",
+            "x": 18,
+            "y": 18,
+            "w": 12,
+            "h": 10
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 3,
+            "y": 18,
+            "w": 3,
+            "h": 12
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 31,
+            "y": 12,
+            "w": 7,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 6,
+            "y": 27,
+            "w": 6,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 12,
+            "y": 12,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 24,
+            "y": 24,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "x": 28,
+            "y": 25,
+            "w": 5,
+            "h": 4
+          }
+        ]
+      },
+      "campaign": {
+        "name": "Miami Vice",
+        "part": 2,
+        "of": 4
+      }
+    },
+    {
+      "id": "the-airstrip-run",
+      "title": "The Airstrip Run",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Action",
+        "Crime"
+      ],
+      "theme": "Miami Vice",
+      "summary": "The plane leaves at dawn, with or without the law's permission.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-25",
+      "updated": "2026-12-25",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Can the carrier ever be caught?",
+        "Is the Ferrari too strong?",
+        "Does the Pilot delay matter?",
+        "Does the carrier escape more than half the time? If so, cut its move to 6\".",
+        "Does the wording on picking up a dropped Shipment cause arguments?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "the-airstrip-run/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 28
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 13
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 12
+          },
+          {
+            "kind": "minor",
+            "x": 27,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 23
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "x": 18,
+            "y": 1,
+            "w": 36,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 31,
+            "w": 12,
+            "h": 10
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 3,
+            "y": 18,
+            "w": 6,
+            "h": 36
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 33,
+            "y": 18,
+            "w": 6,
+            "h": 36
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 9,
+            "y": 8,
+            "w": 6,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 27,
+            "y": 23,
+            "w": 9,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 26,
+            "y": 8,
+            "w": 6,
+            "h": 8
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 11,
+            "y": 30,
+            "w": 6,
+            "h": 8
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "x": 13,
+            "y": 19,
+            "w": 10,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 20,
+            "y": 17,
+            "w": 6,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 23,
+            "y": 29,
+            "w": 4,
+            "h": 6
+          }
+        ]
+      },
+      "campaign": {
+        "name": "Miami Vice",
+        "part": 3,
+        "of": 4
+      }
+    },
+    {
+      "id": "calderones-villa",
+      "title": "Calderone's Villa",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Crime",
+        "Action",
+        "Espionage"
+      ],
+      "theme": "Miami Vice",
+      "summary": "He has a passport, a plane and about six turns.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-25",
+      "updated": "2026-12-25",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Can the Cartel get the case and run too easily on turn 3?",
+        "Is the Gate Control too strong for Vice?",
+        "Is arresting Calderone achievable?",
+        "How often does Calderone get out, and on which turn?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "calderones-villa/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 11
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 13
+          },
+          {
+            "kind": "minor",
+            "x": 29,
+            "y": 14
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 24
+          },
+          {
+            "kind": "minor",
+            "x": 10,
+            "y": 25
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 33,
+            "w": 36,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "x": 18,
+            "y": 35,
+            "w": 6,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 18,
+            "y": 8,
+            "w": 16,
+            "h": 8
+          },
+          {
+            "shape": "circle",
+            "kind": "water",
+            "x": 18,
+            "y": 20,
+            "w": 8,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 9,
+            "y": 19,
+            "w": 9,
+            "h": 1
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 27,
+            "y": 19,
+            "w": 9,
+            "h": 1
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 12,
+            "y": 29,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 23,
+            "y": 28,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 31,
+            "y": 27,
+            "w": 6,
+            "h": 5
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 4,
+            "y": 19,
+            "w": 4,
+            "h": 4
+          }
+        ]
+      },
+      "campaign": {
+        "name": "Miami Vice",
+        "part": 4,
+        "of": 4
       }
     }
   ]

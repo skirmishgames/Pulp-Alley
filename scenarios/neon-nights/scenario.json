@@ -1,0 +1,217 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Neon Nights",
+    "author": "Ivan and Claude",
+    "tagline": "The music is loud enough to hide anything except a gunshot.",
+    "setting": "Miami Vice (1984)",
+    "genres": [
+      "Crime",
+      "Espionage",
+      "Mystery"
+    ],
+    "version": "1.0",
+    "background": "The hottest club on the strip: pink neon, mirrored pillars, a sunken dance floor and a VIP lounge with a rope across it. Somewhere in the crowd is Calderone's middleman, and in his jacket is the ledger that names every buyer in the county.\n\nVice has been in the parking lot for three nights. The Cartel has been told the middleman is being watched, and has come to take him home before anyone reads what he carries.\n\nThe house lights are down and the floor is packed. Draw a gun in here and people die.",
+    "hooks": [
+      "You are Vice: tail him, lift the ledger and keep civilians out of the morgue.",
+      "You are the Cartel: get your man and his book out the back."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "sides",
+      "note": "Vice within 6\" of the south side, Cartel within 6\" of the north side."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A nightclub. Dance floor (difficult) in the centre, bar (obscuring) along the west wall, VIP lounge (obscuring) to the east, manager's office (building) in the north-west, two mirrored pillars (block line of sight) and a stage with cables (perilous).",
+      "plotPoints": "Place the plot points as shown on the map.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Middleman",
+        "text": "He never stands still, and the ledger never leaves him.",
+        "peril": "Two very large friends close ranks around him on the crowded floor.",
+        "challenge": "Get him talking, spinning or distracted long enough to lift the book.",
+        "tags": [
+          "Wandering"
+        ],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Bartender",
+        "text": "He pours for Calderone's people and remembers what they say. His holder may move the Middleman 3\" at the end of each turn.",
+        "peril": "A tray of glass goes over and the bouncer is looking for someone to blame.",
+        "challenge": "Buy the right drink and get an answer before the next order.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 16
+      },
+      {
+        "kind": "minor",
+        "name": "The Office Safe",
+        "text": "Cash and a second set of names.",
+        "peril": "The manager's door is wired to a buzzer under the bar.",
+        "challenge": "Work the dial by feel while the bass shakes the floor.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 24
+      },
+      {
+        "kind": "minor",
+        "name": "The Guest List",
+        "text": "Who is in the VIP lounge tonight, and under what name.",
+        "peril": "The doorman at the rope has thrown out better people than you.",
+        "challenge": "Read the page upside down and memorise it before he turns back.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 12
+      },
+      {
+        "kind": "minor",
+        "name": "The Sound Booth",
+        "text": "Its holder runs the lights. Once per game, place a 6\" area anywhere that blocks line of sight until the end of the turn.",
+        "peril": "Bare cables snake across a floor sticky with spilled champagne.",
+        "challenge": "Find the right fader before the DJ pulls you off it.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 24
+      }
+    ],
+    "rules": [
+      {
+        "name": "No Guns on the Floor",
+        "text": "No character may shoot until the end of Turn 3. Brawling and rushing are allowed."
+      },
+      {
+        "name": "The Crowd",
+        "text": "The dance floor is difficult for everyone. A character wholly on it counts as in cover."
+      },
+      {
+        "name": "Twist: House Lights",
+        "text": "End of Turn 3. The lights come up and the crowd bolts. Shooting is allowed, the dance floor is no longer difficult and gives no cover, and the Middleman moves 1d8\"+3\" toward the north side. If he is already claimed, only the lights and floor change."
+      },
+      {
+        "name": "Campaign: Part 2 of 4",
+        "text": "Apply the Part 1 result: its winner starts one character hidden. The winner of this game draws one extra Fortune card on turn 1 of Part 3. Playing standalone, ignore this rule."
+      }
+    ],
+    "victory": "3 victory points for the Middleman's ledger, 1 for each minor plot point held. Most victory points wins.",
+    "award": "",
+    "notes": "This is the brawling game. Castillo and the Cartel Enforcer matter for three turns, then everyone's guns come back at once. Hold the Bartender to steer the Middleman.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Does the Wandering major escape brawlers too easily?",
+        "Is three turns without guns right?",
+        "Is the Sound Booth worth a trip?",
+        "Does holding the Bartender decide who gets the Middleman?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Vice",
+          "w": 36,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Cartel",
+          "w": 36,
+          "h": 6,
+          "x": 18,
+          "y": 3
+        },
+        {
+          "shape": "circle",
+          "kind": "difficult",
+          "label": "Dance floor",
+          "w": 12,
+          "h": 10,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Bar",
+          "w": 3,
+          "h": 12,
+          "x": 3,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "VIP lounge",
+          "w": 7,
+          "h": 6,
+          "x": 31,
+          "y": 12
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Office",
+          "w": 6,
+          "h": 5,
+          "x": 6,
+          "y": 27
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 12,
+          "y": 12
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 24,
+          "y": 24
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Stage cables",
+          "w": 5,
+          "h": 4,
+          "x": 28,
+          "y": 25
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "neon-nights"
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "The Marina Buy",
+    "author": "Ivan and Claude",
+    "tagline": "Smile, count the money and pray nobody recognises you.",
+    "setting": "Miami Vice (1984)",
+    "genres": [
+      "Crime",
+      "Espionage",
+      "Action"
+    ],
+    "version": "1.0",
+    "background": "A private marina after dark: fuel pumps, a bait shop, stacked crates and a harbourmaster's office with one light on. Calderone's people are selling, and a man called Burnett is buying. He has the clothes, the car and a case full of department money.\n\nBurnett is Sonny Crockett. His partner is a New York cop who has been in Miami just long enough to make enemies. The rest of the squad is sweeping floors, pumping gas and pretending to fish.\n\nThe cartel does not trust new buyers. It does like their money. Both sides will smile until somebody gives them a reason to stop.",
+    "hooks": [
+      "You are Vice: walk out with the ledger and your cover intact.",
+      "You are the Cartel: take the money, and find out who this Burnett really is."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "sides",
+      "note": "Vice within 6\" of the south side, Cartel within 6\" of the north side."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A marina at night. The dock (obscuring) runs across the middle. Harbourmaster's office (building) to the west, bait shop (building) to the east, two crate stacks (block line of sight), fuel pumps (perilous) and coiled lines and nets (difficult).",
+      "plotPoints": "Place the plot points as shown on the map.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Product",
+        "text": "Twenty kilos in a marine cooler on the dock. A league may not attempt it until it holds a minor plot point: nobody shows the goods to a stranger.",
+        "peril": "The man sitting on the cooler has not taken his hand out of his jacket since you walked up.",
+        "challenge": "Cut a taste, name the grade and close the price before he changes his mind.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Money Case",
+        "text": "Department cash, signed out and due back.",
+        "peril": "The case sits on a wet, rocking gangway with black water under it.",
+        "challenge": "Count it out fast enough to look like you have done this a hundred times.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 13
+      },
+      {
+        "kind": "minor",
+        "name": "The Harbourmaster's Log",
+        "text": "Every hull and plate that came through this month.",
+        "peril": "The office guard dog is awake and has not decided about you.",
+        "challenge": "Find tonight's page and copy it before the desk lamp draws someone over.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 23
+      },
+      {
+        "kind": "minor",
+        "name": "The Lookout",
+        "text": "A nervous kid on the bait shop roof who knows every face the cartel uses. His holder's league may look at the top card of the Fortune deck at the start of each turn.",
+        "peril": "The roof ladder is rotten and every rung announces you.",
+        "challenge": "Talk him round before he whistles.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 13
+      },
+      {
+        "kind": "minor",
+        "name": "The Wire",
+        "text": "A recorder taped under a fuel pump. Worth 2 victory points to Vice.",
+        "peril": "The pumps drip, the fumes are thick and someone is lighting a cigarette.",
+        "challenge": "Swap the reel without letting the tape slip.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 23
+      }
+    ],
+    "rules": [
+      {
+        "name": "Under Cover",
+        "text": "Cover starts intact. While it is, no character may attack, shoot or rush. Cover is blown for the rest of the game when a Vice character fails a peril, or at the end of Turn 4. Announce it: everything is allowed from then on."
+      },
+      {
+        "name": "A Clean Buy",
+        "text": "If Vice claims the Product while cover is intact, it is worth 5 victory points to Vice instead of 3."
+      },
+      {
+        "name": "Campaign: Part 1 of 4",
+        "text": "The winner starts one character of their choice hidden in Part 2. A draw gives neither side anything. Playing standalone, ignore this rule."
+      }
+    ],
+    "victory": "3 victory points for the Product (5 under A Clean Buy), 2 for the Wire to Vice, 1 for each other plot point held. Most victory points wins.",
+    "award": "",
+    "notes": "The first turns are all movement. Get bodies between the enemy and the plot points while nobody can stop you. Vice wants to claim carefully; the Cartel wants to stand where Vice has to take risks.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Is cover blown too early or never?",
+        "Is five points for a clean buy worth chasing?",
+        "Do the no-attack turns drag?",
+        "How often does Vice blow cover before turn 4, and is it ever worth avoiding plot points to keep it?",
+        "Can the Cartel do anything useful while cover holds?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Vice",
+          "w": 36,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Cartel",
+          "w": 36,
+          "h": 6,
+          "x": 18,
+          "y": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Dock",
+          "w": 26,
+          "h": 4,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Office",
+          "w": 6,
+          "h": 5,
+          "x": 5,
+          "y": 22
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Bait shop",
+          "w": 6,
+          "h": 5,
+          "x": 31,
+          "y": 13
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Crates",
+          "w": 5,
+          "h": 3,
+          "x": 14,
+          "y": 11
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Crates",
+          "w": 5,
+          "h": 3,
+          "x": 22,
+          "y": 25
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Fuel pumps",
+          "w": 4,
+          "h": 4,
+          "x": 27,
+          "y": 23
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Nets",
+          "w": 5,
+          "h": 4,
+          "x": 13,
+          "y": 23
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "the-marina-buy"
+  }
+}

@@ -1536,6 +1536,8 @@ a.sc-linkbtn { display: inline-flex; align-items: center; text-decoration: none;
 /* Fan list */
 .sc-fan-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
 .sc-fan-item { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel-2); color: inherit; text-decoration: none; transition: border-color .15s; }
+.sc-fan-item { align-content: start; }
+.sc-fan-item > .sc-theme-art { grid-column: 1 / -1; aspect-ratio: 16 / 9; object-fit: cover; }
 .sc-fan-item:hover, .sc-fan-item:focus-visible { border-color: var(--accent); }
 .sc-theme-card { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel-2); color: inherit; text-decoration: none; transition: border-color .15s; }
 .sc-theme-card:hover, .sc-theme-card:focus-visible { border-color: var(--accent); }

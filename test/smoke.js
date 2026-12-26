@@ -29,6 +29,10 @@ function checkData() {
     try {
       const s = readJSON(path.join('scenarios', e.file)).scenario;
       if (!s || !Array.isArray(s.plotPoints) || !s.plotPoints.length) fail(e.file, 'no plot points');
+      // The list preview comes from the index, so it has to match the scenario's art.
+      const art = s && s.art && !/^data:/.test(s.art) ? `${path.dirname(e.file)}/${s.art}` : undefined;
+      if (e.art !== art) fail('scenarios/index.json', `${e.id} art should be ${art}`);
+      if (art && !fs.existsSync(path.join(ROOT, 'scenarios', art))) fail(e.file, `missing ${art}`);
     } catch (err) { fail(e.file, err.message); }
   }
   const fc = readJSON('fancards/index.json');

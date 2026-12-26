@@ -1939,6 +1939,7 @@
         "Does anyone on the Crew claim the Night Guard, given it ends Probable Cause?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "precious-metals/art.jpg",
       "file": "precious-metals/scenario.json",
       "map": {
         "table": "3x3",
@@ -2121,6 +2122,7 @@
         "Does the second car on Turn 3 hurt both sides fairly?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "payoff-at-the-drive-in/art.jpg",
       "file": "payoff-at-the-drive-in/scenario.json",
       "map": {
         "table": "3x3",
@@ -2319,6 +2321,7 @@
         "Is 5 points for the duffels the right size against the LAPD's scoring?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "far-east-national/art.jpg",
       "file": "far-east-national/scenario.json",
       "map": {
         "table": "3x3",
@@ -3005,6 +3008,7 @@
         "Does the Protection Trip at 12\" line-of-sight favour the side that holds the control house?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "brownout/art.jpg",
       "file": "brownout/scenario.json",
       "map": {
         "table": "3x3",
@@ -3162,6 +3166,7 @@
         "Does the Lockdown trap the crew in the Count Room, or do they leave first?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "count-room/art.jpg",
       "file": "count-room/scenario.json",
       "map": {
         "table": "3x3",
@@ -3311,6 +3316,7 @@
         "Does Panic in the Lanes keep characters hugging the cars, or is it ignored?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "gridlock/art.jpg",
       "file": "gridlock/scenario.json",
       "map": {
         "table": "3x3",
@@ -3460,6 +3466,7 @@
         "Is the Regular worth 2 enough to pull Major Crimes away from the bar?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "last-call/art.jpg",
       "file": "last-call/scenario.json",
       "map": {
         "table": "3x3",
@@ -4662,6 +4669,7 @@
         "Does doubling the knockout points after the Twist change how the Crew retreats?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "response-time/art.jpg",
       "file": "response-time/scenario.json",
       "map": {
         "table": "3x3",
@@ -6335,6 +6343,7 @@
         "Is the south exit too close to the plot points?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "justiceville/art.jpg",
       "file": "justiceville/scenario.json",
       "map": {
         "table": "3x3",
@@ -6493,6 +6502,7 @@
         "Does Backup Lands change the alien plan?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "cable-54/art.jpg",
       "file": "cable-54/scenario.json",
       "map": {
         "table": "3x3",
@@ -7309,6 +7319,7 @@
         "Does the Twist punish the side holding the deck?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "the-tiger-of-monte-carlo/art.jpg",
       "file": "the-tiger-of-monte-carlo/scenario.json",
       "map": {
         "table": "3x3",
@@ -7456,6 +7467,7 @@
         "Is Mishkin's bonus point too much?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "the-st-petersburg-archive/art.jpg",
       "file": "the-st-petersburg-archive/scenario.json",
       "map": {
         "table": "3x3",
@@ -7611,6 +7623,7 @@
         "Does the moving tank change the game?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "the-missile-train/art.jpg",
       "file": "the-missile-train/scenario.json",
       "map": {
         "table": "3x3",
@@ -7774,6 +7787,7 @@
         "Can Janus simply sit on the gantry?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "the-cradle/art.jpg",
       "file": "the-cradle/scenario.json",
       "map": {
         "table": "3x3",
@@ -7914,6 +7928,7 @@
         "Is one player's holding pattern too strong?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "operation-grand-slam/art.jpg",
       "file": "operation-grand-slam/scenario.json",
       "map": {
         "table": "3x3",
@@ -8057,6 +8072,7 @@
         "Does a Leader knock-out end it too early?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "one-golden-bullet/art.jpg",
       "file": "one-golden-bullet/scenario.json",
       "map": {
         "table": "3x3",
@@ -8232,6 +8248,7 @@
         "Do two gangs overwhelm the house?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "last-stand-at-skyfall/art.jpg",
       "file": "last-stand-at-skyfall/scenario.json",
       "map": {
         "table": "3x3",
@@ -8382,6 +8399,7 @@
         "Do the road hazards slow vehicles enough?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "the-mountain-road/art.jpg",
       "file": "the-mountain-road/scenario.json",
       "map": {
         "table": "3x3",

@@ -936,6 +936,7 @@ function scPlayOrder(a, b) {
 function scCampaignBadge(c) { return scH('span', { class: 'sc-badge sc-campaign' }, `Campaign · Part ${c.part} of ${c.of}`); }
 function scFanItem(e) {
   return scH('a', { class: 'sc-fan-item', href: '#scenarios/' + encodeURIComponent(e.id) },
+    e.art ? scH('img', { class: 'sc-theme-art', src: 'scenarios/' + e.art, alt: 'Illustration for ' + e.title, loading: 'lazy' }) : null,
     scH('div', { class: 'sc-fan-thumb', html: scFanThumb(e) }),
     scH('div', { class: 'sc-fan-body' },
       scH('h3', {}, e.title),

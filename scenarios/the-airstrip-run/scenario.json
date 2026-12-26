@@ -5,6 +5,7 @@
   "scenario": {
     "title": "The Airstrip Run",
     "author": "Ivan and Claude",
+    "art": "art.jpg",
     "tagline": "The plane leaves at dawn, with or without the law's permission.",
     "setting": "Miami Vice (1984)",
     "genres": [

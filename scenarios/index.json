@@ -8565,6 +8565,7 @@
         "Can the Cartel do anything useful while cover holds?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "the-marina-buy/art.jpg",
       "file": "the-marina-buy/scenario.json",
       "map": {
         "table": "3x3",
@@ -8707,6 +8708,7 @@
         "Does holding the Bartender decide who gets the Middleman?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "neon-nights/art.jpg",
       "file": "neon-nights/scenario.json",
       "map": {
         "table": "3x3",
@@ -8849,6 +8851,7 @@
         "Does the wording on picking up a dropped Shipment cause arguments?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "the-airstrip-run/art.jpg",
       "file": "the-airstrip-run/scenario.json",
       "map": {
         "table": "3x3",
@@ -9007,6 +9010,7 @@
         "How often does Calderone get out, and on which turn?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "calderones-villa/art.jpg",
       "file": "calderones-villa/scenario.json",
       "map": {
         "table": "3x3",
@@ -9156,6 +9160,7 @@
         "Does holding the Manhole decide the game?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "glider-down/art.jpg",
       "file": "glider-down/scenario.json",
       "map": {
         "table": "3x3",
@@ -9305,6 +9310,7 @@
         "Does the late gunman change anything?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "the-library/art.jpg",
       "file": "the-library/scenario.json",
       "map": {
         "table": "3x3",
@@ -9446,6 +9452,7 @@
         "Do players use the Bell?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "the-ring/art.jpg",
       "file": "the-ring/scenario.json",
       "map": {
         "table": "3x3",
@@ -9595,6 +9602,7 @@
         "Are the minefields too punishing for the Duke's chase?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "69th-street-bridge/art.jpg",
       "file": "69th-street-bridge/scenario.json",
       "map": {
         "table": "3x3",

@@ -42,10 +42,12 @@
       "art": "covers/james-bond.jpg"
     },
     "Miami Vice": {
-      "description": "Miami, 1984: Crockett, Tubbs and the vice squad against Calderone's cartel, from a marina buy to the raid on his villa. Four linked parts for two players."
+      "description": "Miami, 1984: Crockett, Tubbs and the vice squad against Calderone's cartel, from a marina buy to the raid on his villa. Four linked parts for two players.",
+      "art": "covers/miami-vice.jpg"
     },
     "Escape from New York": {
-      "description": "Manhattan, 1997, a walled prison: Snake has to find the President and get him out past the Duke and the Crazies. Four linked parts for two players."
+      "description": "Manhattan, 1997, a walled prison: Snake has to find the President and get him out past the Duke and the Crazies. Four linked parts for two players.",
+      "art": "covers/escape-from-new-york.jpg"
     },
     "From Dusk Till Dawn": {
       "description": "Two crews, one nightclub and a house that keeps what its guests leave behind. At closing time some of the regulars stop being human."

@@ -5,6 +5,7 @@
   "scenario": {
     "title": "Neon Nights",
     "author": "Ivan and Claude",
+    "art": "art.jpg",
     "tagline": "The music is loud enough to hide anything except a gunshot.",
     "setting": "Miami Vice (1984)",
     "genres": [

@@ -5,6 +5,7 @@
   "scenario": {
     "title": "The Ring",
     "author": "Ivan and Claude",
+    "art": "art.jpg",
     "tagline": "Two men climb in. The crowd expects one to climb out.",
     "setting": "Escape from New York (1981)",
     "genres": [

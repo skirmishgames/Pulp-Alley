@@ -5,6 +5,7 @@
   "scenario": {
     "title": "The St Petersburg Archive",
     "author": "Ivan and Claude",
+    "art": "art.jpg",
     "tagline": "The witness is alive. The general would like to fix that.",
     "setting": "GoldenEye (1995)",
     "genres": [

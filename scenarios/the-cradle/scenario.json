@@ -5,6 +5,7 @@
   "scenario": {
     "title": "The Cradle",
     "author": "Ivan and Claude",
+    "art": "art.jpg",
     "tagline": "Under a lake in the jungle is a dish big enough to end London.",
     "setting": "GoldenEye (1995)",
     "genres": [

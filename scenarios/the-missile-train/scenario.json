@@ -5,6 +5,7 @@
   "scenario": {
     "title": "The Missile Train",
     "author": "Ivan and Claude",
+    "art": "art.jpg",
     "tagline": "A tank is parked on the tracks. The train has not noticed yet.",
     "setting": "GoldenEye (1995)",
     "genres": [

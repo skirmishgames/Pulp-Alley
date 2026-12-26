@@ -5,6 +5,7 @@
   "scenario": {
     "title": "The Mountain Road",
     "author": "Ivan and Claude",
+    "art": "art.jpg",
     "tagline": "Two fast cars, one narrow road and a card worth killing for.",
     "setting": "GoldenEye (1995)",
     "genres": [

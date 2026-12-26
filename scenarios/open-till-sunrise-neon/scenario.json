@@ -32,7 +32,7 @@
     "rewards": "5 random Reward cards",
     "table": "3x3",
     "setup": {
-      "terrain": "Tenfold Dungeon: Cyberpunk City, 3x3 mat. The space between rooms is open street. Night Club: Table centre. 370x300mm. The patrons, the Door Log, and the Queen at its north end. Credit Exchange: North. The Cold Wallet. Augment Clinic: South-west. Doc Soto. Gambling Den: South-east. The Courier's Case. Hovel: North-west. Cover on the long route to the wallet. Front Alley: Alleyway south of the club. The Lamp Relay. West Alley: Alleyway running north to south beside the club. A character cannot move past an enemy inside any alley. Rear Alley: Alleyway east of the Credit Exchange. The second way to the wallet. Doors and barriers: Clip 20 doors onto the rooms and alleys as shown on the map: they are the only ways in. Put 2 barriers across the open street either side of the exchange. Cover, not walls.",
+      "terrain": "Tenfold Dungeon: Cyberpunk City, 3x3 mat. The space between rooms is open street. Night Club: Table centre. 370x300mm. The patrons, the Door Log, and the Queen at its north end. Credit Exchange: North. The Cold Wallet. Augment Clinic: South-west. Doc Soto. Gambling Den: South-east. The Courier's Case. Hovel: North-west. Cover on the long route to the wallet. Front Alley: Alleyway south of the club. The Lamp Relay. West Alley: Alleyway running north to south beside the club. A character cannot move past an enemy inside any alley. Rear Alley: Alleyway east of the Credit Exchange. The second way to the wallet. Doors and barriers: Clip 16 doors on as shown on the map: they are the only ways in. Push the Front Alley flush against the Augment Clinic, with one connecting door on the shared wall. The other 15 are outside doors. Put 2 barriers across the open street either side of the exchange. Cover, not walls.",
       "plotPoints": "Place the plot points as shown on the map. Set out 8 patrons in the Night Club. Have 4 skull tokens, 4 blank discs and an opaque bag ready.",
       "rewards": "Shuffle five random Reward cards. If using the Horror deck, shuffle it and place it by the table."
     },
@@ -198,7 +198,7 @@
           "label": "Front Alley",
           "w": 11.57,
           "h": 3.54,
-          "x": 17.98,
+          "x": 17.41,
           "y": 26.73
         },
         {
@@ -253,15 +253,6 @@
           "w": 2.4,
           "h": 1,
           "x": 18,
-          "y": 23
-        },
-        {
-          "shape": "rect",
-          "kind": "door",
-          "label": "",
-          "w": 2.4,
-          "h": 1,
-          "x": 18,
           "y": 9.4
         },
         {
@@ -298,7 +289,7 @@
           "w": 1,
           "h": 2.4,
           "x": 11.63,
-          "y": 28
+          "y": 26.7
         },
         {
           "shape": "rect",
@@ -308,15 +299,6 @@
           "h": 1,
           "x": 28,
           "y": 25.75
-        },
-        {
-          "shape": "rect",
-          "kind": "door",
-          "label": "",
-          "w": 1,
-          "h": 2.4,
-          "x": 24.4,
-          "y": 28
         },
         {
           "shape": "rect",
@@ -378,26 +360,8 @@
           "label": "",
           "w": 1,
           "h": 2.4,
-          "x": 12.2,
+          "x": 23.2,
           "y": 26.73
-        },
-        {
-          "shape": "rect",
-          "kind": "door",
-          "label": "",
-          "w": 1,
-          "h": 2.4,
-          "x": 23.77,
-          "y": 26.73
-        },
-        {
-          "shape": "rect",
-          "kind": "door",
-          "label": "",
-          "w": 2.4,
-          "h": 1,
-          "x": 21.8,
-          "y": 24.96
         }
       ],
       "extras": [

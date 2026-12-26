@@ -118,6 +118,7 @@ function routeFromHash() {
   const [tab, sub, rest] = h.split('/');
   if (tab === 'scenarios' && sub === 'theme' && rest) { activateTab('scenarios', { keepHash: true }); if (typeof scRenderFanList === 'function') scRenderFanList(rest); return; }
   if (tab === 'scenarios' && sub) { activateTab('scenarios', { keepHash: true }); if (typeof scOpenFan === 'function') scOpenFan(sub); return; }
+  if (tab === 'learn' && sub) { activateTab('learn', { keepHash: true }); if (window.lpOpen) window.lpOpen(sub); return; }
   if (tab === 'buying-guide' && sub) { activateTab('buying-guide', { keepHash: true }); requestAnimationFrame(() => bgScrollTo(sub)); return; }
   if (TAB_IDS.has(tab)) activateTab(tab, { keepHash: true });
 }

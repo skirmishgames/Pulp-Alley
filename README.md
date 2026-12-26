@@ -10,6 +10,7 @@ Contact: skirmishgames.app@gmail.com
 ## Features
 
 - **Home**: the landing page, with what the site is for, a tile for every page (Cards, League, Scenarios, Rules, Get the game), the latest fan scenarios and a count of what is saved in this browser. The logo in the top bar always comes back here.
+- **Learn To Play** (`js/learn.js`, `css/learn.css`): an interactive walk through the free Quickstart rules for new players, in eight sections with three reading paths. `#learn/fight` opens a section directly. The text is our own wording, and the practice challenges are made up (not Fortune cards).
 - **Character Cards** (the designer) — enter Name, Level, the six stats (Brawl, Shoot, Dodge,
   Might, Finesse, Cunning as dice pools), any number of Abilities, an optional
   flavor quote, and a starting Health die. The Portrait Image control sits

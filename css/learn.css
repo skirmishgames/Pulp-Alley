@@ -1,0 +1,101 @@
+/* Learn To Play page. Colours come from theme-modern.css so light and dark both work. */
+#tab-learn.active { max-width: 920px; margin: 0 auto; }
+#tab-learn .panel { margin-bottom: 14px; padding: 18px 20px; }
+#tab-learn h2 { margin: 0 0 8px; }
+#tab-learn h3 { margin: 18px 0 6px; font-family: var(--font-display); font-size: 21px; text-transform: uppercase; }
+#tab-learn p, #tab-learn li { font-size: 16px; line-height: 1.6; }
+#tab-learn p { margin: 0 0 10px; }
+#tab-learn ul, #tab-learn ol { margin: 0 0 10px; padding-left: 22px; }
+#tab-learn .lp-small { font-size: 13px; color: var(--text-dim); }
+.lp-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.lp-links a { text-decoration: none; }
+.lp-modes, .lp-nav, .lp-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+.lp-btn { min-height: 40px; padding: 6px 14px; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); font: 600 14px var(--font-ui); cursor: pointer; }
+.lp-btn:hover { border-color: var(--accent); }
+.lp-btn[aria-pressed="true"], .lp-btn[aria-current="true"] { background: var(--mustard); border-color: var(--mustard); color: #14181d; }
+.lp-btn:disabled { opacity: .45; cursor: default; }
+.lp-nav { margin: 0 0 14px; scroll-margin-top: calc(var(--header-h) + 8px); }
+#tab-learn section[data-sec] { border-top: 5px solid var(--mustard); }
+.lp-rule { border-left: 4px solid var(--mustard); background: var(--panel-2); padding: 10px 14px; margin: 10px 0; font-weight: 600; }
+.lp-box { border: 1px solid var(--border); background: var(--panel-2); padding: 14px; margin: 12px 0; }
+.lp-box > h4 { margin: 0 0 8px; font: 700 19px var(--font-display); text-transform: uppercase; color: var(--accent); }
+.lp-dice { display: flex; flex-wrap: wrap; gap: 8px; min-height: 52px; align-items: center; margin: 8px 0; }
+.lp-die { width: 48px; height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid var(--border); background: var(--panel); color: var(--text); font: 700 20px/1 var(--font-ui); border-radius: 8px; padding: 0; animation: lp-roll .45s ease-out; }
+.lp-die small { font-size: 10px; font-weight: 500; color: var(--text-dim); }
+.lp-die.hit { background: var(--mustard); border-color: var(--mustard); color: #14181d; }
+.lp-die.hit small { color: #14181d; }
+.lp-die.gone { opacity: .3; text-decoration: line-through; }
+button.lp-die { cursor: pointer; }
+button.lp-die:disabled { cursor: default; }
+@keyframes lp-roll { from { transform: rotate(-200deg) scale(.4); opacity: 0; } to { transform: none; } }
+.lp-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
+.lp-stats button { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.lp-stats b { font-size: 18px; }
+.lp-health { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+.lp-health span { padding: 4px 12px; border: 1px solid var(--border); font-weight: 700; }
+.lp-health span.on { background: var(--mustard); border-color: var(--mustard); color: #14181d; }
+.lp-out { min-height: 24px; font-weight: 600; }
+.lp-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 640px) { .lp-cols { grid-template-columns: minmax(0, 1fr); } }
+#tab-learn label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; font-weight: 600; }
+#tab-learn label.lp-check { flex-direction: row; align-items: center; gap: 6px; }
+#tab-learn label.lp-check input { width: auto; }
+.lp-table { width: 100%; max-width: 460px; display: block; margin: 8px 0; background: var(--map-table); border: 2px solid var(--map-line); touch-action: none; }
+.lp-table text { fill: var(--text); font: 600 1.3px var(--font-ui); }
+.lp-table.lp-move text { font-size: .7px; }
+.lp-table .fig { fill: var(--mustard); stroke: var(--text); stroke-width: .25; cursor: grab; }
+.lp-table .move { transition: cx .5s, cy .5s; }
+.lp-stepper li { margin-bottom: 4px; }
+.lp-stepper li[aria-current] { background: var(--panel); outline: 2px solid var(--mustard); padding: 4px 6px; }
+.lp-team { border: 1px solid var(--border); background: var(--panel); padding: 8px 10px; }
+.lp-team.dir { outline: 3px solid var(--mustard); }
+.lp-team span { display: inline-block; margin: 3px 4px 0 0; padding: 2px 8px; border: 1px solid var(--border); font-size: 13px; }
+.lp-team span.done { opacity: .35; text-decoration: line-through; }
+.lp-quiz { margin-top: 14px; }
+.lp-quiz .lp-btn { text-align: left; }
+.lp-quiz .lp-btn.right { background: var(--difficult-f); border-color: var(--difficult-s); }
+.lp-quiz .lp-btn.wrong { background: var(--perilous-f); border-color: var(--perilous-s); }
+/* Which text shows depends on the path picked at the top */
+#tab-learn .m-new, #tab-learn .m-other, #tab-learn .m-remind { display: none; }
+#tab-learn[data-mode="new"] .m-new, #tab-learn[data-mode="other"] .m-other, #tab-learn[data-mode="remind"] .m-remind { display: block; }
+@media (prefers-reduced-motion: reduce) { .lp-die { animation: none; } .lp-table .move { transition: none; } }
+@media print { #tab-learn { display: none !important; } }
+/* Icons, picture tiles and diagrams */
+.lp-ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lp-nav { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; }
+.lp-nav .lp-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 76px; padding: 8px 4px; }
+.lp-nav .lp-ic { width: 30px; height: 30px; }
+#tab-learn h2.lp-h { display: flex; align-items: center; gap: 12px; }
+.lp-ic.badge { width: 44px; height: 44px; padding: 8px; box-sizing: border-box; border-radius: 10px; background: var(--mustard); color: #14181d; }
+.lp-stats button .lp-ic { color: var(--accent); }
+.lp-stats button[aria-pressed="true"] .lp-ic { color: inherit; }
+#tab-learn .lp-tiles { list-style: none; padding: 0; margin: 12px 0; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+#tab-learn .lp-tiles:not(.m-new), #tab-learn[data-mode="new"] .lp-tiles.m-new { display: grid; }
+.lp-tiles li { display: flex; gap: 12px; padding: 12px; border: 1px solid var(--border); background: var(--panel-2); }
+#tab-learn .lp-tiles li { font-size: 14px; line-height: 1.45; }
+.lp-tiles strong { display: block; }
+.lp-tiles li > .lp-ic { width: 40px; height: 40px; padding: 8px; box-sizing: border-box; border: 1px solid var(--border); background: var(--panel); color: var(--accent); }
+.lp-fig { margin: 14px 0; padding: 12px; border: 1px solid var(--border); background: var(--panel-2); }
+.lp-fig figcaption { margin-top: 8px; font-size: 13px; color: var(--text-dim); text-align: center; }
+.lp-art { display: block; width: 100%; max-width: 560px; margin: 0 auto; }
+.lp-art text { fill: var(--text); font: 600 15px var(--font-ui); text-anchor: middle; }
+.lp-art .num { font-size: 19px; }
+.lp-art .line { fill: none; stroke: var(--text-dim); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lp-art .dash { stroke-dasharray: 6 5; }
+.lp-art .node { fill: var(--panel); stroke: var(--mustard); stroke-width: 3; }
+.lp-art .ico { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.lp-art .a, .lp-table .a { fill: var(--mustard); }
+.lp-art .b, .lp-table .b { fill: var(--text-dim); }
+.lp-art .base, .lp-table .base { opacity: .5; }
+.lp-art .burst, .lp-art .warn, .lp-art .major { fill: var(--perilous-f); stroke: var(--perilous-s); stroke-width: 2; }
+.lp-art .ok { fill: var(--difficult-f); stroke: var(--difficult-s); stroke-width: 2; }
+.lp-art .minor, .lp-art .hit { fill: var(--mustard); }
+.lp-art .hit + .num, .lp-art .num.onminor { fill: #14181d; }
+.lp-art .gone, .lp-art .miss { fill: var(--panel); stroke: var(--border); stroke-width: 2; }
+/* Dice shaped by type: d6 square, d8 diamond, d10 kite, d12 pentagon */
+.lp-die.s8, .lp-die.s10, .lp-die.s12 { width: 58px; height: 58px; border: 0; border-radius: 0; background: var(--border); }
+.lp-die.s8 { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.lp-die.s10 { clip-path: polygon(50% 0, 100% 40%, 82% 82%, 50% 100%, 18% 82%, 0 40%); }
+.lp-die.s12 { clip-path: polygon(50% 0, 100% 38%, 81% 100%, 19% 100%, 0 38%); }
+.lp-die.s8.hit, .lp-die.s10.hit, .lp-die.s12.hit { background: var(--mustard); }
+button.lp-die:not(:disabled):hover, button.lp-die:focus-visible { filter: brightness(1.15); transform: scale(1.1); }

@@ -128,6 +128,9 @@ function scMapSVG(sc, opts = {}) {
     const q = (cx, cy, sx, sy, c) => `<path d="M${cx} ${cy} L${cx + 12 * sx} ${cy} A12 12 0 0 ${sx * sy > 0 ? 1 : 0} ${cx} ${cy + 12 * sy} Z" fill="${c}"/>`;
     s += q(0, 0, 1, 1, SC_ZONE_COLOURS[0]) + q(W, 0, -1, 1, SC_ZONE_COLOURS[1]) + q(0, H, 1, -1, SC_ZONE_COLOURS[2]) + q(W, H, -1, -1, SC_ZONE_COLOURS[3]);
   }
+  // With doors on the map, room names go on top so a door never hides one.
+  const hasDoors = (sc.map.terrain || []).some(tr => tr.kind === 'door');
+  let labels = '';
   (sc.map.terrain || []).forEach((tr, i) => {
     const k = SC_TERRAIN_KINDS[tr.kind] || SC_TERRAIN_KINDS.blocking;
     const sel = opts.selected === i;
@@ -135,9 +138,11 @@ function scMapSVG(sc, opts = {}) {
       ? `<ellipse cx="0" cy="0" rx="${tr.w / 2}" ry="${tr.h / 2}" fill="${k.fill}" stroke="${sel ? '#241b13' : k.stroke}" stroke-width="${sel ? 0.25 : 0.12}"${tr.kind === 'zone' || tr.kind === 'exit' ? ' stroke-dasharray="0.6 0.4"' : ''}/>`
       : `<rect x="${-tr.w / 2}" y="${-tr.h / 2}" width="${tr.w}" height="${tr.h}" rx="0.3" fill="${k.fill}" stroke="${sel ? '#241b13' : k.stroke}" stroke-width="${sel ? 0.25 : 0.12}"${tr.kind === 'zone' || tr.kind === 'exit' ? ' stroke-dasharray="0.6 0.4"' : ''}/>`;
     const fs = Math.max(0.7, Math.min(1.2, tr.w / Math.max(4, (tr.label || '').length * 0.55)));
-    s += `<g class="sc-ter" data-drag="ter:${i}" transform="translate(${tr.x} ${tr.y})">${shape}` +
-      (tr.label ? `<text x="0" y="${tr.h < 4.5 ? -tr.h / 2 - 0.35 : -tr.h / 2 + fs * 1.05}" text-anchor="middle" font-size="${fs}" stroke="${tr.h < 4.5 ? '#ead9b0' : 'none'}" stroke-width="0.25" paint-order="stroke" font-family="Oswald, Arial Narrow, sans-serif" font-weight="700" fill="${tr.h < 4.5 ? '#241b13' : k.text}">${scEsc(tr.label)}</text>` : '') + '</g>';
+    const text = (tr.label ? `<text x="0" y="${tr.h < 4.5 ? -tr.h / 2 - 0.35 : -tr.h / 2 + fs * 1.05}" text-anchor="middle" font-size="${fs}" stroke="${tr.h < 4.5 ? '#ead9b0' : 'none'}" stroke-width="0.25" paint-order="stroke" font-family="Oswald, Arial Narrow, sans-serif" font-weight="700" fill="${tr.h < 4.5 ? '#241b13' : k.text}">${scEsc(tr.label)}</text>` : '');
+    s += `<g class="sc-ter" data-drag="ter:${i}" transform="translate(${tr.x} ${tr.y})">${shape}${hasDoors ? '' : text}</g>`;
+    if (hasDoors && text) labels += `<g transform="translate(${tr.x} ${tr.y})" pointer-events="none">${text}</g>`;
   });
+  s += labels;
   (sc.map.extras || []).forEach((m, i) => {
     s += `<g class="sc-extra" data-drag="ex:${i}" transform="translate(${m.x} ${m.y})"><path d="M0 -1 L1 0 L0 1 L-1 0 Z" fill="#2b4d79" stroke="#fbf7ee" stroke-width="0.12"/>` +
       `<text x="0" y="2.1" text-anchor="middle" font-size="0.95" font-family="Oswald, Arial Narrow, sans-serif" font-weight="700" fill="#1d3759">${scEsc(m.label || 'Marker')}</text></g>`;
@@ -770,6 +775,7 @@ function scRenderMapPanel(side) {
   const tools = scH('div', { class: 'sc-row sc-map-tools' },
     scH('button', { type: 'button', class: 'btn-secondary', onclick: () => addTer('rect') }, '+ Terrain'),
     scH('button', { type: 'button', class: 'btn-secondary', onclick: () => addTer('circle') }, '+ Area'),
+    scH('button', { type: 'button', class: 'btn-secondary', onclick: () => { sc.map.terrain.push({ shape: 'rect', kind: 'door', label: '', x: t.w / 2, y: t.h / 2, w: 2.5, h: 1 }); SC.sel = sc.map.terrain.length - 1; scSaveSoon(); scRenderMapPanel(side); } }, '+ Door'),
     scH('button', { type: 'button', class: 'btn-secondary', onclick: () => { sc.map.extras.push({ label: 'NPC', x: t.w / 2 + 6, y: t.h / 2 }); scSaveSoon(); scRenderMapPanel(side); } }, '+ Marker'));
   let editor = null;
   if (SC.sel != null && sc.map.terrain[SC.sel]) {

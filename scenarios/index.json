@@ -9928,7 +9928,7 @@
       "deployment": "Sides: 6\"",
       "plotPoints": "1 major + 4 minor",
       "terrainSet": "Tenfold Dungeon: Cyberpunk City",
-      "version": "1.0",
+      "version": "1.1",
       "added": "2026-12-26",
       "updated": "2026-12-26",
       "playtested": false,
@@ -10038,8 +10038,8 @@
           {
             "shape": "rect",
             "kind": "difficult",
-            "x": 11.5,
-            "y": 8,
+            "x": 13,
+            "y": 10.4,
             "w": 3,
             "h": 1
           },
@@ -10049,6 +10049,166 @@
             "x": 24,
             "y": 10.5,
             "w": 3,
+            "h": 1
+          },
+          {
+            "shape": "rect",
+            "kind": "door",
+            "x": 10.7,
+            "y": 17.1,
+            "w": 1,
+            "h": 2.4
+          },
+          {
+            "shape": "rect",
+            "kind": "door",
+            "x": 25.27,
+            "y": 17.1,
+            "w": 1,
+            "h": 2.4
+          },
+          {
+            "shape": "rect",
+            "kind": "door",
+            "x": 18,
+            "y": 11.19,
+            "w": 2.4,
+            "h": 1
+          },
+          {
+            "shape": "rect",
+            "kind": "door",
+            "x": 18,
+            "y": 23,
+            "w": 2.4,
+            "h": 1
+          },
+          {
+            "shape": "rect",
+            "kind": "door",
+            "x": 18,
+            "y": 9.4,
+            "w": 2.4,
+            "h": 1
+          },
+          {
+            "shape": "rect",
+            "kind": "door",
+            "x": 14.6,
+            "y": 6.5,
+            "w": 1,
+            "h": 2.4
+          },
+          {
+            "shape": "rect",
+            "kind": "door",
+            "x": 21.45,
+            "y": 6.5,
+            "w": 1,
+            "h": 2.4
+          },
+          {
+            "shape": "rect",
+            "kind": "door",
+            "x": 8,
+            "y": 24.37,
+            "w": 2.4,
+            "h": 1
+          },
+          {
+            "shape": "rect",
+            "kind": "door",
+            "x": 11.63,
+            "y": 28,
+            "w": 1,
+            "h": 2.4
+          },
+          {
+            "shape": "rect",
+            "kind": "door",
+            "x": 28,
+            "y": 25.75,
+            "w": 2.4,
+            "h": 1
+          },
+          {
+            "shape": "rect",
+            "kind": "door",
+            "x": 24.4,
+            "y": 28,
+            "w": 1,
+            "h": 2.4
+          },
+          {
+            "shape": "rect",
+            "kind": "door",
+            "x": 8,
+            "y": 9,
+            "w": 2.4,
+            "h": 1
+          },
+          {
+            "shape": "rect",
+            "kind": "door",
+            "x": 11.35,
+            "y": 6.9,
+            "w": 1,
+            "h": 2.4
+          },
+          {
+            "shape": "rect",
+            "kind": "door",
+            "x": 23,
+            "y": 6.73,
+            "w": 1,
+            "h": 2.4
+          },
+          {
+            "shape": "rect",
+            "kind": "door",
+            "x": 34.57,
+            "y": 6.73,
+            "w": 1,
+            "h": 2.4
+          },
+          {
+            "shape": "rect",
+            "kind": "door",
+            "x": 8.14,
+            "y": 13,
+            "w": 1,
+            "h": 2.4
+          },
+          {
+            "shape": "rect",
+            "kind": "door",
+            "x": 8.14,
+            "y": 20.5,
+            "w": 1,
+            "h": 2.4
+          },
+          {
+            "shape": "rect",
+            "kind": "door",
+            "x": 12.2,
+            "y": 26.73,
+            "w": 1,
+            "h": 2.4
+          },
+          {
+            "shape": "rect",
+            "kind": "door",
+            "x": 23.77,
+            "y": 26.73,
+            "w": 1,
+            "h": 2.4
+          },
+          {
+            "shape": "rect",
+            "kind": "door",
+            "x": 21.8,
+            "y": 24.96,
+            "w": 2.4,
             "h": 1
           }
         ]

@@ -38,7 +38,7 @@ const num = (v, d, lo, hi) => { const n = Number(v); return Number.isFinite(n) ?
 const slug = (s) => String(s || 'scenario').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50) || 'scenario';
 const TABLES = { '2x2': [24, 24], '3x3': [36, 36], '4x3': [48, 36], '4x4': [48, 48] };
 const PRESETS = ['sides', 'corners', 'scattered', 'special'];
-const KINDS = ['building', 'blocking', 'difficult', 'perilous', 'obscuring', 'water', 'zone', 'exit'];
+const KINDS = ['building', 'blocking', 'difficult', 'perilous', 'obscuring', 'water', 'door', 'zone', 'exit'];
 const MODES = ['Versus', 'Co-op', 'Solo', 'Gamemaster'];
 const GENRES = ['Action', 'Crime', 'Espionage', 'Fantasy', 'Heist', 'Horror', 'Jungle', 'Mystery', 'Noir', 'Pirates', 'Sci-Fi', 'Superhero', 'War', 'Western'];
 const TAGS = ['No-Drop', 'Wandering', 'Bound', 'Perilous', 'Placed later'];

@@ -13,7 +13,7 @@
       "Sci-Fi",
       "Action"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "The Red Mouth sits at the bottom of Sector 9, under so much elevated road that the sun is mostly a rumour. Its neon lips burn from dusk till dawn. Riggers, couriers, debt runners and people who have sold their real names drink here. The bass is loud, the dancers are flawless, and the back alley is stacked with bikes nobody ever came back for.\n\nThe house keeps what its guests leave behind: cred chips, dead accounts, black-market chrome and worse, years of it, loaded onto one cold wallet in the credit exchange out back. Two crews have heard. One is burned and needs a stake to drop off the grid. The other works for a client who wants a single file off that wallet and has not said why. Both walk in tonight.\n\nThen the two crews spot each other. A table goes over, the bass gets louder and nobody calls corporate security. The regulars keep dancing. Their eyes catch the light a little too well. Somebody has just dropped the shutters on the street, and the grid says sunrise is a long way off.",
     "hooks": [
       "Your crew is burned: take enough off the house to drop off the grid.",
@@ -32,7 +32,7 @@
     "rewards": "5 random Reward cards",
     "table": "3x3",
     "setup": {
-      "terrain": "Tenfold Dungeon: Cyberpunk City, 3x3 mat. The space between rooms is open street. Night Club: Table centre. 370x300mm. The patrons, the Door Log, and the Queen at its north end. Credit Exchange: North. The Cold Wallet. Augment Clinic: South-west. Doc Soto. Gambling Den: South-east. The Courier's Case. Hovel: North-west. Cover on the long route to the wallet. Front Alley: Alleyway south of the club. The Lamp Relay. West Alley: Alleyway running north to south beside the club. A character cannot move past an enemy inside any alley. Rear Alley: Alleyway east of the Credit Exchange. The second way to the wallet. Doors and barriers: Put 2 barriers across the open street either side of the exchange. Cover, not walls.",
+      "terrain": "Tenfold Dungeon: Cyberpunk City, 3x3 mat. The space between rooms is open street. Night Club: Table centre. 370x300mm. The patrons, the Door Log, and the Queen at its north end. Credit Exchange: North. The Cold Wallet. Augment Clinic: South-west. Doc Soto. Gambling Den: South-east. The Courier's Case. Hovel: North-west. Cover on the long route to the wallet. Front Alley: Alleyway south of the club. The Lamp Relay. West Alley: Alleyway running north to south beside the club. A character cannot move past an enemy inside any alley. Rear Alley: Alleyway east of the Credit Exchange. The second way to the wallet. Doors and barriers: Clip 20 doors onto the rooms and alleys as shown on the map: they are the only ways in. Put 2 barriers across the open street either side of the exchange. Cover, not walls.",
       "plotPoints": "Place the plot points as shown on the map. Set out 8 patrons in the Night Club. Have 4 skull tokens, 4 blank discs and an opaque bag ready.",
       "rewards": "Shuffle five random Reward cards. If using the Horror deck, shuffle it and place it by the table."
     },
@@ -104,7 +104,7 @@
       },
       {
         "name": "Walls and Alleys",
-        "text": "Walls are 62 mm and block line of sight. All doors start open. An Alleyway is 3.5\" wide: a character cannot move past an enemy inside one."
+        "text": "Walls are 62 mm, block line of sight and cannot be crossed. Rooms and alleys are entered or left only through their doors, marked on the map. All doors start open and can be seen through. An Alleyway is 3.5\" wide: a character cannot move past an enemy inside one."
       },
       {
         "name": "Sunrise",
@@ -207,8 +207,8 @@
           "label": "Barrier",
           "w": 3,
           "h": 1,
-          "x": 11.5,
-          "y": 8
+          "x": 13,
+          "y": 10.4
         },
         {
           "shape": "rect",
@@ -218,6 +218,186 @@
           "h": 1,
           "x": 24,
           "y": 10.5
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 10.7,
+          "y": 17.1
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 25.27,
+          "y": 17.1
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 18,
+          "y": 11.19
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 18,
+          "y": 23
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 18,
+          "y": 9.4
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 14.6,
+          "y": 6.5
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 21.45,
+          "y": 6.5
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 8,
+          "y": 24.37
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 11.63,
+          "y": 28
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 28,
+          "y": 25.75
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 24.4,
+          "y": 28
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 8,
+          "y": 9
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 11.35,
+          "y": 6.9
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 23,
+          "y": 6.73
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 34.57,
+          "y": 6.73
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 8.14,
+          "y": 13
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 8.14,
+          "y": 20.5
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 12.2,
+          "y": 26.73
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 23.77,
+          "y": 26.73
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 21.8,
+          "y": 24.96
         }
       ],
       "extras": [

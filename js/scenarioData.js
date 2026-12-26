@@ -53,6 +53,7 @@ const SC_TERRAIN_KINDS = {
   perilous: { label: 'Perilous area', fill: '#d9774f', stroke: '#9c3f22', text: '#241b13' },
   obscuring: { label: 'Obscuring', fill: '#b9c4a8', stroke: '#7f8c6c', text: '#241b13' },
   water: { label: 'Deep water', fill: '#7fa7c4', stroke: '#3f6f91', text: '#241b13' },
+  door: { label: 'Door', fill: '#35c4d4', stroke: '#10232b', text: '#10232b' },
   zone: { label: 'Deployment zone', fill: 'rgba(181,47,40,0.18)', stroke: '#b52f28', text: '#7a1d18' },
   exit: { label: 'Exit or objective area', fill: 'rgba(243,207,82,0.45)', stroke: '#a88a1c', text: '#241b13' },
 };

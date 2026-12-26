@@ -3,6 +3,7 @@
   "sets": [
     {
       "id": "star-wars",
+      "genres": ["Sci-Fi", "Action", "War"],
       "title": "Star Wars",
       "file": "fancards/star-wars.json",
       "author": "Ivan and Claude",
@@ -12,6 +13,7 @@
     },
     {
       "id": "die-hard",
+      "genres": ["Action", "Crime", "Heist"],
       "title": "Die Hard",
       "file": "fancards/die-hard.json",
       "author": "Ivan and Claude",
@@ -21,6 +23,7 @@
     },
     {
       "id": "heat",
+      "genres": ["Crime", "Heist", "Noir"],
       "title": "Heat",
       "file": "fancards/heat.json",
       "author": "Ivan and Claude",
@@ -30,6 +33,7 @@
     },
     {
       "id": "den-of-thieves",
+      "genres": ["Action", "Crime", "Heist"],
       "title": "Den of Thieves",
       "file": "fancards/den-of-thieves.json",
       "author": "Ivan and Claude",
@@ -39,6 +43,7 @@
     },
     {
       "id": "john-wick",
+      "genres": ["Action", "Crime"],
       "title": "John Wick",
       "file": "fancards/john-wick.json",
       "author": "Ivan and Claude",
@@ -48,6 +53,7 @@
     },
     {
       "id": "judge-dredd",
+      "genres": ["Sci-Fi", "Action", "Crime"],
       "title": "Judge Dredd",
       "file": "fancards/judge-dredd.json",
       "author": "Ivan and Claude",
@@ -57,6 +63,7 @@
     },
     {
       "id": "lethal-weapon",
+      "genres": ["Action", "Crime"],
       "title": "Lethal Weapon",
       "file": "fancards/lethal-weapon.json",
       "author": "Ivan and Claude",
@@ -66,6 +73,7 @@
     },
     {
       "id": "robocop",
+      "genres": ["Sci-Fi", "Action", "Crime"],
       "title": "RoboCop",
       "file": "fancards/robocop.json",
       "author": "Ivan and Claude",
@@ -75,6 +83,7 @@
     },
     {
       "id": "true-lies",
+      "genres": ["Action", "Espionage"],
       "title": "True Lies",
       "file": "fancards/true-lies.json",
       "author": "Ivan and Claude",
@@ -84,6 +93,7 @@
     },
     {
       "id": "they-live",
+      "genres": ["Sci-Fi", "Action", "Horror"],
       "title": "They Live",
       "file": "fancards/they-live.json",
       "author": "Ivan and Claude",
@@ -93,6 +103,7 @@
     },
     {
       "id": "james-bond",
+      "genres": ["Espionage", "Action"],
       "title": "James Bond",
       "file": "fancards/james-bond.json",
       "author": "Ivan and Claude",
@@ -102,6 +113,7 @@
     },
     {
       "id": "james-bond-gadgets",
+      "genres": ["Espionage", "Action"],
       "kind": "gadgets",
       "title": "James Bond Gadgets",
       "file": "fancards/james-bond-gadgets.json",
@@ -112,6 +124,7 @@
     },
     {
       "id": "james-bond-vehicles",
+      "genres": ["Espionage", "Action"],
       "kind": "vehicles",
       "title": "James Bond Vehicles",
       "file": "fancards/james-bond-vehicles.json",
@@ -122,6 +135,7 @@
     },
     {
       "id": "john-wick-vehicles",
+      "genres": ["Action", "Crime"],
       "kind": "vehicles",
       "title": "John Wick Vehicles",
       "file": "fancards/john-wick-vehicles.json",
@@ -132,6 +146,7 @@
     },
     {
       "id": "die-cast-garage",
+      "genres": ["Action", "Crime"],
       "kind": "vehicles",
       "title": "Die-cast Garage",
       "file": "fancards/die-cast-garage.json",
@@ -142,6 +157,7 @@
     },
     {
       "id": "john-wick-weapons",
+      "genres": ["Action", "Crime"],
       "kind": "gadgets",
       "title": "John Wick Weapons",
       "file": "fancards/john-wick-weapons.json",
@@ -152,6 +168,7 @@
     },
     {
       "id": "miami-vice",
+      "genres": ["Crime", "Action", "Mystery"],
       "title": "Miami Vice",
       "file": "fancards/miami-vice.json",
       "author": "Ivan and Claude",
@@ -161,6 +178,7 @@
     },
     {
       "id": "miami-vice-vehicles",
+      "genres": ["Crime", "Action"],
       "kind": "vehicles",
       "title": "Miami Vice Vehicles",
       "file": "fancards/miami-vice-vehicles.json",
@@ -171,6 +189,7 @@
     },
     {
       "id": "escape-from-new-york",
+      "genres": ["Sci-Fi", "Action", "Crime"],
       "title": "Escape from New York",
       "file": "fancards/escape-from-new-york.json",
       "author": "Ivan and Claude",
@@ -180,6 +199,7 @@
     },
     {
       "id": "escape-from-new-york-vehicles",
+      "genres": ["Sci-Fi", "Action"],
       "kind": "vehicles",
       "title": "Escape from New York Vehicles",
       "file": "fancards/escape-from-new-york-vehicles.json",

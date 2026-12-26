@@ -18,7 +18,7 @@
 // original's long dashes are written as colons, commas or brackets, and a
 // reference to a picture on the page is left out.
 
-const RULES_QUICKSTART_SOURCE = 'Pulp Alley Quickstart Rules, 2nd Edition (free from Pulp Alley)';
+const RULES_QUICKSTART_SOURCE = 'Pulp Alley Quickstart Rules (free from Pulp Alley)';
 
 const QS_DICE_MODIFIERS = [
   `Modifiers may appear as bonuses/penalties and shifting dice up/down. All modifiers are cumulative. Unless otherwise indicated, temporary modifiers do not last more than one roll.`,
@@ -353,7 +353,7 @@ const RULES_QUICKSTART = {
       `Pass: You do not take hits (see Dodging). Your activation ends.`,
       `Fail: You suffer hits equal to the challenge number. Your activation ends.`
     ],
-    `Some older scenarios/rules may reference "extreme perils". In Pulp Alley, Second Edition, all perils are resolved as described on this page.`
+    `Some older scenarios/rules may reference "extreme perils". In Pulp Alley, all perils are resolved as described on this page.`
   ] },
   'Challenges': { qs: [13], text: [
     `A character's skills are frequently challenged when they encounter perils, plot points, and so on. The difficulty of a challenge is normally defined by drawing the top card from the deck. However, a challenge can also be pre-determined by a scenario.`,

@@ -12,11 +12,11 @@
 const FC_TYPE_ORDER = ['Leader', 'Sidekick', 'Ally', 'Follower', 'Gang', 'Creature', 'Villain', 'Associate', 'Custom', 'Gear'];
 const FC_KINDS = {
   cards: { tab: 'fan-cards', root: 'fc-root', title: 'Fan Made Cards', one: 'card', mine: 'My Cards',
-    intro: 'Ready-made card sets for themes and settings. Preview a set to see every card, then add it to My Cards to edit, print or build a league with the cards like any of your own. Adding a set only adds cards: nothing already in My Cards is changed or removed. The cards come without portraits, so add your own art in the designer.' },
+    intro: 'Pick a set to see its cards and add them to My Cards.' },
   gadgets: { tab: 'fan-gadgets', root: 'fg-root', title: 'Fan Made Gadgets', one: 'card', mine: 'My Cards',
-    intro: 'Themed Gear cards: official Gear and Gadgets (Core Rules p. 95-96) with new names. Add a set to My Cards to print it or hand it out in a league. Nothing you already have is changed or removed.' },
+    intro: 'Pick a set of Gear cards to see it and add it to My Cards.' },
   vehicles: { tab: 'fan-vehicles', root: 'fv-root', title: 'Fan Made Vehicles', one: 'vehicle', mine: 'My Vehicles',
-    intro: 'Vehicle cards for the Gadgets, Guns & Vehicles rules. Add a set to My Vehicles to edit it, add your own picture or print it. Nothing you already have is changed or removed.' },
+    intro: 'Pick a set of vehicles to see it and add it to My Vehicles.' },
 };
 const fcKind = (entry) => FC_KINDS[entry.kind] || FC_KINDS.cards;
 const fcItems = (set) => set.vehicles || set.cards;
@@ -181,40 +181,38 @@ function fcAddControls(entry, set, onChange) {
   return { addBtn, showBtn, status, refresh };
 }
 
+const fcGenres = (entry) => entry.genres || [];
+const fcGenreChips = (entry) => scH('span', { class: 'fc-genres' }, fcGenres(entry).map(g => scH('span', { class: 'sc-chip' }, g)));
+
+// One button per set. The description and the Add button are on the set's own page.
 function fcSetTile(entry) {
-  const meta = scH('p', { class: 'sc-fan-meta' }, entry.author ? 'by ' + entry.author : '');
-  const counts = scH('p', { class: 'fc-counts' });
-  const status = scH('p', { class: 'fc-status hint' }, 'Loading…');
-  const previewBtn = scH('button', { type: 'button', class: 'btn-ghost fc-list-btn', disabled: true, onclick: () => fcShowPreview(entry) }, `Preview ${fcKind(entry).one}s`);
-  const actions = scH('div', { class: 'fc-actions' }, previewBtn);
+  const count = scH('span', { class: 'fc-tile-count' }, 'Loading…');
+  const owned = scH('span', { class: 'fc-tile-owned', hidden: true });
+  const tile = scH('button', { type: 'button', class: 'fc-tile', 'data-set': entry.id, onclick: () => fcShowPreview(entry) },
+    scH('span', { class: 'fc-tile-title' }, entry.title),
+    fcGenreChips(entry),
+    scH('span', { class: 'fc-tile-foot' }, count, owned));
 
-  const tile = scH('article', { class: 'panel fc-set', 'data-set': entry.id },
-    scH('h3', {}, entry.title), meta,
-    entry.summary ? scH('p', { class: 'sc-fan-sum' }, entry.summary) : null,
-    counts, actions, status);
-
-  fcLoadSet(entry).then(set => {
-    const done = () => {
-      previewBtn.disabled = false;
-      const ctl = fcAddControls(entry, set);
-      actions.insertBefore(ctl.addBtn, previewBtn);
-      actions.insertBefore(ctl.showBtn, previewBtn);
-      status.replaceWith(ctl.status);
-    };
-    if (entry.kind === 'vehicles') {
-      counts.remove(); // vehicle tiles rely on their summary; Preview shows the list
-      done();
-      return;
-    }
-    const types = fcCount(set.cards, 'cardType');
-    const typeText = FC_TYPE_ORDER.filter(t => types[t]).map(t => fcPlural(types[t], t)).join(', ');
-    const affs = fcCount(set.cards, 'affiliation');
-    const affText = Object.keys(affs).sort().map(a => `${a} ${affs[a]}`).join(' · ');
-    counts.textContent = `${set.cards.length} cards: ${typeText}. ${affText}.`;
-    done();
-  }).catch(e => { status.textContent = e.message; });
+  fcLoadSet(entry).then(async set => {
+    const total = fcItems(set).length;
+    count.textContent = `${total} ${fcKind(entry).one}${total === 1 ? '' : 's'}`;
+    const ids = new Set((await fcSaved(entry)).map(c => c.id));
+    const mine = fcItems(set).filter(c => ids.has(c.id)).length;
+    owned.hidden = !mine;
+    owned.textContent = mine === total ? `✓ In ${fcKind(entry).mine}` : `${mine} in ${fcKind(entry).mine}`;
+  }).catch(e => { count.textContent = e.message; });
 
   return tile;
+}
+
+// "41 cards: 3 Leaders, ... Heroes 16." for the set's own page.
+function fcBreakdown(entry, set) {
+  if (entry.kind === 'vehicles') return '';
+  const types = fcCount(set.cards, 'cardType');
+  const typeText = FC_TYPE_ORDER.filter(t => types[t]).map(t => fcPlural(types[t], t)).join(', ');
+  const affs = fcCount(set.cards, 'affiliation');
+  const affText = Object.keys(affs).sort().map(a => `${a} ${affs[a]}`).join(' · ');
+  return `${set.cards.length} cards: ${typeText}. ${affText}.`;
 }
 
 // A card enlarged over the page. Click or Escape closes it.
@@ -239,15 +237,22 @@ async function fcShowPreview(entry) {
   const actions = scH('div', { class: 'fc-actions' });
   const progress = scH('p', { class: 'hint fc-progress' }, `Loading ${kind.one}s…`);
   const body = scH('div', { class: 'fc-preview-body' });
+  const counts = scH('p', { class: 'fc-counts' });
   const panel = scH('div', { class: 'panel fc-preview' },
     scH('div', { class: 'gallery-toolbar' }, scH('h2', {}, entry.title), back),
-    scH('p', { class: 'hint' }, `Preview only: these are not in ${kind.mine} unless you add them. Click a card to enlarge it.`),
+    fcGenreChips(entry),
+    entry.author ? scH('p', { class: 'sc-fan-meta' }, 'by ' + entry.author) : null,
+    entry.summary ? scH('p', { class: 'fc-summary' }, entry.summary) : null,
+    counts,
+    scH('p', { class: 'hint fc-note' }, `Preview only: these are not in ${kind.mine} unless you add them. Click a card to enlarge it.`),
     actions, progress, body);
   root.appendChild(panel);
   window.scrollTo(0, 0);
 
   let set;
   try { set = await fcLoadSet(entry); } catch (e) { progress.textContent = e.message; return; }
+
+  counts.textContent = fcBreakdown(entry, set);
 
   const ctl = fcAddControls(entry, set, ids => {
     body.querySelectorAll('.fc-card').forEach(el => el.classList.toggle('owned', ids.has(el.dataset.id)));
@@ -276,7 +281,7 @@ async function fcShowPreview(entry) {
     body.appendChild(grid);
   });
   ctl.refresh();
-  if (!fcItems(set).some(c => c.portraitDataURL)) panel.querySelector('p.hint').append(' The cards come without pictures.');
+  if (!fcItems(set).some(c => c.portraitDataURL)) panel.querySelector('p.fc-note').append(' The cards come without pictures.');
 
   await fcFontsReady();
   for (let i = 0; i < queue.length; i++) {
@@ -300,16 +305,25 @@ async function fcRenderPage(kindId = 'cards') {
   if (!root) return;
   root.innerHTML = '';
   const list = scH('div', { class: 'fc-sets' }, scH('p', { class: 'hint' }, 'Loading…'));
+  const filters = scH('div', { class: 'fc-filters', role: 'group', 'aria-label': 'Filter by genre' });
   root.appendChild(scH('div', { class: 'panel' },
     scH('div', { class: 'gallery-toolbar' }, scH('h2', {}, kind.title)),
     scH('p', { class: 'hint' }, kind.intro),
-    list));
+    filters, list));
   let idx;
   try { idx = await fcLoadIndex(); } catch (e) { list.innerHTML = ''; list.appendChild(scH('p', {}, e.message)); return; }
   list.innerHTML = '';
   const sets = (idx.sets || []).filter(s => fcKind(s) === kind);
   if (!sets.length) { list.appendChild(scH('p', { class: 'library-empty' }, 'No sets yet.')); return; }
-  sets.forEach(entry => list.appendChild(fcSetTile(entry)));
+  const tiles = sets.map(entry => ({ entry, el: fcSetTile(entry) }));
+  tiles.forEach(t => list.appendChild(t.el));
+  const genres = [...new Set(sets.flatMap(fcGenres))].sort();
+  if (genres.length < 2) return;
+  const buttons = ['All', ...genres].map(g => scH('button', { type: 'button', class: 'fc-filter', 'aria-pressed': String(g === 'All'), onclick: () => {
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.textContent === g)));
+    tiles.forEach(t => { t.el.hidden = g !== 'All' && !fcGenres(t.entry).includes(g); });
+  } }, g));
+  buttons.forEach(b => filters.appendChild(b));
 }
 
 const fcKindOfTab = (tab) => Object.keys(FC_KINDS).find(k => FC_KINDS[k].tab === tab);

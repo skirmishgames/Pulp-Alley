@@ -54,7 +54,7 @@ const QR_ICONS = {
 
 const QR_PAGES = [
   {
-    sub: 'The turn, activation & fighting · Pulp Alley 2nd Edition Core Rules (2019)',
+    sub: 'The turn, activation & fighting · Pulp Alley Core Rules (2019)',
     remember: [
       { icon: 'die',    text: 'Every die that rolls **4+** is one success.' },
       { icon: 'path',   text: 'Moving and fighting are **not** Actions.' },

@@ -415,6 +415,9 @@ function sgResolve(picks) {
     const n = sgClamp(c.leagues, 2, 4);
     hooks = rs.shuffle(SG_HOOKS).slice(0, n).map(h => sgCap(sgFill(h, { major: c.majorThe, place: c.place.phrase, foe: c.foe.group })));
   }
+  // names start lower case ("the Jade Disk"), so fix the ones that open a sentence
+  const caps = (t) => t.replace(/([.!?] )([a-z])/g, (m, a, b) => a + b.toUpperCase());
+  cta = caps(cta); hooks = hooks.map(caps);
   // plot points
   const plots = [];
   const addPlot = (p, label, major, idx) => {
@@ -624,6 +627,26 @@ function sgToDesign(S) {
   };
 }
 
+// ---------------------------------------------------------------- PDF
+// The same layout as a Scenario Design PDF, without saving a copy there.
+// The Scenario cards are written out so the printout is enough to play.
+async function sgSavePDF() {
+  const S = SG.S;
+  if (!S) return;
+  const sc = scNormalize(Object.assign(scNewScenario(), sgToDesign(S), { notes: '' }));
+  if (sc.turnLimit === 'Special') sc.turnNote = `${S.turns} turns`;
+  // The spoiler and the cards each appear once, under Special rules.
+  const step = S.setup.find(x => x.label === 'Scenario cards' || x.label === 'Rewards');
+  if (step) sc.setup.rewards = step.text;
+  if (S.cards.length) sc.rules.push({ name: 'Scenario cards', text: S.cards.map(k => `${k.no} ${k.name}. ${k.line} Pass: ${k.pass} Fail: ${k.fail}`).join('\n\n') });
+  const btn = sgEl('sg-pdf');
+  btn.disabled = true;
+  sgSay('Making the PDF…');
+  try { await scPrint(sc); sgSay('Saved the PDF.'); }
+  catch (e) { sgSay('Could not make the PDF: ' + e.message); }
+  btn.disabled = false;
+}
+
 // ---------------------------------------------------------------- page
 function sgEl(id) { return document.getElementById(id); }
 
@@ -647,11 +670,13 @@ function sgBuildShell() {
     sgSelect('sg-o-cards', 'Plot point cards', [['deck', 'Adventure Deck'], ['core', 'Core rules (Reward cards)']], o.cards));
   root.appendChild(scH('div', { class: 'panel sg-head' },
     scH('h2', { class: 'ac-h' }, 'Scenario Generator'),
-    scH('p', {}, 'Roll a complete scenario in one click: a setting, a shape, five plot points that each do something different and come with their own peril and challenge scene, special rules, a twist and a call to action. Lock the parts you like and re-roll the rest. When you are happy, copy it, share the link or open it in Scenario Design to edit and print.'),
+    scH('p', {}, 'Roll a complete scenario in one click: a setting, a shape, five plot points that each do something different and come with their own peril and challenge scene, special rules, a twist and a call to action. Lock the parts you like and re-roll the rest. When you are happy, save it as a PDF, copy it, share the link or open it in Scenario Design to edit and print.'),
     opts,
     scH('p', { class: 'hint', id: 'sg-opt-hint' }, ''),
     scH('div', { class: 'sc-row sg-actions' },
       scH('button', { type: 'button', class: 'btn-primary', id: 'sg-roll-all' }, '🎲 Roll a new scenario'),
+      scH('button', { type: 'button', class: 'btn-secondary', id: 'sg-pdf' }, '⬇ Save as PDF'),
+      paperSelect(),
       scH('button', { type: 'button', class: 'btn-secondary', id: 'sg-copy' }, 'Copy as text'),
       scH('button', { type: 'button', class: 'btn-secondary', id: 'sg-link' }, 'Copy link'),
       scH('button', { type: 'button', class: 'btn-secondary', id: 'sg-design' }, '✎ Open in Scenario Design'),
@@ -666,6 +691,7 @@ function sgBuildShell() {
   ['sg-o-mode', 'sg-o-players', 'sg-o-genre', 'sg-o-cx', 'sg-o-npc', 'sg-o-cards'].forEach(id => sgEl(id).addEventListener('change', () => { readOpts(); sgRollAndShow(null, 'Options changed. Rolled again, keeping anything you locked.'); }));
   sgEl('sg-roll-all').addEventListener('click', () => { readOpts(); sgRollAndShow(null, 'Rolled a new scenario.'); });
   sgEl('sg-unlock').addEventListener('click', () => { SG.locked.clear(); sgRender(); sgSay('Everything is unlocked.'); });
+  sgEl('sg-pdf').addEventListener('click', sgSavePDF);
   sgEl('sg-copy').addEventListener('click', () => sgCopy(sgToText(SG.S), 'Copied the scenario as text.'));
   sgEl('sg-link').addEventListener('click', () => sgCopy(sgShareUrl(), 'Copied the link. It opens this exact scenario.'));
   sgEl('sg-design').addEventListener('click', () => { if (typeof scStartNew === 'function') scStartNew(sgToDesign(SG.S)); });

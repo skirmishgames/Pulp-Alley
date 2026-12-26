@@ -207,10 +207,10 @@ document.addEventListener('click', (e) => {
 });
 
 // ---------------- Card style section ----------------
-// Closed by default. Remember whether the player left it open.
+// Open by default. Remember whether the player closed it.
 const CARD_STYLE_OPEN_KEY = 'pulp-alley-card-style-open';
 const cardStyleDetails = document.getElementById('card-style-details');
-try { if (localStorage.getItem(CARD_STYLE_OPEN_KEY) === '1') cardStyleDetails.open = true; } catch { /* storage blocked */ }
+try { if (localStorage.getItem(CARD_STYLE_OPEN_KEY) === '0') cardStyleDetails.open = false; } catch { /* storage blocked */ }
 cardStyleDetails.addEventListener('toggle', () => {
   try { localStorage.setItem(CARD_STYLE_OPEN_KEY, cardStyleDetails.open ? '1' : '0'); } catch { /* storage blocked */ }
 });

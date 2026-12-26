@@ -1131,6 +1131,35 @@ function scRollSpark() {
   const r = (a) => a[Math.floor(Math.random() * a.length)];
   return { place: r(SC_SPARKS.place), prize: r(SC_SPARKS.prize), opposition: r(SC_SPARKS.opposition), complication: r(SC_SPARKS.complication), twist: r(SC_SPARKS.twist) };
 }
+// Icons for the design guide. Each is a 24 x 24 line drawing.
+const SC_GI = {
+  title: '<path d="M4 6h16M12 6v13M9 19h6"/>', story: '<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>',
+  glance: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  people: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c1-4 4-6 7-6s6 2 7 6M16 5a3.5 3.5 0 0 1 0 7M18 14c2 1 3 3 4 6"/>',
+  setup: '<path d="M3 20h18M5 20l3-9 3 9M13 20v-7h6v7M13 13l3-4 3 4"/>', pin: '<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  cup: '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 14v4M8 20h8"/>', map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',
+  move: '<path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>', key: '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/>',
+  gift: '<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 6 8 4s4 1 4 3c0-2 3-5 4-3s-1 3-4 3"/>', scene: '<path d="M3 9h18v11H3zM3 9l2-5 4 1-2 4M9 5l5 1-2 3M14 6l5 1-1 2"/>',
+  ruler: '<path d="M3 16L16 3l5 5L8 21zM7 12l2 2M10 9l2 2M13 6l2 2"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  fire: '<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 0 2 1 3 2 3 1-2 0-5 1-8z"/>', bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  ban: '<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>', dead: '<path d="M4 12h12M11 7l5 5-5 5M20 5v14"/>',
+  card: '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 9a2 2 0 1 1 2 3v1M12 16h.01"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  dice: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 15h.01M12 12h.01M15 9h.01M9 15h.01"/>', pen: '<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+  star: '<path d="M12 3l3 6 6 1-4.500 4 1 6-5.500-3-5.500 3 1-6L3 10l6-1z"/>', rules: '<path d="M5 3h11l3 3v15H5zM8 9h8M8 13h8M8 17h5"/>',
+};
+const SC_RULE_ICON = { 'Non-Player Characters': 'people', Reinforcements: 'people', 'No-Drop': 'pin', Wandering: 'move', Bound: 'pin', 'Common Cause': 'people', 'Low Visibility': 'glance', 'On the Edge': 'ruler', Exhaustion: 'dead', Bystanders: 'move', Horror: 'fire', 'Search sites': 'glance', 'Locked objective': 'key', 'Late arrival': 'clock', 'Carry it out': 'gift', 'Stealth and alarm': 'ban', 'Closing wall': 'fire', 'Changing gloves': 'ban', 'Spoiler or twist': 'bolt' };
+const scGi = (k) => `<svg class="sc-gi" viewBox="0 0 24 24" aria-hidden="true">${SC_GI[k]}</svg>`;
+const scTiles = (items, cls) => `<ul class="sc-tiles${cls ? ' ' + cls : ''}">` + items.map(([k, t, d]) => `<li>${scGi(k)}<div><strong>${t}</strong><span>${d}</span></div></li>`).join('') + '</ul>';
+// A small picture of a 3' x 3' table (36 units) with its deployment zones.
+function scZoneSVG(kind) {
+  const zone = {
+    sides: '<path d="M0 0h36v6H0zM0 30h36v6H0zM0 6h6v24H0zM30 6h6v24h-6z"/>',
+    corners: '<path d="M0 0h12A12 12 0 0 1 0 12zM36 0v12A12 12 0 0 1 24 0zM36 36H24a12 12 0 0 1 12-12zM0 36V24a12 12 0 0 1 12 12z"/>',
+    scattered: '<circle cx="8" cy="11" r="3.500"/><circle cx="25" cy="7" r="3.500"/><circle cx="14" cy="27" r="3.500"/><circle cx="29" cy="24" r="3.500"/>',
+    special: '<path d="M0 0h36v8H0z"/><circle cx="18" cy="24" r="7"/>',
+  }[kind];
+  return `<svg class="sc-zone" viewBox="-1 -1 38 38" aria-hidden="true"><rect class="t" width="36" height="36"/><g class="z">${zone}</g><circle class="m" cx="18" cy="18" r="2.500"/></svg>`;
+}
 function scRenderGuide() {
   const root = scRoot('sc-guide'); if (!root) return;
   root.innerHTML = '';
@@ -1141,62 +1170,85 @@ function scRenderGuide() {
     sparkOut.innerHTML = `<p><strong>Where:</strong> ${scEsc(spark.place)}</p><p><strong>The prize:</strong> ${scEsc(spark.prize)}</p><p><strong>Standing in the way:</strong> ${scEsc(spark.opposition)}</p><p><strong>Complication:</strong> ${scEsc(spark.complication)}</p><p><strong>Twist:</strong> ${scEsc(spark.twist)}</p>`;
   };
   roll();
-  const sec = (id, title, html) => scH('section', { class: 'panel sc-guide-sec', id }, scH('h3', {}, title), scH('div', { html }));
-  const rulesTable = '<table class="sc-table"><thead><tr><th>Rule</th><th>What it does</th><th>Where</th></tr></thead><tbody>' +
-    SC_STANDARD_RULES.map(r => `<tr><td><strong>${scEsc(r.name)}</strong></td><td>${scEsc(r.summary)}</td><td>${scEsc(r.ref)}</td></tr>`).join('') + '</tbody></table>';
+  const sec = (id, icon, title, html) => scH('section', { class: 'panel sc-guide-sec', id }, scH('h3', { class: 'sc-gh', html: scGi(icon) + `<span>${title}</span>` }), scH('div', { html }));
+  const rulesTiles = scTiles(SC_STANDARD_RULES.map(r => [SC_RULE_ICON[r.name] || 'rules', scEsc(r.name), `${scEsc(r.summary)} <em>${scEsc(r.ref)}</em>`]), 'compact');
+  const parts = [['g-parts', 'rules', 'The parts'], ['g-pp', 'pin', 'Plot points'], ['g-shape', 'target', 'Shape and pressure'], ['g-deploy', 'map', 'Deployment and turns'], ['g-twist', 'bolt', 'Twists'], ['g-npc', 'people', 'NPCs'], ['g-rules', 'card', 'Common rules'], ['g-test', 'dice', 'Playtesting'], ['g-spark', 'fire', 'Spark generator']];
   root.appendChild(scH('div', { class: 'panel' }, scH('h2', { class: 'ac-h' }, 'Scenario design guide'),
     scH('p', {}, 'How the official scenarios are built, and how to make yours play well. The rules themselves are in the Pulp Alley Core Rules and the Scenarios book; this page points to them.'),
-    scH('nav', { class: 'sc-row sc-guide-nav' }, [['g-parts', 'The parts'], ['g-pp', 'Plot points'], ['g-shape', 'Shape and pressure'], ['g-deploy', 'Deployment and turns'], ['g-twist', 'Twists'], ['g-npc', 'NPCs'], ['g-rules', 'Common rules'], ['g-test', 'Playtesting'], ['g-spark', 'Spark generator']]
-      .map(([id, t]) => scH('button', { type: 'button', class: 'btn-secondary', onclick: () => document.getElementById(id).scrollIntoView({ behavior: 'smooth' }) }, t)))));
-  root.appendChild(sec('g-parts', 'The parts of a scenario',
-    '<p>Almost every official scenario has the same parts, in this order. Scenario Design follows it.</p><ol>' +
-    '<li><strong>Title and a pulp quote.</strong> One line that sells the mood.</li>' +
-    '<li><strong>Background.</strong> Two or three short paragraphs: what happened, who wants what, why tonight.</li>' +
-    '<li><strong>At a glance.</strong> Players, type (Versus, Co-op, Solo), plot points, deployment, turn limit, rewards and the names of the special rules.</li>' +
-    '<li><strong>Why is your league here?</strong> Two to four hooks so any league fits.</li>' +
-    '<li><strong>Set-up.</strong> The terrain theme, where plot points go, how rewards are laid out.</li>' +
-    '<li><strong>Plot points and special rules.</strong> One entry per plot point, then the rules that make this scenario different.</li>' +
-    '<li><strong>Wrap-up.</strong> How it is won and any award.</li>' +
-    '<li><strong>Map and cards.</strong> A 3\' × 3\' map with zones and plot points, plus NPC and Reward cards.</li></ol>'));
-  root.appendChild(sec('g-pp', 'Plot points with teeth',
-    '<p>Each plot point should be something worth fighting over and something that changes the game when claimed. A name alone is set dressing.</p><ul>' +
-    '<li><strong>Give it a story and a rule.</strong> "The Guide wanders 1d8" each turn" makes a plot point you chase, not one you walk up to.</li>' +
-    '<li><strong>Make minor plot points matter.</strong> A key, a clue or a shortcut that helps with the major one gives players a choice between rushing and preparing.</li>' +
-    '<li><strong>Link plot points to Reward cards.</strong> A named Reward per plot point is how the official scenarios make each one feel different.</li>' +
-    '<li><strong>Write two short scenes.</strong> The peril says why reaching it is dangerous; the challenge says what your character does there. Give each plot point a different danger, and never name a skill, because the cards decide the test.</li>' +
-    '<li><strong>Space them out.</strong> The usual rule is over 6" from the table sides and from each other. The map in Scenario Design warns you when they are closer.</li></ul>'));
-  root.appendChild(sec('g-shape', 'Shape and pressure',
-    '<p>Strong scenarios have one headline idea. Pick a way to win, one thing that squeezes the players, and one moment when the game changes.</p><ul>' +
-    '<li><strong>The objective.</strong> A straight race, a major that is locked or arrives late, something to search for, a prize to carry off the table, or a position to hold.</li>' +
-    '<li><strong>The pressure.</strong> Non-player characters, a spreading hazard, moving plot points or an alarm. One is usually enough.</li>' +
-    '<li><strong>The change.</strong> A turn number, a card, or something a player does (the first plot point passed, an alarm raised).</li>' +
-    '<li><strong>Take something away.</strong> No shooting until turn 3, or no running indoors, gives a scenario its own feel.</li>' +
-    '<li><strong>Cover the dead end.</strong> Say what happens if nobody gets the prize.</li></ul>'));
-  root.appendChild(sec('g-deploy', 'Deployment and turn limits',
-    '<ul><li><strong>Sides (6")</strong> suits a straight race to the middle.</li><li><strong>Corners (12")</strong> stretches the table and suits four leagues.</li>' +
-    '<li><strong>Scattered</strong> suits an ambush or a party where everyone is already inside.</li><li><strong>Special</strong> suits attacker and defender scenarios: draw the zones on the map as deployment areas.</li></ul>' +
-    '<p>Six turns is the norm. Use 7 for a sprawling table or many plot points, and 4 or 5 for a tense set piece. Tell players the limit up front.</p>'));
-  root.appendChild(sec('g-twist', 'Twists',
-    '<p>There are two kinds. Pick one and write exactly what happens.</p><ul>' +
-    '<li><strong>Spoiler cards</strong> are hidden in the Reward stack (Red Herring, It\'s a Trap, Unexpected Twist). They surprise whoever draws them. Core Rules, Spoilers.</li>' +
-    '<li><strong>Timed or triggered events</strong> are written as a special rule: "At the end of turn 3 the bridge collapses." Announce them one turn early so the twist feels fair.</li></ul>' +
+    scH('nav', { class: 'sc-guide-nav' }, parts.map(([id, k, t]) => scH('button', { type: 'button', class: 'btn-secondary', html: scGi(k) + `<span>${t}</span>`, 'data-g': id, onclick: () => scGuideShow(id) })))));
+  root.appendChild(sec('g-parts', 'rules', 'The parts of a scenario',
+    '<p>Almost every official scenario has these parts, in this order. Scenario Design follows it.</p>' + scTiles([
+      ['title', 'Title and a pulp quote', 'One line that sells the mood.'],
+      ['story', 'Background', 'What happened, who wants what, why tonight. 2 or 3 short paragraphs.'],
+      ['glance', 'At a glance', 'Players, type, plot points, deployment, turn limit, rewards, special rule names.'],
+      ['people', 'Why is your league here?', '2 to 4 hooks so any league fits.'],
+      ['setup', 'Set-up', 'Terrain theme, where plot points go, how rewards are laid out.'],
+      ['pin', 'Plot points and special rules', 'One entry per plot point, then what makes this scenario different.'],
+      ['cup', 'Wrap-up', 'How it is won, and any award.'],
+      ['map', 'Map and cards', "A 3' × 3' map with zones and plot points, plus NPC and Reward cards."]], 'numbered')));
+  root.appendChild(sec('g-pp', 'pin', 'Plot points with teeth',
+    '<p>Make each one worth fighting over, and make it change the game when claimed.</p>' + scTiles([
+      ['move', 'A story and a rule', '"The Guide wanders 1d8" each turn" gives a plot point you chase.'],
+      ['key', 'Minor ones matter', 'A key, clue or shortcut toward the major one: rush or prepare?'],
+      ['gift', 'Reward cards', 'A named Reward per plot point makes each feel different.'],
+      ['scene', 'Two short scenes', 'Peril: why reaching it is dangerous. Challenge: what you do there. Vary the danger and never name a skill, because the cards decide the test.'],
+      ['ruler', 'Space them out', 'Usually over 6" from the table sides and each other. The map warns you.']])));
+  root.appendChild(sec('g-shape', 'target', 'Shape and pressure',
+    '<p>One headline idea: a way to win, one squeeze, one moment of change.</p>' + scTiles([
+      ['target', 'Objective', 'A race, a locked or late major, a search, a prize to carry off, a position to hold.'],
+      ['fire', 'Pressure', 'NPCs, a spreading hazard, moving plot points or an alarm. One is usually enough.'],
+      ['bolt', 'Change', 'A turn number, a card, or something a player does.'],
+      ['ban', 'Take something away', 'No shooting until turn 3, or no running indoors.'],
+      ['dead', 'Cover the dead end', 'Say what happens if nobody gets the prize.']])));
+  root.appendChild(sec('g-deploy', 'map', 'Deployment and turn limits',
+    '<ul class="sc-zones">' + [['sides', 'Sides (6")', 'A straight race to the middle.'], ['corners', 'Corners (12")', 'Stretches the table, suits four leagues.'], ['scattered', 'Scattered', 'An ambush, or a party where everyone is inside.'], ['special', 'Special', 'Attacker and defender. Draw the zones on the map.']]
+      .map(([k, t, d]) => `<li>${scZoneSVG(k)}<strong>${t}</strong><span>${d}</span></li>`).join('') + '</ul>' +
+    '<div class="sc-turns">' + [1, 2, 3, 4, 5, 6, 7].map(n => `<span class="${n === 6 ? 'norm' : ''}">${n}</span>`).join('') + '</div>' +
+    '<p>6 turns is the norm. 7 for a sprawling table or many plot points, 4 or 5 for a tense set piece. Tell players up front.</p>'));
+  root.appendChild(sec('g-twist', 'bolt', 'Twists',
+    '<p>Pick one kind and write exactly what happens.</p>' + scTiles([
+      ['card', 'Spoiler cards', 'Hidden in the Reward stack (Red Herring, It\'s a Trap, Unexpected Twist). Core Rules, Spoilers.'],
+      ['clock', 'Timed or triggered events', 'A special rule: "At the end of turn 3 the bridge collapses." Announce it a turn early.']]) +
     '<p>"There is a betrayal" is not a rule. "When the Councilor is claimed, Common Cause ends" is.</p>'));
-  root.appendChild(sec('g-npc', 'NPCs and bystanders',
-    '<p>Non-player characters are hostile to everyone, activate after all player characters, attack the nearest player character and never play cards (Scenarios p. 85). Say where they appear, how they move and whether they come back.</p>' +
-    '<p>Bystanders wander 1d8" and can be recruited with a challenge (Scenarios p. 84). Make NPC cards in Character Cards and attach them to the scenario so they print with it.</p>'));
-  root.appendChild(sec('g-rules', 'Common special rules', '<p>Add any of these in Scenario Design with "Add a common rule". The text it adds is a starting point to edit.</p>' + rulesTable));
-  root.appendChild(sec('g-test', 'Playtesting',
-    '<ul><li>Play it solo once before anyone else does. Most problems show up in the first game.</li>' +
-    '<li>Write down the questions you want answered and add them under "What should playtesters look at?". They go into the feedback email.</li>' +
-    '<li>Watch for a plot point nobody goes for, a rule people keep asking about, and games decided by turn 3.</li>' +
-    '<li>Raise the version each time you change rules after feedback. Fan scenarios count as Playtested after ' + SC_PLAYTESTS_NEEDED + ' reports.</li></ul>'));
-  root.appendChild(scH('section', { class: 'panel sc-guide-sec', id: 'g-spark' }, scH('h3', {}, 'Spark generator'),
+  root.appendChild(sec('g-npc', 'people', 'NPCs and bystanders', scTiles([
+      ['target', 'Non-player characters', 'Hostile to everyone, activate after all player characters, attack the nearest one and never play cards (Scenarios p. 85). Say where they appear, how they move and whether they come back.'],
+      ['move', 'Bystanders', 'Wander 1d8" and can be recruited with a challenge (Scenarios p. 84).']]) +
+    '<p>Make NPC cards in Character Cards and attach them to the scenario so they print with it.</p>'));
+  root.appendChild(sec('g-rules', 'card', 'Common special rules', '<p>Add any of these in Scenario Design with "Add a common rule", then edit the text.</p>' + rulesTiles));
+  root.appendChild(sec('g-test', 'dice', 'Playtesting', scTiles([
+      ['dice', 'Play it solo first', 'Most problems show up in the first game.'],
+      ['pen', 'Write your questions', 'Add them under "What should playtesters look at?". They go into the feedback email.'],
+      ['glance', 'Watch for', 'A plot point nobody goes for, a rule people keep asking about, games decided by turn 3.'],
+      ['star', 'Raise the version', 'Each time you change rules. ' + SC_PLAYTESTS_NEEDED + ' reports make a fan scenario Playtested.']], 'numbered')));
+  root.appendChild(scH('section', { class: 'panel sc-guide-sec', id: 'g-spark' }, scH('h3', { class: 'sc-gh', html: scGi('fire') + '<span>Spark generator</span>' }),
     scH('p', {}, 'Stuck for an idea? Roll a spark and build from it. Want a whole scenario to start from? Try the ', scH('a', { href: '#scenario-gen' }, 'Scenario Generator'), '.'), sparkOut,
     scH('div', { class: 'sc-row' },
       scH('button', { type: 'button', class: 'btn-secondary', id: 'sc-spark-roll', onclick: roll }, '🎲 Roll again'),
       scH('button', { type: 'button', class: 'btn-primary', id: 'sc-spark-use', onclick: () => scStartNew({
         background: `In ${spark.place}, the leagues race for ${spark.prize}. Standing in the way: ${spark.opposition}.\n\nComplication: ${spark.complication}.\n\nTwist: ${spark.twist}.`,
       }) }, 'Start a scenario from this'))));
+  scGuideLayout();
+}
+
+// The guide shows one section at a time.
+function scGuideShow(id, stay) {
+  const root = scRoot('sc-guide');
+  root.querySelectorAll('.sc-guide-sec').forEach(x => { x.hidden = x.id !== id; });
+  root.querySelectorAll('.sc-guide-nav button').forEach(b => { if (b.dataset.g === id) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  if (!stay) root.querySelector('.sc-guide-nav').scrollIntoView({ block: 'nearest' });
+}
+// Move the contents list beside the text and add Previous and Next to each section.
+function scGuideLayout() {
+  const root = scRoot('sc-guide');
+  const nav = root.querySelector('.sc-guide-nav');
+  root.insertBefore(nav, root.children[1]);
+  const secs = [...root.querySelectorAll('.sc-guide-sec')];
+  const names = [...nav.querySelectorAll('button')].map(b => b.textContent);
+  const step = (i, label, cls) => scH('button', { type: 'button', class: 'btn-secondary ' + cls, onclick: () => { scGuideShow(secs[i].id, true); root.querySelector('.sc-guide-sec:not([hidden])').scrollIntoView({ block: 'start' }); } }, label);
+  secs.forEach((x, i) => x.appendChild(scH('div', { class: 'sc-guide-steps' },
+    i > 0 ? step(i - 1, '\u2190 ' + names[i - 1], 'prev') : null,
+    i < secs.length - 1 ? step(i + 1, names[i + 1] + ' \u2192', 'next') : null)));
+  scGuideShow(secs[0].id, true);
 }
 
 // ---------------------------------------------------------------- wiring

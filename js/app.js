@@ -842,6 +842,8 @@ form.addEventListener('change', updatePreview);
 // Accent Color stays a normal, editable picker per card either way — this
 // only decides what it auto-fills to.
 const THEME_FIXED_ACCENTS = {
+  modern: '#0f6e78',
+  caseFile: '#a8221b',
   classical: '#000000',
   classicalNoSkull: '#000000',
   stone: '#1d1c1a',
@@ -1995,7 +1997,9 @@ async function loadCardIntoForm(record) {
   const d = migrateLegacyBackupData(record.formData);
   document.getElementById('f-cardType').value = d.cardType;
   document.getElementById('f-accentColor').value = d.accentColor;
-  document.getElementById('f-theme').value = d.theme || 'ivory';
+  // Classic is no longer offered; such a card opens as Pulp, the same
+  // palette without the skull.
+  document.getElementById('f-theme').value = d.theme === 'classical' ? 'classicalNoSkull' : (d.theme || 'ivory');
   document.getElementById('f-collection').value = d.collection || '';
   document.getElementById('f-affiliation').value = d.affiliation || '';
   document.getElementById('f-non-unique').checked = !!d.nonUnique;
@@ -3331,7 +3335,7 @@ document.fonts.ready.then(updatePreview);
 // fetch them until a card asks for them. Load the card fonts up front and
 // redraw once they arrive, so the first preview never shows a fallback font.
 if (document.fonts && document.fonts.load) {
-  Promise.all(['600 40px Rajdhani', '700 40px Rajdhani', '400 24px Inter', '500 24px Inter', '600 24px Inter', '700 24px Inter', '800 24px Inter']
+  Promise.all(['600 40px Rajdhani', '700 40px Rajdhani', '400 24px Inter', '500 24px Inter', '600 24px Inter', '700 24px Inter', '800 24px Inter', '600 24px "Barlow Condensed"', '700 24px "Barlow Condensed"', '400 24px "Barlow Semi Condensed"', 'italic 400 24px "Barlow Semi Condensed"', '600 24px "Barlow Semi Condensed"', '700 24px "Barlow Semi Condensed"', '400 24px "Courier Prime"', '700 24px "Courier Prime"']
     .map(f => document.fonts.load(f).catch(() => null))).then(updatePreview);
 }
 // The form's static placeholder numbers are a sample profile with ability

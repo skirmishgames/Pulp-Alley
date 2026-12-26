@@ -273,6 +273,13 @@ const LIGHT_BASE = {
 };
 
 const THEMES = {
+  // 'Modern' is its own layout (renderModernCard below): white header, die
+  // icons beside the stats, outlined Health boxes. Low ink, made for home
+  // printing. The keys here are what Associate and Asset cards, which keep
+  // their own layouts, draw with.
+  modern: { ...LIGHT_BASE, layout: 'modern' },
+  // 'Case File' (renderCaseFileCard below): a typed dossier on cream paper.
+  caseFile: { ...LIGHT_BASE, layout: 'caseFile', cardBg: '#f6f3ec' },
   ivory: {
     bgTop: '#fdfaf2', bgBottom: '#f8f2e6',
     textPrimary: '#181c24',
@@ -733,6 +740,8 @@ function getPortraitBox(cardType, theme) {
   if (cardType === 'Associate') return { ...ASSOCIATE_PORTRAIT };
   if (TYPE_PRESETS[cardType]?.isAsset) return { ...ASSET_PORTRAIT };
   if (THEMES[theme]?.layout === 'sciFi') return { ...SCIFI_PORTRAIT };
+  if (THEMES[theme]?.layout === 'modern') return { ...MODERN_PORTRAIT };
+  if (THEMES[theme]?.layout === 'caseFile') return { ...CASE_PHOTO };
   return { ...PORTRAIT };
 }
 function getThemeNames() { return Object.keys(THEMES); }
@@ -797,6 +806,416 @@ function drawCardTypeTag(ctx, cardType, accent, tint, barH = NAME_BAR_H) {
   return px;
 }
 
+// ---------------- Modern layout ----------------
+const MODERN_PORTRAIT = { x: 0, y: 90, w: 400, h: 432 };
+const MODERN_INK = '#15191e';
+const MODERN_RULE = 5;
+const MODERN_HEALTH_Y = 976;
+const MODERN_COND = '"Barlow Condensed", Rajdhani, sans-serif';
+const MODERN_SEMI = '"Barlow Semi Condensed", Inter, sans-serif';
+
+// Die icon, told apart by shape and fill so it survives a greyscale print:
+// d6 outlined square, d8 outlined diamond, d10 solid diamond, d12 solid
+// pentagon. (cx, cy) is the icon centre.
+function drawModernDie(ctx, sides, cx, cy) {
+  const solid = sides >= 10;
+  const shapes = {
+    6: [[8, 8], [52, 8], [52, 52], [8, 52]],
+    10: [[30, 1], [58, 34], [30, 59], [2, 34]],
+    12: [[30, 2], [58, 23], [47, 57], [13, 57], [2, 23]],
+  };
+  const pts = shapes[sides] || [[30, 4], [56, 30], [30, 56], [4, 30]];
+  const s = 62 / 60;
+  ctx.beginPath();
+  pts.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo'](cx + (x - 30) * s, cy + (y - 30) * s));
+  ctx.closePath();
+  ctx.fillStyle = solid ? MODERN_INK : '#ffffff';
+  ctx.fill();
+  if (!solid) {
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = MODERN_INK;
+    ctx.stroke();
+  }
+  ctx.fillStyle = solid ? '#ffffff' : MODERN_INK;
+  ctx.font = `700 33px ${MODERN_COND}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(String(sides), cx, cy + (sides === 10 || sides === 12 ? 4 : 1));
+}
+
+// Shrinks the font until `text` fits, then trims it with "..." at the floor.
+function modernFitText(ctx, text, weight, size, floor, maxW, family = MODERN_COND) {
+  let fs = size;
+  ctx.font = `${weight} ${fs}px ${family}`;
+  while (ctx.measureText(text).width > maxW && fs > floor) {
+    fs -= 1;
+    ctx.font = `${weight} ${fs}px ${family}`;
+  }
+  if (ctx.measureText(text).width <= maxW) return text;
+  while (text.length > 1 && ctx.measureText(text + '...').width > maxW) text = text.slice(0, -1);
+  return text.replace(/\s+$/, '') + '...';
+}
+
+// Word wrap for one ability: a bold name followed by regular text.
+function modernWrapAbility(ctx, a, fs, maxW) {
+  const name = a.name ? a.name + (a.text && !/[.:!?]$/.test(a.name) ? '.' : '') : '';
+  const words = [
+    ...name.split(/\s+/).filter(Boolean).map(w => ({ w, bold: true })),
+    ...String(a.text || '').split(/\s+/).filter(Boolean).map(w => ({ w, bold: false })),
+  ];
+  const lines = [];
+  let line = [], width = 0;
+  words.forEach(word => {
+    ctx.font = `${word.bold ? 700 : 400} ${fs}px ${MODERN_SEMI}`;
+    const space = ctx.measureText(' ').width;
+    const w = ctx.measureText(word.w).width;
+    if (line.length && width + space + w > maxW) {
+      lines.push(line);
+      line = [];
+      width = 0;
+    }
+    const x = line.length ? width + space : 0;
+    line.push({ ...word, x });
+    width = x + w;
+  });
+  if (line.length) lines.push(line);
+  return lines;
+}
+
+// Cover-fits the portrait in box P with the user's pan and zoom. `lift`
+// brightens it with a second 'lighter' pass (Safari ignores ctx.filter).
+function modernDrawPortrait(ctx, data, P, lift) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(P.x, P.y, P.w, P.h);
+  ctx.clip();
+  if (data.portraitImg) {
+    const img = data.portraitImg;
+    const view = data.portraitView || { scale: 1, offsetX: 0, offsetY: 0 };
+    const cover = Math.max(P.w / img.width, P.h / img.height) * (view.scale || 1);
+    const dw = img.width * cover, dh = img.height * cover;
+    const maxX = Math.max(0, (dw - P.w) / 2), maxY = Math.max(0, (dh - P.h) / 2);
+    const ox = Math.max(-maxX, Math.min(maxX, view.offsetX || 0));
+    const oy = Math.max(-maxY, Math.min(maxY, view.offsetY || 0));
+    const dx = P.x + (P.w - dw) / 2 + ox, dy = P.y + (P.h - dh) / 2 + oy;
+    ctx.drawImage(img, dx, dy, dw, dh);
+    if (lift) {
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = lift;
+      ctx.drawImage(img, dx, dy, dw, dh);
+    }
+  } else {
+    ctx.fillStyle = '#f1f3f6';
+    ctx.fillRect(P.x, P.y, P.w, P.h);
+    ctx.fillStyle = 'rgba(24,28,36,0.38)';
+    ctx.font = `600 22px ${MODERN_SEMI}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('UPLOAD IMAGE', P.x + P.w / 2, P.y + P.h / 2);
+  }
+  ctx.restore();
+}
+
+// Draws the abilities from `top`, shrinking the text until they end above
+// `bottom`. The picker's Medium (33) is 29px in this condensed face.
+function modernDrawAbilities(ctx, data, o) {
+  const abilities = (data.abilities || []).filter(a => a.name || a.text)
+    .map(a => (o.colon && a.name ? { ...a, name: a.name.replace(/[.:]$/, '') + ':' } : a));
+  let fs = (data.abilityFontSize || 33) - 4;
+  let blocks, height;
+  const layout = () => {
+    blocks = abilities.map(a => modernWrapAbility(ctx, a, fs, o.width));
+    height = blocks.reduce((n, b) => n + b.length * fs * 1.17, 0) + Math.max(0, blocks.length - 1) * o.gap;
+  };
+  layout();
+  while (height > o.bottom - o.top && fs > 16) {
+    fs -= 0.5;
+    layout();
+  }
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  let y = o.top;
+  blocks.forEach(lines => {
+    const h = lines.length * fs * 1.17;
+    if (o.bar) {
+      ctx.fillStyle = o.bar;
+      ctx.fillRect(28, y, 8, h);
+    }
+    lines.forEach((line, i) => line.forEach(word => {
+      ctx.font = `${word.bold ? 700 : 400} ${fs}px ${MODERN_SEMI}`;
+      ctx.fillStyle = word.bold && o.nameColor ? o.nameColor : o.ink;
+      ctx.fillText(word.w, o.x + word.x, y + (i + 0.5) * fs * 1.17);
+    }));
+    y += h + o.gap;
+  });
+}
+
+// Health box labels and whether the card is a Gang's model track.
+function modernHealthBoxes(data) {
+  const isGang = !!data.health?.isGang;
+  const seq = data.health?.sequence?.length ? data.health.sequence : (isGang ? ['5', '4', '3'] : ['d6']);
+  return (isGang || data.health?.asterisk) ? [...seq, 'OUT'] : [...seq, 'DOWN', 'OUT'];
+}
+
+// Every character Card Type under the Modern theme. Same data as renderCard.
+function renderModernCard(ctx, data, accent) {
+  const P = MODERN_PORTRAIT;
+  ctx.save();
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, CARD_W, CARD_H);
+
+  // Header: rule, Level block, Name, Card Type and Affiliation.
+  ctx.fillStyle = MODERN_INK;
+  ctx.fillRect(0, P.y - MODERN_RULE, CARD_W, MODERN_RULE);
+  ctx.fillStyle = accent;
+  ctx.fillRect(0, 0, P.y, P.y);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = `700 58px ${MODERN_COND}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(String(data.level ?? ''), 45, 48);
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = MODERN_INK;
+  const name = modernFitText(ctx, (data.name || 'Unnamed Character').toUpperCase(), 700, 44, 24, CARD_W - 130);
+  ctx.fillText(name, 110, 34);
+  ctx.letterSpacing = '3px';
+  ctx.fillStyle = '#4b515a';
+  const sub = [cardTypeLabel(data.cardType || '', data.gangStyle), data.affiliation]
+    .filter(Boolean).join(' / ').toUpperCase();
+  const subText = modernFitText(ctx, sub, 600, 19, 14, CARD_W - 130);
+  ctx.fillText(subText, 110, 70);
+  ctx.letterSpacing = '0px';
+
+  // Portrait, lifted 15% so dark art does not print muddy.
+  modernDrawPortrait(ctx, data, P, 0.15);
+  if (data.portraitImg && data.portraitFrame) {
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = accent;
+    ctx.strokeRect(P.x + 1.5, P.y + 1.5, P.w - 3, P.h - 3);
+  }
+
+  // Stats: six equal rows exactly as tall as the portrait.
+  const rows = ['brawl', 'shoot', 'dodge', 'might', 'finesse', 'cunning'];
+  const rowH = P.h / rows.length;
+  rows.forEach((key, i) => {
+    const top = P.y + i * rowH, mid = top + rowH / 2;
+    if (i < rows.length - 1) {
+      const th = i === 2 ? MODERN_RULE : 2;
+      ctx.fillStyle = i === 2 ? MODERN_INK : '#d5d9de';
+      ctx.fillRect(P.w, top + rowH - th, CARD_W - P.w, th);
+    }
+    ctx.fillStyle = MODERN_INK;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.font = `600 33px ${MODERN_SEMI}`;
+    ctx.fillText(key[0].toUpperCase() + key.slice(1), P.w + 22, mid);
+    const val = data.stats?.[key];
+    ctx.textAlign = 'right';
+    ctx.font = `700 48px ${MODERN_COND}`;
+    if (!val || (!val.n && !val.d)) {
+      ctx.fillText('–', CARD_W - 30, mid);
+      return;
+    }
+    ctx.fillText(`${val.n}×`, CARD_W - 86, mid + 2);
+    drawModernDie(ctx, val.d, CARD_W - 49, mid);
+  });
+  ctx.fillStyle = MODERN_INK;
+  ctx.fillRect(0, P.y + P.h, CARD_W, MODERN_RULE);
+
+  // Bottom-up: Quote, then the Gang reminder, then Abilities in what is left.
+  const textX = 50, textW = 672;
+  let bottom = MODERN_HEALTH_Y - 14;
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'center';
+  if (data.quote) {
+    ctx.font = `italic 400 24px ${MODERN_SEMI}`;
+    ctx.fillStyle = '#5a6069';
+    const lines = wrapLines(ctx, `"${data.quote}"`, 694);
+    lines.forEach((l, i) => ctx.fillText(l, CARD_W / 2, bottom - (lines.length - 1 - i) * 29));
+    bottom -= lines.length * 29 + 8;
+  }
+  if (data.cardType === 'Gang') {
+    ctx.font = `600 24px ${MODERN_SEMI}`;
+    ctx.fillStyle = accent;
+    ctx.fillText('Brawl/Shoot/Might: 1d6 per 2 models (round up).', CARD_W / 2, bottom);
+    bottom -= 37;
+  }
+
+  modernDrawAbilities(ctx, data, {
+    top: P.y + P.h + 20, bottom, x: textX, width: textW, gap: 12, ink: MODERN_INK, bar: accent,
+  });
+
+  // Health: outlined boxes, only Out filled.
+  ctx.fillStyle = '#d5d9de';
+  ctx.fillRect(0, MODERN_HEALTH_Y, CARD_W, 2);
+  const boxes = modernHealthBoxes(data);
+  const gap = 6, boxW = (CARD_W - 40 - gap * (boxes.length - 1)) / boxes.length;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `700 30px ${MODERN_COND}`;
+  boxes.forEach((label, i) => {
+    const x = 20 + i * (boxW + gap), by = MODERN_HEALTH_Y + 12;
+    if (label === 'OUT') {
+      ctx.fillStyle = accent;
+      ctx.fillRect(x, by, boxW, 50);
+      ctx.fillStyle = '#ffffff';
+    } else {
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = MODERN_INK;
+      ctx.strokeRect(x + 1.5, by + 1.5, boxW - 3, 47);
+      ctx.fillStyle = MODERN_INK;
+    }
+    ctx.fillText(label + (i === 0 && data.health?.asterisk ? '*' : ''), x + boxW / 2, by + 27);
+  });
+  ctx.restore();
+}
+
+// ---------------- Case File layout ----------------
+const CASE_PHOTO = { x: 53, y: 173, w: 324, h: 394 };
+const CASE_INK = '#1c1b19';
+const CASE_RED = '#a8221b';
+const CASE_PAPER = '#f6f3ec';
+const CASE_TYPE = '"Courier Prime", "Courier New", monospace';
+
+function renderCaseFileCard(ctx, data, accent) {
+  const P = CASE_PHOTO;
+  ctx.save();
+  ctx.fillStyle = CASE_PAPER;
+  ctx.fillRect(0, 0, CARD_W, CARD_H);
+
+  // Folder tab: the set on the left, the Affiliation on the right.
+  ctx.fillStyle = '#d8c9a3';
+  ctx.fillRect(0, 0, CARD_W, 44);
+  ctx.fillStyle = CASE_INK;
+  ctx.textBaseline = 'middle';
+  ctx.letterSpacing = '3px';
+  const file = data.collection ? `FILE: ${String(data.collection).toUpperCase()}` : 'CASE FILE';
+  ctx.textAlign = 'left';
+  ctx.fillText(modernFitText(ctx, file, 700, 20, 15, 330, CASE_TYPE), 36, 23);
+  if (data.affiliation) {
+    ctx.textAlign = 'right';
+    ctx.fillText(modernFitText(ctx, String(data.affiliation).toUpperCase(), 700, 20, 15, 330, CASE_TYPE), CARD_W - 33, 23);
+  }
+  ctx.letterSpacing = '0px';
+
+  ctx.textAlign = 'left';
+  ctx.fillText(modernFitText(ctx, data.name || 'Unnamed Character', 700, 56, 22, 678, CASE_TYPE), 36, 93);
+  ctx.fillRect(36, 128, 678, 3);
+
+  // Photo on a white mount, slightly askew.
+  ctx.save();
+  ctx.translate(215, 370);
+  ctx.rotate(-1.5 * Math.PI / 180);
+  ctx.translate(-215, -370);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(40, 160, 350, 420);
+  ctx.strokeStyle = '#cfc8b8';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(40.5, 160.5, 349, 419);
+  modernDrawPortrait(ctx, data, P, 0);
+  if (data.portraitImg && data.portraitFrame) {
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = accent;
+    ctx.strokeRect(P.x + 1.5, P.y + 1.5, P.w - 3, P.h - 3);
+  }
+  ctx.restore();
+
+  // Rubber stamp over the foot of the photo: Card Type and Level.
+  const stamp = [cardTypeLabel(data.cardType || '', data.gangStyle), data.level]
+    .filter(v => v !== '' && v !== undefined && v !== null).join(' · ').toUpperCase();
+  ctx.save();
+  ctx.letterSpacing = '2px';
+  const stampText = modernFitText(ctx, stamp, 700, 30, 18, 310, CASE_TYPE);
+  const sw = ctx.measureText(stampText).width + 36;
+  ctx.translate(52 + sw / 2, 564);
+  ctx.rotate(-7 * Math.PI / 180);
+  ctx.fillStyle = CASE_PAPER;
+  ctx.fillRect(-sw / 2, -24, sw, 48);
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 4;
+  ctx.strokeRect(-sw / 2 + 2, -22, sw - 4, 44);
+  ctx.fillStyle = accent;
+  ctx.textAlign = 'center';
+  ctx.fillText(stampText, 1, 1);
+  ctx.restore();
+
+  // Stats column.
+  const rows = ['brawl', 'shoot', 'dodge', 'might', 'finesse', 'cunning'];
+  rows.forEach((key, i) => {
+    const top = 150 + i * 68, mid = top + 33;
+    if (i === 2) {
+      ctx.fillStyle = CASE_INK;
+      ctx.fillRect(420, top + 65, 294, 3);
+    } else if (i < 5) {
+      ctx.fillStyle = '#8d877a';
+      for (let x = 420; x < 714; x += 6) ctx.fillRect(x, top + 66, 2, 2);
+    }
+    ctx.fillStyle = CASE_INK;
+    ctx.textAlign = 'left';
+    ctx.font = `400 32px ${MODERN_SEMI}`;
+    ctx.fillText(key[0].toUpperCase() + key.slice(1), 420, mid);
+    const val = data.stats?.[key];
+    ctx.textAlign = 'right';
+    ctx.font = `700 36px ${CASE_TYPE}`;
+    ctx.fillText(val && (val.n || val.d) ? `${val.n}d${val.d}` : '–', 714, mid);
+  });
+
+  // Bottom-up: Quote, Gang reminder, then Abilities in what is left.
+  let bottom = 946;
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'center';
+  if (data.quote) {
+    ctx.font = `400 24px ${CASE_TYPE}`;
+    ctx.fillStyle = '#55514a';
+    const lines = wrapLines(ctx, `"${data.quote}"`, 678);
+    lines.forEach((l, i) => ctx.fillText(l, CARD_W / 2, bottom - 8 - (lines.length - 1 - i) * 28));
+    bottom -= lines.length * 28 + 16;
+  }
+  if (data.cardType === 'Gang') {
+    ctx.font = `600 23px ${MODERN_SEMI}`;
+    ctx.fillStyle = accent;
+    ctx.fillText('Brawl/Shoot/Might: 1d6 per 2 models (round up).', CARD_W / 2, bottom - 8);
+    bottom -= 36;
+  }
+  modernDrawAbilities(ctx, data, {
+    top: 600, bottom, x: 36, width: 678, gap: 7, ink: CASE_INK, nameColor: accent, colon: true,
+  });
+
+  // Health line.
+  ctx.fillStyle = CASE_INK;
+  ctx.fillRect(36, 954, 678, 3);
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'center';
+  const boxes = modernHealthBoxes(data).map((label, i) => {
+    const text = label + (i === 0 && data.health?.asterisk ? '*' : '');
+    ctx.font = `700 30px ${CASE_TYPE}`;
+    const pad = label === 'DOWN' || label === 'OUT' ? 14 : 18;
+    return { label, text, w: ctx.measureText(text).width + 2 * pad + 6 };
+  });
+  ctx.letterSpacing = '2px';
+  ctx.font = `700 20px ${CASE_TYPE}`;
+  const headW = ctx.measureText('HEALTH').width;
+  ctx.textAlign = 'left';
+  ctx.fillText('HEALTH', 36, 1000);
+  ctx.letterSpacing = '0px';
+  const free = (678 - headW - boxes.reduce((n, b) => n + b.w, 0)) / boxes.length;
+  let x = 36 + headW + free;
+  ctx.textAlign = 'center';
+  ctx.font = `700 30px ${CASE_TYPE}`;
+  boxes.forEach(b => {
+    const color = b.label === 'OUT' ? accent : b.label === 'DOWN' ? '#55514a' : CASE_INK;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    ctx.setLineDash(b.label === 'DOWN' ? [9, 6] : []);
+    ctx.strokeRect(x + 1.5, 974.5, b.w - 3, 51);
+    ctx.fillStyle = b.label === 'DOWN' ? CASE_INK : color;
+    ctx.fillText(b.text, x + b.w / 2, 1001);
+    x += b.w + free;
+  });
+  ctx.restore();
+}
+
 // data: {
 //   name, level, cardType, accentColor, theme: 'light'|'dark',
 //   stats: {brawl:{n,d}, shoot:{n,d}, dodge:{n,d}, might:{n,d}, finesse:{n,d}, cunning:{n,d}},
@@ -815,6 +1234,8 @@ function renderCard(canvas, data, opts = {}) {
   const preset = TYPE_PRESETS[data.cardType] || TYPE_PRESETS.Custom;
   const accent = data.accentColor || preset.accent;
   const T = THEMES[data.theme] || THEMES.ivory;
+  if (T.layout === 'modern') return renderModernCard(ctx, data, accent);
+  if (T.layout === 'caseFile') return renderCaseFileCard(ctx, data, accent);
   const SF = T.layout === 'sciFi';
   const NB = SF ? SCIFI_NAME_BAR_H : NAME_BAR_H;
   const P = SF ? SCIFI_PORTRAIT : PORTRAIT;

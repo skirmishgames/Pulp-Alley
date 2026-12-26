@@ -82,7 +82,7 @@ async function fcDrawCached(entry, c) {
 async function fcFontsReady() {
   if (!document.fonts) return;
   if (document.fonts.load) {
-    await Promise.all(['600 40px Rajdhani', '700 40px Rajdhani', '400 24px Inter', '500 24px Inter', '600 24px Inter', '700 24px Inter', '800 24px Inter']
+    await Promise.all(['600 40px Rajdhani', '700 40px Rajdhani', '400 24px Inter', '500 24px Inter', '600 24px Inter', '700 24px Inter', '800 24px Inter', '600 24px "Barlow Condensed"', '700 24px "Barlow Condensed"', '400 24px "Barlow Semi Condensed"', 'italic 400 24px "Barlow Semi Condensed"', '600 24px "Barlow Semi Condensed"', '700 24px "Barlow Semi Condensed"', '400 24px "Courier Prime"', '700 24px "Courier Prime"']
       .map(f => document.fonts.load(f).catch(() => null)));
   }
   await document.fonts.ready;

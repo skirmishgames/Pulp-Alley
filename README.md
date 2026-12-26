@@ -192,14 +192,21 @@ Contact: skirmishgames.app@gmail.com
   the dice values and the Health dice), and picking Sci-Fi sets it to red;
   it stays editable. The portrait box is 463×390 here instead of 440×430. The
   Star Wars fan set uses it.
-- **Classical (no skull) background by default** — the Card Background
-  dropdown defaults to the aged-parchment Classical look (no skull
-  watermark), with the skull-watermark Classical variant right below it as
-  the second option, then Ivory and Light after that for anyone who wants a
-  lighter-ink, less thematic look. A Dark theme used to round out the
+- **Pulp background by default** — the Card Background dropdown defaults to
+  Pulp, the aged-parchment look (saved as `classicalNoSkull`). The
+  skull-watermark variant ("Classic") is no longer offered; a card saved with
+  it still renders, and opens in the form as Pulp.
+- **Modern and Case File** are separate layouts for modern settings. Modern is
+  low ink: white header with a teal Level block, portrait level with the six
+  Stats, die icons, outlined Health boxes. Case File is a typed dossier on
+  cream paper, with a "FILE:" tab taken from the card's Theme, a tilted photo
+  and a red Card Type stamp. Both apply to character cards; Associate and
+  Asset cards keep their own layouts and take the theme's accent colour.
+  Ivory and Light are there for anyone who wants a lighter-ink version of the
+  original layout. A Dark theme used to round out the
   dropdown but has been removed — it wasn't practical to print — though any
   card saved with it before this change still renders correctly. Under
-  Classical, the DOWN and OUT health pills render in an opaque grey
+  Pulp, the DOWN and OUT health pills render in an opaque grey
   (matching the Might/Finesse/Cunning stat row) instead of a faint dark
   overlay — the Classical health bar itself is a solid olive-khaki color,
   so the old faint fill barely showed up against it and made DOWN/OUT hard

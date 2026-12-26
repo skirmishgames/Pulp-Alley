@@ -861,6 +861,7 @@
         "Does Kirill on Turn 4 change the Wick player's plan?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "the-red-circle/art.jpg",
       "file": "the-red-circle/scenario.json",
       "map": {
         "table": "3x3",
@@ -4850,6 +4851,7 @@
         "Is 3 victory points enough for the vault?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "burn-the-vault/art.jpg",
       "file": "burn-the-vault/scenario.json",
       "map": {
         "table": "3x3",
@@ -4998,6 +5000,7 @@
         "Does the SUV decide the game?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "rain-on-the-pier/art.jpg",
       "file": "rain-on-the-pier/scenario.json",
       "map": {
         "table": "3x3",

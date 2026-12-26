@@ -5,6 +5,7 @@
   "scenario": {
     "title": "The Glass Room",
     "author": "Ivan and Claude",
+    "art": "art.jpg",
     "tagline": "The Continental has lost its sanctuary. The manager has not lost his temper.",
     "setting": "",
     "genres": [

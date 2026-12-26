@@ -1035,6 +1035,7 @@
         "Do the Master Key doors get Wick out too easily?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "deconsecrated/art.jpg",
       "file": "deconsecrated/scenario.json",
       "map": {
         "table": "3x3",
@@ -1201,6 +1202,7 @@
         "Does the tumble rule come up often enough to matter?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "sunrise-at-sacre-coeur/art.jpg",
       "file": "sunrise-at-sacre-coeur/scenario.json",
       "map": {
         "table": "3x3",
@@ -5141,6 +5143,7 @@
         "Do the tunnels get used?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "coronation-in-the-catacombs/art.jpg",
       "file": "coronation-in-the-catacombs/scenario.json",
       "map": {
         "table": "3x3",
@@ -5290,6 +5293,7 @@
         "Do players use the Turn 4 window?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "the-last-train/art.jpg",
       "file": "the-last-train/scenario.json",
       "map": {
         "table": "3x3",
@@ -5422,6 +5426,7 @@
         "Does anyone go for the Marker?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "hall-of-mirrors/art.jpg",
       "file": "hall-of-mirrors/scenario.json",
       "map": {
         "table": "3x3",
@@ -5610,6 +5615,7 @@
         "Is Turn 1 protection enough?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "shelf-life/art.jpg",
       "file": "shelf-life/scenario.json",
       "map": {
         "table": "3x3",
@@ -5751,6 +5757,7 @@
         "When does the High Table use its reserve?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "two-dogs-in-casablanca/art.jpg",
       "file": "two-dogs-in-casablanca/scenario.json",
       "map": {
         "table": "3x3",
@@ -5891,6 +5898,7 @@
         "Is the Service Lift too swingy?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "the-glass-room/art.jpg",
       "file": "the-glass-room/scenario.json",
       "map": {
         "table": "3x3",
@@ -6055,6 +6063,7 @@
         "Does the High Table just sit on the stairs?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "heaven-and-hell/art.jpg",
       "file": "heaven-and-hell/scenario.json",
       "map": {
         "table": "3x3",
@@ -6195,6 +6204,7 @@
         "Is Turn 4 the right opening turn?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "round-the-arc/art.jpg",
       "file": "round-the-arc/scenario.json",
       "map": {
         "table": "3x3",
@@ -10457,6 +10467,7 @@
         "Is the dance floor rule too protective?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "heaven-and-hell-tenfold/art.jpg",
       "file": "heaven-and-hell-tenfold/scenario.json",
       "map": {
         "table": "3x3",
@@ -11050,6 +11061,7 @@
         "Is breaking the truce ever worth it?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "deconsecrated-tenfold/art.jpg",
       "file": "deconsecrated-tenfold/scenario.json",
       "map": {
         "table": "3x3",

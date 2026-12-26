@@ -13,7 +13,8 @@
       "art": "covers/john-wick.jpg"
     },
     "Judge Dredd": {
-      "description": "The law of Mega-City One: a sealed tower block, a war between blocks and a clone army under the Statue of Liberty."
+      "description": "The law of Mega-City One: a sealed tower block, a war between blocks and a clone army under the Statue of Liberty.",
+      "art": "covers/judge-dredd.jpg"
     },
     "Lethal Weapon": {
       "description": "Buddy cops in Los Angeles: a sunken evidence truck, a dockside container job and a bomb under the courthouse."
@@ -50,7 +51,8 @@
       "art": "covers/escape-from-new-york.jpg"
     },
     "From Dusk Till Dawn": {
-      "description": "Two crews, one nightclub and a house that keeps what its guests leave behind. At closing time some of the regulars stop being human."
+      "description": "Two crews, one nightclub and a house that keeps what its guests leave behind. At closing time some of the regulars stop being human.",
+      "art": "covers/from-dusk-till-dawn.jpg"
     }
   }
 }

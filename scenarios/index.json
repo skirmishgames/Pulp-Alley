@@ -2498,6 +2498,7 @@
         "Do the corrupt Judges arriving behind the Judges feel fair with one turn of warning?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "level-76/art.jpg",
       "file": "level-76/scenario.json",
       "map": {
         "table": "3x3",
@@ -2651,6 +2652,7 @@
         "Does the game work as well with two players as with three?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "block-war/art.jpg",
       "file": "block-war/scenario.json",
       "map": {
         "table": "3x3",
@@ -2827,6 +2829,7 @@
         "Is smashing a vat worth an action next to fighting?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "janus-rising/art.jpg",
       "file": "janus-rising/scenario.json",
       "map": {
         "table": "3x3",
@@ -9793,6 +9796,7 @@
         "Does anyone risk recruiting a patron?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "open-till-sunrise/art.jpg",
       "file": "open-till-sunrise/scenario.json",
       "map": {
         "table": "3x3",

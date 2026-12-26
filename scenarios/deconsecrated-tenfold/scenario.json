@@ -1,0 +1,343 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Deconsecrated: Tenfold",
+    "author": "Ivan and Claude",
+    "tagline": "No business on Continental grounds. Tell that to the men in the lobby.",
+    "setting": "",
+    "terrainSet": "Tenfold Dungeon: Cyberpunk City",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "version": "1.0",
+    "background": "The Osaka Continental is a tower of glass, neon and old rules, and its manager, Koji Shimazu, has just broken the one that matters to the High Table. He has taken in John Wick. Koji knows what a friendship like this costs. His daughter Akira, the hotel's concierge, has been telling him all evening.\n\nThe Marquis de Gramont has sent his right-hand man, Chidi, with a small army. He has also sent Caine, a blind assassin who was John's friend and Koji's, and who has a daughter to keep alive. Chidi wants a body. Caine wants it over with.\n\nThe visitors are at the front desk, still being polite. Akira gives the order to evacuate. Nobody on either side has drawn yet, and everybody is choosing where to stand when the hotel stops being neutral ground.",
+    "hooks": [
+      "Your friend is under your roof. Get him out of this building alive.",
+      "The Marquis wants John Wick. Be polite at the desk. After that, be thorough."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Wick's Circle deploys within 9\" of the north edge (the staff floors). The High Table deploys within 6\" of the south edge (the lobby doors)."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "Tenfold Dungeon: Cyberpunk City, 3x3 mat. The Osaka Continental's ground floor. High-class Apartment: Centre, the manager's office, with the concierge desk south of it. Augment Clinic: West, the doctor's suite. Weapons Shop: East, the weapons gallery. Alleyway: South-east, the service corridor to the service door. The kitchen (difficult), Zen garden (difficult), lobby (difficult) and pillars (block line of sight) stay as terrain pieces. Clip on 7 doors as shown on the map. Mark five guest-room doors for the Master Key Card.",
+      "plotPoints": "Place The Way Out at the service door and the minor plot points as shown on the map.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Way Out",
+        "text": "The service door and the road to the station. Only the Wick Leader may claim it, and not before Turn 3. If it does, Wick's Circle wins.\n\n**Peril:** The corridor to the door is long and narrow, and someone has thought of it first.\n**Challenge:** Force the door, check the street and go without looking back at who stayed.",
+        "peril": "",
+        "challenge": "",
+        "tags": [],
+        "reward": "",
+        "x": 29,
+        "y": 24
+      },
+      {
+        "kind": "minor",
+        "name": "The Master Key Card",
+        "text": "The concierge's card that opens every door in the hotel. The character holding it may end its move in contact with any guest-room door and be placed in contact with any other guest-room door. Its move then ends, but it may still take its action.\n\n**Peril:** Every exit on the desk's screens has a stranger standing beside it.\n**Challenge:** Pull the card from its cradle and reset the locks before they notice.",
+        "peril": "",
+        "challenge": "",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 22
+      },
+      {
+        "kind": "minor",
+        "name": "The Hotel Doctor",
+        "text": "The Continental's doctor, who asks nothing. While a league holds him, once per turn one of its characters may re-roll a failed Recovery check.\n\n**Peril:** His suite is full of scalpels, sedatives and a nurse who does not like strangers.\n**Challenge:** Persuade him that your people will need him most tonight, and keep him calm when the shooting starts.",
+        "peril": "",
+        "challenge": "",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 12
+      },
+      {
+        "kind": "minor",
+        "name": "The Weapons Gallery",
+        "text": "Glass cases of antique blades and bows. The character holding it adds one Fortune die to every Brawl and Shoot roll.\n\n**Peril:** One wrong touch and the case alarms scream. Glass is everywhere, and every case has something sharp in it.\n**Challenge:** Choose the right weapon and close the case as if nothing happened.",
+        "peril": "",
+        "challenge": "",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 14
+      },
+      {
+        "kind": "minor",
+        "name": "The Evacuation Order",
+        "text": "The house speakers and the guest list. When a league claims it, that league draws two Fortune cards.\n\n**Peril:** Guests with luggage and staff with blades are coming down the same stair.\n**Challenge:** Get the order out and read who is leaving and who is only pretending to.",
+        "peril": "",
+        "challenge": "",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 26
+      }
+    ],
+    "rules": [
+      {
+        "name": "Continental Grounds",
+        "text": "Until the hotel is deconsecrated, no character may shoot, start a brawl or rush. Plot points are attempted and claimed as normal. A character may break this rule. If it does, it is Excommunicado for the rest of the game: it may be attacked by enemies at any time, and the other league draws one Fortune card."
+      },
+      {
+        "name": "Out the Service Door",
+        "text": "Wick's Circle wins the moment its Leader claims The Way Out. The High Table wins if the Wick Leader is knocked out, or if The Way Out is unclaimed at the end of Turn 6. Akira Lives: if Wick's Circle wins with Akira in its league and not knocked out, it draws one further Fortune card at the start of Part 2."
+      },
+      {
+        "name": "Twist: Deconsecrated",
+        "text": "End of Turn 2. The High Table strips the hotel of its sanctuary. Continental Grounds no longer applies: from Turn 3, fights are resolved as normal. Characters that went Excommunicado stay that way."
+      },
+      {
+        "name": "Campaign: Part 1 of 3",
+        "text": "John Wick: Chapter 4 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the High Table. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. If still tied, the campaign is a draw. Played on its own, ignore this rule."
+      },
+      {
+        "name": "Walls and Doors",
+        "text": "Room walls block line of sight and cannot be crossed. Rooms are entered or left only through their clip-on doors, marked on the map. All doors start open and can be seen through. The Alleyway is the service corridor, 3.5\" wide: a character cannot move past an enemy inside it."
+      }
+    ],
+    "victory": "See Out the Service Door: Wick's Circle escapes, or the High Table stops him.",
+    "award": "",
+    "notes": "The first two turns are a different game. Nobody can fight, so it is a race for plot points and position, and a quiet look at where you want each character standing when the truce ends. Breaking it early is legal and sometimes right. Wick's side should not crowd the service door: the High Table can see that plan too, and the Master Key doors are the other way round them. The High Table wins by default, so it can hold the door and make Wick come. Suggested leagues: John Wick with Koji and Akira against Chidi and Caine with High Table Enforcers.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Does the service corridor let the High Table block the exit too easily?",
+        "Can the High Table simply wall off the service door during the truce?",
+        "Is breaking the truce ever worth it?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Wick's Circle",
+          "w": 36,
+          "h": 9,
+          "x": 18,
+          "y": 4.5
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "High Table",
+          "w": 36,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Concierge desk",
+          "w": 6,
+          "h": 2,
+          "x": 18,
+          "y": 22
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Kitchen",
+          "w": 7,
+          "h": 5,
+          "x": 8,
+          "y": 24
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Zen garden",
+          "w": 7,
+          "h": 5,
+          "x": 28,
+          "y": 6
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Lobby",
+          "w": 20,
+          "h": 3,
+          "x": 18,
+          "y": 28
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 13,
+          "y": 18
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 23,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "exit",
+          "label": "Service door",
+          "w": 2,
+          "h": 6,
+          "x": 35,
+          "y": 24
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Apartment",
+          "w": 7.13,
+          "h": 7.13,
+          "x": 18,
+          "y": 14
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Augment Clinic",
+          "w": 7.13,
+          "h": 7.13,
+          "x": 8,
+          "y": 12
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Weapons Shop",
+          "w": 6.85,
+          "h": 6.85,
+          "x": 29,
+          "y": 14
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Alleyway",
+          "w": 11.57,
+          "h": 3.54,
+          "x": 30.2,
+          "y": 24
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 18,
+          "y": 17.56
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 21.56,
+          "y": 14
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 11.56,
+          "y": 12
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 29,
+          "y": 17.42
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 25.58,
+          "y": 14
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 24.42,
+          "y": 24
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 35.5,
+          "y": 24
+        }
+      ],
+      "extras": [
+        {
+          "label": "Guest door",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "label": "Guest door",
+          "x": 23,
+          "y": 10
+        },
+        {
+          "label": "Guest door",
+          "x": 4,
+          "y": 18
+        },
+        {
+          "label": "Guest door",
+          "x": 25,
+          "y": 30
+        },
+        {
+          "label": "Guest door",
+          "x": 12,
+          "y": 29
+        }
+      ]
+    },
+    "cards": [],
+    "id": "deconsecrated-tenfold"
+  }
+}

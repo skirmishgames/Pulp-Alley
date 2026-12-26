@@ -1,0 +1,281 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Heaven and Hell: Tenfold",
+    "author": "Ivan and Claude",
+    "tagline": "The family will take you back. It only wants one man's tooth.",
+    "setting": "",
+    "terrainSet": "Tenfold Dungeon: Cyberpunk City",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "version": "1.0",
+    "background": "To challenge the Marquis to a duel, John Wick has to stand under a family crest, and the Ruska Roma will not give him theirs for nothing. Their price is Killa Harkan, who killed one of their own.\n\nKilla holds court in a Berlin nightclub called Heaven and Hell, where water pours from the ceiling, the floor is full of dancers who do not stop for anything and the boss deals cards at a table above it all. The Marquis's people have heard Wick is coming.\n\nKilla shuffles, grins with a gold tooth and deals the cards.",
+    "hooks": [
+      "Bring the Roma that tooth.",
+      "Keep Killa breathing and the man never gets his duel."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Wick's Circle deploys within 6\" of the south edge. The High Table deploys within 6\" of the east or west edge, more than 12\" from the south edge."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "Tenfold Dungeon: Cyberpunk City, 3x3 mat. Night Club: Centre, the dance floor (difficult). Gambling Den and VIP Lounge: North, pushed side by side with a connecting door, the card room. Killa is in the VIP Lounge. Stairs (difficult) lead up to the card room, with waterfalls (obscuring) either side of the club. Bar and pillars block line of sight. Clip on 6 doors as shown on the map.",
+      "plotPoints": "Place all five plot points openly, as shown on the map.",
+      "rewards": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "Killa Harkan",
+        "text": "Large, rich and hard to kill. Only Wick's Circle may claim him.\n\n**Peril:** His axe is under the table and his guards are behind the curtain.\n**Challenge:** Bring the big man down and take the proof.",
+        "peril": "",
+        "challenge": "",
+        "tags": [],
+        "reward": "",
+        "x": 21.5,
+        "y": 6
+      },
+      {
+        "kind": "minor",
+        "name": "The Card Table",
+        "text": "Four players, high stakes. When a league claims it, that league draws two Fortune cards.\n\n**Peril:** Someone at the table is holding more than cards.\n**Challenge:** Win the hand and read what the others are about to do.",
+        "peril": "",
+        "challenge": "",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 11
+      },
+      {
+        "kind": "minor",
+        "name": "The Fire Axe",
+        "text": "The character holding it adds one Fortune die to Brawl rolls.\n\n**Peril:** It hangs behind a sheet of falling water on a slick ledge.\n**Challenge:** Wrench it free and turn in one motion.",
+        "peril": "",
+        "challenge": "",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 24
+      },
+      {
+        "kind": "minor",
+        "name": "The Tracker's Dog",
+        "text": "A dog that bites where it is told. The character holding it adds one Fortune die to Brawl and Dodge rolls.\n\n**Peril:** The dog's owner has not agreed to lend it.\n**Challenge:** Make friends with the dog, and then with the man holding the lead.",
+        "peril": "",
+        "challenge": "",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 14
+      },
+      {
+        "kind": "minor",
+        "name": "The DJ",
+        "text": "The league holding him chooses at the start of each turn whether the dance floor is perilous or difficult that turn.\n\n**Peril:** The booth hangs over the crowd on two rusted chains.\n**Challenge:** Take over the decks and drive the floor wild.",
+        "peril": "",
+        "challenge": "",
+        "tags": [],
+        "reward": "",
+        "x": 23.5,
+        "y": 25
+      }
+    ],
+    "rules": [
+      {
+        "name": "The Dancers Do Not Stop",
+        "text": "A character on the dance floor cannot be shot from more than 8\" away."
+      },
+      {
+        "name": "The Price of a Crest",
+        "text": "Wick's Circle wins the moment one of its characters claims Killa Harkan. The High Table wins if the Wick Leader is knocked out, or if Killa is unclaimed at the end of Turn 6."
+      },
+      {
+        "name": "Twist: House Guards",
+        "text": "End of Turn 3. Place two Level 1 Brawler Backup characters within 6\" of the north edge. They activate after both leagues, each moving up to 6\" toward the closest Wick character and attacking if able. They do not return once knocked out. The High Table treats them as friends."
+      },
+      {
+        "name": "Campaign: Part 2 of 3",
+        "text": "John Wick: Chapter 4 is a three-part campaign for two players: one plays Wick's Circle in every part, the other the High Table. Leagues may change between parts to suit the story. The winner of Part 1 and of Part 2 scores 1 campaign point, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. If still tied, the campaign is a draw. Carry-over: the winner of Part 1 draws one extra Fortune card before the first turn. Played on its own, ignore this rule."
+      },
+      {
+        "name": "Walls and Doors",
+        "text": "Room walls block line of sight and cannot be crossed. Rooms are entered or left only through their clip-on doors, marked on the map. All doors start open and can be seen through. The Night Club is the dance floor and counts as difficult. The Gambling Den and VIP Lounge together are the card room. The House Guards may be placed inside those rooms or on the open mat."
+      }
+    ],
+    "victory": "See The Price of a Crest.",
+    "award": "",
+    "notes": "The floor is slow but hides you from long guns. Wick wants to cross it fast and arrive with help, and the High Table wants to stretch the game past Turn 6. Suggested leagues: John Wick with Mr. Nobody and Caine against any High Table Leader with High Table Enforcers, standing in as Killa's guards. Killa himself is the plot point, not a figure.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Do solid card room walls let the High Table hold the doors too easily?",
+        "Can Wick claim Killa before the guards arrive?",
+        "Is the dance floor rule too protective?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Wick's Circle",
+          "w": 24,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Stairs",
+          "w": 6,
+          "h": 3,
+          "x": 18,
+          "y": 13
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Waterfall",
+          "w": 2,
+          "h": 10,
+          "x": 9,
+          "y": 20
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Waterfall",
+          "w": 2,
+          "h": 10,
+          "x": 27,
+          "y": 20
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Bar",
+          "w": 7,
+          "h": 2,
+          "x": 5,
+          "y": 29
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 12,
+          "y": 11
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 24,
+          "y": 11
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Night Club",
+          "w": 14.57,
+          "h": 11.81,
+          "x": 18,
+          "y": 21
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Gambling Den",
+          "w": 7.13,
+          "h": 4.45,
+          "x": 14.44,
+          "y": 6
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "VIP Lounge",
+          "w": 7.13,
+          "h": 4.45,
+          "x": 21.57,
+          "y": 6
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 18,
+          "y": 26.9
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 10.72,
+          "y": 21
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 25.28,
+          "y": 21
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 14.44,
+          "y": 8.22
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 21.57,
+          "y": 8.22
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 18,
+          "y": 6
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "heaven-and-hell-tenfold"
+  }
+}

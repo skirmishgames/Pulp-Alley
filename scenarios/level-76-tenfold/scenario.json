@@ -1,0 +1,326 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Level 76: Tenfold",
+    "author": "Ivan and Claude",
+    "tagline": "Two Judges, one prisoner and a whole floor of people Ma-Ma has told to kill them.",
+    "setting": "",
+    "terrainSet": "Tenfold Dungeon: Cyberpunk City",
+    "genres": [
+      "Sci-Fi",
+      "Action",
+      "Crime"
+    ],
+    "version": "1.0",
+    "background": "Peach Trees is two hundred storeys of concrete, misery and Slo-Mo, and every floor of it belongs to Ma-Ma. Level 76 is a corridor of cheap flats, a medic's station and a security junction, all looking out over the atrium she uses to throw people off. An hour ago Judge Dredd and a rookie psychic walked in on a triple homicide and walked out of a drug den with one of her clansmen in cuffs. Then the blast shields came down.\n\nThe Judges want Kay alive, because Kay knows where the drug is cooked and who it is sold to. Ma-Ma wants him back, or failing that, dead before he talks. Her clan owns the floor, the cameras and the residents' fear. The Judges own their Lawgivers and a flat refusal to back down. Nobody can leave: the building is sealed, and the only way off Level 76 is through the other league.\n\nKay is cuffed to a radiator in Flat 7614, where the Judges dragged him when the first shots came. Up on the atrium balcony, Ma-Ma's gunners are spinning up rotary cannons that chew through apartment walls like paper. She has also made a call. Three Judges who are a lot cheaper than Dredd are riding the service lift up to Level 76, and they are not coming to help him.",
+    "hooks": [
+      "You are the Judges: hold Kay, survive the floor and take Ma-Ma's clan apart on the way.",
+      "You are Ma-Ma's Clan: get Kay back before he talks, and make Level 76 the Judges' tomb."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "sides",
+      "note": "The Judges deploy within 6\" of the south edge, at the elevator lobby. Ma-Ma's Clan deploys within 6\" of the north edge, along the atrium balcony."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "Tenfold Dungeon: Cyberpunk City, 3x3 mat. The atrium balcony runs along the north edge and the elevator lobby along the south edge, with two lift shafts. High-class Apartment: Flat 7614, dead centre. Gambling Den: North-west, the Slo-Mo den. Augment Clinic: South-west, the medic's station. Credit Exchange: North-east, the blast door control room. Weapons Shop: South-east, the security armoury and camera junction. Clip on 8 doors as shown on the map. Put two rubble walls across the corridor. Mark the three 12\" lanes, west, centre and east, with tokens on the table edges.",
+      "plotPoints": "Kay in Flat 7614 at the centre, the Camera Relay in the security junction, TJ in the medic's station, the Slo-Mo Stash in the den and the Blast Door Override in the control room, as shown on the map.",
+      "rewards": "Shuffle 5 Reward cards."
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "Kay, in Flat 7614",
+        "text": "Ma-Ma's clansman, cuffed to a radiator in the middle of the floor. He was in the room when three dealers were skinned, and he knows where the Slo-Mo is cooked. Worth 3 victory points.\n\n**Peril:** The flat's front wall has been chewed to lace by cannon fire, and what is left of the ceiling is coming down in slabs.\n**Challenge:** Cut the cuffs and drag Kay through the rubble while he fights you for every step and screams for his clan.",
+        "peril": "",
+        "challenge": "",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Camera Relay",
+        "text": "The Clan Techie's junction box in the security room, patched into every camera on the floor. While a league holds it, that league names the lane for Cannon Sweep instead of Ma-Ma's Clan. Worth 1 victory point.\n\n**Peril:** The junction is a nest of live cable, and a round through the wall last turn left it spitting sparks.\n**Challenge:** Splice into the feed and break the Techie's lockouts before the clan notices its cameras have gone dark.",
+        "peril": "",
+        "challenge": "",
+        "tags": [],
+        "reward": "",
+        "x": 30,
+        "y": 25
+      },
+      {
+        "kind": "minor",
+        "name": "TJ, the Medic",
+        "text": "Peach Trees' medic, barricaded in his station with a dozen wounded residents. Once per turn, one character of the league holding TJ, within 6\" of his holder, may re-roll a failed Recovery check. Worth 1 victory point.\n\n**Peril:** Panicked residents fill the doorway with stolen pistols, and they fire at anything in a helmet or a clan jacket.\n**Challenge:** Talk TJ out from behind his barricade, and convince him that following you is safer than staying put.",
+        "peril": "",
+        "challenge": "",
+        "tags": [],
+        "reward": "",
+        "x": 6,
+        "y": 25
+      },
+      {
+        "kind": "minor",
+        "name": "The Slo-Mo Stash",
+        "text": "A crate of inhalers from the den, a week's supply for half the block. Worth 2 victory points. The first time a character of the Judges' league claims it, the Clan player discards one Fortune card of their choice: Ma-Ma does not forgive lost product.\n\n**Peril:** Spilled Slo-Mo hangs in the air like smoke. One breath and the world slows to a crawl while you keep falling.\n**Challenge:** Find the real crate among a dozen decoys and get it out before the den's lookouts come back with friends.",
+        "peril": "",
+        "challenge": "",
+        "tags": [],
+        "reward": "",
+        "x": 7,
+        "y": 9
+      },
+      {
+        "kind": "minor",
+        "name": "The Blast Door Override",
+        "text": "The control room that sealed Peach Trees, still running on a clan password. It decides where the bought Judges come in: see A Million Credits. Worth 1 victory point.\n\n**Peril:** The door handle is wired to a frag charge, rigged by someone who never expected to leave.\n**Challenge:** Crack the clan's password and reroute the service lift before the bought Judges reach the floor.",
+        "peril": "",
+        "challenge": "",
+        "tags": [],
+        "reward": "",
+        "x": 29,
+        "y": 9
+      }
+    ],
+    "rules": [
+      {
+        "name": "Cannon Sweep",
+        "text": "Divide the table into three lanes, each 12\" wide and running north to south: west, centre and east. At the end of each turn, the Clan player names one lane, never the one named the turn before. Until the end of the next turn, that lane is a perilous area for every character, clan included, and walls inside it do not block line of sight: the cannons punch straight through them. If a league holds the Camera Relay, that league names the lane instead, under the same limit."
+      },
+      {
+        "name": "Nobody Leaves Peach Trees",
+        "text": "At the end of Turn 6, score victory points: 3 for Kay, 2 for the Slo-Mo Stash and 1 for each other minor plot point. If nobody holds Kay at the end, Ma-Ma's Clan wins, whatever the score: Kay walked away, and Ma-Ma is still the law on Level 76. Otherwise, most victory points wins, and a tie goes to the league holding Kay."
+      },
+      {
+        "name": "Twist: A Million Credits",
+        "text": "End of Turn 3. Three corrupt Judges step out of the service lift. Place them touching the south edge within 6\" of its centre, behind the Judges. If the Judges' league holds the Blast Door Override, place them touching the north edge within 6\" of its centre instead. They are non-player characters with Level 2 Shooter Backup stats, or use the Corrupt Judge and Judge Lex cards from the Judge Dredd set. They activate after both leagues: each moves 6\" toward the closest character of the Judges' league and attacks if able. They never attack the clan, and the clan may not attack them. A knocked-out corrupt Judge does not return."
+      },
+      {
+        "name": "Walls and Doors",
+        "text": "Room walls block line of sight and cannot be crossed. Rooms are entered or left only through their clip-on doors, marked on the map. All doors start open and can be seen through. In the lane swept by Cannon Sweep, walls do not block line of sight, but they still cannot be crossed."
+      }
+    ],
+    "victory": "See Nobody Leaves Peach Trees: victory points, with Kay worth 3 and the Slo-Mo Stash worth 2. A tie goes to the league holding Kay, and if nobody holds him the clan wins.",
+    "award": "",
+    "notes": "Read Cannon Sweep aloud before deployment, because it is the whole scenario. The clan player chooses where it rains every turn, so the Judges have to cross the floor in short dashes, reading the clan player rather than the map. The Camera Relay is the answer, and it sits on the Judges' side of the table on purpose: if the Judges take it early, the clan must come south and take it back, which pulls the gunfight off the balcony. The Blast Door Override is the clan's counter-pick, because left alone the bought Judges arrive behind the Judges and catch them between two fires. Announce the service lift at the end of Turn 2. TJ is quiet but strong for the Judges, who have the fewest bodies. Build the Judges small and good, Dredd and Anderson plus a Street Judge or two, and the clan wide and cheap: Ma-Ma, Kay, a Cannon Gunner and the Ma-Ma's Clan gang.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Do the room doors make the Judges' dash too predictable?",
+        "Can the Judges cross the floor at all when the clan picks the lanes, or is it too punishing?",
+        "Is the Camera Relay too strong for whoever takes it first?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Atrium balcony",
+          "w": 36,
+          "h": 6,
+          "x": 18,
+          "y": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Elevator lobby",
+          "w": 24,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Lift shaft",
+          "w": 4,
+          "h": 4,
+          "x": 4,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Lift shaft",
+          "w": 4,
+          "h": 4,
+          "x": 32,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Rubble",
+          "w": 2,
+          "h": 7,
+          "x": 12,
+          "y": 15
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Rubble",
+          "w": 2,
+          "h": 7,
+          "x": 24,
+          "y": 21
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Apartment",
+          "w": 7.13,
+          "h": 7.13,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Gambling Den",
+          "w": 7.13,
+          "h": 4.45,
+          "x": 7,
+          "y": 9
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Augment Clinic",
+          "w": 7.13,
+          "h": 7.13,
+          "x": 6,
+          "y": 25
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Credit Exchange",
+          "w": 6.85,
+          "h": 6.85,
+          "x": 29,
+          "y": 9
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Weapons Shop",
+          "w": 6.85,
+          "h": 6.85,
+          "x": 30,
+          "y": 25
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 18,
+          "y": 14.45
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 18,
+          "y": 21.55
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 7,
+          "y": 11.22
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 10.56,
+          "y": 9
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 9.56,
+          "y": 25
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 29,
+          "y": 12.42
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 25.58,
+          "y": 9
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 26.58,
+          "y": 25
+        }
+      ],
+      "extras": [
+        {
+          "label": "West lane",
+          "x": 6,
+          "y": 17
+        },
+        {
+          "label": "Centre lane",
+          "x": 18,
+          "y": 12
+        },
+        {
+          "label": "East lane",
+          "x": 30,
+          "y": 17
+        },
+        {
+          "label": "Bought Judges (turn 3)",
+          "x": 18,
+          "y": 35
+        }
+      ]
+    },
+    "cards": [],
+    "id": "level-76-tenfold"
+  }
+}

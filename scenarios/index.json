@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "entries": [
     {
       "id": "ghost-in-the-vault",
@@ -9905,6 +9905,151 @@
             "y": 27,
             "w": 2,
             "h": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "open-till-sunrise-neon",
+      "title": "Open Till Sunrise: Neon",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Horror",
+        "Sci-Fi",
+        "Action"
+      ],
+      "theme": "From Dusk Till Dawn",
+      "summary": "Cheap synth, loud bass, and nobody checks out before dawn.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Sides: 6\"",
+      "plotPoints": "1 major + 4 minor",
+      "terrainSet": "Tenfold Dungeon: Cyberpunk City",
+      "version": "1.0",
+      "added": "2026-12-26",
+      "updated": "2026-12-26",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Is the Night Club too crowded once the vampires turn?",
+        "Do the Alleyway chokes stall anyone?",
+        "Is Turn 3 or 4 the better reveal?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "open-till-sunrise-neon/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "sides",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 6
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 19
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 28
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 28
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 26.75
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 17.98,
+            "y": 17.09,
+            "w": 14.57,
+            "h": 11.81
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 18.02,
+            "y": 5.97,
+            "w": 6.85,
+            "h": 6.85
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 8.06,
+            "y": 27.94,
+            "w": 7.13,
+            "h": 7.13
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 27.96,
+            "y": 27.98,
+            "w": 7.13,
+            "h": 4.45
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 7.92,
+            "y": 6.91,
+            "w": 6.85,
+            "h": 4.17
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 28.79,
+            "y": 6.73,
+            "w": 11.57,
+            "h": 3.54
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 6.37,
+            "y": 16.71,
+            "w": 3.54,
+            "h": 11.57
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 17.98,
+            "y": 26.73,
+            "w": 11.57,
+            "h": 3.54
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 11.5,
+            "y": 8,
+            "w": 3,
+            "h": 1
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 24,
+            "y": 10.5,
+            "w": 3,
+            "h": 1
           }
         ]
       }

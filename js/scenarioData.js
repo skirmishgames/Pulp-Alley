@@ -129,7 +129,7 @@ function scBlankPlotPoint(kind, i) {
 function scNewScenario() {
   const now = Date.now();
   return {
-    id: scUid(), title: '', author: '', tagline: '', setting: '', genres: [], version: '1.0',
+    id: scUid(), title: '', author: '', tagline: '', setting: '', terrainSet: '', genres: [], version: '1.0',
     background: '', hooks: ['', ''],
     art: '', // cover picture: a file beside scenario.json, or a data URL
     players: '1 to 4', modes: ['Versus', 'Co-op', 'Solo'],

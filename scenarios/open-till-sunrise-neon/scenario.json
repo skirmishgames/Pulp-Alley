@@ -1,0 +1,234 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Open Till Sunrise: Neon",
+    "author": "Ivan and Claude",
+    "tagline": "Cheap synth, loud bass, and nobody checks out before dawn.",
+    "setting": "",
+    "terrainSet": "Tenfold Dungeon: Cyberpunk City",
+    "genres": [
+      "Horror",
+      "Sci-Fi",
+      "Action"
+    ],
+    "version": "1.0",
+    "background": "The Red Mouth sits at the bottom of Sector 9, under so much elevated road that the sun is mostly a rumour. Its neon lips burn from dusk till dawn. Riggers, couriers, debt runners and people who have sold their real names drink here. The bass is loud, the dancers are flawless, and the back alley is stacked with bikes nobody ever came back for.\n\nThe house keeps what its guests leave behind: cred chips, dead accounts, black-market chrome and worse, years of it, loaded onto one cold wallet in the credit exchange out back. Two crews have heard. One is burned and needs a stake to drop off the grid. The other works for a client who wants a single file off that wallet and has not said why. Both walk in tonight.\n\nThen the two crews spot each other. A table goes over, the bass gets louder and nobody calls corporate security. The regulars keep dancing. Their eyes catch the light a little too well. Somebody has just dropped the shutters on the street, and the grid says sunrise is a long way off.",
+    "hooks": [
+      "Your crew is burned: take enough off the house to drop off the grid.",
+      "Your client wants one file off that wallet: get it, and still be breathing at sunrise."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "sides",
+      "note": "One league uses the west side, the other the east side. Roll off to pick."
+    },
+    "turnLimit": "6",
+    "turnNote": "Or 8 for a long game, chosen before set-up.",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "Tenfold Dungeon: Cyberpunk City, 3x3 mat. The space between rooms is open street. Night Club: Table centre. 370x300mm. The patrons, the Door Log, and the Queen at its north end. Credit Exchange: North. The Cold Wallet. Augment Clinic: South-west. Doc Soto. Gambling Den: South-east. The Courier's Case. Hovel: North-west. Cover on the long route to the wallet. Front Alley: Alleyway south of the club. The Lamp Relay. West Alley: Alleyway running north to south beside the club. A character cannot move past an enemy inside any alley. Rear Alley: Alleyway east of the Credit Exchange. The second way to the wallet. Doors and barriers: Put 2 barriers across the open street either side of the exchange. Cover, not walls.",
+      "plotPoints": "Place the plot points as shown on the map. Set out 8 patrons in the Night Club. Have 4 skull tokens, 4 blank discs and an opaque bag ready.",
+      "rewards": "Shuffle five random Reward cards. If using the Horror deck, shuffle it and place it by the table."
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Cold Wallet",
+        "text": "Everything the house has ever taken from a guest, on one drive locked in the credit exchange. Claiming it wakes the club early: see the twist. Worth 3 victory points.",
+        "peril": "The exchange floor hums underfoot and the security shutter twitches, ready to drop on anyone who lingers in the doorway.",
+        "challenge": "Pull the wallet from the vault terminal while its countdown runs and every screen starts showing your face.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 6
+      },
+      {
+        "kind": "minor",
+        "name": "The Door Log",
+        "text": "The club's record of who walked in and never walked out, with the vault code buried in it. Its holder adds one Fortune die when attempting the Cold Wallet. Worth 1 victory point.",
+        "peril": "The bartender has a scattergun under the counter and four arms to work it with.",
+        "challenge": "Jack into the house terminal and find the right entry among years of guests marked closed.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 19
+      },
+      {
+        "kind": "minor",
+        "name": "Doc Soto",
+        "text": "A struck-off ripperdoc who quit because of what the house asked him to install. While a league holds him, its characters add one Fortune die to Horror checks. Worth 1 victory point.",
+        "peril": "The clinic's surgical arms are still powered and they are not particular about who climbs on the table.",
+        "challenge": "Flush the sedatives out of the doc and get him talking sense before he nods off again.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 28
+      },
+      {
+        "kind": "minor",
+        "name": "The Courier's Case",
+        "text": "A locked case left under a card table by a courier who went to wash her hands. Worth 2 victory points.",
+        "peril": "The dealer has not blinked since you came in, and the other players are putting their cards down.",
+        "challenge": "Work the case loose from its mag clamp before the tamper charge finishes arming.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 28
+      },
+      {
+        "kind": "minor",
+        "name": "The Lamp Relay",
+        "text": "The junction box that runs the club's UV cleaning lamps. Once per turn its holder may move one patron 6\", or after Feeding Time stop one vampire or the Queen from activating this turn. Worth 1 victory point.",
+        "peril": "Cut cables whip about the alley and the puddles underneath them are live.",
+        "challenge": "Splice the relay to your own trigger before the backup cell drains flat.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 26.75
+      }
+    ],
+    "rules": [
+      {
+        "name": "The Regulars",
+        "text": "Place 8 patrons in the Night Club. Each moves 1d8\" in a random direction at the end of every turn, stopping at walls and using open doorways. They cannot be attacked before Feeding Time. Leagues may recruit them using the Bystander rules (Core Rules p. 91). A recruit is a free body, and may also be one of them."
+      },
+      {
+        "name": "Horrors of the House",
+        "text": "Vampires and the Queen are horrific (Core Rules p. 90). Characters roll Horror checks against horrific enemies of equal or higher level: one Health die, 4+ passes. Recommended: use the Horror deck. Without it, a character who fails discards 1 random Fortune card from their league's hand."
+      },
+      {
+        "name": "Walls and Alleys",
+        "text": "Walls are 62 mm and block line of sight. All doors start open. An Alleyway is 3.5\" wide: a character cannot move past an enemy inside one."
+      },
+      {
+        "name": "Sunrise",
+        "text": "Play 6 turns (short) or 8 turns (long), chosen before set-up. At the end of the last turn score 3 victory points for the Cold Wallet, 2 for the Courier's Case, 1 for each other plot point and 1 for the league that knocks out the Queen. Only plot points held by characters still on the table count. Most points wins. A tie goes to the league with more characters standing, then to a roll-off. If no league has a character standing, the house wins."
+      },
+      {
+        "name": "Twist: Feeding Time (End of Turn 3, or 4 in a long game)",
+        "text": "This happens at the end of Turn 3 (short game) or Turn 4 (long game), or as soon as the Cold Wallet is claimed, whichever comes first. Put 4 skull tokens and 4 blank tokens in an opaque bag. Draw one for each patron, nearest the Queen first, recruits included. A skull turns that patron into a vampire and it leaves its league. A blank stays human and behaves as before.\n\nPlace the Queen at the north end of the Night Club.\n\nVampire: Level 2, Health d6, Brawl 3d6, Dodge 2d6, all else 1d6.\nQueen: Level 3, Health d8, Brawl 4d8, Dodge 3d8, all else 2d6.\n\nThey are non-player characters and never shoot. They activate after all leagues, move 6\" toward the closest character by way of doorways and attack if able. A knocked-out vampire is gone for good. At the end of each turn, roll 1d6 for each league character knocked out that turn: on a 4+ a new vampire rises where they fell."
+      }
+    ],
+    "victory": "See Sunrise: most victory points at the end of the last turn. If no league has a character standing, the house wins.",
+    "award": "",
+    "notes": "Nobody knows who the vampires are, including you, until the bag comes out. The club is the hub: every crew has a reason to cross it, and every doorway is a place to be trapped. Before Feeding Time, watch which patrons drift toward the exits. Claiming the Cold Wallet early is a real weapon, because it drops the vampires on a rival still inside the club. For a gentler game use 3 skulls and 5 blanks. For a massacre use 5 and 3. No bag? Roll 1d6 for each patron: 4+ is a vampire.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Is the Night Club too crowded once the vampires turn?",
+        "Do the Alleyway chokes stall anyone?",
+        "Is Turn 3 or 4 the better reveal?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Night Club",
+          "w": 14.57,
+          "h": 11.81,
+          "x": 17.98,
+          "y": 17.09
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Credit Exchange",
+          "w": 6.85,
+          "h": 6.85,
+          "x": 18.02,
+          "y": 5.97
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Augment Clinic",
+          "w": 7.13,
+          "h": 7.13,
+          "x": 8.06,
+          "y": 27.94
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Gambling Den",
+          "w": 7.13,
+          "h": 4.45,
+          "x": 27.96,
+          "y": 27.98
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Hovel",
+          "w": 6.85,
+          "h": 4.17,
+          "x": 7.92,
+          "y": 6.91
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Rear Alley",
+          "w": 11.57,
+          "h": 3.54,
+          "x": 28.79,
+          "y": 6.73
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "West Alley",
+          "w": 3.54,
+          "h": 11.57,
+          "x": 6.37,
+          "y": 16.71
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Front Alley",
+          "w": 11.57,
+          "h": 3.54,
+          "x": 17.98,
+          "y": 26.73
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Barrier",
+          "w": 3,
+          "h": 1,
+          "x": 11.5,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Barrier",
+          "w": 3,
+          "h": 1,
+          "x": 24,
+          "y": 10.5
+        }
+      ],
+      "extras": [
+        {
+          "label": "Queen appears",
+          "x": 18,
+          "y": 13
+        }
+      ]
+    },
+    "cards": [],
+    "id": "open-till-sunrise-neon"
+  }
+}

@@ -59,6 +59,7 @@ function scGlanceRows(sc) {
     ['Players', sc.players || '1 to 4'],
     ['Type', (sc.modes || []).join(', ') || 'Versus'],
     ['Table', (SC_TABLES[sc.table] || SC_TABLES['3x3']).label.replace(' (standard)', '')],
+    ...(sc.terrainSet ? [['Terrain Set', sc.terrainSet]] : []),
     ['Plot Points', scPlotSummary(sc)],
     ['Deployment', scDeployText(sc)],
     ['Turn Limit', scTurnText(sc)],
@@ -180,6 +181,7 @@ function scReaderHTML(sc, opts = {}) {
     ['Players', sc.players || '1 to 4'],
     ['Type', (sc.modes || []).join(', ') || 'Versus'],
     ['Table', (SC_TABLES[sc.table] || SC_TABLES['3x3']).label.replace(' (standard)', '')],
+    ...(sc.terrainSet ? [['Terrain set', sc.terrainSet]] : []),
     ['Plot points', scPlotSummary(sc)],
     ['Deployment', sc.deployment.preset === 'special' ? 'Special, see Set-up' : dp.short],
     ['Turn limit', scTurnText(sc)],
@@ -217,6 +219,7 @@ function scReaderHTML(sc, opts = {}) {
       <div class="sc-kicker">Pulp Alley scenario${sc.genres.length ? ' · ' + scEsc(sc.genres.join(' · ')) : ''}</div>
       <h2 class="sc-title">${scEsc(sc.title || 'Untitled scenario')}</h2>
       <div class="sc-byline">${sc.author ? 'by ' + scEsc(sc.author) + ' · ' : ''}version ${scEsc(sc.version || '1.0')}</div>
+      ${sc.terrainSet ? `<div class="sc-row"><span class="sc-badge sc-terrain">Terrain: ${scEsc(sc.terrainSet)}</span></div>` : ''}
       ${sc.tagline ? `<blockquote class="sc-tagline">“${scEsc(sc.tagline.replace(/^["“]|["”]$/g, ''))}”</blockquote>` : ''}
     </header>
     ${art}
@@ -615,7 +618,8 @@ function scRenderDesign() {
     scH('div', { class: 'field-row' },
       scField('Turn limit', scSelect(sc, 'turnLimit', SC_TURN_LIMITS.map(v => [v, v === 'None' || v === 'Special' ? v : v + ' turns'])), null, 'narrow'),
       scField('Turn note', scInput(sc, 'turnNote', { placeholder: 'Optional, e.g. 7 for Solo', max: 120 }))),
-    scField('Rewards', scInput(sc, 'rewards', { max: 160 }), 'Usually 5 Reward cards. Name any special Reward cards on the plot points below.')));
+    scField('Rewards', scInput(sc, 'rewards', { max: 160 }), 'Usually 5 Reward cards. Name any special Reward cards on the plot points below.'),
+    scField('Terrain set (optional)', scInput(sc, 'terrainSet', { max: 80 }), 'Name it if the table is built for one, such as Tenfold Dungeon: Cyberpunk City. It shows as a tag on the scenario.')));
 
   // Set-up
   form.appendChild(scFieldset('Set-up',
@@ -933,6 +937,7 @@ function scFanItem(e) {
       e.campaign && e.campaign.note ? scH('p', { class: 'sc-fan-note' }, e.campaign.note) : null,
       scH('p', { class: 'sc-fan-meta' }, [scThemeOf(e), e.author ? 'by ' + e.author : null, e.players ? e.players + ' players' : null, e.turnLimit ? e.turnLimit : null].filter(Boolean).join(' · ')),
       e.summary ? scH('p', { class: 'sc-fan-sum' }, e.summary) : null,
+      e.terrainSet ? scH('div', { class: 'sc-row' }, scH('span', { class: 'sc-badge sc-terrain' }, e.terrainSet)) : null,
       scGenresOf(e).length ? scH('div', { class: 'sc-genre-tags' }, scGenresOf(e).map(g => scH('span', { class: 'sc-chip' }, g))) : null,
       scFanBadges(e)));
 }

@@ -104,7 +104,7 @@
       },
       {
         "name": "Walls and Alleys",
-        "text": "Walls are 62 mm, block line of sight and cannot be crossed. Rooms and alleys are entered or left only through their doors, marked on the map. All doors start open and can be seen through. An Alleyway is 3.5\" wide: a character cannot move past an enemy inside one."
+        "text": "Room walls are 62 mm and alley walls are 40 mm. Both block line of sight and cannot be crossed. Rooms and alleys are entered or left only through their doors, marked on the map. All doors start open and can be seen through. An Alleyway is 3.5\" wide: a character cannot move past an enemy inside one."
       },
       {
         "name": "Sunrise",

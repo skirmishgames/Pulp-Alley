@@ -5,6 +5,7 @@
   "scenario": {
     "title": "Horsepower",
     "author": "Ivan and Claude",
+    "art": "art.jpg",
     "tagline": "He has a motorbike and a head start. You have a horse.",
     "setting": "",
     "version": "1.1",

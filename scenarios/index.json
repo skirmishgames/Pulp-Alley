@@ -3606,6 +3606,7 @@
         "Does anyone go for the Kennel Keys before Turn 3?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "the-khaled-reception/art.jpg",
       "file": "the-khaled-reception/scenario.json",
       "map": {
         "table": "3x3",
@@ -3765,6 +3766,7 @@
         "Once the Elevator Key is held, is the roof still reachable for the other league?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "horsepower/art.jpg",
       "file": "horsepower/scenario.json",
       "map": {
         "table": "3x3",
@@ -3924,6 +3926,7 @@
         "Does the helicopter corner choice change who wins after Turn 3?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "top-of-the-crane/art.jpg",
       "file": "top-of-the-crane/scenario.json",
       "map": {
         "table": "3x3",
@@ -4083,6 +4086,7 @@
         "Is the Works Truck Extinguisher worth the trip up the bank?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "low-water/art.jpg",
       "file": "low-water/scenario.json",
       "map": {
         "table": "3x3",
@@ -4267,6 +4271,7 @@
         "Does anyone use the Customs Hold Order to keep the ship in?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "berth-forty-one/art.jpg",
       "file": "berth-forty-one/scenario.json",
       "map": {
         "table": "3x3",
@@ -4474,6 +4479,7 @@
         "Does the twist on Turn 2 come too early?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "level-three/art.jpg",
       "file": "level-three/scenario.json",
       "map": {
         "table": "3x3",
@@ -9982,6 +9988,7 @@
         "Is Turn 3 or 4 the better reveal?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "open-till-sunrise-neon/art.jpg",
       "file": "open-till-sunrise-neon/scenario.json",
       "map": {
         "table": "3x3",
@@ -10255,6 +10262,7 @@
         "Is the Camera Relay too strong for whoever takes it first?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "level-76-tenfold/art.jpg",
       "file": "level-76-tenfold/scenario.json",
       "map": {
         "table": "3x3",
@@ -10664,6 +10672,7 @@
         "Is a Judge on the console too strong a counter to the twist?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "janus-rising-tenfold/art.jpg",
       "file": "janus-rising-tenfold/scenario.json",
       "map": {
         "table": "3x3",

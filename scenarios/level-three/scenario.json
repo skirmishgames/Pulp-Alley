@@ -5,6 +5,7 @@
   "scenario": {
     "title": "Level Three",
     "author": "Ivan and Claude",
+    "art": "art.jpg",
     "tagline": "There is a bomb under the courthouse garage, a tape in a dead man's trunk and nobody wants to cut the wrong wire.",
     "setting": "",
     "version": "1.1",

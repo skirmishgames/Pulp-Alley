@@ -17,13 +17,15 @@
       "art": "covers/judge-dredd.jpg"
     },
     "Lethal Weapon": {
-      "description": "Buddy cops in Los Angeles: a sunken evidence truck, a dockside container job and a bomb under the courthouse."
+      "description": "Buddy cops in Los Angeles: a sunken evidence truck, a dockside container job and a bomb under the courthouse.",
+      "art": "covers/lethal-weapon.jpg"
     },
     "Original": {
       "description": "Stand-alone scenarios that are not based on any film."
     },
     "RoboCop": {
-      "description": "Old Detroit, where the police are stretched thin and the hardware is deadly: a droid test, a rifle shipment and a long night at the precinct."
+      "description": "Old Detroit, where the police are stretched thin and the hardware is deadly: a droid test, a rifle shipment and a long night at the precinct.",
+      "art": "covers/robocop.jpg"
     },
     "Star Wars": {
       "description": "Scoundrels and crews after sealed vaults, a wrecked Hutt ship and a man frozen in carbonite."
@@ -33,7 +35,8 @@
       "art": "covers/they-live.jpg"
     },
     "True Lies": {
-      "description": "A secret agent's double life: a black-tie infiltration, a horseback chase and a fight on a crane."
+      "description": "A secret agent's double life: a black-tie infiltration, a horseback chase and a fight on a crane.",
+      "art": "covers/true-lies.jpg"
     },
     "Rogue One": {
       "description": "The road to the Death Star plans: an ambush on Jedha, a storm on Eadu and two fights for Scarif. Four linked parts for two players."

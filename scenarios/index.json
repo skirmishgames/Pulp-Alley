@@ -181,6 +181,7 @@
         "Are the corridors too punishing from turn 3?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "prisoner-zero/art.jpg",
       "file": "prisoner-zero/scenario.json",
       "map": {
         "table": "3x3",

@@ -5,6 +5,7 @@
   "scenario": {
     "title": "Prisoner Zero",
     "author": "Ivan and Claude",
+    "art": "art.jpg",
     "tagline": "She knows everything. And right now, she is somewhere on this ship.",
     "setting": "",
     "version": "1.1",

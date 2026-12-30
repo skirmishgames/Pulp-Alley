@@ -119,7 +119,8 @@
       "focus": [
         "Does the Control Tower decide the game too often?",
         "Is 4\" a turn the right speed for the carrier?",
-        "Does anyone use the Customs Hold Order to keep the ship in?"
+        "Does anyone use the Customs Hold Order to keep the ship in?",
+        "Adventure Deck: Can anyone pass the Strange Box (3 successes) before the carrier reaches the ship, given that a failure wipes progress?"
       ]
     },
     "map": {

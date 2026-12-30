@@ -134,7 +134,8 @@
         "Is the Ferrari too strong?",
         "Does the Pilot delay matter?",
         "Does the carrier escape more than half the time? If so, cut its move to 6\".",
-        "Does the wording on picking up a dropped Shipment cause arguments?"
+        "Does the wording on picking up a dropped Shipment cause arguments?",
+        "Adventure Deck: How often is the Shipment dropped, and can Vice then pass 2 successes with Might to take it?"
       ]
     },
     "map": {

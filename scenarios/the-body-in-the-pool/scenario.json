@@ -130,7 +130,8 @@
         "Does the truce last long enough to matter? Note the turn it ends.",
         "Does anyone hold the Pump Room Valve before the end of Turn 3?",
         "Is the Wire still easy enough to reach after the pool fills?",
-        "Do both leagues want the Motel Register, or only the one that is losing?"
+        "Do both leagues want the Motel Register, or only the one that is losing?",
+        "Adventure Deck: Clue Fragment wipes progress on a failure. Is the Wire usually still in the pool when it fills?"
       ]
     },
     "map": {

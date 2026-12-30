@@ -130,7 +130,8 @@
         "Is one turn of warning enough, too much or too little?",
         "Does anyone go for the Jack Controls, or is it too far out of the way?",
         "Can the Wall Safe be reached before the Living Room can fall?",
-        "Is it clear what happens to people and plot points when a section goes?"
+        "Is it clear what happens to people and plot points when a section goes?",
+        "Adventure Deck: Does the Living Room fall before anyone can pass the Strange Box for the Wall Safe?"
       ]
     },
     "map": {

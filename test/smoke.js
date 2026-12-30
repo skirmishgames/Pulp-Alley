@@ -34,6 +34,7 @@ function checkData() {
         deckIds.add(e.id);
         const cards = s.plotPoints.map(p => p.card);
         if (cards.some(n => !Number.isInteger(n) || n < 1 || n > 47) || new Set(cards).size !== cards.length) fail(e.file, 'Adventure Deck cards must be 1 to 47, one per plot point, no repeats');
+        if (![e.focus, s.playtest.focus].every(l => (l || []).some(q => /^Adventure Deck:/.test(q)))) fail(e.file, 'needs an "Adventure Deck:" playtest question here and in index.json');
       }
       if (!s || !Array.isArray(s.plotPoints) || !s.plotPoints.length) fail(e.file, 'no plot points');
       // The list preview comes from the index, so it has to match the scenario's art.

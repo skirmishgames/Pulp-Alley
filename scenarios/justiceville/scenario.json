@@ -129,7 +129,8 @@
         "Is the two-free-pairs headache too cheap or too harsh?",
         "Are four starting cards right for the Resistance?",
         "Can disguised aliens win without ever attacking?",
-        "Is the south exit too close to the plot points?"
+        "Is the south exit too close to the plot points?",
+        "Adventure Deck: Does a visible challenge of 2 successes with any skill let the Resistance grab the lenses too early?"
       ]
     },
     "map": {

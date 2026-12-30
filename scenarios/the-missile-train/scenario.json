@@ -117,7 +117,8 @@
       "feedback": 0,
       "focus": [
         "Is the Countdown enough pressure?",
-        "Does the moving tank change the game?"
+        "Does the moving tank change the game?",
+        "Adventure Deck: Heavy Barrier needs Might, and a failure wipes progress. Is the Sealed Carriage taken before the Countdown?"
       ]
     },
     "map": {

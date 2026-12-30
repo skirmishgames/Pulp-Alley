@@ -118,7 +118,8 @@
       "focus": [
         "Does the Crew carry the Device, or leave it on the pillar?",
         "Is the Detonator Pager too strong for the Crew?",
-        "Does the twist on Turn 2 come too early?"
+        "Does the twist on Turn 2 come too early?",
+        "Adventure Deck: Complex Apparatus makes the Device's area perilous on a failure. Does the Law still have time to defuse it?"
       ]
     },
     "map": {

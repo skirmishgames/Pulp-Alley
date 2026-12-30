@@ -27,7 +27,8 @@
       "focus": [
         "Is the Rebel exit too far from the vault, or not far enough?",
         "Does the Grid Reset on turn 3 feel fair to both sides?",
-        "Does the mouse droid get claimed, or is it ignored?"
+        "Does the mouse droid get claimed, or is it ignored?",
+        "Adventure Deck: Mysterious Code can only be rolled with Cunning. Does that hurt one side's chances at the Terminal more than the other's?"
       ],
       "license": "Shared for free, personal use.",
       "file": "ghost-in-the-vault/scenario.json",
@@ -178,7 +179,8 @@
       "focus": [
         "Does Security sit on the keycard, and is that too strong?",
         "Is the Lockdown on turn 4 a fair surprise with one turn of warning?",
-        "Are the corridors too punishing from turn 3?"
+        "Are the corridors too punishing from turn 3?",
+        "Adventure Deck: Is Dr. Solis's random card a fair surprise, or can a bad draw or the Red Herring decide the game?"
       ],
       "license": "Shared for free, personal use.",
       "art": "prisoner-zero/art.jpg",
@@ -314,7 +316,8 @@
       "focus": [
         "Does anyone go for the side rooms, or does everyone rush the Cantina?",
         "Is No Easy Money too harsh on the first attempt?",
-        "Do the Scavengers on turn 3 change either crew's plan?"
+        "Do the Scavengers on turn 3 change either crew's plan?",
+        "Adventure Deck: How often does the Red Herring turn up, and does it hurt the league that reaches the stash first?"
       ],
       "license": "Shared for free, personal use.",
       "file": "the-last-cut/scenario.json",
@@ -628,7 +631,8 @@
         "Does Carry together make teams move as one, or does one league do all the work?",
         "Is the Foreman Grubb lift route too fast a way to bank Dax?",
         "Does any team choose to delay the thaw, or is early always better?",
-        "Is 7 turns right for four leagues on a 3x3 table?"
+        "Is 7 turns right for four leagues on a 3x3 table?",
+        "Adventure Deck: Dax needs 3 successes with Cunning or Might. Do teams split the attempts between them, or give up on him?"
       ],
       "license": "Shared for free, personal use.",
       "file": "frozen-asset/scenario.json",
@@ -859,7 +863,8 @@
       "focus": [
         "Does Iosef escape too often, or get caught too early?",
         "Is the Security Booth too strong for either side?",
-        "Does Kirill on Turn 4 change the Wick player's plan?"
+        "Does Kirill on Turn 4 change the Wick player's plan?",
+        "Adventure Deck: Persuasive Argument needs 2 successes. Can Wick's Circle pass it before Iosef reaches an exit?"
       ],
       "license": "Shared for free, personal use.",
       "art": "the-red-circle/art.jpg",
@@ -1033,7 +1038,8 @@
       "focus": [
         "Can the High Table simply wall off the service door during the truce?",
         "Is breaking the truce ever worth it?",
-        "Do the Master Key doors get Wick out too easily?"
+        "Do the Master Key doors get Wick out too easily?",
+        "Adventure Deck: Does a perilous area at the Way Out after one failure decide the game, since only the Wick Leader may try?"
       ],
       "license": "Shared for free, personal use.",
       "art": "deconsecrated/art.jpg",
@@ -1200,7 +1206,8 @@
         "Does the Runner make it to the doors, and how often?",
         "Is Bounty equal to the turn number too strong late in the game?",
         "Does Change of Heart make the trailing Hunter's game fun, or does it feel like losing?",
-        "Does the tumble rule come up often enough to matter?"
+        "Does the tumble rule come up often enough to matter?",
+        "Adventure Deck: Locked Door needs only 1 success. Is the Runner's win automatic once the Leader reaches the church?"
       ],
       "license": "Shared for free, personal use.",
       "art": "sunrise-at-sacre-coeur/art.jpg",
@@ -1362,7 +1369,8 @@
         "Is the incinerator too far for the Fixers, or too close?",
         "Does anyone go for the engineer, and is moving the Warden-9 too strong?",
         "Does Target Lock on Turn 3 make carrying the core too dangerous?",
-        "Are the Warden-9's stats right for a 6-turn game?"
+        "Are the Warden-9's stats right for a 6-turn game?",
+        "Adventure Deck: Is Dr. Okafor worth 3 successes (The Brain) for 1 victory point and control of the Warden-9?"
       ],
       "license": "Shared for free, personal use.",
       "file": "field-test/scenario.json",
@@ -1538,7 +1546,8 @@
         "Does the east league start too strong with the transport rolling toward it?",
         "Is the Traffic Control Box too strong while the crate is still aboard?",
         "Does a slow crate holder survive with two leagues hunting it?",
-        "Is 7 turns right for three leagues?"
+        "Is 7 turns right for three leagues?",
+        "Adventure Deck: Does the Strange Box (3 successes, a failure wipes progress) leave the crate aboard until the Fuel Fire?"
       ],
       "license": "Shared for free, personal use.",
       "file": "hot-cargo/scenario.json",
@@ -1731,7 +1740,8 @@
         "Can the crew get Vey out in 7 turns, or does the night shift win too often?",
         "Is locking doors with the Door Controls too strong for the night shift?",
         "Does the Blackout on Turn 3 swing the game too far toward the crew?",
-        "Does anyone bother with the informant's Fortune cards?"
+        "Does anyone bother with the informant's Fortune cards?",
+        "Adventure Deck: Lost Key needs Cunning. Does it leave Vey's crew enough turns to get Gus to the north edge?"
       ],
       "license": "Shared for free, personal use.",
       "file": "night-shift/scenario.json",
@@ -1940,7 +1950,8 @@
         "Does the Crew ever walk away, or is the vault always worth the risk?",
         "Is Probable Cause too restrictive for the LAPD in turns 1 and 2?",
         "Does the Rifle on Sheet Metal twist change the Crew's plan?",
-        "Does anyone on the Crew claim the Night Guard, given it ends Probable Cause?"
+        "Does anyone on the Crew claim the Night Guard, given it ends Probable Cause?",
+        "Adventure Deck: Heavy Barrier needs Might, and a failure wipes progress. Does it make the Crew walk away more often?"
       ],
       "license": "Shared for free, personal use.",
       "art": "precious-metals/art.jpg",
@@ -2123,7 +2134,8 @@
         "Does the LAPD have enough reason to go in, or do they wait at the fence?",
         "Do four Shooters give the Crew a real fight after Counter-Ambush?",
         "Does anyone take the Lot Lights, and does it change who hides?",
-        "Does the second car on Turn 3 hurt both sides fairly?"
+        "Does the second car on Turn 3 hurt both sides fairly?",
+        "Adventure Deck: Back-Alley Deal makes the open ground round the bag perilous on a failure. Does anyone try twice?"
       ],
       "license": "Shared for free, personal use.",
       "art": "payoff-at-the-drive-in/art.jpg",
@@ -2322,7 +2334,8 @@
         "Can the Crew reach the getaway car before the twist, and should it be able to?",
         "Does Fire and Movement get used, or is it simpler to just run?",
         "Is the Bystander rule worth the LAPD's attention?",
-        "Is 5 points for the duffels the right size against the LAPD's scoring?"
+        "Is 5 points for the duffels the right size against the LAPD's scoring?",
+        "Adventure Deck: If the duffels are dropped, can the Crew pass Show of Strength under fire, or are they lost for good?"
       ],
       "license": "Shared for free, personal use.",
       "art": "far-east-national/art.jpg",
@@ -2496,7 +2509,8 @@
       "focus": [
         "Can the Judges cross the floor at all when the clan picks the lanes, or is it too punishing?",
         "Is the Camera Relay too strong for whoever takes it first?",
-        "Do the corrupt Judges arriving behind the Judges feel fair with one turn of warning?"
+        "Do the corrupt Judges arriving behind the Judges feel fair with one turn of warning?",
+        "Adventure Deck: Kay needs 2 successes with Might only. Does that favour the clan or the Judges?"
       ],
       "license": "Shared for free, personal use.",
       "art": "level-76/art.jpg",
@@ -2650,7 +2664,8 @@
         "Do the Judges keep the game moving, or do they wreck whoever grabs the truck first?",
         "Is losing a point for hitting a Judge enough to stop leagues fighting them?",
         "Is the Pirate Broadcast too strong for the league that takes it?",
-        "Does the game work as well with two players as with three?"
+        "Does the game work as well with two players as with three?",
+        "Adventure Deck: Do the Judges arrive before anyone can pass 3 successes at the Armoury Truck?"
       ],
       "license": "Shared for free, personal use.",
       "art": "block-war/art.jpg",
@@ -2827,7 +2842,8 @@
         "Can the Judges keep up with one clone a turn, or does Rico snowball?",
         "Is a Judge on the console too strong a counter to the twist?",
         "Does Technician Voss swing the game too much either way?",
-        "Is smashing a vat worth an action next to fighting?"
+        "Is smashing a vat worth an action next to fighting?",
+        "Adventure Deck: If the Judges need 3 successes for the Master Console, do the clones get out of hand first?"
       ],
       "license": "Shared for free, personal use.",
       "art": "janus-rising/art.jpg",
@@ -3012,7 +3028,8 @@
       "focus": [
         "Does Live Yard push characters off the bays, or do they risk it?",
         "Is the Night Operator worth claiming before Turn 4?",
-        "Does the Protection Trip at 12\" line-of-sight favour the side that holds the control house?"
+        "Does the Protection Trip at 12\" line-of-sight favour the side that holds the control house?",
+        "Adventure Deck: Is Forced Shutdown (3 successes) too slow for the Master Breaker, even with the Switching Orders bonus?"
       ],
       "license": "Shared for free, personal use.",
       "art": "brownout/art.jpg",
@@ -3170,7 +3187,8 @@
       "focus": [
         "Is Major Crimes arriving at the end of Turn 1 too big a penalty?",
         "Does the Shift Supervisor get claimed before the Time Lock lifts?",
-        "Does the Lockdown trap the crew in the Count Room, or do they leave first?"
+        "Does the Lockdown trap the crew in the Count Room, or do they leave first?",
+        "Adventure Deck: Is a Strange Box (3 successes, a failure wipes progress) on top of the Time Lock too much for the Vault?"
       ],
       "license": "Shared for free, personal use.",
       "art": "count-room/art.jpg",
@@ -3320,7 +3338,8 @@
       "focus": [
         "Do both leagues switch to the Real Load in time, or does it drive off?",
         "Are two Inside Men enough to make the sedan dangerous?",
-        "Does Panic in the Lanes keep characters hugging the cars, or is it ignored?"
+        "Does Panic in the Lanes keep characters hugging the cars, or is it ignored?",
+        "Adventure Deck: Is Remarkable Discovery (3 successes) possible at the sedan before it drives off at the end of Turn 6?"
       ],
       "license": "Shared for free, personal use.",
       "art": "gridlock/art.jpg",
@@ -3470,7 +3489,8 @@
       "focus": [
         "Does Witnesses make Turns 1 to 3 fun, or just slow?",
         "Does the Delivery Bag leave the table before anyone claims it?",
-        "Is the Regular worth 2 enough to pull Major Crimes away from the bar?"
+        "Is the Regular worth 2 enough to pull Major Crimes away from the bar?",
+        "Adventure Deck: Clue Fragment wipes progress on a failure. Do the Napkin Plans still change hands before closing time?"
       ],
       "license": "Shared for free, personal use.",
       "art": "last-call/art.jpg",
@@ -3604,7 +3624,8 @@
       "focus": [
         "Does Cover Identity give Omega Sector too easy a start, or does Security find them in time?",
         "Is the Snowfield too dangerous once the dogs are out, or is the walk to the van still possible?",
-        "Does anyone go for the Kennel Keys before Turn 3?"
+        "Does anyone go for the Kennel Keys before Turn 3?",
+        "Adventure Deck: Mysterious Code needs Cunning. Does Omega Sector still reach the south edge with the disk?"
       ],
       "license": "Shared for free, personal use.",
       "art": "the-khaled-reception/art.jpg",
@@ -3764,7 +3785,8 @@
       "focus": [
         "Does Omega Sector catch Aziz in the park, or does he usually reach the roof?",
         "Is the Pager's control of Aziz's move too strong for whoever holds it?",
-        "Once the Elevator Key is held, is the roof still reachable for the other league?"
+        "Once the Elevator Key is held, is the roof still reachable for the other league?",
+        "Adventure Deck: Aziz needs 2 successes with Might while he moves every turn. Does anyone catch him before the roof?"
       ],
       "license": "Shared for free, personal use.",
       "art": "horsepower/art.jpg",
@@ -3924,7 +3946,8 @@
       "focus": [
         "Does Crimson Jihad win with Armed and Ready too early, before Omega Sector can react?",
         "Is the Harrier strong enough to matter, or too strong around the edges?",
-        "Does the helicopter corner choice change who wins after Turn 3?"
+        "Does the helicopter corner choice change who wins after Turn 3?",
+        "Adventure Deck: Dana needs 3 successes at the end of a perilous jib. Can both leagues make a second attempt?"
       ],
       "license": "Shared for free, personal use.",
       "art": "top-of-the-crane/art.jpg",
@@ -4084,7 +4107,8 @@
       "focus": [
         "Does the spill grow too fast or too slow?",
         "Does the Crew go for Burn It, and is it too easy?",
-        "Is the Works Truck Extinguisher worth the trip up the bank?"
+        "Is the Works Truck Extinguisher worth the trip up the bank?",
+        "Adventure Deck: The Strongbox needs Might, and a failure wipes progress. Can anyone take it before the diesel ignites?"
       ],
       "license": "Shared for free, personal use.",
       "art": "low-water/art.jpg",
@@ -4269,7 +4293,8 @@
       "focus": [
         "Does the Control Tower decide the game too often?",
         "Is 4\" a turn the right speed for the carrier?",
-        "Does anyone use the Customs Hold Order to keep the ship in?"
+        "Does anyone use the Customs Hold Order to keep the ship in?",
+        "Adventure Deck: Can anyone pass the Strange Box (3 successes) before the carrier reaches the ship, given that a failure wipes progress?"
       ],
       "license": "Shared for free, personal use.",
       "art": "berth-forty-one/art.jpg",
@@ -4477,7 +4502,8 @@
       "focus": [
         "Does the Crew carry the Device, or leave it on the pillar?",
         "Is the Detonator Pager too strong for the Crew?",
-        "Does the twist on Turn 2 come too early?"
+        "Does the twist on Turn 2 come too early?",
+        "Adventure Deck: Complex Apparatus makes the Device's area perilous on a failure. Does the Law still have time to defuse it?"
       ],
       "license": "Shared for free, personal use.",
       "art": "level-three/art.jpg",
@@ -4679,7 +4705,8 @@
         "Do the two early LAPD characters have something useful to do before the Twist?",
         "Is the Crew gone before the LAPD league can reach them?",
         "Is the Dispatch Radio worth the detour for one extra turn?",
-        "Does doubling the knockout points after the Twist change how the Crew retreats?"
+        "Does doubling the knockout points after the Twist change how the Crew retreats?",
+        "Adventure Deck: Can the Crew pass 2 successes for the Bonds and reach the edge before the rest of the LAPD arrive?"
       ],
       "license": "Shared for free, personal use.",
       "art": "response-time/art.jpg",
@@ -4860,7 +4887,8 @@
       "focus": [
         "Can Wick reach the vault by Turn 4?",
         "Are the Jerry Cans worth the detour?",
-        "Is 3 victory points enough for the vault?"
+        "Is 3 victory points enough for the vault?",
+        "Adventure Deck: Does System Failure's perilous area, created on a failure, stop Wick's Circle reaching the vault again?"
       ],
       "license": "Shared for free, personal use.",
       "art": "burn-the-vault/art.jpg",
@@ -5009,7 +5037,8 @@
       "focus": [
         "Does the Leader get away too easily with the Pilot?",
         "Is Out of Ammunition too late to matter?",
-        "Does the SUV decide the game?"
+        "Does the SUV decide the game?",
+        "Adventure Deck: Does seeing the Helicopter's challenge from Turn 1 make the Bratva Leader's escape too safe?"
       ],
       "license": "Shared for free, personal use.",
       "art": "rain-on-the-pier/art.jpg",
@@ -5150,7 +5179,8 @@
       "focus": [
         "Is the trip back too long after a late claim?",
         "Does Lights Out favour the defender too much?",
-        "Do the tunnels get used?"
+        "Do the tunnels get used?",
+        "Adventure Deck: With 2 successes needed for Gianna, does the Marked Man have enough turns left to escape?"
       ],
       "license": "Shared for free, personal use.",
       "art": "coronation-in-the-catacombs/art.jpg",
@@ -5300,7 +5330,8 @@
       "focus": [
         "Are two Contract Takers per turn too many?",
         "Can the doors simply be blocked by bodies?",
-        "Do players use the Turn 4 window?"
+        "Do players use the Turn 4 window?",
+        "Adventure Deck: Turns 4 and 6 are the only chances at the Train Doors. Is 2 successes fair to the Wick Leader?"
       ],
       "license": "Shared for free, personal use.",
       "art": "the-last-train/art.jpg",
@@ -5433,7 +5464,8 @@
       "focus": [
         "Does Santino reach the doors on Turn 3 too often?",
         "Is the extra Dodge die enough to feel like mirrors?",
-        "Does anyone go for the Marker?"
+        "Does anyone go for the Marker?",
+        "Adventure Deck: Does a perilous area at the North Doors after one failure finish the Camorra Leader's chances?"
       ],
       "license": "Shared for free, personal use.",
       "art": "hall-of-mirrors/art.jpg",
@@ -5622,7 +5654,8 @@
       "focus": [
         "Is Ernest worth claiming?",
         "Does the High Table win too often by default?",
-        "Is Turn 1 protection enough?"
+        "Is Turn 1 protection enough?",
+        "Adventure Deck: Hidden Compartment needs Finesse, and a failure wipes progress. Does Wick's Circle find the book in time?"
       ],
       "license": "Shared for free, personal use.",
       "art": "shelf-life/art.jpg",
@@ -5764,7 +5797,8 @@
       "focus": [
         "Is the walk to the west gate fair?",
         "Is Berrada's shield too strong early?",
-        "When does the High Table use its reserve?"
+        "When does the High Table use its reserve?",
+        "Adventure Deck: Puzzling Advice needs Cunning. Can Wick's Circle pass it and still reach the gate by Turn 6?"
       ],
       "license": "Shared for free, personal use.",
       "art": "two-dogs-in-casablanca/art.jpg",
@@ -5905,7 +5939,8 @@
       "focus": [
         "Are the armoured High Table characters too tough?",
         "Do the Rounds get claimed every game?",
-        "Is the Service Lift too swingy?"
+        "Is the Service Lift too swingy?",
+        "Adventure Deck: Show of Strength makes the Glass Room's area perilous on a failure. Does the fight for it stall?"
       ],
       "license": "Shared for free, personal use.",
       "art": "the-glass-room/art.jpg",
@@ -6070,7 +6105,8 @@
       "focus": [
         "Can Wick claim Killa before the guards arrive?",
         "Is the dance floor rule too protective?",
-        "Does the High Table just sit on the stairs?"
+        "Does the High Table just sit on the stairs?",
+        "Adventure Deck: Menacing Brute needs 2 successes with Might only. Is that fair when claiming Killa wins the game?"
       ],
       "license": "Shared for free, personal use.",
       "art": "heaven-and-hell/art.jpg",
@@ -6211,7 +6247,8 @@
       "focus": [
         "Is the roadway too deadly?",
         "Does the Radio Voice decide the game?",
-        "Is Turn 4 the right opening turn?"
+        "Is Turn 4 the right opening turn?",
+        "Adventure Deck: Is 2 successes for the Road North fair, given how few turns the Wick Leader has to try?"
       ],
       "license": "Shared for free, personal use.",
       "art": "round-the-arc/art.jpg",
@@ -6363,7 +6400,8 @@
         "Is the two-free-pairs headache too cheap or too harsh?",
         "Are four starting cards right for the Resistance?",
         "Can disguised aliens win without ever attacking?",
-        "Is the south exit too close to the plot points?"
+        "Is the south exit too close to the plot points?",
+        "Adventure Deck: Does a visible challenge of 2 successes with any skill let the Resistance grab the lenses too early?"
       ],
       "license": "Shared for free, personal use.",
       "art": "justiceville/art.jpg",
@@ -6522,7 +6560,8 @@
         "Does the Resistance reach the roof often enough?",
         "Is the Security Pass worth going for, or do players wait for Turn 3?",
         "Do contact lenses make Part 2 too easy?",
-        "Does Backup Lands change the alien plan?"
+        "Does Backup Lands change the alien plan?",
+        "Adventure Deck: Does a perilous Transmitter after one failure give the Aliens too much help?"
       ],
       "license": "Shared for free, personal use.",
       "art": "cable-54/art.jpg",
@@ -6680,7 +6719,8 @@
       "focus": [
         "Is the partisan fire in the centre too punishing?",
         "Does the Twist trap the Empire too often?",
-        "Is Bodhi reachable by both sides on Turn 2?"
+        "Is Bodhi reachable by both sides on Turn 2?",
+        "Adventure Deck: Is Secret Rendezvous (3 successes) too hard inside the partisans' fire zone?"
       ],
       "license": "Shared for free, personal use.",
       "art": "holy-city/art.jpg",
@@ -6839,7 +6879,8 @@
       "focus": [
         "Is the platform too easy for the Empire to hold?",
         "Is Sniper's Ridge too strong?",
-        "Do two bridges create enough routes?"
+        "Do two bridges create enough routes?",
+        "Adventure Deck: Can either side pass The Brain (3 successes) for Galen before the bombing run?"
       ],
       "license": "Shared for free, personal use.",
       "art": "rain-on-eadu/art.jpg",
@@ -7021,7 +7062,8 @@
       "focus": [
         "Do the two starting Rebels reach the Tape too fast?",
         "Do the reserve guards seal the door too hard?",
-        "Does the beach team matter to either side?"
+        "Does the beach team matter to either side?",
+        "Adventure Deck: Is Remarkable Discovery (3 successes) reachable for the Rebels once Lockdown starts?"
       ],
       "license": "Shared for free, personal use.",
       "art": "the-citadel-vault/art.jpg",
@@ -7187,7 +7229,8 @@
       "focus": [
         "Can the Rebels finish three jobs by Turn 7?",
         "Can the Empire simply sit on the Dish?",
-        "Does Krennic's Override earn its place?"
+        "Does Krennic's Override earn its place?",
+        "Adventure Deck: After two gates, is Complex Apparatus with its perilous area too much for the Rebels by Turn 7?"
       ],
       "license": "Shared for free, personal use.",
       "file": "the-master-switch/scenario.json",
@@ -7342,7 +7385,8 @@
       "feedback": 0,
       "focus": [
         "Is the Pass worth the detour?",
-        "Does the Twist punish the side holding the deck?"
+        "Does the Twist punish the side holding the deck?",
+        "Adventure Deck: Sophisticated Device needs 3 successes and gets harder on every failure. Does anyone ever claim the Tiger?"
       ],
       "license": "Shared for free, personal use.",
       "art": "the-tiger-of-monte-carlo/art.jpg",
@@ -7490,7 +7534,8 @@
       "feedback": 0,
       "focus": [
         "Do the stacks leave enough firing lanes?",
-        "Is Mishkin's bonus point too much?"
+        "Is Mishkin's bonus point too much?",
+        "Adventure Deck: Is Secret Rendezvous (3 successes) for Natalya worth it, or do both sides just collect the minors?"
       ],
       "license": "Shared for free, personal use.",
       "art": "the-st-petersburg-archive/art.jpg",
@@ -7646,7 +7691,8 @@
       "feedback": 0,
       "focus": [
         "Is the Countdown enough pressure?",
-        "Does the moving tank change the game?"
+        "Does the moving tank change the game?",
+        "Adventure Deck: Heavy Barrier needs Might, and a failure wipes progress. Is the Sealed Carriage taken before the Countdown?"
       ],
       "license": "Shared for free, personal use.",
       "art": "the-missile-train/art.jpg",
@@ -7810,7 +7856,8 @@
       "feedback": 0,
       "focus": [
         "Can MI6 finish two jobs by Turn 7?",
-        "Can Janus simply sit on the gantry?"
+        "Can Janus simply sit on the gantry?",
+        "Adventure Deck: The Antenna needs 3 successes, and a failure makes its area perilous. Can MI6 still win by Turn 7?"
       ],
       "license": "Shared for free, personal use.",
       "art": "the-cradle/art.jpg",
@@ -7951,7 +7998,8 @@
       "feedback": 0,
       "focus": [
         "Is 6 turns enough for MI6 to reach the vault?",
-        "Is one player's holding pattern too strong?"
+        "Is one player's holding pattern too strong?",
+        "Adventure Deck: The Device needs only 2 successes and wins at once. Does the game end too early?"
       ],
       "license": "Shared for free, personal use.",
       "art": "operation-grand-slam/art.jpg",
@@ -8095,7 +8143,8 @@
       "feedback": 0,
       "focus": [
         "Is a two-model league enough for five plot points?",
-        "Does a Leader knock-out end it too early?"
+        "Does a Leader knock-out end it too early?",
+        "Adventure Deck: Missing Parts allows any skill. Is the Golden Gun claimed so early that the rest of the funhouse is ignored?"
       ],
       "license": "Shared for free, personal use.",
       "art": "one-golden-bullet/art.jpg",
@@ -8271,7 +8320,8 @@
       "feedback": 0,
       "focus": [
         "Is holding M for 7 turns too easy?",
-        "Do two gangs overwhelm the house?"
+        "Do two gangs overwhelm the house?",
+        "Adventure Deck: Persuasive Argument uses Cunning or Might. Is M too easy for Silva now that he can see what he needs?"
       ],
       "license": "Shared for free, personal use.",
       "art": "last-stand-at-skyfall/art.jpg",
@@ -8422,7 +8472,8 @@
       "feedback": 0,
       "focus": [
         "Is the run home too easy with a fast car?",
-        "Do the road hazards slow vehicles enough?"
+        "Do the road hazards slow vehicles enough?",
+        "Adventure Deck: Lost Key needs Cunning, and a failure wipes progress. Does the Access Card stay in the road too long?"
       ],
       "license": "Shared for free, personal use.",
       "art": "the-mountain-road/art.jpg",
@@ -8585,7 +8636,8 @@
         "Is five points for a clean buy worth chasing?",
         "Do the no-attack turns drag?",
         "How often does Vice blow cover before turn 4, and is it ever worth avoiding plot points to keep it?",
-        "Can the Cartel do anything useful while cover holds?"
+        "Can the Cartel do anything useful while cover holds?",
+        "Adventure Deck: Do visible challenges make A Clean Buy (5 victory points) too easy for Vice to plan?"
       ],
       "license": "Shared for free, personal use.",
       "art": "the-marina-buy/art.jpg",
@@ -8728,7 +8780,8 @@
         "Does the Wandering major escape brawlers too easily?",
         "Is three turns without guns right?",
         "Is the Sound Booth worth a trip?",
-        "Does holding the Bartender decide who gets the Middleman?"
+        "Does holding the Bartender decide who gets the Middleman?",
+        "Adventure Deck: Formal Introduction (3 successes) moves the Middleman on a failure. Does anyone claim him by Turn 6?"
       ],
       "license": "Shared for free, personal use.",
       "art": "neon-nights/art.jpg",
@@ -8871,7 +8924,8 @@
         "Is the Ferrari too strong?",
         "Does the Pilot delay matter?",
         "Does the carrier escape more than half the time? If so, cut its move to 6\".",
-        "Does the wording on picking up a dropped Shipment cause arguments?"
+        "Does the wording on picking up a dropped Shipment cause arguments?",
+        "Adventure Deck: How often is the Shipment dropped, and can Vice then pass 2 successes with Might to take it?"
       ],
       "license": "Shared for free, personal use.",
       "art": "the-airstrip-run/art.jpg",
@@ -9030,7 +9084,8 @@
         "Can the Cartel get the case and run too easily on turn 3?",
         "Is the Gate Control too strong for Vice?",
         "Is arresting Calderone achievable?",
-        "How often does Calderone get out, and on which turn?"
+        "How often does Calderone get out, and on which turn?",
+        "Adventure Deck: Hidden Compartment wipes progress on a failure. Does the Passport Case still open in time for Calderone to run?"
       ],
       "license": "Shared for free, personal use.",
       "art": "calderones-villa/art.jpg",
@@ -9180,7 +9235,8 @@
       "focus": [
         "Do the Crazies pull their weight or just stall the game?",
         "Is gating the Bracelet behind a minor enough to stop a rush?",
-        "Does holding the Manhole decide the game?"
+        "Does holding the Manhole decide the game?",
+        "Adventure Deck: Is Heavy Barrier (2 successes with Might) too hard for the Manhole, compared with the Radio at 1?"
       ],
       "license": "Shared for free, personal use.",
       "art": "glider-down/art.jpg",
@@ -9330,7 +9386,8 @@
       "focus": [
         "Is Maggie's Trust too strong a shortcut?",
         "Is the map bonus worth splitting your crew for?",
-        "Does the late gunman change anything?"
+        "Does the late gunman change anything?",
+        "Adventure Deck: Brain needs 3 successes. Does that make Maggie's Trust the obvious first target?"
       ],
       "license": "Shared for free, personal use.",
       "art": "the-library/art.jpg",
@@ -9472,7 +9529,8 @@
       "focus": [
         "Is the fight over too fast to matter?",
         "Is Snake's side helpless without him?",
-        "Do players use the Bell?"
+        "Do players use the Bell?",
+        "Adventure Deck: The President needs 3 successes. Are the Keys, which skip his peril, now the first thing everyone wants?"
       ],
       "license": "Shared for free, personal use.",
       "art": "the-ring/art.jpg",
@@ -9622,7 +9680,8 @@
       "focus": [
         "How often does the President get over the wall?",
         "Is the Winch a fair gate or a dead end?",
-        "Are the minefields too punishing for the Duke's chase?"
+        "Are the minefields too punishing for the Duke's chase?",
+        "Adventure Deck: Is it worth using the deck when the President and the Tape start held, or do their cards never come up?"
       ],
       "license": "Shared for free, personal use.",
       "art": "69th-street-bridge/art.jpg",
@@ -9803,7 +9862,8 @@
       "focus": [
         "Do 4 vampires and the Queen wipe out both leagues?",
         "Is Turn 3 or 4 the better reveal?",
-        "Does anyone risk recruiting a patron?"
+        "Does anyone risk recruiting a patron?",
+        "Adventure Deck: Do the two Horror cards add dread, or do they punish a league already facing the vampires?"
       ],
       "license": "Shared for free, personal use.",
       "art": "open-till-sunrise/art.jpg",
@@ -9989,7 +10049,8 @@
       "focus": [
         "Is the Night Club too crowded once the vampires turn?",
         "Do the Alleyway chokes stall anyone?",
-        "Is Turn 3 or 4 the better reveal?"
+        "Is Turn 3 or 4 the better reveal?",
+        "Adventure Deck: Does the Horror card on the Courier's Case balance its easy challenge and 2 victory points?"
       ],
       "license": "Shared for free, personal use.",
       "art": "open-till-sunrise-neon/art.jpg",
@@ -10263,7 +10324,8 @@
       "focus": [
         "Do the room doors make the Judges' dash too predictable?",
         "Can the Judges cross the floor at all when the clan picks the lanes, or is it too punishing?",
-        "Is the Camera Relay too strong for whoever takes it first?"
+        "Is the Camera Relay too strong for whoever takes it first?",
+        "Adventure Deck: Kay needs 2 successes with Might only. Does that favour the clan or the Judges?"
       ],
       "license": "Shared for free, personal use.",
       "art": "level-76-tenfold/art.jpg",
@@ -10480,7 +10542,8 @@
       "focus": [
         "Do solid card room walls let the High Table hold the doors too easily?",
         "Can Wick claim Killa before the guards arrive?",
-        "Is the dance floor rule too protective?"
+        "Is the dance floor rule too protective?",
+        "Adventure Deck: Menacing Brute needs 2 successes with Might only. Is that fair when claiming Killa wins the game?"
       ],
       "license": "Shared for free, personal use.",
       "art": "heaven-and-hell-tenfold/art.jpg",
@@ -10673,7 +10736,8 @@
       "focus": [
         "Does one door each make the side rooms too easy to hold?",
         "Can the Judges keep up with one clone a turn, or does Rico snowball?",
-        "Is a Judge on the console too strong a counter to the twist?"
+        "Is a Judge on the console too strong a counter to the twist?",
+        "Adventure Deck: If the Judges need 3 successes for the Master Console, do the clones get out of hand first?"
       ],
       "license": "Shared for free, personal use.",
       "art": "janus-rising-tenfold/art.jpg",
@@ -10899,7 +10963,8 @@
       "focus": [
         "Does the east door let the Empire reach the Tape too fast?",
         "Do the two starting Rebels reach the Tape too fast?",
-        "Do the reserve guards seal the door too hard?"
+        "Do the reserve guards seal the door too hard?",
+        "Adventure Deck: Is Remarkable Discovery (3 successes) reachable for the Rebels once Lockdown starts?"
       ],
       "license": "Shared for free, personal use.",
       "art": "the-citadel-vault-tenfold/art.jpg",
@@ -11076,7 +11141,8 @@
       "focus": [
         "Does the service corridor let the High Table block the exit too easily?",
         "Can the High Table simply wall off the service door during the truce?",
-        "Is breaking the truce ever worth it?"
+        "Is breaking the truce ever worth it?",
+        "Adventure Deck: Does a perilous area at the Way Out after one failure decide the game, since only the Wick Leader may try?"
       ],
       "license": "Shared for free, personal use.",
       "art": "deconsecrated-tenfold/art.jpg",
@@ -11302,7 +11368,8 @@
         "Does the truce last long enough to matter? Note the turn it ends.",
         "Does anyone hold the Pump Room Valve before the end of Turn 3?",
         "Is the Wire still easy enough to reach after the pool fills?",
-        "Do both leagues want the Motel Register, or only the one that is losing?"
+        "Do both leagues want the Motel Register, or only the one that is losing?",
+        "Adventure Deck: Clue Fragment wipes progress on a failure. Is the Wire usually still in the pool when it fills?"
       ],
       "license": "Shared for free, personal use.",
       "file": "the-body-in-the-pool/scenario.json",
@@ -11463,7 +11530,8 @@
         "How many cards did each player bid? Is a bid of 0 ever right?",
         "Is skipping the peril worth what the winner paid?",
         "Does Paddle 12 decide the auction too often?",
-        "Do Turns 1 and 2 have enough to do with no fighting?"
+        "Do Turns 1 and 2 have enough to do with no fighting?",
+        "Adventure Deck: Do the Fortune cards won and lost on Scenario cards before the hammer falls change how people bid?"
       ],
       "license": "Shared for free, personal use.",
       "file": "going-twice/scenario.json",
@@ -11624,7 +11692,8 @@
         "Can both leagues get to the float by Turn 3?",
         "Is the Marshal's Radio too strong for the Crew, who start nearer to it?",
         "Do the firecrackers change what people do, or are they just noise?",
-        "Is the Satchel still worth taking after the float catches fire?"
+        "Is the Satchel still worth taking after the float catches fire?",
+        "Adventure Deck: Can a character stay with the moving float long enough to pass 3 successes for the Satchel?"
       ],
       "license": "Shared for free, personal use.",
       "file": "firecracker-street/scenario.json",
@@ -11785,7 +11854,8 @@
         "Is one turn of warning enough, too much or too little?",
         "Does anyone go for the Jack Controls, or is it too far out of the way?",
         "Can the Wall Safe be reached before the Living Room can fall?",
-        "Is it clear what happens to people and plot points when a section goes?"
+        "Is it clear what happens to people and plot points when a section goes?",
+        "Adventure Deck: Does the Living Room fall before anyone can pass the Strange Box for the Wall Safe?"
       ],
       "license": "Shared for free, personal use.",
       "file": "on-stilts/scenario.json",
@@ -11954,7 +12024,8 @@
         "Does Annie end up stuck in a corner, and is that fun or frustrating?",
         "Is it fair to need a minor plot point before attempting her?",
         "How often does she reach Gate 9?",
-        "Is it easy to work out which way she runs?"
+        "Is it easy to work out which way she runs?",
+        "Adventure Deck: Suspicious Stranger moves Annie on a failure, on top of her own movement. Is that fun or just frustrating?"
       ],
       "license": "Shared for free, personal use.",
       "file": "last-bus-out/scenario.json",
@@ -12116,7 +12187,8 @@
         "Which culprit did you face, and was he too hard or too easy?",
         "Are the two extra Fortune cards for a right name noticeable?",
         "Does anyone hold the Stunt Driver long enough to matter?",
-        "How long does this game take with the extra characters?"
+        "How long does this game take with the extra characters?",
+        "Adventure Deck: The Fifth Name's card needs 2 successes with Might only. Can both leagues manage it while he is down?"
       ],
       "license": "Shared for free, personal use.",
       "file": "false-fronts/scenario.json",

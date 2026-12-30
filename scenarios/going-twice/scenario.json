@@ -134,7 +134,8 @@
         "How many cards did each player bid? Is a bid of 0 ever right?",
         "Is skipping the peril worth what the winner paid?",
         "Does Paddle 12 decide the auction too often?",
-        "Do Turns 1 and 2 have enough to do with no fighting?"
+        "Do Turns 1 and 2 have enough to do with no fighting?",
+        "Adventure Deck: Do the Fortune cards won and lost on Scenario cards before the hammer falls change how people bid?"
       ]
     },
     "map": {

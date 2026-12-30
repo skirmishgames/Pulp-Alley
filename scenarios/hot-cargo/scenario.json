@@ -114,7 +114,8 @@
         "Does the east league start too strong with the transport rolling toward it?",
         "Is the Traffic Control Box too strong while the crate is still aboard?",
         "Does a slow crate holder survive with two leagues hunting it?",
-        "Is 7 turns right for three leagues?"
+        "Is 7 turns right for three leagues?",
+        "Adventure Deck: Does the Strange Box (3 successes, a failure wipes progress) leave the crate aboard until the Fuel Fire?"
       ]
     },
     "map": {

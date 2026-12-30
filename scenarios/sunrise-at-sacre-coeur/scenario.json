@@ -120,7 +120,8 @@
         "Does the Runner make it to the doors, and how often?",
         "Is Bounty equal to the turn number too strong late in the game?",
         "Does Change of Heart make the trailing Hunter's game fun, or does it feel like losing?",
-        "Does the tumble rule come up often enough to matter?"
+        "Does the tumble rule come up often enough to matter?",
+        "Adventure Deck: Locked Door needs only 1 success. Is the Runner's win automatic once the Leader reaches the church?"
       ]
     },
     "map": {

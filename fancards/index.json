@@ -219,6 +219,16 @@
       "summary": "The printable clue deck for the Five Names campaign: five suspects, two dead ends and a Case Notes card for each player, on one double-sided sheet.",
       "guide": "#scenarios/guide/five-names",
       "added": "2026-12-30"
+    },
+    {
+      "id": "terminator-2",
+      "genres": ["Sci-Fi", "Action"],
+      "title": "Terminator 2",
+      "file": "fancards/terminator-2.json",
+      "author": "Ivan and Claude",
+      "theme": "Terminator 2",
+      "summary": "Sarah and John Connor and the T-800 against the T-1000, with the LAPD, SWAT, Pescadero staff, a bar full of bikers and the machines of the future war, built from the official Pulp Alley abilities with names to match.",
+      "added": "2026-12-30"
     }
   ]
 }

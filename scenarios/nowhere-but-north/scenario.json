@@ -1,0 +1,291 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Nowhere but North",
+    "author": "Ivan and Claude",
+    "tagline": "The truck does not get tired, it does not slow down, and it is right behind you.",
+    "setting": "Terminator 2: Judgment Day (1991)",
+    "terrainSet": "",
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ],
+    "version": "1.0",
+    "background": "Los Angeles hides its river in a concrete trench. The flood channel runs dead straight between sloping grey walls, with a skin of dirty water down the middle and a bridge every few hundred yards. It is a fine place for a boy to race a dirt bike after school. It is a terrible place to be chased, because there are only two directions, and one of them is full of truck.\n\nJohn Connor came down here to get away from a policeman with an empty face. The policeman took a tow truck from its driver and followed him over the wall. He has also used a dead officer's radio, so every patrol car in the valley now believes a boy has been kidnapped by the man who shot up a police station in 1984. They are coming down the ramps ahead, and they mean well.\n\nSarah Connor got out of Pescadero a night early. She has a machine she does not trust, a friend with a van full of guns, and about ten seconds. John's bike has just stalled between the bridge piers. Behind them all, ten tons of Freightliner drops into third gear.",
+    "hooks": [
+      "You are the Connors: reach John, stay ahead of the truck and get him out of the channel.",
+      "You are the police: a boy is in danger. Get him to the officer who called it in, and do not look too closely at that officer."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "The Connors deploy within 6\" of the south edge. The T-1000's league deploys within 6\" of the north edge, but the T-1000 himself starts off the table, driving the truck."
+    },
+    "turnLimit": "6",
+    "turnNote": "The road rolls at the end of Turns 2 and 4.",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "Build the 3' x 3' table as three separate sections, each 3' wide and 1' deep: front (north), middle and rear (south). Fix nothing across the joins, because the sections move. If you have no loose boards, see The Road Rolls for the mat version. The sloping banks along the west and east edges and the rubble are difficult. The standing water is perilous. The two bridge piers, the wrecked car and the dumped van block line-of-sight and movement. Steam from the storm drain is obscuring. The bridge piers in the middle section are the centrepiece: John is stalled between them, and they are the only solid cover near him. Put the tow truck model just off the south edge.",
+      "plotPoints": "Place all five openly, as shown on the map. Each one stands on its section and travels with it when the road rolls.",
+      "rewards": "Shuffle 5 Reward cards."
+    },
+    "adventureDeck": {
+      "stack": "named",
+      "note": "When the road rolls, a Scenario card beside an unheld plot point travels with that plot point."
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "John Connor",
+        "text": "Ten years old, one stalled dirt bike and the whole future riding on him. He is a plot point here, so leave his character card out of both leagues. A character holding John moves no more than 8\" per activation. Worth 3 victory points: see Who Has the Boy.",
+        "peril": "Headlights fill the channel and the horn is shaking dust off the bridge. John has seen one policeman try to kill him today, and he is swinging a wrench at everyone.",
+        "challenge": "Get the boy off the bike and make him believe you, while he kicks at a dead engine and the truck gets louder.",
+        "card": 9,
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Harley",
+        "text": "A big black motorcycle lying on its side, engine still running. Its holder may move up to 16\" per activation, and ignores the 8\" limit for holding John. Worth 1 victory point.",
+        "peril": "The back wheel is still spinning flat out, and the bike is walking itself round in circles like a dog after its tail.",
+        "challenge": "Kill the throttle, heave the thing upright and kick it into gear before somebody lines up a shot.",
+        "card": 11,
+        "tags": [],
+        "reward": "",
+        "x": 29,
+        "y": 17
+      },
+      {
+        "kind": "minor",
+        "name": "Flood Control Plans",
+        "text": "A county map case, with every service tunnel marked in red. While your league holds it, your characters automatically pass the peril for being left behind when the road rolls. Worth 1 victory point.",
+        "peril": "The case is wedged under a storm grate, and something upstream has just opened. Cold water is climbing over your boots.",
+        "challenge": "Work the case out through the bars and find the page you need before the ink runs.",
+        "card": 26,
+        "tags": [],
+        "reward": "",
+        "x": 7,
+        "y": 17
+      },
+      {
+        "kind": "minor",
+        "name": "The Sluice Keeper",
+        "text": "A county worker who came down to check a gate and is having a very bad day. Once, at the start of any turn, the league holding him may have him open the sluice: until the end of that turn, the whole width of one section, chosen by that league, is difficult. Worth 1 victory point.",
+        "peril": "He is hiding behind the wrecked car with a flare gun, and he has decided that everybody is with the truck.",
+        "challenge": "Convince him you are the lesser evil, and get the gate codes out of him before he bolts for the ladder.",
+        "card": 8,
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 9
+      },
+      {
+        "kind": "minor",
+        "name": "Enrique's Duffel Bag",
+        "text": "It fell off the van on the way down the ramp, and it clanks. If the Connors hold it, they may once, right after the T-1000 names his action in the truck, open up on the cab: that action has no effect. If the police hold it, the Connors discard one random Fortune card when it is claimed. Worth 1 victory point.",
+        "peril": "One of the grenades inside has shaken loose from its pin, and it is rolling slowly back down the slope towards you.",
+        "challenge": "Sort the useful from the fatal, get the strap over your shoulder and go, because this end of the road is about to disappear.",
+        "card": 40,
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 26
+      }
+    ],
+    "rules": [
+      {
+        "name": "The Road Rolls",
+        "text": "At the end of Turns 2 and 4, the truck eats the rear section. Announce it at the start of those turns.\n\n1. Every character still touching the rear section is left behind. A standing character draws a Peril card. If they pass, they jump clear: place them on the middle section, touching its south side. If they fail, they are knocked out instead of taking hits. A character that is down on the rear section is knocked out. For a Gang, remove every model touching the rear section, with no peril. If two or fewer models remain, the Gang is knocked out as normal.\n2. A plot point held by a character who is knocked out this way stays on the rear section, where that character was.\n3. Pick up the rear section, with its terrain and any unheld plot points, and set it down as the new front section. The other two sections slide 12\" south with everything on them.\n\nOn a mat instead of loose boards: move everything on the front and middle sections 12\" south, and move the rear section's terrain and unheld plot points 24\" north."
+      },
+      {
+        "name": "Behind the Wheel",
+        "text": "In Turns 1 to 4 the T-1000 is in the truck. He is off the table, cannot be attacked or targeted, and uses none of his abilities. He still activates once per turn, and does one of these:\n\n- Swerve: choose the west, middle or east third of the rear section (12\" x 12\"). It is perilous until the end of the turn. He cannot choose the same third two turns in a row.\n- Police Radio: one other character in his league who has not activated this turn may move up to 3\" now.\n- Floor It (Turn 3 only): discard two Fortune cards. The road also rolls at the end of this turn."
+      },
+      {
+        "name": "Who Has the Boy",
+        "text": "The Connors win at once if, from Turn 5, a character holding John moves off the north edge.\n\nThe T-1000's league wins at once if, at the end of Turn 5 or later, the T-1000 is holding John, or is standing in contact with a character in his own league who is holding John.\n\nIf neither has happened by the end of Turn 6, score 3 victory points for John and 1 for each minor plot point your league holds. The most victory points wins. On a tie, the league holding John wins. If nobody holds him, the T-1000 wins, because it never stops."
+      },
+      {
+        "name": "Twist: Front Tire",
+        "text": "End of Turn 4. Roll the road first, then resolve this. A shotgun blast takes out the front tire, and the truck hits a bridge pier and blows up. The road never rolls again.\n\nPut the tow truck in the centre of the rear section, facing any direction. Move any character or plot point under it aside by the shortest distance. The wreck blocks line-of-sight and movement, and everything within 3\" of it is perilous for the rest of the game.\n\nThen the T-1000 walks out of the fire. Place him touching the wreck, at full Health. He activates as normal from Turn 5, and he ignores the perilous area around the wreck."
+      }
+    ],
+    "victory": "See Who Has the Boy: the Connors win by taking John off the north edge from Turn 5, and the T-1000 wins by reaching him.",
+    "award": "",
+    "notes": "Suggested leagues, four characters a side, 6 roster slots each. The Connors: Sarah Connor (Leader), T-800 (Sidekick), Enrique Salceda and Tim. The T-1000's league: T-1000 (Leader), SWAT Team Leader, SWAT Officers and LAPD Officers. All are in the Terminator 2 set.\n\nIn the film only John and the two Terminators are in the channel. Sarah, Enrique and the police are added here to make two full leagues.\n\nMoving more than 6\" means no action that turn, so every shot costs ground. The Connors start on the section that disappears first and should be off it by the end of Turn 2. The police start two sections clear, but they are heading towards the truck. Grabbing John early is good for either side and safe for neither: the Connors cannot leave before Turn 5, and the police have to keep him alive and close until the T-1000 arrives. Watch the Harley, because it is the only way to carry John at speed. Floor It is strong and expensive, so save cards for it. Unclaimed plot points on the rear section come round again at the front, so nothing is lost for good except people.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Is a failed peril when the road rolls too harsh as a knock-out?",
+        "Is the T-1000's player busy enough in Turns 1 to 4?",
+        "Two turns on foot: does the T-1000 reach John too often, or never?",
+        "Does Floor It get used, and is two Fortune cards the right price?",
+        "Is the Harley a must-have for the Connors?",
+        "Adventure Deck: do the Scenario cards suit the plot points, and is The Negotiator too hard for John?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "T-1000's league",
+          "w": 36,
+          "h": 6,
+          "x": 18,
+          "y": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "The Connors",
+          "w": 36,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "West bank",
+          "w": 3,
+          "h": 12,
+          "x": 1.5,
+          "y": 6
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "East bank",
+          "w": 3,
+          "h": 12,
+          "x": 34.5,
+          "y": 6
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "West bank",
+          "w": 3,
+          "h": 12,
+          "x": 1.5,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "East bank",
+          "w": 3,
+          "h": 12,
+          "x": 34.5,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "West bank",
+          "w": 3,
+          "h": 12,
+          "x": 1.5,
+          "y": 30
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "East bank",
+          "w": 3,
+          "h": 12,
+          "x": 34.5,
+          "y": 30
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Wrecked car",
+          "w": 6,
+          "h": 3,
+          "x": 24,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Standing water",
+          "w": 7,
+          "h": 4,
+          "x": 10,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Bridge pier",
+          "w": 2,
+          "h": 6,
+          "x": 12.5,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Bridge pier",
+          "w": 2,
+          "h": 6,
+          "x": 23.5,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Dumped van",
+          "w": 6,
+          "h": 3,
+          "x": 9,
+          "y": 29
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Rubble",
+          "w": 6,
+          "h": 4,
+          "x": 26,
+          "y": 28
+        },
+        {
+          "shape": "circle",
+          "kind": "obscuring",
+          "label": "Drain steam",
+          "w": 4,
+          "h": 4,
+          "x": 29,
+          "y": 8
+        }
+      ],
+      "extras": [
+        {
+          "label": "Section line",
+          "x": 6,
+          "y": 12
+        },
+        {
+          "label": "Section line",
+          "x": 6,
+          "y": 24
+        }
+      ]
+    },
+    "cards": [],
+    "id": "nowhere-but-north"
+  }
+}

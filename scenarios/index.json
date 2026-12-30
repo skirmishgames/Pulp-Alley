@@ -12485,6 +12485,192 @@
           }
         ]
       }
+    },
+    {
+      "id": "nowhere-but-north",
+      "title": "Nowhere but North",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Sci-Fi",
+        "Action"
+      ],
+      "theme": "Terminator 2",
+      "summary": "The truck does not get tired, it does not slow down, and it is right behind you.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-30",
+      "updated": "2026-12-30",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Is a failed peril when the road rolls too harsh as a knock-out?",
+        "Is the T-1000's player busy enough in Turns 1 to 4?",
+        "Two turns on foot: does the T-1000 reach John too often, or never?",
+        "Does Floor It get used, and is two Fortune cards the right price?",
+        "Is the Harley a must-have for the Connors?",
+        "Adventure Deck: do the Scenario cards suit the plot points, and is The Negotiator too hard for John?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "nowhere-but-north/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 29,
+            "y": 17
+          },
+          {
+            "kind": "minor",
+            "x": 7,
+            "y": 17
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 9
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 26
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 3,
+            "w": 36,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 33,
+            "w": 36,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 1.5,
+            "y": 6,
+            "w": 3,
+            "h": 12
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 34.5,
+            "y": 6,
+            "w": 3,
+            "h": 12
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 1.5,
+            "y": 18,
+            "w": 3,
+            "h": 12
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 34.5,
+            "y": 18,
+            "w": 3,
+            "h": 12
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 1.5,
+            "y": 30,
+            "w": 3,
+            "h": 12
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 34.5,
+            "y": 30,
+            "w": 3,
+            "h": 12
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 24,
+            "y": 8,
+            "w": 6,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "x": 10,
+            "y": 8,
+            "w": 7,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 12.5,
+            "y": 18,
+            "w": 2,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 23.5,
+            "y": 18,
+            "w": 2,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 9,
+            "y": 29,
+            "w": 6,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 26,
+            "y": 28,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "shape": "circle",
+            "kind": "obscuring",
+            "x": 29,
+            "y": 8,
+            "w": 4,
+            "h": 4
+          }
+        ]
+      }
     }
   ]
 }

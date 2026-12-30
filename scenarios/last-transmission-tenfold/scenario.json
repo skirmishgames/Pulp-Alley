@@ -7,14 +7,14 @@
     "author": "Ivan and Claude",
     "tagline": "It has been calling for forty years. Tonight something picks up.",
     "setting": "No Signal",
-    "terrainSet": "Tenfold Dungeon: Daedalus Station",
+    "terrainSet": "Tenfold Dungeon: Jungle Temple",
     "genres": [
       "Sci-Fi",
       "Jungle",
       "Action"
     ],
-    "version": "1.0",
-    "background": "The relay should have died with the colony. Instead the mast is lit from top to bottom and warm to the touch, and somebody has swept the steps. This is what brought the Long Shadow down. It was never a distress call. It is an invitation, and it has gone out every nine seconds for forty years.\n\nThe Rescue want it switched off before another ship follows it in. The Claim have worked out what a navy would pay for a transmitter that nothing can jam. Both plans begin the same way: somebody has to walk up to the mast and pull out the core. Beside it stands a machine twice the height of a man, with moss on its shoulders and its head bowed.\n\nThe storm has passed. The guns work again. Everyone here knows by now what happens to people who fire them.",
+    "version": "1.1",
+    "background": "The colonists built their relay inside the old temple, because the walls were already there. It should have died with them. Instead the mast is lit from top to bottom and warm to the touch, and somebody has swept the steps. This is what brought the Long Shadow down. It was never a distress call. It is an invitation, and it has gone out every nine seconds for forty years.\n\nThe Rescue want it switched off before another ship follows it in. The Claim have worked out what a navy would pay for a transmitter that nothing can jam. Both plans begin the same way: somebody has to walk up to the mast and pull out the core. Beside it stands a machine twice the height of a man, with moss on its shoulders and its head bowed.\n\nThe storm has passed. The guns work again. Everyone here knows by now what happens to people who fire them.",
     "hooks": [
       "You are the Rescue: shut it down and bring the core out, so nobody else follows it in.",
       "You are the Claim: one working relay core, one buyer, no questions."
@@ -32,7 +32,7 @@
     "rewards": "5 random Reward cards",
     "table": "3x3",
     "setup": {
-      "terrain": "Tenfold Dungeon: Daedalus Station, 3x3 mat. The relay station, half swallowed by jungle. Hangar Bay: North centre, the relay hall, with doors west and east and a large connecting door south. Emergency Corridor: Flush against the south wall of the Hangar Bay, doors west, east and south. Engineering: West, turned north to south, doors south and east. Maintenance: East, turned north to south, doors south and west. Control Room: South of the corridor, doors north and south. Clip on 12 doors as shown on the map. Two cable drums block line of sight and three patches of overgrowth are obscuring. The Hangar Bay floor becomes perilous after the twist.",
+      "terrain": "Tenfold Dungeon: Jungle Temple, 3x3 mat. The colonists bolted their relay into the heart of the old temple. The space between the rooms is open jungle floor. Ceremonial Chamber: North centre, the relay hall, with doors west and east and a gate south. Riddle Walk: Flush against the south wall of the Ceremonial Chamber, doors west, east and south. Sacrificial Chamber: West, doors south and east. Forgotten Garden: East, doors south and west. Glyph Room: South of the Riddle Walk, the caretaker's home, doors north and south. Clip on 12 doors, counting the gate, as shown on the map. Two fallen idols block line of sight and three patches of overgrowth are obscuring. The Ceremonial Chamber floor becomes perilous after the twist.",
       "plotPoints": "Place the plot points as shown on the map: the Relay Core north of centre, the Star Chart and the Caretaker on the way in, the Crystals to the west and the Tuning Key to the east. Stand the Sentinel 4\" north of the Relay Core. Any big droid, robot or statue will do.",
       "rewards": ""
     },
@@ -56,7 +56,7 @@
       {
         "kind": "minor",
         "name": "The Star Chart",
-        "text": "The list of everyone the relay has been calling, and one line of reply. Worth 2 victory points.\n\n**Peril:** The chart glows in the floor plates, and the plates are hot enough to smoke.\n**Challenge:** Copy the reply before the relay notices you reading it.",
+        "text": "The list of everyone the relay has been calling, and one line of reply. Worth 2 victory points.\n\n**Peril:** The chart is cut into the floor and glowing, and the stones are hot enough to smoke.\n**Challenge:** Copy the reply before the relay notices you reading it.",
         "peril": "",
         "challenge": "",
         "card": 31,
@@ -92,7 +92,7 @@
       {
         "kind": "minor",
         "name": "The Tuning Key",
-        "text": "The tool the builders used. While your league holds it, your attempts on the Relay Core add one Fortune die. Before the Sentinel activates, you may also discard one Fortune card to hold it still for that turn. Worth 1 victory point.\n\n**Peril:** The rack it hangs on is turning, with teeth, and has not been oiled since the colony died.\n**Challenge:** Time the gap, lift the key clear and work out which end is which.",
+        "text": "The tool the builders used. While your league holds it, your attempts on the Relay Core add one Fortune die. Before the Sentinel activates, you may also discard one Fortune card to hold it still for that turn. Worth 1 victory point.\n\n**Peril:** Vines have grown over the rack it hangs on, and one of them is not a vine.\n**Challenge:** Lift the key clear without disturbing what is coiled round it.",
         "peril": "",
         "challenge": "",
         "card": 21,
@@ -105,7 +105,7 @@
     "rules": [
       {
         "name": "The Sentinel",
-        "text": "The station's guard machine stands north of the Relay Core and sleeps until a character first attempts the Core. That turn and every turn after, it activates once both leagues have finished. It is a non-player character with Health d10, Brawl 3d10, Dodge 1d8, Might 3d10, Finesse 1d6 and Cunning 1d6, and it never shoots.\n\nIt hunts signals. Its target is the character holding the Relay Core. If nobody on the table holds it, its target is the closest character that shot this turn. With no target, it stays where it is. Unless engaged, it moves up to 6\" toward its target by the shortest clear path, going round other characters. Then it brawls one enemy it is touching, its target first. If it is knocked out, place it back in the Hangar Bay at the end of the next turn, awake."
+        "text": "The station's guard machine stands north of the Relay Core and sleeps until a character first attempts the Core. That turn and every turn after, it activates once both leagues have finished. It is a non-player character with Health d10, Brawl 3d10, Dodge 1d8, Might 3d10, Finesse 1d6 and Cunning 1d6, and it never shoots.\n\nIt hunts signals. Its target is the character holding the Relay Core. If nobody on the table holds it, its target is the closest character that shot this turn. With no target, it stays where it is. Unless engaged, it moves up to 6\" toward its target by the shortest clear path, going round other characters. Then it brawls one enemy it is touching, its target first. If it is knocked out, place it back in the Ceremonial Chamber at the end of the next turn, awake."
       },
       {
         "name": "Last One Out",
@@ -113,7 +113,7 @@
       },
       {
         "name": "Twist: Somebody Answers",
-        "text": "End of Turn 3. The relay gets its reply, and every hunter on the moon hears it. From Turn 4, each character that shoots, shoots back or places a burst encounters a peril at the end of that turn. The Hangar Bay floor also overloads: it is perilous for the rest of the game."
+        "text": "End of Turn 3. The relay gets its reply, and every hunter on the moon hears it. From Turn 4, each character that shoots, shoots back or places a burst encounters a peril at the end of that turn. The Ceremonial Chamber floor also overloads: it is perilous for the rest of the game."
       },
       {
         "name": "Campaign: Part 3 of 3",
@@ -121,12 +121,12 @@
       },
       {
         "name": "Walls and Doors",
-        "text": "Room walls block line of sight and cannot be crossed. Rooms are entered or left only through their clip-on doors, marked on the map. All doors start open and can be seen through. The Emergency Corridor is flush with the Hangar Bay, joined by a large door. The Sentinel uses doorways like everybody else."
+        "text": "Room walls block line of sight and cannot be crossed. Rooms are entered or left only through their clip-on doors, marked on the map. All doors start open and can be seen through. The Riddle Walk is flush with the Ceremonial Chamber, joined by a gate. The Sentinel uses doorways like everybody else."
       }
     ],
     "victory": "See Last One Out: most victory points at the end of Turn 6.",
     "award": "",
-    "notes": "Part 3 of the No Signal campaign. The Sentinel moves 6\" and the Core's holder can run 12\", so the machine is a clock and not a wall. It catches people who stop to fight. Until somebody touches the Core it is only scenery, so there is time to collect the Key or the Crystals first. After Turn 3 shooting costs you again, as it did in Dead Air. The Hangar Bay has three ways in: a league that covers only the corridor will watch the Core go out of a side door. For Star Wars, an Imperial Dark Trooper or a KX-series droid makes a good Sentinel.",
+    "notes": "Part 3 of the No Signal campaign. The Sentinel moves 6\" and the Core's holder can run 12\", so the machine is a clock and not a wall. It catches people who stop to fight. Until somebody touches the Core it is only scenery, so there is time to collect the Key or the Crystals first. After Turn 3 shooting costs you again, as it did in Dead Air. The Ceremonial Chamber has three ways in: a league that covers only the Riddle Walk will watch the Core go out of a side door. For Star Wars, an Imperial Dark Trooper or a KX-series droid makes a good Sentinel.",
     "playtest": {
       "status": "needs",
       "feedback": 0,
@@ -160,7 +160,7 @@
         {
           "shape": "rect",
           "kind": "building",
-          "label": "Hangar Bay",
+          "label": "Ceremonial Chamber",
           "w": 14.57,
           "h": 11.81,
           "x": 18,
@@ -169,7 +169,7 @@
         {
           "shape": "rect",
           "kind": "building",
-          "label": "Emergency Corridor",
+          "label": "Riddle Walk",
           "w": 11.57,
           "h": 3.54,
           "x": 18,
@@ -178,47 +178,47 @@
         {
           "shape": "rect",
           "kind": "building",
-          "label": "Engineering",
-          "w": 7.13,
-          "h": 11.57,
+          "label": "Sacrificial Chamber",
+          "w": 6.85,
+          "h": 6.85,
           "x": 5.5,
           "y": 15
         },
         {
           "shape": "rect",
           "kind": "building",
-          "label": "Maintenance",
+          "label": "Forgotten Garden",
           "w": 6.85,
-          "h": 11.42,
+          "h": 6.85,
           "x": 30.5,
           "y": 15
         },
         {
           "shape": "rect",
           "kind": "building",
-          "label": "Control Room",
-          "w": 3.54,
-          "h": 3.54,
+          "label": "Glyph Room",
+          "w": 7.13,
+          "h": 4.45,
           "x": 18,
           "y": 24
         },
         {
           "shape": "circle",
           "kind": "blocking",
-          "label": "Cable drum",
+          "label": "Fallen idol",
           "w": 2.5,
           "h": 2.5,
-          "x": 12.5,
-          "y": 24
+          "x": 11.8,
+          "y": 25.5
         },
         {
           "shape": "circle",
           "kind": "blocking",
-          "label": "Cable drum",
+          "label": "Fallen idol",
           "w": 2.5,
           "h": 2.5,
-          "x": 23.5,
-          "y": 24
+          "x": 24.2,
+          "y": 25.5
         },
         {
           "shape": "rect",
@@ -227,7 +227,7 @@
           "w": 7,
           "h": 3,
           "x": 18,
-          "y": 30
+          "y": 30.5
         },
         {
           "shape": "rect",
@@ -308,7 +308,7 @@
           "w": 2.4,
           "h": 1,
           "x": 5.5,
-          "y": 20.78
+          "y": 18.43
         },
         {
           "shape": "rect",
@@ -316,8 +316,8 @@
           "label": "",
           "w": 1,
           "h": 2.4,
-          "x": 9.06,
-          "y": 12
+          "x": 8.93,
+          "y": 13.5
         },
         {
           "shape": "rect",
@@ -326,7 +326,7 @@
           "w": 2.4,
           "h": 1,
           "x": 30.5,
-          "y": 20.71
+          "y": 18.43
         },
         {
           "shape": "rect",
@@ -335,7 +335,7 @@
           "w": 1,
           "h": 2.4,
           "x": 27.08,
-          "y": 12
+          "y": 13.5
         },
         {
           "shape": "rect",
@@ -344,7 +344,7 @@
           "w": 2.4,
           "h": 1,
           "x": 18,
-          "y": 25.77
+          "y": 26.22
         },
         {
           "shape": "rect",
@@ -353,7 +353,7 @@
           "w": 2.4,
           "h": 1,
           "x": 18,
-          "y": 22.23
+          "y": 21.78
         }
       ],
       "extras": [

@@ -12321,6 +12321,170 @@
         "note": "Always last, after two locations."
       },
       "art": "false-fronts/art.jpg"
+    },
+    {
+      "id": "white-coats",
+      "title": "White Coats",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Espionage",
+        "Action"
+      ],
+      "theme": "James Bond",
+      "summary": "Everyone here is a doctor. One or two of them even went to medical school.",
+      "players": "1 or 2",
+      "modes": [
+        "Co-op",
+        "Solo"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-30",
+      "updated": "2026-12-30",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "White Coats: are the markers tense to walk up to, or do they only slow you down?",
+        "Blofeld's Rounds: which turn did he arrive on, and was that too early or too late?",
+        "Taken: did he capture anybody, and did you keep your characters in pairs because he could?",
+        "Co-op: were there too many or too few Orderlies for two small leagues, and was 5 points a close call?",
+        "Solo: is one league enough for five plot points in 7 turns, and was 4 points a close call?",
+        "Solo: did any Solo card not make sense against non-player characters? Name the card.",
+        "Adventure Deck: did Patient Nine draw a harder or easier card than he deserved, and did It's a Trap! come up?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "white-coats/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 16
+          },
+          {
+            "kind": "minor",
+            "x": 7,
+            "y": 22
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 24
+          },
+          {
+            "kind": "minor",
+            "x": 7,
+            "y": 10
+          },
+          {
+            "kind": "minor",
+            "x": 26,
+            "y": 9
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 18,
+            "y": 33,
+            "w": 36,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "x": 31.5,
+            "y": 2.5,
+            "w": 9,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 16,
+            "w": 8,
+            "h": 8
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 6.5,
+            "y": 22,
+            "w": 7,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 6.5,
+            "y": 9.5,
+            "w": 7,
+            "h": 7
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 29,
+            "y": 24,
+            "w": 8,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 22,
+            "y": 6,
+            "w": 5,
+            "h": 4
+          },
+          {
+            "shape": "circle",
+            "kind": "perilous",
+            "x": 11.8,
+            "y": 15.5,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "perilous",
+            "x": 34,
+            "y": 14.5,
+            "w": 4,
+            "h": 7
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 17,
+            "y": 26,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 11,
+            "y": 27.5,
+            "w": 7,
+            "h": 1
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 21.5,
+            "y": 27.5,
+            "w": 4,
+            "h": 2
+          }
+        ]
+      }
     }
   ]
 }

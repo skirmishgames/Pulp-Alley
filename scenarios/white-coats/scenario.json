@@ -1,0 +1,298 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "White Coats",
+    "author": "Ivan and Claude",
+    "tagline": "Everyone here is a doctor. One or two of them even went to medical school.",
+    "setting": "",
+    "terrainSet": "",
+    "genres": [
+      "Espionage",
+      "Action"
+    ],
+    "version": "1.0",
+    "background": "The Institute sits on a shelf of rock above the tree line, two hours from the nearest road and eleven minutes from the nearest cable car. Its brochure promises rest, clean air and complete discretion. Its patients arrive with famous names and leave with new faces, and its bills are paid by a company that does not exist.\n\nOne of those patients is a bookkeeper. For nineteen years he carried SPECTRE's accounts in his head, because Ernst Stavro Blofeld does not care for paper. Then he tried to defect. Now he is Patient Nine, and every morning a man in a white coat removes a little more of what he knows. London wants him while there is still something left to ask about.\n\nTwo teams went up on separate cars with separate cover stories. At noon the clinic switched the cable car off, and half of the staff stopped answering to the names on their badges. The other half really are doctors. You have until the next car to find the bookkeeper, and Blofeld is somewhere in the building doing his rounds.",
+    "hooks": [
+      "You are two teams working as one party. Get Patient Nine and enough evidence to sink the Institute, and do not let Blofeld leave with one of your own.",
+      "Playing solo, you are the one team that made it past reception."
+    ],
+    "players": "1 or 2",
+    "modes": [
+      "Co-op",
+      "Solo"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Both leagues deploy within 6\" of the south edge, in any mix. Everything else is already on the map."
+    },
+    "turnLimit": "6",
+    "turnNote": "7 turns when playing solo.",
+    "rewards": "5 random Reward cards + It's a Trap!",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A mountain clinic, 3' x 3'. The Treatment Room, Records Office and Laboratory are walk-in rooms: difficult areas with waist-high walls that do not block line-of-sight. The Winter Garden is thick with palms (obscuring). The Winch House, Reception wall and Founder's statue block line-of-sight. The Cold Plunge Pool and the Ice Shelf are perilous. The linen carts are difficult. The Cable Car platform in the north-east corner is open ground.",
+      "plotPoints": "Place the five plot points, the four White Coat markers and the two Orderly posts exactly as shown on the map.",
+      "rewards": "Shuffle five random Reward cards with the It's a Trap! spoiler (Core Rules p. 56) as one face-down stack. When a character passes a plot point challenge, draw from it as normal. If it is It's a Trap!, the plot point is not passed and nobody becomes the Director: discard the challenge card, remove It's a Trap! from the game and resolve Blofeld's Rounds. The next attempt draws a new peril and a new challenge.\n\nNo spoiler card? Shuffle five number cards and a Joker from a pack of playing cards. Turn one over each time a challenge is passed. A number card means draw a Reward card, and the Joker is It's a Trap!"
+    },
+    "adventureDeck": {
+      "stack": "shuffled",
+      "note": "Also shuffle It's a Trap! (PA SC 049) into the stack. If you draw it, there is no challenge to roll: the plot point is not passed, nobody becomes the Director and the activation ends. Remove the card from the game and resolve Blofeld's Rounds. The next attempt draws a new peril and a new Scenario card."
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "Patient Nine",
+        "text": "SPECTRE's bookkeeper, strapped into a chair in the Treatment Room and humming a column of figures. He is the reason you came: the party cannot win without him.",
+        "peril": "The machine over the chair is still running. Its arm swings across the room on a timer, and the needle on the end of it is not for you.",
+        "challenge": "Shut the machine down in the right order, get the straps off and talk him to his feet before he forgets who you said you were.",
+        "card": 35,
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 16
+      },
+      {
+        "kind": "minor",
+        "name": "The Appointment Book",
+        "text": "The real staff list, in the back of a leather diary. The first time the party claims it, choose one: remove one White Coat marker from the table, or remove one Orderly within 12\" of the character holding the book.",
+        "peril": "The records clerk has gone, but he left a cigarette burning in a waste bin full of film, and the shelves above it have caught.",
+        "challenge": "Work out which of forty identical diaries is the true one, and get it out of the drawer before the fire finds it.",
+        "card": 26,
+        "tags": [],
+        "reward": "",
+        "x": 7,
+        "y": 22
+      },
+      {
+        "kind": "minor",
+        "name": "Nurse Adler",
+        "text": "She has looked after Patient Nine for a year and she has had enough. The character holding her gains a +1 bonus when rolling for the Patient Nine challenge.",
+        "peril": "She is behind the palms with a pair of surgical scissors, and she has already decided that you are one of them.",
+        "challenge": "Convince her you are not staff, quickly and quietly, while a torch beam moves along the glass outside.",
+        "card": 8,
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 24
+      },
+      {
+        "kind": "minor",
+        "name": "The Sleeping Draughts",
+        "text": "A rack of glass vials, one breath in each. Once per scenario, as an action, the character holding them may put one Orderly within 3\" to sleep: remove that Orderly from the table. They do not work on Blofeld, who has had the antidote.",
+        "peril": "The rack is wired to the fume cupboard, and the cupboard has started to hiss.",
+        "challenge": "Lift the rack clear without breaking a single vial, holding your breath the whole way to the door.",
+        "card": 21,
+        "tags": [],
+        "reward": "",
+        "x": 7,
+        "y": 10
+      },
+      {
+        "kind": "minor",
+        "name": "The Cable Car Key",
+        "text": "A brass key the length of a hand. While a character in the party holds it, the cable car does not run: Blofeld cannot leave the table, and a prisoner he still has at the end of the game does not cost the party a point.",
+        "peril": "The key is in the winch, the winch is turning, and there is no guard on the gears.",
+        "challenge": "Stop the drum, free the key and keep hold of it while the whole cable tries to run back down the mountain.",
+        "card": 43,
+        "tags": [],
+        "reward": "",
+        "x": 26,
+        "y": 9
+      }
+    ],
+    "rules": [
+      {
+        "name": "Playing Co-op",
+        "text": "Two players, 6 turns, 5 victory points to win. Use the Fortune deck and the co-op rules (Core Rules p. 88): both leagues are friendly to each other and win or lose together. Each player brings a Leader and up to 5 roster slots of other characters. Roll for the starting Director as normal. Non-player characters never become the Director and never play cards."
+      },
+      {
+        "name": "Playing Solo",
+        "text": "One player, 7 turns, 4 victory points to win. Bring one league: a Leader and up to 5 roster slots. Use the Solo deck in place of the Fortune deck and ignore the rules for being the Director (Core Rules p. 89). Your league activates first, then the non-player characters. Draw Solo cards only for your own characters.\n\nStart with one Orderly at each post: a Brawler by the Laboratory and a Shooter by the Winch House. When Orderlies are revealed under a marker, or arrive with Blofeld, place one Brawler instead of two Orderlies.\n\nThe five Adventure Deck cards for this scenario all work without a Fortune hand. If you play without that deck and draw a Reward that only gives Fortune cards, set it aside and take another."
+      },
+      {
+        "name": "The Orderlies",
+        "text": "SPECTRE guards in white coats, and non-player characters (Scenarios p. 85). A Shooter uses the Level 2 Shooter Backup profile and a Brawler uses the Level 2 Brawler Backup profile (Core Rules p. 91). At set-up, place one of each at both Orderly posts.\n\nThey activate after all player characters. Unless engaged, each one moves up to 6\" toward the closest player character and then attacks if able. They walk around perilous areas and never perform actions. An Orderly who goes down is removed from the table at once."
+      },
+      {
+        "name": "White Coats",
+        "text": "The four White Coat markers are people whose badges you cannot read yet. When a player character finishes moving within 6\" of a marker and in line-of-sight of it, reveal that marker before the character attacks or performs an action. A character that does not move checks as well.\n\nThe first marker revealed is always Orderlies. For each later marker, roll a d6:\n\n1 to 3, an empty coat on a hook: remove the marker.\n\n4, a real doctor: the party keeps the marker. Discard it during any player character's activation to roll one Recovery check for an injured player character who is not down.\n\n5 or 6, Orderlies: replace the marker with one Shooter and one Brawler, not in contact with a player character. As normal for non-player characters who appear during an activation, they may activate this turn."
+      },
+      {
+        "name": "Blofeld's Rounds",
+        "text": "Blofeld arrives when somebody draws It's a Trap! while attempting a plot point. If he has not arrived by the end of Turn 3, he arrives then, and It's a Trap! is removed from the stack.\n\nPlace him 6\" from the character who drew the card, in a random direction, with one Shooter and one Brawler within 3\" of him. At the end of Turn 3, measure from the player character closest to the centre of the table instead. Adjust the spot so that nobody is in contact with a player character or off the table. If he arrives during an activation he may activate this turn. If he arrives at the end of a turn he waits until the next one.\n\nBlofeld uses his own card and follows the same rules as the Orderlies, with two differences: he always activates last, and if he goes down he stays on the table and rolls for Recovery as normal."
+      },
+      {
+        "name": "Taken",
+        "text": "At the end of each turn, before any Recovery checks, look at Blofeld. If he is on the table, not down and has no prisoner, he takes the closest player character who is down, within 12\" of him, in his line-of-sight, and with no other player character standing within 3\". That character does not roll for Recovery. Place them in contact with Blofeld as his prisoner.\n\nA prisoner still counts as down and moves with him. While he has one, Blofeld moves up to 6\" toward the Cable Car platform instead of toward the closest player character, and still attacks if able. When he reaches the platform, he and the prisoner leave the table for good.\n\nWhen Blofeld suffers an injury, he lets go. The prisoner is left where they are, still down, and rolls for Recovery at the end of the turn as normal. He cannot take the same character again that turn."
+      },
+      {
+        "name": "Victory: Checking Out",
+        "text": "At the end of the last turn, the party scores 3 victory points for Patient Nine and 1 for each minor plot point it holds. It loses 1 for each character Blofeld left with, and 1 if he still has a prisoner and the party does not hold the Cable Car Key. The party wins if it holds Patient Nine and has 5 or more victory points, or 4 or more when playing solo. Any other result is a defeat."
+      }
+    ],
+    "victory": "Hold Patient Nine and score 5 or more victory points as a party, or 4 or more when playing solo. See Checking Out.",
+    "award": "",
+    "notes": "Say the buddy rule out loud before you start: Blofeld only takes somebody who has been left alone. A friend standing within 3\" is enough to stop him, so pairs are safer than a wide sweep, and a wide sweep is the only way to reach five plot points in time. That is the scenario. The Cable Car Key is the insurance policy. It sits in the far corner beside his way out, and it takes the sting out of a capture late in the game. Suggested leagues from the James Bond set: James Bond, Felix Leiter and Vesper Lynd for one player, and Alec Trevelyan as 006, back when he was still on our side, with Wai Lin and Jack Wade for the other. Use SPECTRE Agents models for the Orderlies.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "White Coats: are the markers tense to walk up to, or do they only slow you down?",
+        "Blofeld's Rounds: which turn did he arrive on, and was that too early or too late?",
+        "Taken: did he capture anybody, and did you keep your characters in pairs because he could?",
+        "Co-op: were there too many or too few Orderlies for two small leagues, and was 5 points a close call?",
+        "Solo: is one league enough for five plot points in 7 turns, and was 4 points a close call?",
+        "Solo: did any Solo card not make sense against non-player characters? Name the card.",
+        "Adventure Deck: did Patient Nine draw a harder or easier card than he deserved, and did It's a Trap! come up?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Deployment (both leagues)",
+          "w": 36,
+          "h": 6,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "exit",
+          "label": "Cable Car platform",
+          "w": 9,
+          "h": 5,
+          "x": 31.5,
+          "y": 2.5
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Treatment Room",
+          "w": 8,
+          "h": 8,
+          "x": 18,
+          "y": 16
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Records Office",
+          "w": 7,
+          "h": 6,
+          "x": 6.5,
+          "y": 22
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Laboratory",
+          "w": 7,
+          "h": 7,
+          "x": 6.5,
+          "y": 9.5
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Winter Garden",
+          "w": 8,
+          "h": 6,
+          "x": 29,
+          "y": 24
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Winch House",
+          "w": 5,
+          "h": 4,
+          "x": 22,
+          "y": 6
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Cold Plunge Pool",
+          "w": 4,
+          "h": 4,
+          "x": 11.8,
+          "y": 15.5
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Ice Shelf",
+          "w": 4,
+          "h": 7,
+          "x": 34,
+          "y": 14.5
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Founder's statue",
+          "w": 3,
+          "h": 3,
+          "x": 17,
+          "y": 26
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Reception wall",
+          "w": 7,
+          "h": 1,
+          "x": 11,
+          "y": 27.5
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Linen carts",
+          "w": 4,
+          "h": 2,
+          "x": 21.5,
+          "y": 27.5
+        }
+      ],
+      "extras": [
+        {
+          "label": "White Coat 1",
+          "x": 12.5,
+          "y": 20
+        },
+        {
+          "label": "White Coat 2",
+          "x": 24.2,
+          "y": 18.3
+        },
+        {
+          "label": "White Coat 3",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "label": "White Coat 4",
+          "x": 25.5,
+          "y": 14
+        },
+        {
+          "label": "Orderly post A",
+          "x": 5,
+          "y": 15.5
+        },
+        {
+          "label": "Orderly post B",
+          "x": 31.8,
+          "y": 8
+        }
+      ]
+    },
+    "cards": [],
+    "id": "white-coats"
+  }
+}

@@ -12,7 +12,7 @@
       "Espionage",
       "Action"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "The French navy is showing off the Tiger, a helicopter hardened against electromagnetic pulse, on the deck of a frigate in Monte Carlo harbour. Admirals, reporters and a great deal of champagne are on hand.\n\nJanus wants the one aircraft that will still fly after what they have planned. Xenia Onatopp has already relieved a Canadian admiral of his pass, and of rather more than that. MI6 has noticed her and sent 007.\n\nThe crew are climbing into their flight suits. The next pair to walk out to the Tiger may not be the pair who were meant to.",
     "hooks": [
       "You are MI6: keep the Tiger on the deck and find out who is flying it.",
@@ -35,6 +35,10 @@
       "plotPoints": "Place the plot points as shown on the map: The Tiger, The Admiral's Pass, The Flight Crew, The Ejector Pin, Bond's Aston.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -43,7 +47,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 22
       },
       {
         "kind": "minor",
@@ -52,7 +57,8 @@
         "tags": [],
         "reward": "",
         "x": 30,
-        "y": 9
+        "y": 9,
+        "card": 39
       },
       {
         "kind": "minor",
@@ -61,7 +67,8 @@
         "tags": [],
         "reward": "",
         "x": 7,
-        "y": 9
+        "y": 9,
+        "card": 7
       },
       {
         "kind": "minor",
@@ -70,7 +77,8 @@
         "tags": [],
         "reward": "",
         "x": 10,
-        "y": 23
+        "y": 23,
+        "card": 43
       },
       {
         "kind": "minor",
@@ -79,7 +87,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 29
+        "y": 29,
+        "card": 19
       }
     ],
     "rules": [

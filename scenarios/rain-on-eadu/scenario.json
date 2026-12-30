@@ -13,7 +13,7 @@
       "War",
       "Espionage"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Eadu is black rock and rain that never stops. A research station clings to a shelf above a long drop, its landing platform lit white against the dark. Inside, Galen Erso has spent years building what the Empire told him to build, and quietly building one flaw into it.\n\nDirector Krennic has worked out that someone leaked, and he has flown in to find out who. He will line the engineers up on the platform if he has to. Jyn has come across the mountain to reach her father. Cassian carries a rifle and orders from Rebel Intelligence that he has not shared with her.\n\nThe shuttle settles on the platform, the death troopers step out into the rain and the engineers are marched into the light. High above the clouds, a Rebel bomber squadron that never got the message to hold off is starting its run.",
     "hooks": [
       "You are the Rebels: bring Galen Erso out alive, or at least bring out what he knows.",
@@ -36,6 +36,10 @@
       "plotPoints": "Place the plot points as shown on the map: Galen Erso, Engineering Archive, Cargo Shuttle Codes, Sniper's Ridge, Station Comms.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -44,7 +48,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 11
+        "y": 11,
+        "card": 35
       },
       {
         "kind": "minor",
@@ -53,7 +58,8 @@
         "tags": [],
         "reward": "",
         "x": 29,
-        "y": 10
+        "y": 10,
+        "card": 31
       },
       {
         "kind": "minor",
@@ -62,7 +68,8 @@
         "tags": [],
         "reward": "",
         "x": 6,
-        "y": 26
+        "y": 26,
+        "card": 4
       },
       {
         "kind": "minor",
@@ -71,7 +78,8 @@
         "tags": [],
         "reward": "",
         "x": 30,
-        "y": 25
+        "y": 25,
+        "card": 43
       },
       {
         "kind": "minor",
@@ -80,7 +88,8 @@
         "tags": [],
         "reward": "",
         "x": 7,
-        "y": 10
+        "y": 10,
+        "card": 11
       }
     ],
     "rules": [

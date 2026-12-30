@@ -13,7 +13,7 @@
       "Espionage",
       "Mystery"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "The hottest club on the strip: pink neon, mirrored pillars, a sunken dance floor and a VIP lounge with a rope across it. Somewhere in the crowd is Calderone's middleman, and in his jacket is the ledger that names every buyer in the county.\n\nVice has been in the parking lot for three nights. The Cartel has been told the middleman is being watched, and has come to take him home before anyone reads what he carries.\n\nThe house lights are down and the floor is packed. Draw a gun in here and people die.",
     "hooks": [
       "You are Vice: tail him, lift the ledger and keep civilians out of the morgue.",
@@ -36,6 +36,10 @@
       "plotPoints": "Place the plot points as shown on the map.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -48,7 +52,8 @@
         ],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 25
       },
       {
         "kind": "minor",
@@ -59,7 +64,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 16
+        "y": 16,
+        "card": 7
       },
       {
         "kind": "minor",
@@ -70,7 +76,8 @@
         "tags": [],
         "reward": "",
         "x": 9,
-        "y": 24
+        "y": 24,
+        "card": 19
       },
       {
         "kind": "minor",
@@ -81,7 +88,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 12
+        "y": 12,
+        "card": 27
       },
       {
         "kind": "minor",
@@ -92,7 +100,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 24
+        "y": 24,
+        "card": 11
       }
     ],
     "rules": [

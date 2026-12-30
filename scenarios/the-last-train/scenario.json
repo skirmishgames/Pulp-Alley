@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "Santino has repaid the favour by putting a seven million dollar contract on John Wick. Every phone in Manhattan's underworld buzzes at once. The violinist, the man with the broom and the woman with the pram all turn out to be working tonight.\n\nWick needs to get underground and across town, where a king who rules from the rooftops might still help him. Santino's people and a very angry bodyguard need to stop him before the doors close.\n\nThe station is packed with commuters who see nothing. The board says the next train is two minutes out.",
     "hooks": [
       "Get on the train. Every face in the station wants to be paid.",
@@ -35,6 +35,10 @@
       "plotPoints": "Place all five plot points openly, as shown on the map.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -43,7 +47,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 8
+        "y": 8,
+        "card": 11
       },
       {
         "kind": "minor",
@@ -52,7 +57,8 @@
         "tags": [],
         "reward": "",
         "x": 9,
-        "y": 18
+        "y": 18,
+        "card": 15
       },
       {
         "kind": "minor",
@@ -61,7 +67,8 @@
         "tags": [],
         "reward": "",
         "x": 26,
-        "y": 17
+        "y": 17,
+        "card": 17
       },
       {
         "kind": "minor",
@@ -70,7 +77,8 @@
         "tags": [],
         "reward": "",
         "x": 27,
-        "y": 28
+        "y": 28,
+        "card": 26
       },
       {
         "kind": "minor",
@@ -79,7 +87,8 @@
         "tags": [],
         "reward": "",
         "x": 12,
-        "y": 28
+        "y": 28,
+        "card": 43
       }
     ],
     "rules": [

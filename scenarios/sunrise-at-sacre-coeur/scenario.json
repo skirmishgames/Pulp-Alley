@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "The duel is set for sunrise at Sacre-Coeur, at the top of the long stone stairs of Montmartre. If the man who called it is not standing at the church doors when the sun comes up, he forfeits, and the High Table settles the matter its own way. Between him and the church are the stairs, the landings, the cafes and every street of the hill.\n\nSomeone has put a contract on his head and a pirate radio station is reading it out across Paris, the price rising every hour. Two crews of hunters have come for it, and they hate each other almost as much as they want the money. The runner and his friends only need to reach the church in time. The hunters only need to put him down, again and again, and collect.\n\nThe radio van is parked on a rooftop, a cab driver is idling at the foot of the hill and somebody has left a ballistic suit at a cafe table for a friend. A tracker's hound is loose on the steps, nose to the ground. Dawn is an hour away.",
     "hooks": [
       "The duel is at sunrise at the top of the stairs. Be there, or lose everything.",
@@ -36,6 +36,10 @@
       "plotPoints": "Place The Appointed Hour at the church doors and the minor plot points as shown on the map.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -44,7 +48,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 8
+        "y": 8,
+        "card": 10
       },
       {
         "kind": "minor",
@@ -53,7 +58,8 @@
         "tags": [],
         "reward": "",
         "x": 10,
-        "y": 14
+        "y": 14,
+        "card": 14
       },
       {
         "kind": "minor",
@@ -62,7 +68,8 @@
         "tags": [],
         "reward": "",
         "x": 26,
-        "y": 29
+        "y": 29,
+        "card": 33
       },
       {
         "kind": "minor",
@@ -71,7 +78,8 @@
         "tags": [],
         "reward": "",
         "x": 11,
-        "y": 27
+        "y": 27,
+        "card": 43
       },
       {
         "kind": "minor",
@@ -80,7 +88,8 @@
         "tags": [],
         "reward": "",
         "x": 26,
-        "y": 12
+        "y": 12,
+        "card": 34
       }
     ],
     "rules": [

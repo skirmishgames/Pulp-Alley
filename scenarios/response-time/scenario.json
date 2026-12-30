@@ -12,7 +12,7 @@
       "Heist",
       "Action"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "Mid-morning under a freeway on the south side of Los Angeles. An armoured car takes the same service road at the same time every week, carrying, among other things, a packet of bearer bonds that belong to a money launderer named Roger Van Zant. Today a stolen tow truck is waiting at the end of the block with its engine running.\n\nThe crew have timed it to the second. They know how long dispatch takes to notice a silent truck, how long the nearest units need to get through traffic, and which way they are leaving. The only loose part is the new man they hired for the day, who talks too much and likes his gun too much. Across town, a Robbery-Homicide lieutenant is about to be handed the case of his year.\n\nThe tow truck hits broadside at speed. The armoured car goes over on its side, glass everywhere, the guards dazed and bleeding from the ears. A patrol car that happened to be two streets away swings toward the noise. The crew pull their masks down and start the clock.",
     "hooks": [
       "You are the Crew: take the bonds, leave the rest, and be gone before the street fills with cars.",
@@ -35,6 +35,10 @@
       "plotPoints": "Place the plot points as shown on the map: the Bearer Bonds at the armoured car, the Dispatch Radio at the tow truck, the Man Under the Overpass in the camp, the Spare Charge beside the diesel and the Ambulance Keys at the ambulance. Place two Armoured Car Guards beside the overturned car.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -43,7 +47,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 40
       },
       {
         "kind": "minor",
@@ -52,7 +57,8 @@
         "tags": [],
         "reward": "",
         "x": 12,
-        "y": 17
+        "y": 17,
+        "card": 27
       },
       {
         "kind": "minor",
@@ -61,7 +67,8 @@
         "tags": [],
         "reward": "",
         "x": 24,
-        "y": 6
+        "y": 6,
+        "card": 8
       },
       {
         "kind": "minor",
@@ -70,7 +77,8 @@
         "tags": [],
         "reward": "",
         "x": 26,
-        "y": 26
+        "y": 26,
+        "card": 11
       },
       {
         "kind": "minor",
@@ -79,7 +87,8 @@
         "tags": [],
         "reward": "",
         "x": 14,
-        "y": 7
+        "y": 7,
+        "card": 17
       }
     ],
     "rules": [

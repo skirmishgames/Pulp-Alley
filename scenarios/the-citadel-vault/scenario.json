@@ -13,7 +13,7 @@
       "Heist",
       "War"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Scarif looks like a holiday: white sand, palms and clear water. It is also where the Empire keeps the plans for everything it builds, inside a tower ringed by a planetary shield with a single gate.\n\nA stolen cargo shuttle has talked its way down. Its passengers are not on any list. Jyn, Cassian and a reprogrammed security droid walk toward the Citadel in borrowed uniforms while the rest of the team spreads out through the palms with every charge they could carry. Their job is to make enough noise that nobody looks at the archive.\n\nThe first explosion goes off beside a landing pad. Sirens start, garrison squads run for the beach and the vault is left with fewer guards than it should have. Director Krennic sees the smoke from orbit and turns his shuttle around.",
     "hooks": [
       "You are the Rebels: pull the file marked Stardust and get it to the transmitter.",
@@ -36,6 +36,10 @@
       "plotPoints": "Place the plot points as shown on the map: The Stardust Tape, Vault Control Console, Demolition Satchel, The Garrison Officer, Shore Comms Post.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -44,7 +48,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 8
+        "y": 8,
+        "card": 47
       },
       {
         "kind": "minor",
@@ -53,7 +58,8 @@
         "tags": [],
         "reward": "",
         "x": 9,
-        "y": 9
+        "y": 9,
+        "card": 21
       },
       {
         "kind": "minor",
@@ -62,7 +68,8 @@
         "tags": [],
         "reward": "",
         "x": 6,
-        "y": 26
+        "y": 26,
+        "card": 11
       },
       {
         "kind": "minor",
@@ -71,7 +78,8 @@
         "tags": [],
         "reward": "",
         "x": 26,
-        "y": 13
+        "y": 13,
+        "card": 39
       },
       {
         "kind": "minor",
@@ -80,7 +88,8 @@
         "tags": [],
         "reward": "",
         "x": 25,
-        "y": 25
+        "y": 25,
+        "card": 14
       }
     ],
     "rules": [

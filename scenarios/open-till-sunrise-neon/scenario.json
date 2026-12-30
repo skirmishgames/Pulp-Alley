@@ -14,7 +14,7 @@
       "Sci-Fi",
       "Action"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "The Red Mouth sits at the bottom of Sector 9, under so much elevated road that the sun is mostly a rumour. Its neon lips burn from dusk till dawn. Riggers, couriers, debt runners and people who have sold their real names drink here. The bass is loud, the dancers are flawless, and the back alley is stacked with bikes nobody ever came back for.\n\nThe house keeps what its guests leave behind: cred chips, dead accounts, black-market chrome and worse, years of it, loaded onto one cold wallet in the credit exchange out back. Two crews have heard. One is burned and needs a stake to drop off the grid. The other works for a client who wants a single file off that wallet and has not said why. Both walk in tonight.\n\nThen the two crews spot each other. A table goes over, the bass gets louder and nobody calls corporate security. The regulars keep dancing. Their eyes catch the light a little too well. Somebody has just dropped the shutters on the street, and the grid says sunrise is a long way off.",
     "hooks": [
       "Your crew is burned: take enough off the house to drop off the grid.",
@@ -37,6 +37,10 @@
       "plotPoints": "Place the plot points as shown on the map. Set out 8 patrons in the Night Club. Have 4 skull tokens, 4 blank discs and an opaque bag ready.",
       "rewards": "Shuffle five random Reward cards. If using the Horror deck, shuffle it and place it by the table."
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": "If a card tells you to draw a Horror card, draw it from the Horror deck. Without the Horror deck, discard 1 random Fortune card instead of drawing a Horror card."
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -47,7 +51,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 6
+        "y": 6,
+        "card": 38
       },
       {
         "kind": "minor",
@@ -58,7 +63,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 19
+        "y": 19,
+        "card": 31
       },
       {
         "kind": "minor",
@@ -69,7 +75,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 28
+        "y": 28,
+        "card": 7
       },
       {
         "kind": "minor",
@@ -80,7 +87,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 28
+        "y": 28,
+        "card": 36
       },
       {
         "kind": "minor",
@@ -91,7 +99,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 26.75
+        "y": 26.75,
+        "card": 23
       }
     ],
     "rules": [

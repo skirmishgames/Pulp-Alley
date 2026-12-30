@@ -64,13 +64,14 @@ function scGlanceRows(sc) {
     ['Deployment', scDeployText(sc)],
     ['Turn Limit', scTurnText(sc)],
     ['Rewards', sc.rewards || '5 random Reward cards'],
+    ...(scDeckOption(sc) ? [['Adventure Deck', 'Optional: replaces the Reward cards']] : []),
     ['Special Rules', sc.rules.filter(r => r.name).map(r => r.name).join(', ') || 'None'],
   ];
 }
 function scFeedbackHref(sc, authorOverride) {
   const qs = (sc.playtest.focus || []).filter(Boolean).map((f, i) => `${i + 1}. ${f}\n   Answer:\n`).join('\n');
   const body = `Scenario: ${sc.title || 'Untitled'} (version ${sc.version || '1.0'})\nDesigner: ${authorOverride || sc.author || 'unknown'}\n\n` +
-    `Number of players:\nType (Versus, Co-op, Solo):\nLeagues used:\nTurns played and how long it took:\nWho won, and how:\n\n` +
+    `Number of players:\nType (Versus, Co-op, Solo):\nLeagues used:\nReward cards or the Adventure Deck option:\nTurns played and how long it took:\nWho won, and how:\n\n` +
     (qs ? `WHAT TO TEST\n${qs}\n` : '') +
     `ANYTHING ELSE\nRules that were unclear:\nPlot points that felt too easy or too hard:\nWould you play it again?\n`;
   return `mailto:${SC_CONTACT}?subject=${encodeURIComponent(`Playtest feedback: ${sc.title || 'Untitled'} v${sc.version || '1.0'}`)}&body=${encodeURIComponent(body)}`;
@@ -178,6 +179,43 @@ function scMapPNG(sc, px = 1400) {
 // The scenario as a page: a readable main column in the order of the
 // official scenarios, with At a glance and the map in a side column that
 // stays in view while you read.
+// ---------------------------------------------------------------- Adventure Deck option
+// A scenario can also be played with Scenario cards from the Adventure Deck
+// (2024) in place of the Reward cards. Each plot point names its card by
+// number (`card`); `adventureDeck.stack` is 'named' (each card sits beside its
+// plot point) or 'shuffled' (one face-down stack, for scenarios with a spoiler).
+// Only the challenge is shown here: the reward and fail effect are on the card.
+function scDeckNo(n) { return 'PA SC ' + String(n).padStart(3, '0'); }
+function scDeckOption(sc) {
+  if (typeof SG_DECK === 'undefined') return null;
+  const cards = sc.plotPoints.map((p, i) => ({ i, plot: p.name || 'Unnamed plot point', card: SG_DECK.find(d => d.n === +p.card) })).filter(x => x.card);
+  if (!cards.length) return null;
+  const ad = sc.adventureDeck || {}, shuffled = ad.stack === 'shuffled', count = cards.length;
+  const spoiler = shuffled && +ad.spoiler === SG_DECK_SPOILER.herring ? `the Red Herring (${scDeckNo(ad.spoiler)})` : '';
+  const steps = [
+    shuffled
+      ? `Leave the Reward cards out. Shuffle the ${count} Scenario cards below${spoiler ? ` and ${spoiler}` : ''} into one face-down stack.`
+      : 'Leave the Reward cards out. Put each Scenario card below face up beside its plot point, so everyone can see what it asks for.',
+    shuffled
+      ? 'Attempt a plot point: resolve the peril as normal. If it is passed, draw the top Scenario card instead of a Fortune card. That card is the challenge. If the attempt fails, leave the card beside the plot point for the next one.'
+      : 'Attempt a plot point: resolve the peril as normal. If it is passed, roll the challenge on the plot point\'s Scenario card instead of drawing a Fortune card. If a rule lets you skip the peril, go straight to the Scenario card.',
+    'Pass: attach the card to the character as its reward and become Director. Fail: apply the Fail effect on the card, every time.',
+    'If the plot point is dropped, its card goes back beside it as the challenge and the reward. A one-use reward that has been used does not come back.',
+  ];
+  if (spoiler) steps.push('If you draw the Red Herring, the plot point is not passed and the attempt ends. Do what Set-up says for the Red Herring, but shuffle it back into the Scenario stack.');
+  if (!shuffled) steps.push('A plot point that starts the game held has no reward yet. Its card is used if it is dropped.');
+  if (cards.some(x => x.card.fail === 'move')) steps.push('A marker moved by a card stops at walls, blocking terrain and the table edge.');
+  steps.push('In a campaign, draw one random Reward card for each plot point you hold at the end, for its League Reward.');
+  return { cards, steps, shuffled, note: String(ad.note || '').trim() };
+}
+const SC_DECK_INTRO = 'Optional. Play this scenario with Scenario cards from the Adventure Deck (2024) instead of Reward cards. Everything else stays the same.';
+function scDeckHTML(sc) {
+  const o = scDeckOption(sc);
+  if (!o) return '';
+  const rows = o.cards.map(x => `<li>${o.shuffled ? '' : `<span class="sc-pp-badge ${sc.plotPoints[x.i].kind === 'major' ? 'major' : ''}">${scPlotLabel(sc, x.i)}</span>`}<div>${o.shuffled ? '' : `<span class="sc-deck-plot">${scEsc(x.plot)}</span>`}<strong>${scEsc(x.card.name)}</strong> <span class="sc-deck-no">${scDeckNo(x.card.n)}</span><span class="sc-deck-line">${scEsc(sgDeckLine(x.card))}</span></div></li>`).join('');
+  return `<section class="sc-sec sc-deck"><h3>Adventure Deck option</h3><p>${SC_DECK_INTRO}</p><ul class="sc-deck-list">${rows}</ul><ol class="sc-deck-steps">${o.steps.map(t => `<li>${scEsc(t)}</li>`).join('')}</ol>${o.note ? `<div class="sc-rule-box"><h4>In this scenario</h4>${scParas(o.note)}</div>` : ''}</section>`;
+}
+
 function scReaderHTML(sc, opts = {}) {
   const base = opts.cardsBase || '';
   const hooks = sc.hooks.filter(h => h.trim());
@@ -191,6 +229,7 @@ function scReaderHTML(sc, opts = {}) {
     ['Deployment', sc.deployment.preset === 'special' ? 'Special, see Set-up' : dp.short],
     ['Turn limit', scTurnText(sc)],
     ['Rewards', sc.rewards || '5 random Reward cards'],
+    ...(scDeckOption(sc) ? [['Adventure Deck', 'Optional: replaces the Reward cards']] : []),
   ];
   const glance = glanceRows.map(([k, v]) => `<div class="sc-glance-row"><dt>${scEsc(k)}</dt><dd>${scEsc(v)}</dd></div>`).join('');
   const setupRows = [
@@ -240,6 +279,7 @@ function scReaderHTML(sc, opts = {}) {
         <section class="sc-sec"><h3>Set-up</h3><dl class="sc-setup">${setup}</dl></section>
         <section class="sc-sec"><h3>Plot points</h3><div class="sc-pp-list">${ppHTML || '<p class="hint">No plot points yet.</p>'}</div></section>
         ${rules ? `<section class="sc-sec"><h3>Special rules</h3><div class="sc-rule-list">${rules}</div></section>` : ''}
+        ${scDeckHTML(sc)}
         <section class="sc-sec"><h3>Wrap-up</h3><div class="sc-win">${scParas(sc.victory)}${sc.award ? `<p><strong>Award.</strong> ${scEsc(sc.award)}</p>` : ''}</div></section>
         ${cards}
         ${sc.notes ? `<section class="sc-sec"><h3>Designer's notes</h3><div class="sc-notes">${scParas(sc.notes)}</div></section>` : ''}
@@ -426,6 +466,15 @@ async function scBuildPDF(sc, opts = {}) {
 
   const rules = sc.rules.filter(r => r.name || r.text);
   if (rules.length) { section('Special rules'); rules.forEach(r => { need(10); para(r.name || 'Special rule', { style: 'bold', size: 10.5, gap: 0.5 }); para(r.text); }); }
+
+  const deck = scDeckOption(sc);
+  if (deck) {
+    section('Adventure Deck option'); para(SC_DECK_INTRO);
+    deck.cards.forEach(x => para(`${deck.shuffled ? '' : x.plot + ': '}**${x.card.name}** (${scDeckNo(x.card.n)}). ${sgDeckLine(x.card)}`, { indent: 4, gap: 0.8 }));
+    y += 1.5;
+    deck.steps.forEach((t, i) => para(`${i + 1}. ${t}`, { gap: 1 }));
+    if (deck.note) { y += 1; para('In this scenario', { style: 'bold', gap: 0.5 }); para(deck.note); }
+  }
 
   section('Wrap-up'); para(sc.victory); if (sc.award) lead('Award.', sc.award);
   if (sc.notes) { section("Designer's notes"); para(sc.notes, { size: 9.5 }); }
@@ -654,14 +703,21 @@ function scRenderDesign() {
         (() => { const t = scInput(p, 'peril', { max: 200, placeholder: 'Peril: why reaching it is dangerous, e.g. The floor is giving way.' }); t.setAttribute('aria-label', 'Peril scene'); return t; })(),
         (() => { const t = scInput(p, 'challenge', { max: 200, placeholder: 'Challenge: what the character does there, e.g. Crack the safe before the guard is back.' }); t.setAttribute('aria-label', 'Challenge scene'); return t; })(),
         tags,
-        (() => { const r = scInput(p, 'reward', { placeholder: 'Reward card it gives (optional)', max: 80 }); r.setAttribute('aria-label', 'Reward card'); return r; })()));
+        (() => { const r = scInput(p, 'reward', { placeholder: 'Reward card it gives (optional)', max: 80 }); r.setAttribute('aria-label', 'Reward card'); return r; })(),
+        (() => {
+          const s = scH('select', { 'aria-label': 'Adventure Deck card' }, scH('option', { value: '' }, 'Adventure Deck card (optional)'), SG_DECK.map(d => scH('option', { value: d.n }, `${d.name} (${scDeckNo(d.n)}): ${sgDeckLine(d)}`)));
+          s.value = p.card || ''; s.addEventListener('change', () => { if (s.value) p.card = +s.value; else delete p.card; scSaveSoon(); });
+          return s;
+        })()));
     });
     ppBox.appendChild(scH('div', { class: 'sc-row' },
       scH('button', { type: 'button', class: 'btn-secondary sc-add', onclick: () => { sc.plotPoints.push(scBlankPlotPoint('minor', sc.plotPoints.length)); scClampMap(sc); drawPP(); redrawMap(); scSaveSoon(); } }, '+ Add minor plot point'),
       sc.plotPoints.some(p => p.kind === 'major') ? null : scH('button', { type: 'button', class: 'btn-secondary sc-add', onclick: () => { sc.plotPoints.unshift(scBlankPlotPoint('major', 0)); drawPP(); redrawMap(); scSaveSoon(); } }, '+ Add major plot point')));
   };
   drawPP();
-  form.appendChild(scFieldset('Plot points', scH('p', { class: 'hint' }, 'Usually 1 major and 4 minor. Drag them on the map to place them.'), ppBox));
+  form.appendChild(scFieldset('Plot points', scH('p', { class: 'hint' }, 'Usually 1 major and 4 minor. Drag them on the map to place them.'), ppBox,
+    scField('Adventure Deck option', scSelect(sc.adventureDeck, 'stack', [['named', 'Each card beside its plot point'], ['shuffled', 'Shuffle the cards into one stack']]), 'Pick an Adventure Deck card on each plot point to offer the scenario with Scenario cards in place of Reward cards. Leave them blank for no option.'),
+    scField('Adventure Deck note', scInput(sc.adventureDeck, 'note', { rows: 2, max: 800, placeholder: 'Optional: anything this scenario does differently with the cards.' }))));
 
   // Special rules
   const rulesBox = scH('div', { class: 'sc-list' });

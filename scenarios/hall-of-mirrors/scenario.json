@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "The new exhibition at a Manhattan museum is a maze of mirrors, coloured light and recorded voices telling visitors to reflect on themselves. Tonight the galleries are full of black suits, and Santino D'Antonio is somewhere in the middle of them.\n\nSantino knows a simple rule: if he can reach the Continental, nobody can touch him there. All he has to do is walk out of the north doors. Ares, who speaks with her hands and fights with a knife, will buy him the time.\n\nThe narrator welcomes you to the installation. The lights turn red. A hundred John Wicks raise their pistols.",
     "hooks": [
       "He does not get to sanctuary.",
@@ -35,6 +35,10 @@
       "plotPoints": "Place all five plot points openly, as shown on the map.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -43,7 +47,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 7
+        "y": 7,
+        "card": 11
       },
       {
         "kind": "minor",
@@ -52,7 +57,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 19
+        "y": 19,
+        "card": 21
       },
       {
         "kind": "minor",
@@ -61,7 +67,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 19
       },
       {
         "kind": "minor",
@@ -70,7 +77,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 22
+        "y": 22,
+        "card": 17
       },
       {
         "kind": "minor",
@@ -79,7 +87,8 @@
         "tags": [],
         "reward": "",
         "x": 10,
-        "y": 27
+        "y": 27,
+        "card": 39
       }
     ],
     "rules": [

@@ -139,6 +139,7 @@ function scNewScenario() {
     table: '3x3',
     setup: { terrain: '', plotPoints: SC_DEFAULT_PP_PLACEMENT, rewards: '' },
     plotPoints: [scBlankPlotPoint('major', 0), scBlankPlotPoint('minor', 1), scBlankPlotPoint('minor', 2), scBlankPlotPoint('minor', 3), scBlankPlotPoint('minor', 4)],
+    adventureDeck: { stack: 'named', note: '' }, // optional Scenario cards: see scDeckOption
     rules: [],
     victory: SC_DEFAULT_VICTORY, award: '',
     cards: [],
@@ -156,6 +157,7 @@ function scNormalize(sc) {
   out.deployment = Object.assign({}, base.deployment, out.deployment || {});
   out.setup = Object.assign({}, base.setup, out.setup || {});
   out.playtest = Object.assign({}, base.playtest, out.playtest || {});
+  out.adventureDeck = Object.assign({}, base.adventureDeck, out.adventureDeck || {});
   out.map = Object.assign({ terrain: [], extras: [] }, out.map || {});
   if (!Array.isArray(out.map.terrain)) out.map.terrain = [];
   if (!Array.isArray(out.map.extras)) out.map.extras = [];

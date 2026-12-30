@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "The New York Public Library after hours: green lamps, long oak tables and stacks that go back further than anyone has checked. In one of those stacks is a hollowed book, and in the book are a crucifix and a marker. They are the last favours John Wick has.\n\nWick broke the first rule of the Continental. In one hour he is excommunicado and fourteen million dollars richer for anyone who catches him. Some people have decided not to wait.\n\nThe tallest man anyone has ever seen closes his own book, stands up and keeps standing.",
     "hooks": [
       "Get the book and get out of the building.",
@@ -35,6 +35,10 @@
       "plotPoints": "Place all five plot points openly, as shown on the map.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -43,7 +47,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 8
+        "y": 8,
+        "card": 19
       },
       {
         "kind": "minor",
@@ -52,7 +57,8 @@
         "tags": [],
         "reward": "",
         "x": 27,
-        "y": 13
+        "y": 13,
+        "card": 2
       },
       {
         "kind": "minor",
@@ -61,7 +67,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 20
+        "y": 20,
+        "card": 28
       },
       {
         "kind": "minor",
@@ -70,7 +77,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 13
+        "y": 13,
+        "card": 43
       },
       {
         "kind": "minor",
@@ -79,7 +87,8 @@
         "tags": [],
         "reward": "",
         "x": 26,
-        "y": 28
+        "y": 28,
+        "card": 33
       }
     ],
     "rules": [

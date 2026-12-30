@@ -8,7 +8,7 @@
     "art": "art.jpg",
     "tagline": "One key, one crane, and a Harrier hovering far too close to the building.",
     "setting": "",
-    "version": "1.1",
+    "version": "1.2",
     "background": "Miami, the top of a tower still under construction. Bare concrete floors open to the wind, stacks of rebar, a stair core and a tower crane reaching out over the drop. Somewhere below, Salim Abu Aziz has the last of his stolen warheads and a television crew broadcasting his demands to the world. Up here is the one thing he needs to set it off: the missile control key.\n\nAziz's men hold the top floors. Faisil got in with the news crew, carrying a camera instead of a gun, and the rest of Omega Sector is coming up the construction hoist. Off the corner of the building hovers a Marine Harrier, and the man at the controls is Harry Tasker. Crimson Jihad wants the key and the detonator in the same hands. Omega Sector cannot let that happen.\n\nDana Tasker snatched the key off a table and ran. She did not stop until she was out on the crane's jib, high above the street, holding the one object everyone on this roof would kill for. Aziz has called for his helicopter. The jet's engines are loud enough to shake the girders, and the jib is swaying in the wind off the bay.",
     "hooks": [
       "You are Omega Sector, coming up the hoist with a jet on your side and a girl on a crane to bring back.",
@@ -31,6 +31,10 @@
       "plotPoints": "Place Dana at the far end of the crane jib and the minor plot points as shown on the map. Place the Harrier marker touching the centre of the south edge.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -39,7 +43,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 9
+        "y": 9,
+        "card": 41
       },
       {
         "kind": "minor",
@@ -48,7 +53,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 26
+        "y": 26,
+        "card": 23
       },
       {
         "kind": "minor",
@@ -57,7 +63,8 @@
         "tags": [],
         "reward": "",
         "x": 22,
-        "y": 24
+        "y": 24,
+        "card": 39
       },
       {
         "kind": "minor",
@@ -66,7 +73,8 @@
         "tags": [],
         "reward": "",
         "x": 9,
-        "y": 25
+        "y": 25,
+        "card": 3
       },
       {
         "kind": "minor",
@@ -75,7 +83,8 @@
         "tags": [],
         "reward": "",
         "x": 27,
-        "y": 12
+        "y": 12,
+        "card": 14
       }
     ],
     "rules": [

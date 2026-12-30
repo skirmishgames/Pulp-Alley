@@ -13,7 +13,7 @@
       "Mystery",
       "Action"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "The Palmetto Motor Court in Hollywood, twenty to six in the morning. Two floors of peeling pink stucco around a swimming pool nobody has filled since spring. At the bottom of it, face up in last year's leaves, lies Detective Danny Ruiz. He had been undercover for eleven months. Somebody drove him here, walked him to the edge and shot him, and then somebody made a phone call.\n\nThe LAPD wants the man who gave that order. So does the Crew. Ruiz had been working on them, and the night he died, a job of theirs was sold to the other side: the alarm codes, the van, the time. The same voice sold both. In Ruiz's shirt pocket there is a list of five names, and one of them is his.\n\nA maid found the body eight minutes ago. The first unmarked car is already in the car park, and a sedan with its lights off has just rolled in from the alley. Ruiz always wore a wire. Nobody knows if it was still running.",
     "hooks": [
       "You are the LAPD: he was one of yours. Get the wire and find out who burned him.",
@@ -36,6 +36,10 @@
       "plotPoints": "Place them as shown on the map: the Wire on the body in the pool, the Motel Register in the office, the Night Clerk by the ice machine, the Overnight Bag in Room 14 and the Pump Room Valve beside the west rooms.",
       "rewards": "Shuffle five random Reward cards."
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -46,7 +50,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 24
       },
       {
         "kind": "minor",
@@ -57,7 +62,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 9
+        "y": 9,
+        "card": 27
       },
       {
         "kind": "minor",
@@ -68,7 +74,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 9
+        "y": 9,
+        "card": 8
       },
       {
         "kind": "minor",
@@ -79,7 +86,8 @@
         "tags": [],
         "reward": "",
         "x": 27,
-        "y": 27
+        "y": 27,
+        "card": 19
       },
       {
         "kind": "minor",
@@ -90,7 +98,8 @@
         "tags": [],
         "reward": "",
         "x": 9,
-        "y": 27
+        "y": 27,
+        "card": 4
       }
     ],
     "rules": [

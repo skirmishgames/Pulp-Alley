@@ -13,7 +13,7 @@
       "War",
       "Espionage"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Jedha City is old, crowded and occupied. Pilgrims still come to a temple that has been shut to them, and overhead a Star Destroyer hangs low enough to throw a shadow across the market. The Empire is stripping the kyber crystals out of the holy places and hauling them off world under armed escort.\n\nA cargo pilot named Bodhi Rook has defected with a message from an engineer on the Empire's most secret project. He is now in the hands of Saw Gerrera, a rebel too violent for the Rebellion, who trusts nobody. Jyn Erso and Cassian Andor need that pilot. The garrison needs him silenced and needs its convoy to reach the landing field.\n\nToday the convoy turns into the market street just as the Rebels do. Somebody on a rooftop pulls a pin. In a few seconds there is smoke, gunfire and a crowd running in every direction, and somewhere far above, an officer is being told that the city may be a good place to test a new weapon.",
     "hooks": [
       "You are the Rebels: get the pilot's trail and the message, and leave the fighting to the partisans.",
@@ -36,6 +36,10 @@
       "plotPoints": "Place the plot points as shown on the map: Bodhi Rook's Cell, The Holographic Message, The Blind Guardian, Crate of Kyber, Partisan Signal Horn.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -44,7 +48,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 41
       },
       {
         "kind": "minor",
@@ -53,7 +58,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 17
+        "y": 17,
+        "card": 30
       },
       {
         "kind": "minor",
@@ -62,7 +68,8 @@
         "tags": [],
         "reward": "",
         "x": 27,
-        "y": 25
+        "y": 25,
+        "card": 28
       },
       {
         "kind": "minor",
@@ -71,7 +78,8 @@
         "tags": [],
         "reward": "",
         "x": 32,
-        "y": 11
+        "y": 11,
+        "card": 3
       },
       {
         "kind": "minor",
@@ -80,7 +88,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 11
+        "y": 11,
+        "card": 26
       }
     ],
     "rules": [

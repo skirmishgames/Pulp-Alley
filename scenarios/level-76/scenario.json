@@ -13,7 +13,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "Peach Trees is two hundred storeys of concrete, misery and Slo-Mo, and every floor of it belongs to Ma-Ma. Level 76 is a corridor of cheap flats, a medic's station and a security junction, all looking out over the atrium she uses to throw people off. An hour ago Judge Dredd and a rookie psychic walked in on a triple homicide and walked out of a drug den with one of her clansmen in cuffs. Then the blast shields came down.\n\nThe Judges want Kay alive, because Kay knows where the drug is cooked and who it is sold to. Ma-Ma wants him back, or failing that, dead before he talks. Her clan owns the floor, the cameras and the residents' fear. The Judges own their Lawgivers and a flat refusal to back down. Nobody can leave: the building is sealed, and the only way off Level 76 is through the other league.\n\nKay is cuffed to a radiator in Flat 7614, where the Judges dragged him when the first shots came. Up on the atrium balcony, Ma-Ma's gunners are spinning up rotary cannons that chew through apartment walls like paper. She has also made a call. Three Judges who are a lot cheaper than Dredd are riding the service lift up to Level 76, and they are not coming to help him.",
     "hooks": [
       "You are the Judges: hold Kay, survive the floor and take Ma-Ma's clan apart on the way.",
@@ -36,6 +36,10 @@
       "plotPoints": "Kay in Flat 7614 at the centre, the Camera Relay in the security junction, TJ in the medic's station, the Slo-Mo Stash in the den and the Blast Door Override in the control room, as shown on the map.",
       "rewards": "Shuffle 5 Reward cards."
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -44,7 +48,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 2
       },
       {
         "kind": "minor",
@@ -53,7 +58,8 @@
         "tags": [],
         "reward": "",
         "x": 30,
-        "y": 25
+        "y": 25,
+        "card": 23
       },
       {
         "kind": "minor",
@@ -62,7 +68,8 @@
         "tags": [],
         "reward": "",
         "x": 6,
-        "y": 25
+        "y": 25,
+        "card": 39
       },
       {
         "kind": "minor",
@@ -71,7 +78,8 @@
         "tags": [],
         "reward": "",
         "x": 7,
-        "y": 9
+        "y": 9,
+        "card": 40
       },
       {
         "kind": "minor",
@@ -80,7 +88,8 @@
         "tags": [],
         "reward": "",
         "x": 29,
-        "y": 9
+        "y": 9,
+        "card": 29
       }
     ],
     "rules": [

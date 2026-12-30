@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "A working pier on the Brooklyn side, well after midnight, rain coming sideways off the harbour. At the far end a helicopter sits with its rotors turning. Between it and the street are stacked containers, a crane, a line of black SUVs and every gunman Viggo Tarasov has left.\n\nViggo has given up his son, lost his vault and run out of favours. He intends to be in the air before anyone can ask him for anything else. John Wick has lost a friend tonight and is bleeding, and he is coming down the pier anyway.\n\nThe pilot checks his watch. Headlights swing round the last container. Somebody shouts in Russian, and the floodlights come on.",
     "hooks": [
       "End it tonight. He does not get on that helicopter.",
@@ -35,6 +35,10 @@
       "plotPoints": "Place all five plot points openly, as shown on the map.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -43,7 +47,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 7
+        "y": 7,
+        "card": 39
       },
       {
         "kind": "minor",
@@ -52,7 +57,8 @@
         "tags": [],
         "reward": "",
         "x": 10,
-        "y": 11
+        "y": 11,
+        "card": 14
       },
       {
         "kind": "minor",
@@ -61,7 +67,8 @@
         "tags": [],
         "reward": "",
         "x": 22,
-        "y": 23
+        "y": 23,
+        "card": 43
       },
       {
         "kind": "minor",
@@ -70,7 +77,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 21
+        "y": 21,
+        "card": 23
       },
       {
         "kind": "minor",
@@ -79,7 +87,8 @@
         "tags": [],
         "reward": "",
         "x": 25,
-        "y": 29
+        "y": 29,
+        "card": 2
       }
     ],
     "rules": [

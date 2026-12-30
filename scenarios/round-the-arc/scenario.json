@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "Paris, the last dark hour. The duel is at Sacre-Coeur at sunrise, and the Marquis would much prefer that John Wick missed it. The price on Wick's head has been raised again, and a radio voice reads it out with obvious enjoyment.\n\nBetween Wick and the hill stands the Arc de Triomphe and the widest, fastest roundabout in Europe. The traffic does not care who is shooting at whom.\n\nA horn blares. Headlights sweep the arch. Somebody opens a car door at speed.",
     "hooks": [
       "Get across and get to the hill. Dawn will not wait.",
@@ -35,6 +35,10 @@
       "plotPoints": "Place all five plot points openly, as shown on the map.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -43,7 +47,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 7
+        "y": 7,
+        "card": 39
       },
       {
         "kind": "minor",
@@ -52,7 +57,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 3
       },
       {
         "kind": "minor",
@@ -61,7 +67,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 21
+        "y": 21,
+        "card": 40
       },
       {
         "kind": "minor",
@@ -70,7 +77,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 12
+        "y": 12,
+        "card": 14
       },
       {
         "kind": "minor",
@@ -79,7 +87,8 @@
         "tags": [],
         "reward": "",
         "x": 27,
-        "y": 27
+        "y": 27,
+        "card": 11
       }
     ],
     "rules": [

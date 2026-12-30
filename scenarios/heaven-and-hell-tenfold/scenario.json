@@ -13,7 +13,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "To challenge the Marquis to a duel, John Wick has to stand under a family crest, and the Ruska Roma will not give him theirs for nothing. Their price is Killa Harkan, who killed one of their own.\n\nKilla holds court in a Berlin nightclub called Heaven and Hell, where water pours from the ceiling, the floor is full of dancers who do not stop for anything and the boss deals cards at a table above it all. The Marquis's people have heard Wick is coming.\n\nKilla shuffles, grins with a gold tooth and deals the cards.",
     "hooks": [
       "Bring the Roma that tooth.",
@@ -36,6 +36,10 @@
       "plotPoints": "Place all five plot points openly, as shown on the map.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -46,7 +50,8 @@
         "tags": [],
         "reward": "",
         "x": 21.5,
-        "y": 6
+        "y": 6,
+        "card": 2
       },
       {
         "kind": "minor",
@@ -57,7 +62,8 @@
         "tags": [],
         "reward": "",
         "x": 9,
-        "y": 11
+        "y": 11,
+        "card": 26
       },
       {
         "kind": "minor",
@@ -68,7 +74,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 24
+        "y": 24,
+        "card": 4
       },
       {
         "kind": "minor",
@@ -79,7 +86,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 14
+        "y": 14,
+        "card": 34
       },
       {
         "kind": "minor",
@@ -90,7 +98,8 @@
         "tags": [],
         "reward": "",
         "x": 23.5,
-        "y": 25
+        "y": 25,
+        "card": 15
       }
     ],
     "rules": [

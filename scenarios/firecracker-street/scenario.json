@@ -13,7 +13,7 @@
       "Action",
       "Mystery"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "New Year in Chinatown, Los Angeles, and Broadway has been closed since four o'clock. There are families six deep on the pavements, lion dancers working the shop doors and a paper dragon the length of a bus coming down the middle of the street on the back of a flatbed. The noise is continuous. You could fire a pistol here and people would clap.\n\nThat is why the courier chose it. Every month he carries a satchel from a man he has never seen to a man he never asks about, and this month Danny Ruiz was supposed to be behind him. Ruiz is dead, the courier has heard, and he has panicked. He threw the satchel onto the dragon float and ran. The float has not stopped.\n\nThe LAPD has the south side of the street. The Crew has the north side. Between them is a parade, and going round it is not possible.",
     "hooks": [
       "You are the LAPD: get the satchel off that float without starting a stampede.",
@@ -36,6 +36,10 @@
       "plotPoints": "Place them as shown on the map: the Satchel on the dragon float, the Betting Slips in the restaurant, the Marshal's Radio in the north-west, the Printing Plates in the print shop and the Photographer in the south-east. The Satchel moves with the float until it is claimed.",
       "rewards": "Shuffle five random Reward cards."
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -46,7 +50,8 @@
         "tags": [],
         "reward": "",
         "x": 10,
-        "y": 18
+        "y": 18,
+        "card": 47
       },
       {
         "kind": "minor",
@@ -57,7 +62,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 10
+        "y": 10,
+        "card": 26
       },
       {
         "kind": "minor",
@@ -68,7 +74,8 @@
         "tags": [],
         "reward": "",
         "x": 9,
-        "y": 10
+        "y": 10,
+        "card": 14
       },
       {
         "kind": "minor",
@@ -79,7 +86,8 @@
         "tags": [],
         "reward": "",
         "x": 9,
-        "y": 26
+        "y": 26,
+        "card": 18
       },
       {
         "kind": "minor",
@@ -90,7 +98,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 26
+        "y": 26,
+        "card": 39
       }
     ],
     "rules": [

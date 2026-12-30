@@ -7,7 +7,7 @@
     "author": "Ivan and Claude",
     "tagline": "Somebody wants the lights off downtown tonight. The switch is right here.",
     "setting": "",
-    "version": "1.1",
+    "version": "1.2",
     "background": "The substation sits behind a chain-link fence in an industrial strip east of downtown Los Angeles, four transformer bays humming around a squat brick control house. It feeds half the financial district. Nobody guards it at night except one operator, a guard shack with a dead phone line and a sign promising high voltage. At 2 a.m. the only light comes from sodium lamps and the blue flicker of a relay that has been arcing for a week.\n\nMerrimen's Crew need the grid down for a job they will not name, and they need it to look like an accident. Bosco knows the panel layout from his years with the power company. The Major Crimes Unit have been sitting on the crew for a month. Big Nick does not know what they want with a substation, but he knows they did not come for the view, and he would rather catch them with their hands on the switch than read about it tomorrow.\n\nA Major Crimes tail car follows a crew van off the freeway and watches it kill its headlights outside the fence. Bolt cutters go through the gate chain. Nick calls the unit in and tells them to come quiet. By the time the first sedan rolls up with its lights off, the crew is already inside the yard and the relay in Bay B has started to buzz louder.",
     "hooks": [
       "You are Merrimen's Crew: throw the master breaker and make it look like an overload.",
@@ -30,6 +30,10 @@
       "plotPoints": "Place the plot points as shown on the map: the Master Breaker in the control house, the Switching Orders in the guard shack, the Night Operator in the relay room, the Thermite Charges in the cable trench and the Radio Scanner at the utility van.",
       "rewards": "Shuffle five random Reward cards."
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -38,7 +42,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 38
       },
       {
         "kind": "minor",
@@ -47,7 +52,8 @@
         "tags": [],
         "reward": "",
         "x": 7,
-        "y": 18
+        "y": 18,
+        "card": 26
       },
       {
         "kind": "minor",
@@ -56,7 +62,8 @@
         "tags": [],
         "reward": "",
         "x": 29,
-        "y": 18
+        "y": 18,
+        "card": 8
       },
       {
         "kind": "minor",
@@ -65,7 +72,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 8
+        "y": 8,
+        "card": 19
       },
       {
         "kind": "minor",
@@ -74,7 +82,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 28
+        "y": 28,
+        "card": 23
       }
     ],
     "rules": [

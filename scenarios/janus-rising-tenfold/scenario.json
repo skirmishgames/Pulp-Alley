@@ -13,7 +13,7 @@
       "Sci-Fi",
       "Action"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Beneath the Statue of Liberty, in a laboratory the Council swore was closed twenty years ago, the Janus Project is running again. Rows of gestation vats glow across the floor, each holding a man grown from a single template. Janus was built to breed perfect Judges. Tonight it is breeding Rico, and every clone that climbs out of a vat will have his face, his hands and his idea of justice.\n\nRico is Dredd's brother, grown from the same template and sentenced once already for a massacre he still calls justice. He has the lab, Dr. Ilsa Hayden's science and an ABC Warrior with no off switch. Dredd, framed for murder and supposed to be in a prison colony, has Judge Hershey, a hacker who would rather be anywhere else, and one chance. If the clones hatch, the city has a new Council by morning.\n\nThe Judges come in through a flooded service tunnel at the bottom of the island. Rico watches them on the lab monitors and does not bother to sound an alarm. He walks to the master console and starts the hatching cycle early. The first vat drains with a hiss, and something inside it opens its eyes.",
     "hooks": [
       "You are the Judges: shut Janus down, smash the vats and prove who framed Dredd.",
@@ -36,6 +36,10 @@
       "plotPoints": "The Master Console at the centre, the Janus Schematics at the records station, Technician Voss in the incubator room, the Dredd Sample in the cold store and the First Clone in its pod, as shown on the map.",
       "rewards": "Shuffle 5 Reward cards."
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -46,7 +50,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 38
       },
       {
         "kind": "minor",
@@ -57,7 +62,8 @@
         "tags": [],
         "reward": "",
         "x": 29,
-        "y": 8
+        "y": 8,
+        "card": 31
       },
       {
         "kind": "minor",
@@ -68,7 +74,8 @@
         "tags": [],
         "reward": "",
         "x": 6.5,
-        "y": 18
+        "y": 18,
+        "card": 8
       },
       {
         "kind": "minor",
@@ -79,7 +86,8 @@
         "tags": [],
         "reward": "",
         "x": 29.5,
-        "y": 18
+        "y": 18,
+        "card": 17
       },
       {
         "kind": "minor",
@@ -92,7 +100,8 @@
         ],
         "reward": "",
         "x": 8,
-        "y": 28.25
+        "y": 28.25,
+        "card": 42
       }
     ],
     "rules": [

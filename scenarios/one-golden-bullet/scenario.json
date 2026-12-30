@@ -13,7 +13,7 @@
       "Action",
       "Mystery"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Off the coast of China stands an island of sheer limestone, and on it a house with every comfort. Francisco Scaramanga charges a million a shot and has never needed a second one.\n\nHe has always wanted to measure himself against 007. Lunch is served, the rules of the duel are agreed, and Nick Nack counts the paces.\n\nOn the twentieth step Bond turns, and the beach is empty. The funhouse door stands open. Somewhere inside, a man with one bullet is smiling.",
     "hooks": [
       "You are MI6: walk into his house and be the one who walks out.",
@@ -36,6 +36,10 @@
       "plotPoints": "Place the plot points as shown on the map: The Golden Gun, The Waxwork, The Solex, Mary Goodnight, The Funhouse Controls.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -44,7 +48,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 43
       },
       {
         "kind": "minor",
@@ -53,7 +58,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 25
+        "y": 25,
+        "card": 15
       },
       {
         "kind": "minor",
@@ -62,7 +68,8 @@
         "tags": [],
         "reward": "",
         "x": 30,
-        "y": 26
+        "y": 26,
+        "card": 21
       },
       {
         "kind": "minor",
@@ -71,7 +78,8 @@
         "tags": [],
         "reward": "",
         "x": 30,
-        "y": 8
+        "y": 8,
+        "card": 1
       },
       {
         "kind": "minor",
@@ -80,7 +88,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 8
+        "y": 8,
+        "card": 26
       }
     ],
     "rules": [

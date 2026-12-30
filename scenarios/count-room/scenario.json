@@ -7,7 +7,7 @@
     "author": "Ivan and Claude",
     "tagline": "Every dollar in the county stops here for one night. Tonight some of it keeps going.",
     "setting": "",
-    "version": "1.1",
+    "version": "1.2",
     "background": "The depot is a windowless concrete block south of downtown, where armoured trucks back up to a steel roller door every night and unload the takings from half the banks in the county. Inside, the money is sorted, counted and wrapped in a count room behind a time-locked vault door. Guards walk the floor in shifts, a supervisor holds the lock codes, and cameras cover everything that matters. Nobody has robbed it in twenty years.\n\nMerrimen's Crew have spent weeks building to this: plans from a bartender's napkins, a dark grid courtesy of a substation, a stolen garbage truck idling in the alley. Tonight they walk through the loading dock in borrowed uniforms. Major Crimes have chased the crew from a bar to a power station, and Big Nick has finally worked out where all of it leads. He is on his way with everyone he can find.\n\nThe roller door rattles up on schedule and the first armoured truck backs in. The guard at the dock checks a clipboard, waves the uniforms through and turns back to his coffee. Across the depot a phone starts ringing and nobody answers it. In the count room the vault timer ticks towards its next opening, and out on the access road the first unmarked sedan turns in with its lights off.",
     "hooks": [
       "You are Merrimen's Crew: get into the Count Room, load the money and still have it when the count ends.",
@@ -30,6 +30,10 @@
       "plotPoints": "Place the plot points as shown on the map: the Vault in the Count Room, the Coin Cart on the Sorting Floor, the Camera Feeds in the Security Office, the Shift Supervisor in the Break Room and the Fire Alarm on the north wall. Place three Depot Guards at the Guard Post.",
       "rewards": "Shuffle five random Reward cards."
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -38,7 +42,8 @@
         "tags": [],
         "reward": "",
         "x": 22,
-        "y": 18
+        "y": 18,
+        "card": 44
       },
       {
         "kind": "minor",
@@ -47,7 +52,8 @@
         "tags": [],
         "reward": "",
         "x": 15,
-        "y": 18
+        "y": 18,
+        "card": 3
       },
       {
         "kind": "minor",
@@ -56,7 +62,8 @@
         "tags": [],
         "reward": "",
         "x": 30,
-        "y": 6
+        "y": 6,
+        "card": 21
       },
       {
         "kind": "minor",
@@ -65,7 +72,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 30
+        "y": 30,
+        "card": 39
       },
       {
         "kind": "minor",
@@ -74,7 +82,8 @@
         "tags": [],
         "reward": "",
         "x": 20,
-        "y": 7
+        "y": 7,
+        "card": 10
       }
     ],
     "rules": [

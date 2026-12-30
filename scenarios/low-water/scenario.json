@@ -8,7 +8,7 @@
     "art": "art.jpg",
     "tagline": "An evidence truck at the bottom of the river channel, a river of diesel and about forty minutes before the news choppers find it.",
     "setting": "",
-    "version": "1.1",
+    "version": "1.2",
     "background": "Two in the morning in the concrete bed of the LA River, under the arc lights of a rail bridge. An LAPD evidence transport went through the guard rail above and landed on its side in the dry channel, wheels still turning. In its cargo bay sits a chained strongbox: a cartel paymaster's bearer bonds and his signed statement, due in front of a grand jury at nine. Diesel is pouring out of the split tank and running along the trickle of water toward a line of burning road flares.\n\nTwo leagues are racing for that strongbox. The Law is any police league that heard the call, a pair of detectives who were never meant to be on this case. The Crew is whoever the paymaster's bosses could reach at short notice. They ran the truck off the bridge, and they need the bonds and the statement gone before sunrise.\n\nThe truck's guard is still pinned in the crushed cab, a patrol car has skidded down the bank with its radio squawking, and a city works crew has fled, leaving their truck on the access ramp. Loose bonds are snagged along the chain-link at the channel lip. Both leagues come down the access ramps with their lights off. Nobody has called the fire department yet.",
     "hooks": [
       "You are the Law: get the strongbox and the guard to the grand jury by nine.",
@@ -31,6 +31,10 @@
       "plotPoints": "Place the plot points as shown on the map.",
       "rewards": "Shuffle five random Reward cards."
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -39,7 +43,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 5
       },
       {
         "kind": "minor",
@@ -50,7 +55,8 @@
         ],
         "reward": "",
         "x": 7,
-        "y": 18
+        "y": 18,
+        "card": 30
       },
       {
         "kind": "minor",
@@ -61,7 +67,8 @@
         ],
         "reward": "",
         "x": 18,
-        "y": 10.5
+        "y": 10.5,
+        "card": 39
       },
       {
         "kind": "minor",
@@ -72,7 +79,8 @@
         ],
         "reward": "",
         "x": 29,
-        "y": 11
+        "y": 11,
+        "card": 17
       },
       {
         "kind": "minor",
@@ -83,7 +91,8 @@
         ],
         "reward": "",
         "x": 28.5,
-        "y": 27
+        "y": 27,
+        "card": 43
       }
     ],
     "rules": [

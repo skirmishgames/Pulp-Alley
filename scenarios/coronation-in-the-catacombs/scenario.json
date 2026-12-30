@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "Under the ruins of old Rome, Gianna D'Antonio is taking her family's seat at the High Table. There is a band, a crowd, a private bathing chamber and, winding under all of it, miles of tunnels that have not seen daylight in two thousand years.\n\nSantino D'Antonio holds John Wick's blood marker, and he has called it in: his sister must not keep the seat. Wick has no choice about the job. Gianna's bodyguard Cassian has no intention of letting anyone near her.\n\nThe tailor has delivered the suit, the sommelier has delivered the weapons, and they are waiting in the dark where Wick asked for them. The music starts.",
     "hooks": [
       "Honour the marker. Then get out of Rome alive.",
@@ -35,6 +35,10 @@
       "plotPoints": "Place all five plot points openly, as shown on the map.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -43,7 +47,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 7
+        "y": 7,
+        "card": 39
       },
       {
         "kind": "minor",
@@ -52,7 +57,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 26
+        "y": 26,
+        "card": 19
       },
       {
         "kind": "minor",
@@ -61,7 +67,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 26
+        "y": 26,
+        "card": 43
       },
       {
         "kind": "minor",
@@ -70,7 +77,8 @@
         "tags": [],
         "reward": "",
         "x": 9,
-        "y": 13
+        "y": 13,
+        "card": 26
       },
       {
         "kind": "minor",
@@ -79,7 +87,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 19
+        "y": 19,
+        "card": 15
       }
     ],
     "rules": [

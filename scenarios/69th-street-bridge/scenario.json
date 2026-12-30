@@ -13,7 +13,7 @@
       "Crime",
       "Sci-Fi"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "The bridge stretches into the dark, littered with wrecks. Somewhere at the far end is a wall, a winch and a way out.\n\nThe President is alive. The tape is in one piece. Brain thinks he remembers where the mines are.\n\nThen chandeliers appear in the rear window.",
     "hooks": [
       "You are Snake: get the President to the wall.",
@@ -36,6 +36,10 @@
       "plotPoints": "Place the plot points as shown on the map.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -46,7 +50,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 30
+        "y": 30,
+        "card": 39
       },
       {
         "kind": "minor",
@@ -57,7 +62,8 @@
         "tags": [],
         "reward": "",
         "x": 12,
-        "y": 30
+        "y": 30,
+        "card": 17
       },
       {
         "kind": "minor",
@@ -68,7 +74,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 22
+        "y": 22,
+        "card": 24
       },
       {
         "kind": "minor",
@@ -79,7 +86,8 @@
         "tags": [],
         "reward": "",
         "x": 9,
-        "y": 14
+        "y": 14,
+        "card": 43
       },
       {
         "kind": "minor",
@@ -90,7 +98,8 @@
         "tags": [],
         "reward": "",
         "x": 27,
-        "y": 10
+        "y": 10,
+        "card": 11
       }
     ],
     "rules": [

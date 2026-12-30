@@ -13,7 +13,7 @@
       "Mystery",
       "Action"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "The downtown bus station at ten past two in the morning. Plastic chairs bolted to the floor, a snack bar with one light on, a loudspeaker nobody can understand. There are nineteen people in the waiting hall. Eighteen of them are asleep. The other one has a red coat, a paper bag and her back to a pillar.\n\nHer name is Annie Vale. She typed letters for the man on the list, and she is the one who told Danny Ruiz about him. She has not been kidnapped and she is not lost. She is leaving. Everyone who has said \"trust me\" to Annie this month has either lied to her or died, and the 2:45 to Bakersfield does not ask questions.\n\nThe LAPD comes in from the street. The Crew comes in through the bus bays. Annie sees both of them before either one sees her.",
     "hooks": [
       "You are the LAPD: she is a witness and she is in danger. Now make her believe it.",
@@ -36,6 +36,10 @@
       "plotPoints": "Place them as shown on the map: Annie Vale in the centre, Locker 209 to the north, Her Brother to the south, the Getaway Money at the snack bar and the Microphone in the ticket office.",
       "rewards": "Shuffle five random Reward cards."
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -46,7 +50,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 34
       },
       {
         "kind": "minor",
@@ -57,7 +62,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 8
+        "y": 8,
+        "card": 10
       },
       {
         "kind": "minor",
@@ -68,7 +74,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 28
+        "y": 28,
+        "card": 8
       },
       {
         "kind": "minor",
@@ -79,7 +86,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 20
+        "y": 20,
+        "card": 17
       },
       {
         "kind": "minor",
@@ -90,7 +98,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 16
+        "y": 16,
+        "card": 26
       }
     ],
     "rules": [

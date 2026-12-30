@@ -7,7 +7,7 @@
     "author": "Ivan and Claude",
     "tagline": "Everybody tells the bartender something. Tonight two crews want all of it.",
     "setting": "",
-    "version": "1.1",
+    "version": "1.2",
     "background": "The bar is a dim box off a strip-mall car park in Inglewood, all neon beer signs, cracked vinyl booths and a jukebox stuck on the same three songs. On a Friday it is packed shoulder to shoulder: airport shift workers, off-duty guards from the downtown banks, a pool table nobody has levelled in a decade. The bartender hears everything. He writes some of it down. Behind the bar, under the register, are the notes that make this place worth fighting over.\n\nMerrimen's Crew have been drinking here for weeks, buying rounds for the bank guards and listening. They need the plans the bartender has been sketching for them, and they need nobody else to see them first. Major Crimes have the bar under watch for the same reason: somebody here is talking to the crew, and Big Nick wants the notes, the names and the man who wrote them before the crew can use any of it.\n\nHalf an hour before close, the crew's van parks in the back alley. Two unmarked sedans pull into the front car park a minute later. Nobody draws. There are sixty witnesses in this room and every one of them has a phone. The jukebox changes record, the crowd laughs at something by the pool table, and both crews walk in from opposite doors to get the plans before last call.",
     "hooks": [
       "You are Merrimen's Crew: take the plans from behind the bar and leave without a scene.",
@@ -30,6 +30,10 @@
       "plotPoints": "Place the plot points as shown on the map: the Napkin Plans behind the bar counter, the Regular in the booths, the Cash Box in the kitchen, the Tab Book at the south end of the bar and the Delivery Bag beside the pool table.",
       "rewards": "Shuffle five random Reward cards."
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -38,7 +42,8 @@
         "tags": [],
         "reward": "",
         "x": 7,
-        "y": 18
+        "y": 18,
+        "card": 24
       },
       {
         "kind": "minor",
@@ -47,7 +52,8 @@
         "tags": [],
         "reward": "",
         "x": 29,
-        "y": 18
+        "y": 18,
+        "card": 7
       },
       {
         "kind": "minor",
@@ -56,7 +62,8 @@
         "tags": [],
         "reward": "",
         "x": 30,
-        "y": 6
+        "y": 6,
+        "card": 4
       },
       {
         "kind": "minor",
@@ -65,7 +72,8 @@
         "tags": [],
         "reward": "",
         "x": 7,
-        "y": 30
+        "y": 30,
+        "card": 18
       },
       {
         "kind": "minor",
@@ -74,7 +82,8 @@
         "tags": [],
         "reward": "",
         "x": 21,
-        "y": 23
+        "y": 23,
+        "card": 40
       }
     ],
     "rules": [

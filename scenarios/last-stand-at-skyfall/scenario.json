@@ -13,7 +13,7 @@
       "Action",
       "War"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "The road ends in an empty glen. Skyfall is a grey stone house that Bond has not seen since he was a boy, with a chapel beyond the moor and a frozen loch beside it.\n\nRaoul Silva was MI6's best until M traded him away. He has followed the trail Q laid for him, and he has brought plenty of friends.\n\nThere are shotguns, a hunting knife and whatever can be rigged from the kitchen. The light is going, and there are rotor blades on the wind.",
     "hooks": [
       "You are MI6: keep M alive until it is over.",
@@ -36,6 +36,10 @@
       "plotPoints": "Place the plot points as shown on the map: M, The Gun Cabinet, The Priest Hole, The Old DB5, The Gas Bottles.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -44,7 +48,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 9
+        "y": 9,
+        "card": 39
       },
       {
         "kind": "minor",
@@ -53,7 +58,8 @@
         "tags": [],
         "reward": "",
         "x": 26,
-        "y": 7
+        "y": 7,
+        "card": 4
       },
       {
         "kind": "minor",
@@ -62,7 +68,8 @@
         "tags": [],
         "reward": "",
         "x": 12,
-        "y": 11
+        "y": 11,
+        "card": 19
       },
       {
         "kind": "minor",
@@ -71,7 +78,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 28
+        "y": 28,
+        "card": 21
       },
       {
         "kind": "minor",
@@ -80,7 +88,8 @@
         "tags": [],
         "reward": "",
         "x": 27,
-        "y": 22
+        "y": 22,
+        "card": 11
       }
     ],
     "rules": [

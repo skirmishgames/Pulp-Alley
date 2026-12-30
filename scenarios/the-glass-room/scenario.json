@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "The Adjudicator gave Winston one chance to step down, and he declined over a drink. The New York Continental is now deconsecrated. Armoured High Table teams are pulling up outside in unmarked vans, and Zero's shinobi are already somewhere in the building.\n\nCharon has opened the armoury. John Wick, who was supposed to be a guest, is checking a shotgun. Winston is upstairs behind the doors of his vault with a bottle and a telephone.\n\nAt the top of the building is a room made of glass, where everything can be seen and nothing can be heard. That is where this ends.",
     "hooks": [
       "Hold the hotel until the Table is ready to talk.",
@@ -35,6 +35,10 @@
       "plotPoints": "Place all five plot points openly, as shown on the map.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -43,7 +47,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 9
+        "y": 9,
+        "card": 3
       },
       {
         "kind": "minor",
@@ -52,7 +57,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 10
+        "y": 10,
+        "card": 17
       },
       {
         "kind": "minor",
@@ -61,7 +67,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 9
+        "y": 9,
+        "card": 39
       },
       {
         "kind": "minor",
@@ -70,7 +77,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 21
+        "y": 21,
+        "card": 26
       },
       {
         "kind": "minor",
@@ -79,7 +87,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 23
+        "y": 23,
+        "card": 11
       }
     ],
     "rules": [

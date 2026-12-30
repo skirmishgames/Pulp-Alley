@@ -12,7 +12,7 @@
       "Action",
       "Horror"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Justiceville is a shantytown on a dirt lot: tents, plywood shacks, a soup kitchen and, across the way, a little church where the choir never seems to stop singing. The singing is a tape. Behind it, Gilbert's people have been grinding lenses that show the world as it is, and they have boxes of them ready to go.\n\nThe resistance needs those glasses on the street. They need their lens grinder alive and their list of safe houses out of the wrong hands. Every one of those things is sitting in or around the camp.\n\nTonight a helicopter hangs over the lot and the riot line is forming. Some of the officers are human and only following orders. Some of them are not human at all, and without the lenses nobody can tell which is which.",
     "hooks": [
       "You are the Resistance: get the glasses, the grinder and the list out through the south side before the camp is flattened.",
@@ -35,6 +35,10 @@
       "plotPoints": "Place the plot points as shown: the Box of Lenses in the church, the Safe House List among the shacks, the Lens Grinder among the tents, the Alien Wristwatch by the soup kitchen and the Pirate Broadcast Rig to the south-west.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -45,7 +49,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 13
+        "y": 13,
+        "card": 40
       },
       {
         "kind": "minor",
@@ -56,7 +61,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 18
+        "y": 18,
+        "card": 17
       },
       {
         "kind": "minor",
@@ -67,7 +73,8 @@
         "tags": [],
         "reward": "",
         "x": 27,
-        "y": 15
+        "y": 15,
+        "card": 39
       },
       {
         "kind": "minor",
@@ -78,7 +85,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 23
+        "y": 23,
+        "card": 21
       },
       {
         "kind": "minor",
@@ -89,7 +97,8 @@
         "tags": [],
         "reward": "",
         "x": 12,
-        "y": 23
+        "y": 23,
+        "card": 11
       }
     ],
     "rules": [

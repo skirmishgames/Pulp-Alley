@@ -1764,6 +1764,17 @@ a.home-btn { text-decoration: none; display: inline-flex; align-items: center; p
 .sc-rule-box.twist h4 { color: #f3cf52; }
 .sc-rule-eye { display: inline-block; font: 700 11px var(--font-display); text-transform: uppercase; letter-spacing: .1em; color: #241b13; background: #f3cf52; padding: 2px 7px; border-radius: 2px; margin-bottom: 6px; }
 
+/* Adventure Deck option: one row per card, then the steps. */
+.sc-deck ul.sc-deck-list { list-style: none; margin: 12px 0 14px; padding: 0; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); }
+.sc-deck-list li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; }
+.sc-deck-list li + li { border-top: 1px solid var(--border); }
+.sc-deck-list .sc-pp-badge { flex: none; }
+.sc-deck-plot, .sc-deck-line { display: block; font-size: 14px; }
+.sc-deck-plot, .sc-deck-no { color: var(--text-dim); }
+.sc-deck-no { font-size: 13px; }
+.sc-deck ol.sc-deck-steps { margin: 0 0 14px; padding-left: 22px; }
+.sc-deck-steps li { margin-bottom: 6px; }
+
 /* Wrap-up and designer's notes. */
 .sc-win { padding: 12px 16px; border: 2px solid var(--mustard); border-radius: 6px; background: color-mix(in srgb, var(--mustard) 12%, var(--panel)); font-weight: 500; }
 .sc-notes { padding: 12px 16px; border-left: 3px solid var(--border); font-style: italic; color: var(--text-dim); }

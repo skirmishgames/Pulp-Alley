@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "Cass Park Towers in Old Detroit was condemned a year ago and never knocked down. Last night Civitas Dynamics used its courtyard for an unannounced field test of the Warden-9, a two-tonne enforcement droid the company plans to sell to every police force in the country. Something in its threat logic went wrong. The squatter camp in the courtyard is ash, and the Warden-9 is still out there, walking patrol and shooting at anything that moves.\n\nEvery second of the test sits in the telemetry core inside the control trailer. One league wants it as evidence: cops who are sick of the company writing the law, or anyone who knows what that proof is worth. The other league has been paid by the company to make sure it never leaves the courtyard, and the site incinerator is the cleanest way to do that.\n\nThe test crew ran at the first shot. Their engineer is still hiding in a stairwell, a camcorder lies in the ashes of the camp and the demolition crew left its remote in the shack. Both leagues reach the courtyard fence at the same moment, and the Warden-9 turns to face the noise.",
     "hooks": [
       "A friend lived in the squatter camp, and you want the people who burned it to pay.",
@@ -35,6 +35,10 @@
       "plotPoints": "Place the plot points as shown on the map: the Telemetry Core in the trailer, the camcorder in the squatter camp, the engineer in the stairwell, the envelope in the wrecked van and the remote in the demolition shack. Place the Warden-9 on the test pad at the end of Turn 1.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -43,7 +47,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 21
       },
       {
         "kind": "minor",
@@ -52,7 +57,8 @@
         "tags": [],
         "reward": "",
         "x": 9,
-        "y": 27
+        "y": 27,
+        "card": 43
       },
       {
         "kind": "minor",
@@ -61,7 +67,8 @@
         "tags": [],
         "reward": "",
         "x": 27,
-        "y": 26
+        "y": 26,
+        "card": 35
       },
       {
         "kind": "minor",
@@ -70,7 +77,8 @@
         "tags": [],
         "reward": "",
         "x": 9,
-        "y": 9
+        "y": 9,
+        "card": 4
       },
       {
         "kind": "minor",
@@ -79,7 +87,8 @@
         "tags": [],
         "reward": "",
         "x": 26,
-        "y": 9
+        "y": 9,
+        "card": 23
       }
     ],
     "rules": [

@@ -12,7 +12,7 @@
       "Crime",
       "Action"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "Hollow Reach is a Tibanna gas refinery hung on repulsors above a storm that never ends. Its carbon-freeze chamber is meant for cargo, but last night the platform's Baron used it on a man. Dax Orrin, the slicer who emptied three Imperial payroll accounts and hid the credits where only he can find them, now stands in a slab of carbonite on the chamber floor, waiting for the morning freighter.\n\nTwo teams want him before that freighter docks. Each team is two crews who would rather not have needed each other: smugglers and a rebel cell, say, or Hutt bounty hunters and a Mandalorian clan. Any factions will do. Each team has a ship on its own landing pad and one plan. Get the slab aboard, then thaw Dax somewhere quiet and make him talk. Nobody gets a carbonite slab across a refinery alone.\n\nThe Baron has bolted. His Ugnaught foreman is still at the cargo lifts, his ledger is in the records vault, his bribe case is in his office and the thaw controls are blinking in the booth. The slab is losing temperature fast. Hibernation sickness or not, in a few hours Dax Orrin will be on his feet and running for whoever looks least likely to shoot him. Both teams land at once.",
     "hooks": [
       "You are owed money by the Baron, and Dax's hidden credits would settle the debt twice over.",
@@ -35,6 +35,10 @@
       "plotPoints": "Place Dax in the freeze pit and the minor plot points as shown on the map. The table is the same for both teams turned half round: each team starts nearer two of the minors.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -43,7 +47,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 38
       },
       {
         "kind": "minor",
@@ -52,7 +57,8 @@
         "tags": [],
         "reward": "",
         "x": 7,
-        "y": 14
+        "y": 14,
+        "card": 29
       },
       {
         "kind": "minor",
@@ -61,7 +67,8 @@
         "tags": [],
         "reward": "",
         "x": 11,
-        "y": 23
+        "y": 23,
+        "card": 33
       },
       {
         "kind": "minor",
@@ -70,7 +77,8 @@
         "tags": [],
         "reward": "",
         "x": 29,
-        "y": 22
+        "y": 22,
+        "card": 19
       },
       {
         "kind": "minor",
@@ -79,7 +87,8 @@
         "tags": [],
         "reward": "",
         "x": 25,
-        "y": 13
+        "y": 13,
+        "card": 21
       }
     ],
     "rules": [

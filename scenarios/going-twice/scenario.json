@@ -13,7 +13,7 @@
       "Heist",
       "Action"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "One in the morning in a warehouse in Vernon, between a rendering plant and the railway. On paper it is a salvage auction. In practice, everything on the shelves fell off a truck, came out of an evidence room or belonged to somebody who will not be asking for it. There are folding chairs, a stage and a man in a good suit with a gavel. There is one rule, and it is painted on the wall: NOT UNTIL IT IS SOLD.\n\nLot 88 is a safe deposit box. It belonged to Danny Ruiz. He rented it under his mother's name, and three days after his funeral it turned up here with a reserve price on it. The LAPD cannot raid the place without losing the box. The Crew cannot rob it without losing every fence in the city. So both of them have sent people to sit in the folding chairs with their coats buttoned.\n\nThe good suit clears his throat. The room goes quiet. Somebody at the back is already counting exits.",
     "hooks": [
       "You are the LAPD: buy it if you can. If you cannot, nobody has said you must leave quietly.",
@@ -36,6 +36,10 @@
       "plotPoints": "Place them as shown on the map: Lot 88 on the stage, the Sales Ledger in the office, Paddle 12 on the registration desk, the Auctioneer by the caged store and the Crate of Rifles in the south-west.",
       "rewards": "Shuffle five random Reward cards."
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -46,7 +50,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 44
       },
       {
         "kind": "minor",
@@ -57,7 +62,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 14
+        "y": 14,
+        "card": 29
       },
       {
         "kind": "minor",
@@ -68,7 +74,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 22
+        "y": 22,
+        "card": 14
       },
       {
         "kind": "minor",
@@ -79,7 +86,8 @@
         "tags": [],
         "reward": "",
         "x": 27,
-        "y": 9
+        "y": 9,
+        "card": 9
       },
       {
         "kind": "minor",
@@ -90,7 +98,8 @@
         "tags": [],
         "reward": "",
         "x": 9,
-        "y": 27
+        "y": 27,
+        "card": 5
       }
     ],
     "rules": [

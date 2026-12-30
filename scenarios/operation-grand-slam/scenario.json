@@ -13,7 +13,7 @@
       "Heist",
       "Action"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Fort Knox holds the gold of the United States behind a great deal of steel. Auric Goldfinger has no intention of carrying it out. He plans to make it worthless to everyone except the man who already owns the rest.\n\nHis flying circus has passed overhead and the garrison lies still on the parade ground. His column is rolling through the gates, and in the middle of it is a device meant to poison the whole reserve.\n\nBond is inside the vault, handcuffed to the bomb. Help is coming, if somebody did swap the gas.",
     "hooks": [
       "You are MI6: get to the device and stop it.",
@@ -36,6 +36,10 @@
       "plotPoints": "Place the plot points as shown on the map: The Device, The Laser, The Changed Canisters, Goldfinger's Uniform, The Electric Bars.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -44,7 +48,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 21
       },
       {
         "kind": "minor",
@@ -53,7 +58,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 25
+        "y": 25,
+        "card": 3
       },
       {
         "kind": "minor",
@@ -62,7 +68,8 @@
         "tags": [],
         "reward": "",
         "x": 30,
-        "y": 30
+        "y": 30,
+        "card": 27
       },
       {
         "kind": "minor",
@@ -71,7 +78,8 @@
         "tags": [],
         "reward": "",
         "x": 7,
-        "y": 8
+        "y": 8,
+        "card": 18
       },
       {
         "kind": "minor",
@@ -80,7 +88,8 @@
         "tags": [],
         "reward": "",
         "x": 5,
-        "y": 19
+        "y": 19,
+        "card": 11
       }
     ],
     "rules": [

@@ -12,7 +12,7 @@
       "Espionage",
       "Action"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "In the Cuban jungle a lake drains away to show a radio dish the size of a stadium. Below it, Boris types and Trevelyan watches the clock.\n\nWhen the satellite comes into range, Janus will empty the Bank of England and wipe every record that it was ever full. London goes dark behind the money.\n\nNatalya can send the satellite to burn up in the atmosphere, if she gets to a console. Bond can jam the antenna, if he can climb it. Trevelyan would like to discuss old times.",
     "hooks": [
       "You are MI6: reprogram the satellite, then jam the antenna.",
@@ -35,6 +35,10 @@
       "plotPoints": "Place the plot points as shown on the map: The Antenna, The Console, The Explosive Pen, The Limpet Mines, The Gunship.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -43,7 +47,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 38
       },
       {
         "kind": "minor",
@@ -52,7 +57,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 7
+        "y": 7,
+        "card": 29
       },
       {
         "kind": "minor",
@@ -61,7 +67,8 @@
         "tags": [],
         "reward": "",
         "x": 27,
-        "y": 8
+        "y": 8,
+        "card": 18
       },
       {
         "kind": "minor",
@@ -70,7 +77,8 @@
         "tags": [],
         "reward": "",
         "x": 6,
-        "y": 25
+        "y": 25,
+        "card": 40
       },
       {
         "kind": "minor",
@@ -79,7 +87,8 @@
         "tags": [],
         "reward": "",
         "x": 30,
-        "y": 27
+        "y": 27,
+        "card": 14
       }
     ],
     "rules": [

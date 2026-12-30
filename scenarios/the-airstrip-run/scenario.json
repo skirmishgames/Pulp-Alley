@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "A two-lane road through cane fields, past a shuttered gas station and a roadside motel, to a grass airstrip where a twin-engine plane sits with its door open.\n\nThe ledger from the club gave up the date. Calderone's shipment is moving tonight, and Mendez knows every back road between here and the strip.\n\nCrockett has the Ferrari. The Cartel has a head start. If those cases get on the plane, nobody in Miami will see them again.",
     "hooks": [
       "You are Vice: stop the shipment before it reaches the plane.",
@@ -35,6 +35,10 @@
       "plotPoints": "Place the plot points as shown on the map.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -45,7 +49,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 28
+        "y": 28,
+        "card": 3
       },
       {
         "kind": "minor",
@@ -56,7 +61,8 @@
         "tags": [],
         "reward": "",
         "x": 9,
-        "y": 13
+        "y": 13,
+        "card": 23
       },
       {
         "kind": "minor",
@@ -67,7 +73,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 12
+        "y": 12,
+        "card": 39
       },
       {
         "kind": "minor",
@@ -78,7 +85,8 @@
         "tags": [],
         "reward": "",
         "x": 27,
-        "y": 18
+        "y": 18,
+        "card": 19
       },
       {
         "kind": "minor",
@@ -89,7 +97,8 @@
         "tags": [],
         "reward": "",
         "x": 9,
-        "y": 23
+        "y": 23,
+        "card": 4
       }
     ],
     "rules": [

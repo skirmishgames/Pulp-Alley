@@ -8,7 +8,7 @@
     "art": "art.jpg",
     "tagline": "Black tie, a borrowed name and a computer in the study. Try not to get noticed.",
     "setting": "",
-    "version": "1.1",
+    "version": "1.2",
     "background": "Jamal Khaled's reception fills his Swiss estate with money, art and people who should never be photographed together. Snow lies deep across the grounds, the terrace heaters glow, and the guards at the front drive carry more than radios. In the east wing sits Khaled's private computer, and on it are the shipping records of an arms deal that runs all the way to the Crimson Jihad.\n\nOmega Sector has a team inside, in dinner jackets and on borrowed names, with Gib and Faisil listening from a van on the road below the woods. The estate's security detail, stiffened by a few hard men who came with Juno Skinner, has orders to keep the evening quiet and the study locked. Neither side knows exactly who the other is yet. That will not last long.\n\nTonight the computer is switched on and unattended, Khaled is greeting guests at the door, and the kennel master has just fed the dogs. The Omega team has one evening to copy the files and get them down the hill to the van. Security only has to work out which of the smiling guests is lying, and stop them before they reach the trees.",
     "hooks": [
       "You are the Omega Sector team inside the party, here to copy Khaled's files and walk them down the hill.",
@@ -31,6 +31,10 @@
       "plotPoints": "Place the Computer in the Study, the Antiquities in the West Gallery, Juno on the Terrace, the Phone Tap at the garden wall and the Kennel Keys beside the kennel, as shown on the map. The south edge is the only way off the table.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -39,7 +43,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 10
+        "y": 10,
+        "card": 29
       },
       {
         "kind": "minor",
@@ -48,7 +53,8 @@
         "tags": [],
         "reward": "",
         "x": 22,
-        "y": 29
+        "y": 29,
+        "card": 23
       },
       {
         "kind": "minor",
@@ -57,7 +63,8 @@
         "tags": [],
         "reward": "",
         "x": 12,
-        "y": 18
+        "y": 18,
+        "card": 16
       },
       {
         "kind": "minor",
@@ -66,7 +73,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 9
+        "y": 9,
+        "card": 5
       },
       {
         "kind": "minor",
@@ -75,7 +83,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 27
+        "y": 27,
+        "card": 10
       }
     ],
     "rules": [

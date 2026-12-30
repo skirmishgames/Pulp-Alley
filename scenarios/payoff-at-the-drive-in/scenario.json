@@ -12,7 +12,7 @@
       "Action",
       "Noir"
     ],
-    "version": "1.2",
+    "version": "1.3",
     "background": "The drive-in on the edge of the city closed years ago. The screen still stands, peeling white over a lot full of rusted speaker posts, a dead projection booth and a snack bar with its shutters down. Nobody comes out here after dark. That is exactly why Roger Van Zant picked it for the handover.\n\nThe Crew hit an armoured car and offered Van Zant his own bonds back at a discount. Van Zant said yes on the phone, then hired men with guns. The Crew's leader smelled it the moment the meet was set and put his best shot on high ground an hour early. Robbery-Homicide smelled something too. They have been sitting on one of Van Zant's shooters all afternoon, and he has driven them straight here.\n\nHeadlights crawl into the lot. A car rolls to a stop under the screen with a bag on its hood, and a pickup idles in the dark behind it. Van Zant's bagman steps out, looks around and walks very fast toward the snack bar. Up on the embankment, someone breathes out slowly and puts an eye to a scope. Out past the east fence, two unmarked cars switch off their engines.",
     "hooks": [
       "You are the Crew: you came for the money, and you brought insurance.",
@@ -35,6 +35,10 @@
       "plotPoints": "Place the plot points as shown on the map: the Payoff Bag on the meeting car, the Lot Lights at the foot of the screen, the Walkie-Talkie by the north-west car, the Bagman behind the snack bar and the Rifle in the projection booth. The LAPD player places four Van Zant Shooters.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -43,7 +47,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 17
+        "y": 17,
+        "card": 13
       },
       {
         "kind": "minor",
@@ -52,7 +57,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 10
+        "y": 10,
+        "card": 30
       },
       {
         "kind": "minor",
@@ -61,7 +67,8 @@
         "tags": [],
         "reward": "",
         "x": 12,
-        "y": 23
+        "y": 23,
+        "card": 8
       },
       {
         "kind": "minor",
@@ -70,7 +77,8 @@
         "tags": [],
         "reward": "",
         "x": 20,
-        "y": 23
+        "y": 23,
+        "card": 43
       },
       {
         "kind": "minor",
@@ -79,7 +87,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 8
+        "y": 8,
+        "card": 23
       }
     ],
     "rules": [

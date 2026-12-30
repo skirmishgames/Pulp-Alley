@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.2",
+    "version": "1.3",
     "background": "The Osaka Continental is a tower of glass, neon and old rules, and its manager, Koji Shimazu, has just broken the one that matters to the High Table. He has taken in John Wick. Koji knows what a friendship like this costs. His daughter Akira, the hotel's concierge, has been telling him all evening.\n\nThe Marquis de Gramont has sent his right-hand man, Chidi, with a small army. He has also sent Caine, a blind assassin who was John's friend and Koji's, and who has a daughter to keep alive. Chidi wants a body. Caine wants it over with.\n\nThe visitors are at the front desk, still being polite. Akira gives the order to evacuate. Nobody on either side has drawn yet, and everybody is choosing where to stand when the hotel stops being neutral ground.",
     "hooks": [
       "Your friend is under your roof. Get him out of this building alive.",
@@ -35,6 +35,10 @@
       "plotPoints": "Place The Way Out at the service door and the minor plot points as shown on the map.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -43,7 +47,8 @@
         "tags": [],
         "reward": "",
         "x": 29,
-        "y": 24
+        "y": 24,
+        "card": 13
       },
       {
         "kind": "minor",
@@ -52,7 +57,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 22
+        "y": 22,
+        "card": 32
       },
       {
         "kind": "minor",
@@ -61,7 +67,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 12
+        "y": 12,
+        "card": 39
       },
       {
         "kind": "minor",
@@ -70,7 +77,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 14
+        "y": 14,
+        "card": 17
       },
       {
         "kind": "minor",
@@ -79,7 +87,8 @@
         "tags": [],
         "reward": "",
         "x": 9,
-        "y": 26
+        "y": 26,
+        "card": 24
       }
     ],
     "rules": [

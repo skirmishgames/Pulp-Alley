@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "On a quiet street in Little Russia stands a church with a very busy basement. Behind the altar, past a priest who never looks up, is the Tarasov vault: stacked cash, gold, and the files Viggo uses to keep judges and police captains polite. It is the real source of his power in New York.\n\nJohn Wick has missed Iosef once, and he does not intend to chase him across the city. He means to make Viggo give up his son, and the fastest way is to set fire to everything Viggo owns. The Bratva have the doors, the pews and the numbers.\n\nEvening service has just ended. The last of the faithful are leaving by the front steps when the priest sees who is walking up them, and reaches under his cassock.",
     "hooks": [
       "Burn it all, and Viggo will come to you.",
@@ -35,6 +35,10 @@
       "plotPoints": "Place all five plot points openly, as shown on the map.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": "Viggo's Vault burns when it is claimed, so its card gives no reward. Take the card out of play with it."
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -43,7 +47,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 8
+        "y": 8,
+        "card": 11
       },
       {
         "kind": "minor",
@@ -52,7 +57,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 19
+        "y": 19,
+        "card": 28
       },
       {
         "kind": "minor",
@@ -61,7 +67,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 11
+        "y": 11,
+        "card": 43
       },
       {
         "kind": "minor",
@@ -70,7 +77,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 13
+        "y": 13,
+        "card": 31
       },
       {
         "kind": "minor",
@@ -79,7 +87,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 28
+        "y": 28,
+        "card": 4
       }
     ],
     "rules": [

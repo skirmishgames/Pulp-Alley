@@ -13,7 +13,7 @@
       "Action",
       "Espionage"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "White walls, a turquoise pool, palms bending in the wind and a study with its blinds drawn. Esteban Calderone is packing.\n\nThe shipment is accounted for and the ledger is in an evidence locker. By morning there will be warrants. Calderone does not intend to be here in the morning.\n\nVice has no time for a second team. Crockett kicks the gate. Somewhere behind those walls, a man who put his name on a hit list is deciding which way to run.",
     "hooks": [
       "You are Vice: Calderone leaves in handcuffs or not at all.",
@@ -36,6 +36,10 @@
       "plotPoints": "Place the plot points as shown on the map.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -46,7 +50,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 11
+        "y": 11,
+        "card": 19
       },
       {
         "kind": "minor",
@@ -57,7 +62,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 13
+        "y": 13,
+        "card": 23
       },
       {
         "kind": "minor",
@@ -68,7 +74,8 @@
         "tags": [],
         "reward": "",
         "x": 29,
-        "y": 14
+        "y": 14,
+        "card": 9
       },
       {
         "kind": "minor",
@@ -79,7 +86,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 24
+        "y": 24,
+        "card": 32
       },
       {
         "kind": "minor",
@@ -90,7 +98,8 @@
         "tags": [],
         "reward": "",
         "x": 10,
-        "y": 25
+        "y": 25,
+        "card": 11
       }
     ],
     "rules": [

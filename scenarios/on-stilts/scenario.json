@@ -13,7 +13,7 @@
       "Heist",
       "Action"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "The house is on a bend in the hills above Los Angeles, all glass and white carpet, and most of it is not on the hill at all. It stands out over the canyon on steel legs. A shell company owns it. Another shell company owns that one. Danny Ruiz had spent six weeks finding out who was behind the second one, and there is a safe in the living room that would have told him.\n\nLast week the ground moved. Not much: a few cups, a few car alarms. But a crew came to jack up the south legs, took one look at what they were bolted to and never came back. Their jacks are still under the deck, holding up a corner of the building.\n\nThe owner is out. The LAPD has come up the canyon road with a warrant. The Crew has come down the ridge without one. The first person through the door hears it before they see it: a long, low creak, coming from underneath.",
     "hooks": [
       "You are the LAPD: your warrant covers the house. It does not say how much of the house will be left.",
@@ -36,6 +36,10 @@
       "plotPoints": "Place them as shown on the map: the Wall Safe in the Living Room, the Phone Records in the West Wing, the Housekeeper in the East Wing, the Rolled Canvas on the Deck and the Jack Controls on the slope below.",
       "rewards": "Shuffle five random Reward cards."
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -46,7 +50,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 13
+        "y": 13,
+        "card": 44
       },
       {
         "kind": "minor",
@@ -57,7 +62,8 @@
         "tags": [],
         "reward": "",
         "x": 10,
-        "y": 13
+        "y": 13,
+        "card": 5
       },
       {
         "kind": "minor",
@@ -68,7 +74,8 @@
         "tags": [],
         "reward": "",
         "x": 26,
-        "y": 13
+        "y": 13,
+        "card": 7
       },
       {
         "kind": "minor",
@@ -79,7 +86,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 22
+        "y": 22,
+        "card": 40
       },
       {
         "kind": "minor",
@@ -90,7 +98,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 30
+        "y": 30,
+        "card": 26
       }
     ],
     "rules": [

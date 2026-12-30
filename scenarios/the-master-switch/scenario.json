@@ -12,7 +12,7 @@
       "War",
       "Action"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "To send a file that size off Scarif, someone has to open the shield, throw a master switch out on the beach, connect a cable and point the great dish at the top of the Citadel tower. Every one of those jobs is in a different place.\n\nBodhi drags the line from the shuttle. Chirrut and Baze hold the beach. Jyn climbs toward the dish with the tape on her belt, and Krennic climbs after her with a pistol and a great deal to prove. Overhead the Rebel fleet is throwing everything it has at the shield gate.\n\nThen a grey moon rises where no moon should be. The Empire has decided that losing the base is better than losing the secret. Whatever is going to be sent has to be sent now.",
     "hooks": [
       "You are the Rebels: open the line and transmit. Surviving is a bonus.",
@@ -35,6 +35,10 @@
       "plotPoints": "Place the plot points as shown on the map: The Transmission Dish, The Master Switch, The Comms Cable, Fleet Uplink, Krennic's Override.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -43,7 +47,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 10
+        "y": 10,
+        "card": 21
       },
       {
         "kind": "minor",
@@ -52,7 +57,8 @@
         "tags": [],
         "reward": "",
         "x": 5,
-        "y": 19
+        "y": 19,
+        "card": 4
       },
       {
         "kind": "minor",
@@ -61,7 +67,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 25
+        "y": 25,
+        "card": 11
       },
       {
         "kind": "minor",
@@ -70,7 +77,8 @@
         "tags": [],
         "reward": "",
         "x": 31,
-        "y": 19
+        "y": 19,
+        "card": 30
       },
       {
         "kind": "minor",
@@ -79,7 +87,8 @@
         "tags": [],
         "reward": "",
         "x": 30,
-        "y": 11
+        "y": 11,
+        "card": 43
       }
     ],
     "rules": [

@@ -13,7 +13,7 @@
       "Action",
       "Mystery"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "The backlot of Monarch Pictures, an hour after dark. A New York street that has never been to New York: brownstones one inch thick, a bank with no inside, a fire escape that goes nowhere. Two centuries of cities have burned down here and been repainted by Monday. Tonight there is no crew and no camera. There is one car waiting at the studio gate with its engine running.\n\nHe is in the middle of the street, looking at his watch. Five names were on Danny Ruiz's list. Four of them are somewhere else tonight with an alibi. The fifth sold a policeman to his killers and a crew to the police, took money for both and meant to be over the border by morning. He has brought his own people, and he has told them to leave no witnesses.\n\nThe LAPD comes through the wardrobe department. The Crew comes over the back wall. For once they are here for the same man. They have very different plans for him.",
     "hooks": [
       "You are the LAPD: he goes to trial. Danny Ruiz gets his name on the wall and this man gets a number.",
@@ -36,6 +36,10 @@
       "plotPoints": "Place them as shown on the map: the Fifth Name in the centre, the Payroll Book in the north-west, the Stunt Driver in the north-east, the Payoff in the south-east and the Rigging Board in the south-west. For the Fifth Name, use the culprit's own miniature and Leader card. Place his Gang within 6\" of him.",
       "rewards": "Shuffle five random Reward cards."
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -46,7 +50,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 2
       },
       {
         "kind": "minor",
@@ -57,7 +62,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 12
+        "y": 12,
+        "card": 24
       },
       {
         "kind": "minor",
@@ -68,7 +74,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 12
+        "y": 12,
+        "card": 33
       },
       {
         "kind": "minor",
@@ -79,7 +86,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 24
+        "y": 24,
+        "card": 40
       },
       {
         "kind": "minor",
@@ -90,7 +98,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 24
+        "y": 24,
+        "card": 21
       }
     ],
     "rules": [

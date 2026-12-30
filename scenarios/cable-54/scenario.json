@@ -12,7 +12,7 @@
       "Action",
       "Horror"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Cable 54 broadcasts news, game shows and soap operas around the clock. Underneath the picture it sends something else: the signal that keeps eight million people from noticing who is running their city. The dish that sends it sits on the station roof.\n\nWhat is left of the resistance has found a way inside. They know the dish has to go, and they know nobody is walking out of this building unnoticed. The aliens and their well-paid friends are downstairs celebrating the end of the terrorist problem.\n\nThen a guard looks twice at a visitor's shoes. The party stops, the alarm starts and the roof is suddenly the only direction that matters.",
     "hooks": [
       "You are the Resistance: reach the roof and wreck the transmitter. Nothing else needs to survive.",
@@ -35,6 +35,10 @@
       "plotPoints": "Place the plot points as shown: the Transmitter on the roof, the Control Desk in the control room, the Collaborators' Payroll in the banquet hall, the Security Pass by the studio flats and the News Anchor near the lobby.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": "The Transmitter is destroyed when it is claimed, so its card gives no reward. Take the card out of play with it."
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -45,7 +49,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 9
+        "y": 9,
+        "card": 11
       },
       {
         "kind": "minor",
@@ -56,7 +61,8 @@
         "tags": [],
         "reward": "",
         "x": 12,
-        "y": 23
+        "y": 23,
+        "card": 17
       },
       {
         "kind": "minor",
@@ -67,7 +73,8 @@
         "tags": [],
         "reward": "",
         "x": 24,
-        "y": 23
+        "y": 23,
+        "card": 39
       },
       {
         "kind": "minor",
@@ -78,7 +85,8 @@
         "tags": [],
         "reward": "",
         "x": 23,
-        "y": 16
+        "y": 16,
+        "card": 18
       },
       {
         "kind": "minor",
@@ -89,7 +97,8 @@
         "tags": [],
         "reward": "",
         "x": 13,
-        "y": 15
+        "y": 15,
+        "card": 21
       }
     ],
     "rules": [

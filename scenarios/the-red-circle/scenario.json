@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.2",
+    "version": "1.3",
     "background": "The Red Circle is a nightclub and bathhouse in lower Manhattan, owned through three shell companies by Viggo Tarasov. Under the strobe lights there is a dance floor packed wall to wall, a long bar, a VIP lounge and, behind a curtain of steam, a spa with heated pools where the Bratva do business. Tonight Viggo's son Iosef is in those pools, drinking, laughing and telling anyone who will listen about the car he stole.\n\nHe should have checked whose car it was. John Wick has found out where Iosef spends his nights, and he is not here to talk. Viggo's men have their orders: get Iosef out alive, whatever it costs. They cannot drag the boss's son anywhere he does not want to go. They can only clear his path, steer him from the camera room and stand between him and the man hunting him.\n\nThe first shot goes off at the coat check. Iosef hears it over the music, grabs a towel and runs barefoot for the back of the club. Francis the bouncer is still at the VIP door, the manager's safe is open for the night's count and the DJ has no idea anything is wrong. Somewhere across town, Kirill is already on his way.",
     "hooks": [
       "They stole the car and killed the dog. Iosef Tarasov is in the spa, and you are done talking.",
@@ -35,6 +35,10 @@
       "plotPoints": "Place Iosef in the bathhouse pools and the minor plot points as shown on the map.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -43,7 +47,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 39
       },
       {
         "kind": "minor",
@@ -52,7 +57,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 14
+        "y": 14,
+        "card": 21
       },
       {
         "kind": "minor",
@@ -61,7 +67,8 @@
         "tags": [],
         "reward": "",
         "x": 29,
-        "y": 15
+        "y": 15,
+        "card": 2
       },
       {
         "kind": "minor",
@@ -70,7 +77,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 8
+        "y": 8,
+        "card": 40
       },
       {
         "kind": "minor",
@@ -79,7 +87,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 23
+        "y": 23,
+        "card": 15
       }
     ],
     "rules": [

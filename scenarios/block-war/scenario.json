@@ -13,7 +13,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "In Mega-City One a grudge between neighbours gets settled with rocket launchers. Pinewood Block and Haldane Block have hated each other for three generations, over parking, over noise, over a wedding nobody will talk about. Tonight it went past insults. A Justice Department armoury truck clipped a skywalk above the plaza between the two blocks and came down hard, its rear doors hanging open on a cargo of riot guns.\n\nEvery gang in the sector can see that truck from its windows. Pinewood's juves want the guns to finish the feud for good. Haldane's crew want them so Pinewood can't have them. In a three-player game, an outfit from across the sector has come to rob both. None of them cares about the law. All of them know it is coming, and whoever is holding the hardware when it lands goes to the iso-cubes for twenty years.\n\nThe plaza is already burning. Residents are throwing furniture off the balconies, a city servo-robot is staggering through the crossfire with a hacker hiding inside it, and the block chairman is bellowing orders through a megaphone that nobody obeys. Overhead, a siren is getting louder. The gangs pour out of the stairwells at once.",
     "hooks": [
       "You are Pinewood: take the guns and end the feud for good.",
@@ -37,6 +37,10 @@
       "plotPoints": "The Armoury Truck at the centre, the Pirate Broadcast on the dish north-east of it, Fergie's servo-robot south-west, the sugar crate in the collapsed food stall north-west and the Chairman's Megaphone on the burning car south-east, as shown on the map.",
       "rewards": "Shuffle 5 Reward cards."
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -45,7 +49,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 47
       },
       {
         "kind": "minor",
@@ -54,7 +59,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 10
+        "y": 10,
+        "card": 14
       },
       {
         "kind": "minor",
@@ -65,7 +71,8 @@
         ],
         "reward": "",
         "x": 9,
-        "y": 26
+        "y": 26,
+        "card": 33
       },
       {
         "kind": "minor",
@@ -74,7 +81,8 @@
         "tags": [],
         "reward": "",
         "x": 9,
-        "y": 10
+        "y": 10,
+        "card": 40
       },
       {
         "kind": "minor",
@@ -83,7 +91,8 @@
         "tags": [],
         "reward": "",
         "x": 27,
-        "y": 26
+        "y": 26,
+        "card": 39
       }
     ],
     "rules": [

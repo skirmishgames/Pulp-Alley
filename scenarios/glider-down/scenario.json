@@ -13,7 +13,7 @@
       "Crime",
       "Sci-Fi"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Manhattan is a prison. A wall rings the island, the bridges are mined and nobody who goes in comes out. Tonight the President's escape pod came down inside it.\n\nA black glider drops onto a dead skyscraper. Its pilot has a gun, a clock and very little patience. Somewhere below, the President's tracer bracelet is still beeping.\n\nThe Duke's people heard the crash too. Under the streets, something else did.",
     "hooks": [
       "You are Snake: follow the signal and find the man.",
@@ -36,6 +36,10 @@
       "plotPoints": "Place the plot points as shown on the map.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -46,7 +50,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 24
       },
       {
         "kind": "minor",
@@ -57,7 +62,8 @@
         "tags": [],
         "reward": "",
         "x": 9,
-        "y": 13
+        "y": 13,
+        "card": 43
       },
       {
         "kind": "minor",
@@ -68,7 +74,8 @@
         "tags": [],
         "reward": "",
         "x": 27,
-        "y": 13
+        "y": 13,
+        "card": 15
       },
       {
         "kind": "minor",
@@ -79,7 +86,8 @@
         "tags": [],
         "reward": "",
         "x": 9,
-        "y": 23
+        "y": 23,
+        "card": 30
       },
       {
         "kind": "minor",
@@ -90,7 +98,8 @@
         "tags": [],
         "reward": "",
         "x": 27,
-        "y": 23
+        "y": 23,
+        "card": 5
       }
     ],
     "rules": [

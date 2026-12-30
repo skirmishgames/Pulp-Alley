@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "Casablanca: white walls, blue shutters and a Continental run by Sofia Al-Azwar, who owes John Wick a marker and resents every word of it. She takes him to Berrada, the man who mints the High Table's coins, in a fortified courtyard above the medina.\n\nBerrada can point the way to the Elder, the one man above the Table. He will, for a price. The price he has in mind is one of Sofia's dogs.\n\nTea is poured. Guards line the walls. Somebody is about to say something that cannot be taken back.",
     "hooks": [
       "Get the way to the desert, and get Sofia out.",
@@ -35,6 +35,10 @@
       "plotPoints": "Place all five plot points openly, as shown on the map.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -43,7 +47,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 9
+        "y": 9,
+        "card": 28
       },
       {
         "kind": "minor",
@@ -52,7 +57,8 @@
         "tags": [],
         "reward": "",
         "x": 10,
-        "y": 13
+        "y": 13,
+        "card": 1
       },
       {
         "kind": "minor",
@@ -61,7 +67,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 10
+        "y": 10,
+        "card": 17
       },
       {
         "kind": "minor",
@@ -70,7 +77,8 @@
         "tags": [],
         "reward": "",
         "x": 7,
-        "y": 24
+        "y": 24,
+        "card": 34
       },
       {
         "kind": "minor",
@@ -79,7 +87,8 @@
         "tags": [],
         "reward": "",
         "x": 29,
-        "y": 27
+        "y": 27,
+        "card": 11
       }
     ],
     "rules": [

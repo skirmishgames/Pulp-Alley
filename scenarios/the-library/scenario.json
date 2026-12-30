@@ -13,7 +13,7 @@
       "Crime",
       "Sci-Fi"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "The public library still has its stone steps and its reading room. It also has an oil pump working in the basement, which makes its tenant the most useful man on the island.\n\nHarold Hellman, called Brain, advises the Duke. He also knows where every mine on the 69th Street Bridge is buried, and he once left a friend behind to save his own skin.\n\nThat friend has just walked up the steps.",
     "hooks": [
       "You are Snake: take Brain and his map, willing or not.",
@@ -36,6 +36,10 @@
       "plotPoints": "Place the plot points as shown on the map.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -46,7 +50,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 35
       },
       {
         "kind": "minor",
@@ -57,7 +62,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 14
+        "y": 14,
+        "card": 24
       },
       {
         "kind": "minor",
@@ -68,7 +74,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 14
+        "y": 14,
+        "card": 39
       },
       {
         "kind": "minor",
@@ -79,7 +86,8 @@
         "tags": [],
         "reward": "",
         "x": 9,
-        "y": 24
+        "y": 24,
+        "card": 11
       },
       {
         "kind": "minor",
@@ -90,7 +98,8 @@
         "tags": [],
         "reward": "",
         "x": 27,
-        "y": 23
+        "y": 23,
+        "card": 3
       }
     ],
     "rules": [

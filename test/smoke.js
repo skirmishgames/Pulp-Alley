@@ -16,6 +16,7 @@ const handler = require('serve-handler');
 
 const ROOT = path.join(__dirname, '..');
 const failures = [];
+const deckIds = new Set(); // scenarios with an Adventure Deck option
 const fail = (where, msg) => failures.push(`${where}: ${msg}`);
 const readJSON = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 
@@ -28,6 +29,12 @@ function checkData() {
     if (!e.theme || !String(e.theme).trim()) fail('scenarios/index.json', `${e.id} has no theme (use "Original" if it is not based on a film)`);
     try {
       const s = readJSON(path.join('scenarios', e.file)).scenario;
+      // Adventure Deck option: one different card for every plot point.
+      if (s.adventureDeck) {
+        deckIds.add(e.id);
+        const cards = s.plotPoints.map(p => p.card);
+        if (cards.some(n => !Number.isInteger(n) || n < 1 || n > 47) || new Set(cards).size !== cards.length) fail(e.file, 'Adventure Deck cards must be 1 to 47, one per plot point, no repeats');
+      }
       if (!s || !Array.isArray(s.plotPoints) || !s.plotPoints.length) fail(e.file, 'no plot points');
       // The list preview comes from the index, so it has to match the scenario's art.
       const art = s && s.art && !/^data:/.test(s.art) ? `${path.dirname(e.file)}/${s.art}` : undefined;
@@ -102,6 +109,7 @@ async function checkPages(scenarios, themes, guides, decks) {
       } else if (r.startsWith('#scenarios/')) {
         const title = await page.locator(`#tab-scenarios`).innerText();
         if (!/Peril/i.test(title)) fail(here, 'scenario page did not render its plot points');
+        if (deckIds.has(r.slice('#scenarios/'.length)) && !/Adventure Deck option/i.test(title)) fail(here, 'Adventure Deck option is missing');
       }
     }
     console.log(`pages: ${routes.length} opened`);

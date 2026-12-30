@@ -13,7 +13,7 @@
       "Espionage",
       "Action"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "A private marina after dark: fuel pumps, a bait shop, stacked crates and a harbourmaster's office with one light on. Calderone's people are selling, and a man called Burnett is buying. He has the clothes, the car and a case full of department money.\n\nBurnett is Sonny Crockett. His partner is a New York cop who has been in Miami just long enough to make enemies. The rest of the squad is sweeping floors, pumping gas and pretending to fish.\n\nThe cartel does not trust new buyers. It does like their money. Both sides will smile until somebody gives them a reason to stop.",
     "hooks": [
       "You are Vice: walk out with the ledger and your cover intact.",
@@ -36,6 +36,10 @@
       "plotPoints": "Place the plot points as shown on the map.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -46,7 +50,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 13
       },
       {
         "kind": "minor",
@@ -57,7 +62,8 @@
         "tags": [],
         "reward": "",
         "x": 9,
-        "y": 13
+        "y": 13,
+        "card": 18
       },
       {
         "kind": "minor",
@@ -68,7 +74,8 @@
         "tags": [],
         "reward": "",
         "x": 9,
-        "y": 23
+        "y": 23,
+        "card": 27
       },
       {
         "kind": "minor",
@@ -79,7 +86,8 @@
         "tags": [],
         "reward": "",
         "x": 27,
-        "y": 13
+        "y": 13,
+        "card": 33
       },
       {
         "kind": "minor",
@@ -90,7 +98,8 @@
         "tags": [],
         "reward": "",
         "x": 27,
-        "y": 23
+        "y": 23,
+        "card": 23
       }
     ],
     "rules": [

@@ -8,7 +8,7 @@
     "art": "art.jpg",
     "tagline": "Twenty million in frozen tuna, one robot crane and a ship that sails at seven. Three crews, one box.",
     "setting": "",
-    "version": "1.1",
+    "version": "1.2",
     "background": "Berth Forty-One, San Pedro, ten minutes to dawn. Container stacks rise four high in every direction, gulls scream over the quay and a rust-red freighter idles alongside with its gangway down. An automated straddle carrier is creeping across the yard toward the ship with one refrigerated container slung under it. Inside, packed between pallets of frozen tuna, is twenty million dollars in shrink-wrapped cartel cash on its way to be washed overseas.\n\nThree leagues know about that container. The police got the tip from a dock snitch and came in without a warrant. The cartel that packed the money wants it on the ship and out of the country before customs wakes up. A third crew, hijackers or a rival outfit, heard the same rumour and plans to take the cash for themselves. Nobody here has backup coming, and everybody saw the other two cars pull in.\n\nThe carrier is on autopilot, running from the terminal's control tower. The harbourmaster's office holds a customs hold order that could keep the ship tied up. The snitch is hiding in an empty container, and the night shift's pay packets are sitting in a lock box on the quay. At seven the freighter casts off, whatever is aboard. The three leagues come round the stacks at once, and the carrier keeps rolling.",
     "hooks": [
       "You are the police: you came in on a snitch's tip and without a warrant.",
@@ -32,6 +32,10 @@
       "plotPoints": "Place the plot points as shown on the map.",
       "rewards": "Shuffle five random Reward cards."
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -40,7 +44,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 18
+        "y": 18,
+        "card": 44
       },
       {
         "kind": "minor",
@@ -51,7 +56,8 @@
         ],
         "reward": "",
         "x": 7,
-        "y": 7
+        "y": 7,
+        "card": 26
       },
       {
         "kind": "minor",
@@ -62,7 +68,8 @@
         ],
         "reward": "",
         "x": 9,
-        "y": 21
+        "y": 21,
+        "card": 8
       },
       {
         "kind": "minor",
@@ -73,7 +80,8 @@
         ],
         "reward": "",
         "x": 28,
-        "y": 29
+        "y": 29,
+        "card": 4
       },
       {
         "kind": "minor",
@@ -84,7 +92,8 @@
         ],
         "reward": "",
         "x": 29,
-        "y": 7
+        "y": 7,
+        "card": 21
       }
     ],
     "rules": [

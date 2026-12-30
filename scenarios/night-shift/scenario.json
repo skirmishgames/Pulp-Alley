@@ -12,7 +12,7 @@
       "Crime",
       "Noir"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "Metro West precinct, Old Detroit, the first night of the police walkout. Most of the force is on the picket line outside City Hall, and the building is running on a skeleton crew, a dead switchboard and a generator that coughs every time it rains. Down in the holding cells sits Gus Vey, the man who runs every chop shop and card game south of the river. He was booked three hours ago, and he is due in court at nine.\n\nOne league is the night shift: whoever is still inside, holding a building made for forty officers with a handful. The other is Vey's crew, or anyone he has promised enough money, and they mean to walk him out of the front door before dawn. The night shift only has to keep him. The crew has to get him out and gone.\n\nVey's ledger is in the evidence locker. The bookkeeper who gave him up is sweating in the interview room. The riot gear is in the armoury, and the door controls at the front desk still run on battery. At ten past two, three cars pull up across the street with their lights off.",
     "hooks": [
       "Gus Vey owes you money, and he cannot pay it from a cell.",
@@ -35,6 +35,10 @@
       "plotPoints": "Place the plot points as shown on the map: Vey in the holding cells, the ledger in the evidence locker, the informant in the interview room, the riot gear in the armoury and the door controls at the front desk.",
       "rewards": ""
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -43,7 +47,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 25
+        "y": 25,
+        "card": 32
       },
       {
         "kind": "minor",
@@ -52,7 +57,8 @@
         "tags": [],
         "reward": "",
         "x": 12,
-        "y": 14
+        "y": 14,
+        "card": 26
       },
       {
         "kind": "minor",
@@ -61,7 +67,8 @@
         "tags": [],
         "reward": "",
         "x": 24,
-        "y": 14
+        "y": 14,
+        "card": 39
       },
       {
         "kind": "minor",
@@ -70,7 +77,8 @@
         "tags": [],
         "reward": "",
         "x": 11,
-        "y": 24
+        "y": 24,
+        "card": 43
       },
       {
         "kind": "minor",
@@ -79,7 +87,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 16
+        "y": 16,
+        "card": 23
       }
     ],
     "rules": [

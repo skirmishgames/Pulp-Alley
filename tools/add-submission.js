@@ -68,8 +68,10 @@ function sanitize(raw) {
     rewards: clean(s.rewards, 200),
     table,
     setup: { terrain: clean(s.setup && s.setup.terrain, 2000), plotPoints: clean(s.setup && s.setup.plotPoints, 1000), rewards: clean(s.setup && s.setup.rewards, 800) },
+    ...(s.plotPoints.some(p => p && p.card) ? { adventureDeck: { stack: s.adventureDeck && s.adventureDeck.stack === 'shuffled' ? 'shuffled' : 'named', note: clean(s.adventureDeck && s.adventureDeck.note, 800), ...(s.adventureDeck && +s.adventureDeck.spoiler === 48 ? { spoiler: 48 } : {}) } } : {}),
     plotPoints: s.plotPoints.slice(0, 12).map(p => Object.assign({
       kind: p && p.kind === 'major' ? 'major' : 'minor', name: clean(p && p.name, 60), text: clean(p && p.text, 1500), peril: clean(p && p.peril, 200), challenge: clean(p && p.challenge, 200),
+      ...(Number.isInteger(+(p && p.card)) && +p.card >= 1 && +p.card <= 47 ? { card: +p.card } : {}),
       tags: (Array.isArray(p && p.tags) ? p.tags : []).map(t => (t === 'Hidden' ? 'Placed later' : t)).filter(t => TAGS.includes(t)), reward: clean(p && p.reward, 80),
     }, xy(p))),
     rules: (Array.isArray(s.rules) ? s.rules : []).slice(0, 20).map(r => ({ name: clean(r && r.name, 60), text: clean(r && r.text, 2500) })).filter(r => r.name || r.text),

@@ -12,7 +12,7 @@
       "Horror",
       "Action"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "La Boca Roja sits alone at the end of a dirt road, forty miles past the last gas station and a short drive from the border. The neon mouth over the door stays lit from sundown to sunrise. Truckers, bikers and people with good reasons not to be found drink here. The band is loud, the dancers are very good, and the lot out back is full of rigs that have not moved in years.\n\nThe house keeps what its guests leave behind: watches, cash, wedding rings and worse, decades of it, locked in a strongroom behind the stage. Two outfits have heard about it. One is on the run and needs a stake to disappear south. The other has a client who wants one particular thing out of that room and has not said why. Both walk in tonight, order a drink and start looking around.\n\nThen the two crews spot each other. A chair goes over, the band plays louder and nobody behind the bar reaches for a telephone. The regulars keep dancing. They have seen fights before, and they are in no hurry at all. Somebody has just barred the front door from the outside, and sunrise is a long way off.",
     "hooks": [
       "Your crew is on the run: take enough from the strongroom to disappear south.",
@@ -35,6 +35,10 @@
       "plotPoints": "Place the plot points as shown on the map. Set out 8 patrons around the dance floor, bar and booths. Have 4 skull tokens, 4 blank discs and an opaque bag ready.",
       "rewards": "Shuffle five random Reward cards. If using the Horror deck, shuffle it and place it by the table."
     },
+    "adventureDeck": {
+      "stack": "named",
+      "note": "If a card tells you to draw a Horror card, draw it from the Horror deck. Without the Horror deck, discard 1 random Fortune card instead of drawing a Horror card."
+    },
     "plotPoints": [
       {
         "kind": "major",
@@ -45,7 +49,8 @@
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 7
+        "y": 7,
+        "card": 44
       },
       {
         "kind": "minor",
@@ -56,7 +61,8 @@
         "tags": [],
         "reward": "",
         "x": 8,
-        "y": 14
+        "y": 14,
+        "card": 37
       },
       {
         "kind": "minor",
@@ -67,7 +73,8 @@
         "tags": [],
         "reward": "",
         "x": 9,
-        "y": 27
+        "y": 27,
+        "card": 28
       },
       {
         "kind": "minor",
@@ -78,7 +85,8 @@
         "tags": [],
         "reward": "",
         "x": 27,
-        "y": 27
+        "y": 27,
+        "card": 6
       },
       {
         "kind": "minor",
@@ -89,7 +97,8 @@
         "tags": [],
         "reward": "",
         "x": 28,
-        "y": 14
+        "y": 14,
+        "card": 21
       }
     ],
     "rules": [

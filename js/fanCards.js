@@ -232,8 +232,10 @@ async function fcShowPreview(entry) {
   const kind = fcKind(entry);
   const root = document.getElementById(kind.root);
   if (!root) return;
+  if (history.replaceState) history.replaceState(null, '', `#${kind.tab}/${entry.id}`);
+  if (entry.kind === 'deck') { cdShowDeck(entry, root); return; }
   root.innerHTML = '';
-  const back = scH('button', { type: 'button', class: 'btn-ghost', onclick: () => fcRenderPage(entry.kind) }, '← All sets');
+  const back = scH('button', { type: 'button', class: 'btn-ghost', onclick: () => { if (history.replaceState) history.replaceState(null, '', '#' + kind.tab); fcRenderPage(entry.kind); } }, '← All sets');
   const actions = scH('div', { class: 'fc-actions' });
   const progress = scH('p', { class: 'hint fc-progress' }, `Loading ${kind.one}s…`);
   const body = scH('div', { class: 'fc-preview-body' });
@@ -326,6 +328,16 @@ async function fcRenderPage(kindId = 'cards') {
   buttons.forEach(b => filters.appendChild(b));
 }
 
+// Opens one set from its address (#fan-cards/heat). Unknown ids show the list.
+async function fcOpenSet(id) {
+  let entry;
+  try { entry = ((await fcLoadIndex()).sets || []).find(s => s.id === id); } catch (e) { return; }
+  if (entry) fcShowPreview(entry);
+}
+
 const fcKindOfTab = (tab) => Object.keys(FC_KINDS).find(k => FC_KINDS[k].tab === tab);
 document.addEventListener('tabchange', (e) => { const k = fcKindOfTab(e.detail); if (k) fcRenderPage(k); });
-if (fcKindOfTab(location.hash.slice(1))) fcRenderPage(fcKindOfTab(location.hash.slice(1)));
+{
+  const [tab, id] = location.hash.slice(1).split('/');
+  if (fcKindOfTab(tab)) { fcRenderPage(fcKindOfTab(tab)); if (id) fcOpenSet(id); }
+}

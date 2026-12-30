@@ -933,7 +933,7 @@ function scPlayOrder(a, b) {
   if (!ca !== !cb) return ca ? -1 : 1;
   return (ca ? ca.name.localeCompare(cb.name) || ca.part - cb.part : 0) || a.title.localeCompare(b.title);
 }
-function scCampaignBadge(c) { return scH('span', { class: 'sc-badge sc-campaign' }, `Campaign · Part ${c.part} of ${c.of}`); }
+function scCampaignBadge(c) { return scH('span', { class: 'sc-badge sc-campaign' }, 'Campaign · ' + (c.label || `Part ${c.part} of ${c.of}`)); }
 function scFanItem(e) {
   return scH('a', { class: 'sc-fan-item', href: '#scenarios/' + encodeURIComponent(e.id) },
     e.art ? scH('img', { class: 'sc-theme-art', src: 'scenarios/' + e.art, alt: 'Illustration for ' + e.title, loading: 'lazy' }) : null,
@@ -967,13 +967,67 @@ function scRenderThemePage(root, idx, about, slug) {
   const theme = [...new Set((idx.entries || []).map(scThemeOf))].find(t => scThemeSlug(t) === slug);
   if (!theme) { root.append(back, scH('div', { class: 'panel' }, scH('p', {}, 'There are no scenarios under that movie.'))); return; }
   const ents = idx.entries.filter(e => scThemeOf(e) === theme).sort(scPlayOrder);
-  const panel = scH('div', { class: 'panel' }, scH('h2', {}, theme), about[theme] ? scH('p', { class: 'hint' }, about[theme].description) : null, scThemeArt(theme, about[theme]));
+  const panel = scH('div', { class: 'panel' }, scH('h2', {}, theme), about[theme] ? scH('p', { class: 'hint' }, about[theme].description) : null, scThemeArt(theme, about[theme]),
+    about[theme] && about[theme].guide ? scGuideCallout(theme) : null);
   const section = (title, list) => panel.append(...(title ? [scH('h3', { class: 'sc-theme-sec' }, title)] : []), scH('div', { class: 'sc-fan-list' }, list.map(scFanItem)));
   const campaigns = [...new Set(ents.filter(e => e.campaign).map(e => e.campaign.name))];
   campaigns.forEach(name => section(`${name} campaign, in play order`, ents.filter(e => e.campaign && e.campaign.name === name)));
   const single = ents.filter(e => !e.campaign);
   if (single.length) section(campaigns.length ? 'Stand-alone scenarios' : '', single);
   root.append(back, panel);
+}
+// A campaign's rules, when its movie has a "guide" file in themes.json, on
+// their own page at #scenarios/guide/<slug>.
+function scGuideHref(t) { return '#scenarios/guide/' + scThemeSlug(t); }
+function scGuideCallout(t) {
+  return scH('div', { class: 'cg-callout' },
+    scH('p', {}, scH('strong', {}, 'New here? Read the guide first. '), 'It covers the clue deck, the order of play, scoring and what still needs testing.'),
+    scH('a', { class: 'btn-primary sc-linkbtn', href: scGuideHref(t) }, 'How to play this campaign'));
+}
+// Guide text: escaped, then **bold** and [links](#address).
+function cgText(s) {
+  return scEsc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\(((?:#|mailto:|https:)[^)\s]+)\)/g, '<a href="$2">$1</a>');
+}
+function cgBlock(b) {
+  const items = (l) => l.map(t => scH('li', { html: cgText(t) }));
+  if (b.p) return scH('p', { html: cgText(b.p) });
+  if (b.steps) return scH('ol', { class: 'sc-steps' }, items(b.steps));
+  if (b.list) return scH('ul', { class: 'sc-steps' }, items(b.list));
+  if (b.table) {
+    const rows = b.plain ? b.table : b.table.slice(1);
+    return scH('div', { class: 'cg-table' }, scH('table', { class: 'sc-table' },
+      b.plain ? null : scH('thead', {}, scH('tr', {}, b.table[0].map(t => scH('th', { scope: 'col', html: cgText(t) })))),
+      scH('tbody', {}, rows.map(r => scH('tr', {}, r.map((t, i) => b.plain && !i ? scH('th', { scope: 'row', html: cgText(t) }) : scH('td', { html: cgText(t) })))))));
+  }
+  return null;
+}
+async function scRenderCampaignGuide(slug) {
+  const root = scRoot('sc-fan'); if (!root) return;
+  root.innerHTML = '';
+  let g, theme;
+  try {
+    const about = await scLoadThemes();
+    theme = Object.keys(about).find(t => about[t].guide && scThemeSlug(t) === slug);
+    if (!theme) throw new Error('There is no campaign guide at this address.');
+    const r = await fetch('scenarios/' + about[theme].guide, { cache: 'no-cache' });
+    if (!r.ok) throw new Error('The guide could not be loaded right now.');
+    g = await r.json();
+  } catch (e) { root.replaceChildren(scH('p', {}, e.message)); return; }
+  const go = (id) => { const el = document.getElementById('cg-' + id); el.scrollIntoView({ block: 'start' }); el.focus({ preventScroll: true }); };
+  const sections = g.sections.map(s => {
+    const body = s.blocks.map(cgBlock);
+    return scH('section', { id: 'cg-' + s.id, tabindex: '-1', class: 'cg-sec' + (s.tests ? ' cg-tests' : '') }, scH('h3', {}, s.title),
+      s.spoiler ? scH('details', {}, scH('summary', {}, 'Spoilers. Open this after the envelope.'), body) : body);
+  });
+  root.replaceChildren(
+    scH('div', { class: 'sc-row sc-crumbs' }, scH('a', { class: 'btn-secondary sc-linkbtn', href: scThemeHref(theme) }, '← ' + theme)),
+    scH('article', { class: 'panel cg' },
+      scH('p', { class: 'cg-eye' }, 'Campaign guide'), scH('h2', {}, g.title), scH('p', { class: 'cg-intro' }, g.intro),
+      scH('div', { class: 'sc-row' }, (g.links || []).map(l => scH('a', { class: (l.main ? 'btn-primary' : 'btn-secondary') + ' sc-linkbtn', href: l.href }, l.label))),
+      scH('nav', { class: 'cg-nav', 'aria-label': 'In this guide' }, g.sections.map(s => scH('button', { type: 'button', onclick: () => go(s.id) }, s.title))),
+      sections));
+  window.scrollTo(0, 0);
 }
 // The Fan scenarios page: movie cards, or one movie's scenarios when a slug is given.
 async function scRenderFanList(slug) {
@@ -1059,6 +1113,7 @@ async function scShowFan(id) {
   if (history.replaceState) history.replaceState(null, '', '#scenarios/' + encodeURIComponent(id));
   sc.playtest = Object.assign({}, sc.playtest, { feedback: e.feedback || 0, status: e.playtested ? 'playtested' : 'needs', focus: e.focus || sc.playtest.focus || [] });
   if (e.version) sc.version = e.version;
+  const guided = e.campaign && ((await scLoadThemes())[scThemeOf(e)] || {}).guide;
   const pdfBtn = scH('button', { type: 'button', class: 'btn-primary', id: 'sc-fan-pdf', onclick: async (ev) => { const b = ev.currentTarget; b.disabled = true; try { await scPrint(sc, { cardsBase: base }); } catch (err) { alert(err.message); } finally { b.disabled = false; } } }, '⬇ Print PDF');
   const copyBtn = scH('button', { type: 'button', class: 'btn-secondary', id: 'sc-fan-copy', onclick: async () => {
     const copy = scNormalize(JSON.parse(JSON.stringify(sc)));
@@ -1074,7 +1129,7 @@ async function scShowFan(id) {
   } }, '🔗 Copy link');
   root.appendChild(scH('div', { class: 'panel sc-credit' },
     scH('p', {}, scH('strong', {}, e.title), ' by ', e.author || 'unknown', '. ', e.license || 'Shared for free, personal use.'),
-    e.campaign ? scH('p', {}, scCampaignBadge(e.campaign), ' ' + e.campaign.name) : null,
+    e.campaign ? scH('p', {}, scCampaignBadge(e.campaign), ' ' + e.campaign.name + ' ', guided ? scH('a', { href: scGuideHref(scThemeOf(e)) }, 'How to play the campaign') : null) : null,
     scH('div', { class: 'sc-row' }, typeof paperSelect === 'function' ? paperSelect() : null, pdfBtn, copyBtn, linkBtn)));
   root.appendChild(scH('div', { class: 'panel sc-reader-panel', html: scReaderHTML(sc, { cardsBase: base }) }));
   root.appendChild(scPlaytestPanel(Object.assign({}, sc, { author: e.author })));

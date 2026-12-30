@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-30",
   "entries": [
     {
       "id": "ghost-in-the-vault",
@@ -11269,6 +11269,975 @@
             "h": 2.4
           }
         ]
+      }
+    },
+    {
+      "id": "the-body-in-the-pool",
+      "title": "The Body in the Pool",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Crime",
+        "Mystery",
+        "Action"
+      ],
+      "theme": "Five Names",
+      "summary": "The pool has been dry since spring. This morning there is a detective in it.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Corners: 12\"",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-30",
+      "updated": "2026-12-30",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does the truce last long enough to matter? Note the turn it ends.",
+        "Does anyone hold the Pump Room Valve before the end of Turn 3?",
+        "Is the Wire still easy enough to reach after the pool fills?",
+        "Do both leagues want the Motel Register, or only the one that is losing?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "the-body-in-the-pool/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "corners",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 9
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 9
+          },
+          {
+            "kind": "minor",
+            "x": 27,
+            "y": 27
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 27
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 18,
+            "w": 10,
+            "h": 8
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 6.5,
+            "y": 8,
+            "w": 8,
+            "h": 7
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 18,
+            "y": 3,
+            "w": 12,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 3,
+            "y": 20,
+            "w": 5,
+            "h": 8
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 28.5,
+            "y": 28,
+            "w": 8,
+            "h": 7
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 24.5,
+            "y": 8,
+            "w": 2,
+            "h": 3
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 11,
+            "y": 14,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 25,
+            "y": 22,
+            "w": 3,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 29,
+            "y": 17,
+            "w": 6,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 18,
+            "y": 30,
+            "w": 4,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "obscuring",
+            "x": 12.5,
+            "y": 23.5,
+            "w": 4,
+            "h": 3
+          }
+        ]
+      },
+      "campaign": {
+        "name": "Five Names",
+        "part": 1,
+        "of": 4,
+        "label": "Game 1",
+        "note": "Always first."
+      }
+    },
+    {
+      "id": "going-twice",
+      "title": "Going Twice",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Crime",
+        "Heist",
+        "Action"
+      ],
+      "theme": "Five Names",
+      "summary": "Everything here is stolen, everything is for sale and nobody shoots before the hammer falls.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Sides: 6\"",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-30",
+      "updated": "2026-12-30",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "How many cards did each player bid? Is a bid of 0 ever right?",
+        "Is skipping the peril worth what the winner paid?",
+        "Does Paddle 12 decide the auction too often?",
+        "Do Turns 1 and 2 have enough to do with no fighting?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "going-twice/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "sides",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 14
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 22
+          },
+          {
+            "kind": "minor",
+            "x": 27,
+            "y": 9
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 27
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 18,
+            "w": 8,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 11.5,
+            "w": 10,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 24.5,
+            "w": 10,
+            "h": 4
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 6.5,
+            "y": 13,
+            "w": 8,
+            "h": 7
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 31,
+            "y": 8,
+            "w": 7,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 30,
+            "y": 30,
+            "w": 7,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 11.5,
+            "y": 21,
+            "w": 2,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 24.5,
+            "y": 15,
+            "w": 2,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 29,
+            "y": 22,
+            "w": 5,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 5.5,
+            "y": 27,
+            "w": 3,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 18,
+            "y": 30,
+            "w": 3,
+            "h": 2
+          }
+        ]
+      },
+      "campaign": {
+        "name": "Five Names",
+        "part": 2,
+        "of": 4,
+        "label": "Location",
+        "note": "Pick two of the four locations."
+      }
+    },
+    {
+      "id": "firecracker-street",
+      "title": "Firecracker Street",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Crime",
+        "Action",
+        "Mystery"
+      ],
+      "theme": "Five Names",
+      "summary": "Ten thousand firecrackers, one paper dragon and a man with a satchel who picked the wrong float.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Sides: 6\"",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-30",
+      "updated": "2026-12-30",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Can both leagues get to the float by Turn 3?",
+        "Is the Marshal's Radio too strong for the Crew, who start nearer to it?",
+        "Do the firecrackers change what people do, or are they just noise?",
+        "Is the Satchel still worth taking after the float catches fire?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "firecracker-street/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "sides",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 10,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 10
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 10
+          },
+          {
+            "kind": "minor",
+            "x": 9,
+            "y": 26
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 26
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "x": 18,
+            "y": 18,
+            "w": 36,
+            "h": 7
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 10,
+            "y": 18,
+            "w": 6,
+            "h": 3
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 29,
+            "y": 8,
+            "w": 9,
+            "h": 7
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 18,
+            "y": 4,
+            "w": 10,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 8,
+            "y": 28,
+            "w": 9,
+            "h": 7
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 19,
+            "y": 32,
+            "w": 9,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 17,
+            "y": 12,
+            "w": 5,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 20,
+            "y": 24,
+            "w": 5,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 4,
+            "y": 12.5,
+            "w": 5,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 31,
+            "y": 26,
+            "w": 2,
+            "h": 4
+          },
+          {
+            "shape": "circle",
+            "kind": "obscuring",
+            "x": 23,
+            "y": 9,
+            "w": 3,
+            "h": 3
+          }
+        ]
+      },
+      "campaign": {
+        "name": "Five Names",
+        "part": 2,
+        "of": 4,
+        "label": "Location",
+        "note": "Pick two of the four locations."
+      }
+    },
+    {
+      "id": "on-stilts",
+      "title": "On Stilts",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Crime",
+        "Heist",
+        "Action"
+      ],
+      "theme": "Five Names",
+      "summary": "A million-dollar view, four steel legs and one of them has just gone.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Special",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-30",
+      "updated": "2026-12-30",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Is one turn of warning enough, too much or too little?",
+        "Does anyone go for the Jack Controls, or is it too far out of the way?",
+        "Can the Wall Safe be reached before the Living Room can fall?",
+        "Is it clear what happens to people and plot points when a section goes?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "on-stilts/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "special",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 13
+          },
+          {
+            "kind": "minor",
+            "x": 10,
+            "y": 13
+          },
+          {
+            "kind": "minor",
+            "x": 26,
+            "y": 13
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 22
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 30
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 3,
+            "y": 18,
+            "w": 6,
+            "h": 36
+          },
+          {
+            "shape": "rect",
+            "kind": "zone",
+            "x": 33,
+            "y": 18,
+            "w": 6,
+            "h": 36
+          },
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "x": 10.5,
+            "y": 14,
+            "w": 7,
+            "h": 9
+          },
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "x": 18,
+            "y": 14,
+            "w": 8,
+            "h": 9
+          },
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "x": 25.5,
+            "y": 14,
+            "w": 7,
+            "h": 9
+          },
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "x": 18,
+            "y": 21.5,
+            "w": 22,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 18,
+            "y": 29.5,
+            "w": 22,
+            "h": 10
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 18,
+            "y": 8.5,
+            "w": 3,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 10,
+            "y": 5,
+            "w": 6,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 26,
+            "y": 4.5,
+            "w": 5,
+            "h": 2.5
+          },
+          {
+            "shape": "circle",
+            "kind": "obscuring",
+            "x": 9,
+            "y": 32,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "shape": "circle",
+            "kind": "obscuring",
+            "x": 27,
+            "y": 32,
+            "w": 4,
+            "h": 4
+          }
+        ]
+      },
+      "campaign": {
+        "name": "Five Names",
+        "part": 2,
+        "of": 4,
+        "label": "Location",
+        "note": "Pick two of the four locations."
+      }
+    },
+    {
+      "id": "last-bus-out",
+      "title": "Last Bus Out",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Crime",
+        "Mystery",
+        "Action"
+      ],
+      "theme": "Five Names",
+      "summary": "She has a one-way ticket and no reason to trust you.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Corners: 12\"",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-30",
+      "updated": "2026-12-30",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Does Annie end up stuck in a corner, and is that fun or frustrating?",
+        "Is it fair to need a minor plot point before attempting her?",
+        "How often does she reach Gate 9?",
+        "Is it easy to work out which way she runs?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "last-bus-out/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "corners",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 8
+          },
+          {
+            "kind": "minor",
+            "x": 18,
+            "y": 28
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 20
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 16
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 14,
+            "y": 15,
+            "w": 3,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 22,
+            "y": 21,
+            "w": 3,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 18,
+            "y": 5.5,
+            "w": 8,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 18,
+            "y": 33,
+            "w": 8,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 6,
+            "y": 20,
+            "w": 7,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 30,
+            "y": 16,
+            "w": 7,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "x": 33,
+            "y": 3,
+            "w": 6,
+            "h": 6
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 12,
+            "y": 24,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "shape": "circle",
+            "kind": "blocking",
+            "x": 24,
+            "y": 12,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 10,
+            "y": 29,
+            "w": 3,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 26,
+            "y": 7,
+            "w": 3,
+            "h": 2
+          }
+        ]
+      },
+      "campaign": {
+        "name": "Five Names",
+        "part": 2,
+        "of": 4,
+        "label": "Location",
+        "note": "Pick two of the four locations."
+      }
+    },
+    {
+      "id": "false-fronts",
+      "title": "False Fronts",
+      "author": "Ivan and Claude",
+      "genres": [
+        "Crime",
+        "Action",
+        "Mystery"
+      ],
+      "theme": "Five Names",
+      "summary": "Every wall on this street is painted plywood. The man behind it is real.",
+      "players": "2",
+      "modes": [
+        "Versus"
+      ],
+      "turnLimit": "6 turns",
+      "deployment": "Sides: 6\"",
+      "plotPoints": "1 major + 4 minor",
+      "version": "1.0",
+      "added": "2026-12-30",
+      "updated": "2026-12-30",
+      "playtested": false,
+      "feedback": 0,
+      "focus": [
+        "Can two leagues put the Fifth Name down before he reaches the gate?",
+        "Which culprit did you face, and was he too hard or too easy?",
+        "Are the two extra Fortune cards for a right name noticeable?",
+        "Does anyone hold the Stunt Driver long enough to matter?",
+        "How long does this game take with the extra characters?"
+      ],
+      "license": "Shared for free, personal use.",
+      "file": "false-fronts/scenario.json",
+      "map": {
+        "table": "3x3",
+        "deployment": "sides",
+        "plotPoints": [
+          {
+            "kind": "major",
+            "x": 18,
+            "y": 18
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 12
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 12
+          },
+          {
+            "kind": "minor",
+            "x": 28,
+            "y": 24
+          },
+          {
+            "kind": "minor",
+            "x": 8,
+            "y": 24
+          }
+        ],
+        "terrain": [
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 13,
+            "y": 14,
+            "w": 6,
+            "h": 1
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 23,
+            "y": 14,
+            "w": 6,
+            "h": 1
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 13,
+            "y": 22,
+            "w": 6,
+            "h": 1
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 23,
+            "y": 22,
+            "w": 6,
+            "h": 1
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 4.5,
+            "y": 11,
+            "w": 7,
+            "h": 8
+          },
+          {
+            "shape": "rect",
+            "kind": "building",
+            "x": 31,
+            "y": 25,
+            "w": 7,
+            "h": 5
+          },
+          {
+            "shape": "rect",
+            "kind": "exit",
+            "x": 34.5,
+            "y": 18,
+            "w": 3,
+            "h": 6
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 10,
+            "y": 18,
+            "w": 3,
+            "h": 2
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 18,
+            "y": 9,
+            "w": 5,
+            "h": 2.5
+          },
+          {
+            "shape": "rect",
+            "kind": "blocking",
+            "x": 18,
+            "y": 27,
+            "w": 5,
+            "h": 2.5
+          },
+          {
+            "shape": "rect",
+            "kind": "difficult",
+            "x": 5,
+            "y": 24,
+            "w": 4,
+            "h": 4
+          }
+        ]
+      },
+      "campaign": {
+        "name": "Five Names",
+        "part": 4,
+        "of": 4,
+        "label": "Finale",
+        "note": "Always last, after two locations."
       }
     }
   ]

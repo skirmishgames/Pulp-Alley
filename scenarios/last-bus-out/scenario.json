@@ -1,0 +1,238 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Last Bus Out",
+    "author": "Ivan and Claude",
+    "tagline": "She has a one-way ticket and no reason to trust you.",
+    "setting": "",
+    "terrainSet": "",
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Action"
+    ],
+    "version": "1.0",
+    "background": "The downtown bus station at ten past two in the morning. Plastic chairs bolted to the floor, a snack bar with one light on, a loudspeaker nobody can understand. There are nineteen people in the waiting hall. Eighteen of them are asleep. The other one has a red coat, a paper bag and her back to a pillar.\n\nHer name is Annie Vale. She typed letters for the man on the list, and she is the one who told Danny Ruiz about him. She has not been kidnapped and she is not lost. She is leaving. Everyone who has said \"trust me\" to Annie this month has either lied to her or died, and the 2:45 to Bakersfield does not ask questions.\n\nThe LAPD comes in from the street. The Crew comes in through the bus bays. Annie sees both of them before either one sees her.",
+    "hooks": [
+      "You are the LAPD: she is a witness and she is in danger. Now make her believe it.",
+      "You are the Crew: she knows who sold you. Ask nicely, because running after her will not work."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "corners",
+      "note": "The LAPD within 12\" of the north-west corner. The Crew within 12\" of the south-east corner"
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A bus station waiting hall on a 3' x 3' table. Rows of bolted chairs fill the middle. The lockers are at the north end, the restrooms at the south, the snack bar on the west side and the ticket office on the east. Gate 9 is in the north-east corner.",
+      "plotPoints": "Place them as shown on the map: Annie Vale in the centre, Locker 209 to the north, Her Brother to the south, the Getaway Money at the snack bar and the Microphone in the ticket office.",
+      "rewards": "Shuffle five random Reward cards."
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "Annie Vale",
+        "text": "The witness. She will not go with just anybody. See A Reason to Trust You.",
+        "peril": "She has a can of mace, a good arm and a station full of people who will take her side.",
+        "challenge": "Say the one true thing that makes her stop walking, and say it before the bus is called.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "Locker 209",
+        "text": "**The Lead.** She left the carbon copies here in case she did not make it.",
+        "peril": "The security guard has been told to watch this row, and he has been told by somebody with money.",
+        "challenge": "Get a stuck locker open quietly, with a hairpin, in the only bright corner of the building.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 8
+      },
+      {
+        "kind": "minor",
+        "name": "Her Brother",
+        "text": "He drove her here and he is still in the car park. While your league holds him, Annie ignores your characters when she decides who to run from.",
+        "peril": "He is six foot four, he has a tyre iron and he has been told that men would come.",
+        "challenge": "Convince a frightened man that you are the good ones. It helps if you are.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 28
+      },
+      {
+        "kind": "minor",
+        "name": "The Getaway Money",
+        "text": "Nine hundred dollars in a coffee tin behind the snack bar. Worth 2 victory points instead of 1.",
+        "peril": "The fryer is on, the cook is asleep against it and his sleeve is starting to smoke.",
+        "challenge": "Find the right tin among thirty and get it off the shelf without waking anyone.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 20
+      },
+      {
+        "kind": "minor",
+        "name": "The Microphone",
+        "text": "The station loudspeaker. While your league holds it, you move Annie at the end of each turn instead: up to 4\" in any direction.",
+        "peril": "The ticket window has come down like a guillotine once already tonight.",
+        "challenge": "Get behind the glass, find the switch and say her name as if you were calling a bus.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 16
+      }
+    ],
+    "rules": [
+      {
+        "name": "A Reason to Trust You",
+        "text": "A character may attempt Annie only while its league holds at least one minor plot point. If its league holds two or more, it skips the peril and goes straight to the challenge."
+      },
+      {
+        "name": "She Sees You Coming",
+        "text": "At the end of each turn, if nobody has claimed Annie, move her 4\" directly away from the nearest character, stopping at walls, terrain that blocks line of sight, other characters and 1\" from the table edge. If two characters are equally near, the Director chooses. She does not move if a character is in contact with her."
+      },
+      {
+        "name": "Who She Leaves With",
+        "text": "At the end of Turn 6, score 3 victory points for Annie, 2 for the Getaway Money and 1 for each other minor plot point. The league with the most victory points wins. A tie is a draw."
+      },
+      {
+        "name": "Twist: Now Boarding",
+        "text": "End of Turn 4. The 2:45 is early. She Sees You Coming ends, and Her Brother and the Microphone no longer affect how she moves. From now on, at the end of each turn, starting with this one, an unclaimed Annie moves 6\" towards Gate 9 by the shortest clear path. She still stops if a character is in contact with her. If she reaches Gate 9 she is on the bus: remove her, and nobody scores her."
+      },
+      {
+        "name": "Campaign: A Location",
+        "text": "When the game ends, the winner scores 1 campaign point and draws one clue. The league holding Locker 209, the Lead in this scenario, also draws one clue, even if it lost. The full rules, the clue deck and the scoring are in the Five Names campaign guide.\n\nPlaying it on its own: skip the clues and campaign points. Locker 209 is still worth 1 victory point."
+      }
+    ],
+    "victory": "See Who She Leaves With: 3 for Annie, 2 for the Getaway Money and 1 for each other minor plot point.",
+    "award": "",
+    "notes": "One of four locations in Five Names. This is a chase where chasing does not work. Annie runs from whoever is closest, so two leagues closing in from opposite sides push her along between them, and a clever player herds her. You need a minor plot point before you can even talk to her, which sends both leagues away from the centre first. Nobody is meant to shoot her: she is a plot point, not a target.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Does Annie end up stuck in a corner, and is that fun or frustrating?",
+        "Is it fair to need a minor plot point before attempting her?",
+        "How often does she reach Gate 9?",
+        "Is it easy to work out which way she runs?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Bolted Chairs",
+          "w": 3,
+          "h": 6,
+          "x": 14,
+          "y": 15
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Bolted Chairs",
+          "w": 3,
+          "h": 6,
+          "x": 22,
+          "y": 21
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Lockers",
+          "w": 8,
+          "h": 2,
+          "x": 18,
+          "y": 5.5
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Restrooms",
+          "w": 8,
+          "h": 5,
+          "x": 18,
+          "y": 33
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Snack Bar",
+          "w": 7,
+          "h": 6,
+          "x": 6,
+          "y": 20
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Ticket Office",
+          "w": 7,
+          "h": 6,
+          "x": 30,
+          "y": 16
+        },
+        {
+          "shape": "rect",
+          "kind": "exit",
+          "label": "Gate 9",
+          "w": 6,
+          "h": 6,
+          "x": 33,
+          "y": 3
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 12,
+          "y": 24
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Pillar",
+          "w": 2,
+          "h": 2,
+          "x": 24,
+          "y": 12
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Photo Booth",
+          "w": 3,
+          "h": 2,
+          "x": 10,
+          "y": 29
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Vending Machines",
+          "w": 3,
+          "h": 2,
+          "x": 26,
+          "y": 7
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "last-bus-out"
+  }
+}

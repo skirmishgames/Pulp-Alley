@@ -1,0 +1,430 @@
+{
+ "title": "Five Names",
+ "theme": "Five Names",
+ "intro": "A detective is dead, a crew has been sold out and one of five men did both. Two leagues hunt him across Los Angeles for four games. You win by winning fights, and by working out who he is before the last one.",
+ "links": [
+  {
+   "label": "Print the clue deck",
+   "href": "#fan-cards/five-names-clue-deck",
+   "main": true
+  },
+  {
+   "label": "Lethal Weapon cards",
+   "href": "#fan-cards/lethal-weapon"
+  },
+  {
+   "label": "Heat cards",
+   "href": "#fan-cards/heat"
+  }
+ ],
+ "sections": [
+  {
+   "id": "glance",
+   "title": "At a glance",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Players",
+       "Two. One plays the LAPD in every game, the other plays the Crew."
+      ],
+      [
+       "Length",
+       "Four games of six turns each: a fixed first game, two locations out of four, and the finale."
+      ],
+      [
+       "You need",
+       "The Pulp Alley Core Rules, a Fortune deck, Reward cards, a 3' x 3' table and the clue deck."
+      ],
+      [
+       "You win by",
+       "Having the most campaign points after the finale."
+      ],
+      [
+       "Status",
+       "Not playtested yet. The last section lists what to look for."
+      ]
+     ],
+     "plain": true
+    }
+   ]
+  },
+  {
+   "id": "idea",
+   "title": "How it works in one minute",
+   "blocks": [
+    {
+     "p": "Five suspects are shuffled and one goes into an envelope without anybody looking. He is the culprit. The other four are innocent. They go into a clue deck with two dead ends."
+    },
+    {
+     "p": "After each of the first three games you can earn clues. **Every suspect you draw is innocent**, so each one narrows the list. You keep your clues secret, and your opponent holds different ones."
+    },
+    {
+     "p": "Before the finale you both write down who you think it is. Then you open the envelope, put that man on the table with his gang and go and get him."
+    }
+   ]
+  },
+  {
+   "id": "cards",
+   "title": "Get the cards ready",
+   "blocks": [
+    {
+     "steps": [
+      "Open the [Five Names clue deck](#fan-cards/five-names-clue-deck) and press **Print PDF**. It is one sheet, printed on both sides.",
+      "Print at 100% (actual size), double-sided, flipped on the long edge. Use heavy card, or opaque sleeves, so the fronts do not show through.",
+      "Cut out nine cards: five suspects, two dead ends and a Case Notes card for each player.",
+      "For the finale you also need the Leader and Gang card of each suspect. They are in the [Lethal Weapon](#fan-cards/lethal-weapon) and [Heat](#fan-cards/heat) sets."
+     ]
+    },
+    {
+     "p": "**No printer?** Use ordinary playing cards. Ace is Arjen Rudd, 2 is General McAllister, 3 is Jack Travis, 4 is Wah Sing Ku and 5 is Roger Van Zant. Two Jokers with matching backs are the dead ends."
+    }
+   ]
+  },
+  {
+   "id": "leagues",
+   "title": "Choose your leagues",
+   "blocks": [
+    {
+     "p": "Build a normal league each. The LAPD is made for Martin Riggs or Vincent Hanna, and the Crew for Neil McCauley, but any two leagues work if one wants justice and the other wants its money back."
+    },
+    {
+     "p": "Do not use a suspect or his gang in your league. Between games, recover, spend experience and change your roster by the usual Core Rules."
+    }
+   ]
+  },
+  {
+   "id": "setup",
+   "title": "Set up the case",
+   "blocks": [
+    {
+     "steps": [
+      "Shuffle the five suspect cards face down. Put one in an envelope without looking at it. That is the culprit.",
+      "Shuffle the two dead ends in with the other four suspects. These six cards are the clue deck.",
+      "Take a Case Notes card each and write your league on it.",
+      "Agree who plays the LAPD and who plays the Crew. You keep that side for the whole campaign."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": "The four games",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Game",
+       "Scenario"
+      ],
+      [
+       "1",
+       "[The Body in the Pool](#scenarios/the-body-in-the-pool)"
+      ],
+      [
+       "2",
+       "A location. The league that lost Game 1 picks it."
+      ],
+      [
+       "3",
+       "A different location. The league that lost Game 2 picks it."
+      ],
+      [
+       "4",
+       "[False Fronts](#scenarios/false-fronts), the finale"
+      ]
+     ]
+    },
+    {
+     "p": "After a draw, roll off to see who picks."
+    },
+    {
+     "p": "The four locations:"
+    },
+    {
+     "table": [
+      [
+       "Location",
+       "What happens there"
+      ],
+      [
+       "[Going Twice](#scenarios/going-twice)",
+       "An illegal auction. Bid your Fortune cards, then fight over what was sold."
+      ],
+      [
+       "[Firecracker Street](#scenarios/firecracker-street)",
+       "A New Year parade. The prize is on a float that will not stop."
+      ],
+      [
+       "[On Stilts](#scenarios/on-stilts)",
+       "A house on a cliff that falls down one room at a time."
+      ],
+      [
+       "[Last Bus Out](#scenarios/last-bus-out)",
+       "A frightened witness who runs from whoever is closest."
+      ]
+     ]
+    },
+    {
+     "p": "The two locations you skip are closed for good. Play the campaign again with the other two and a new culprit."
+    }
+   ]
+  },
+  {
+   "id": "clues",
+   "title": "Earning clues",
+   "blocks": [
+    {
+     "p": "Do this after each of the first three games, in this order:"
+    },
+    {
+     "steps": [
+      "**The Lead.** One minor plot point in each scenario is marked as the Lead. The league holding it at the end of the game draws one clue, even if it lost.",
+      "**The win.** The league that won the game draws one clue."
+     ]
+    },
+    {
+     "p": "One league can earn both. Look at your clue, keep it secret and leave it face down with your league. If nobody held the Lead, or the game was a draw, that clue is not drawn and stays in the deck."
+    },
+    {
+     "p": "**Four is the limit.** A league with four clues cannot draw another. Its opponent draws that clue instead."
+    }
+   ]
+  },
+  {
+   "id": "trade",
+   "title": "Trading and lying",
+   "blocks": [
+    {
+     "p": "Between games you may talk about the case as much as you like. You may swap clues, one for one, face down or face up, if you both agree. You may say anything about the cards you hold, and none of it has to be true."
+    },
+    {
+     "p": "If you agree to swap a named card, you must hand over that card."
+    }
+   ]
+  },
+  {
+   "id": "name",
+   "title": "Naming the culprit",
+   "blocks": [
+    {
+     "p": "Before you deploy for the finale, each player secretly writes down two names: a **prime suspect** and a **backup**. Reveal them together, then open the envelope."
+    },
+    {
+     "table": [
+      [
+       "You wrote him as",
+       "You get"
+      ],
+      [
+       "Prime suspect",
+       "2 campaign points and two extra Fortune cards on Turn 1"
+      ],
+      [
+       "Backup",
+       "1 campaign point and one extra Fortune card on Turn 1"
+      ],
+      [
+       "Not at all",
+       "Nothing. You still play the finale, and you can still win it."
+      ]
+     ]
+    },
+    {
+     "p": "Clues improve your odds, but they rarely settle it. These are the chances of being right with the clues you drew yourself:"
+    },
+    {
+     "table": [
+      [
+       "Clues",
+       "Prime suspect right",
+       "Prime or backup right"
+      ],
+      [
+       "0",
+       "20%",
+       "40%"
+      ],
+      [
+       "1",
+       "23%",
+       "47%"
+      ],
+      [
+       "2",
+       "28%",
+       "56%"
+      ],
+      [
+       "3",
+       "35%",
+       "70%"
+      ],
+      [
+       "4",
+       "47%",
+       "87%"
+      ]
+     ]
+    },
+    {
+     "p": "Trading is how you beat those numbers."
+    }
+   ]
+  },
+  {
+   "id": "finale",
+   "title": "The five suspects in the finale",
+   "blocks": [
+    {
+     "p": "The culprit is on the table with his own gang, hostile to both leagues. Each one changes the game a little. The full rules are in [False Fronts](#scenarios/false-fronts)."
+    },
+    {
+     "table": [
+      [
+       "Suspect",
+       "His gang",
+       "What changes"
+      ],
+      [
+       "Arjen Rudd",
+       "Consulate Security",
+       "He heads for the gate a turn early."
+      ],
+      [
+       "General McAllister",
+       "Shadow Company Mercenaries",
+       "His gang can start almost anywhere."
+      ],
+      [
+       "Jack Travis",
+       "Travis's Gunmen",
+       "No cover saves against his gang."
+      ],
+      [
+       "Wah Sing Ku",
+       "Triad Enforcers",
+       "He attacks for the first two turns."
+      ],
+      [
+       "Roger Van Zant",
+       "Van Zant's Hitmen",
+       "His gang comes back once."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "score",
+   "title": "Campaign points",
+   "blocks": [
+    {
+     "table": [
+      [
+       "For",
+       "Points"
+      ],
+      [
+       "Winning Game 1, 2 or 3",
+       "1 each"
+      ],
+      [
+       "Winning the finale",
+       "2"
+      ],
+      [
+       "Naming the culprit as your prime suspect",
+       "2"
+      ],
+      [
+       "Naming the culprit as your backup",
+       "1"
+      ]
+     ]
+    },
+    {
+     "p": "The most campaign points wins. On a tie, the league whose prime suspect was right wins. If that does not settle it, the winner of the finale does. If it is still tied, the case stays open."
+    },
+    {
+     "p": "**Example.** The Crew wins Games 1 and 2 (2 points). The LAPD wins Game 3 (1 point), names the right man as its prime suspect (2 points) and loses the finale. The Crew had him as its backup (1 point) and wins the finale (2 points). The Crew wins the campaign 5 to 3."
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": "After the finale: why he did it",
+   "spoiler": true,
+   "blocks": [
+    {
+     "p": "Read only the one you caught."
+    },
+    {
+     "p": "**Arjen Rudd.** Ruiz had found the shipping dates. Rudd could not be arrested, but he could be sent home, and the people waiting for him there are worse than a judge. He sold the Crew's job to the police so that every detective in the city would be somewhere else that night."
+    },
+    {
+     "p": "**General McAllister.** To him it was housekeeping. Ruiz was a leak, and the Crew had hired one of his old men without asking. He dealt with both problems in one phone call and went to dinner."
+    },
+    {
+     "p": "**Jack Travis.** He had worn the same badge as Ruiz, so Ruiz got into the car with him. The guns the Crew was going to use were his. Once they were caught with them, nobody would ask where the others went."
+    },
+    {
+     "p": "**Wah Sing Ku.** He needed the city quiet for one week. Ruiz was asking questions in the wrong print shop, and the Crew was about to rob the bank that held his real money. He does not see it as a betrayal. He had never promised them anything."
+    },
+    {
+     "p": "**Roger Van Zant.** The Crew had robbed him once and made him look small. He paid for their plans, sold them to the police and found out that Ruiz had recorded the whole conversation. It is the only time he has ever had to hurry."
+    }
+   ]
+  },
+  {
+   "id": "short",
+   "title": "Shorter and longer versions",
+   "blocks": [
+    {
+     "list": [
+      "**One evening:** play Game 1, one location and the finale. Put only one dead end in the clue deck.",
+      "**Longer case:** play three or all four locations. After the clue deck runs out, a clue earned lets you look at one of your opponent's clues, chosen at random.",
+      "**One game only:** every scenario can be played alone. Each says what to leave out."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tests",
+   "title": "What needs testing",
+   "tests": true,
+   "blocks": [
+    {
+     "p": "Nobody has played this campaign yet. The scenarios and the clue rules are written to work on paper, and these are the places they are most likely to fail. Each scenario page has its own questions too, and a button for sending a report."
+    },
+    {
+     "p": "**Test first**"
+    },
+    {
+     "list": [
+      "**The clue deck.** Does it feel like an investigation, or like a lucky draw? Write down how many clues each player had and whether the names were right.",
+      "**The four-clue limit.** Does it keep a losing player in the race?",
+      "**The Lead.** Is a clue worth turning away from a fight for, in every scenario?",
+      "**The finale.** Can two leagues put the culprit down before he leaves on Turn 6? Rudd leaves on Turn 5."
+     ]
+    },
+    {
+     "p": "**Then check**"
+    },
+    {
+     "list": [
+      "**Points.** Four of the seven points on offer come from the last game and the naming. Does winning the first three still feel worth it?",
+      "**The five culprits.** Is any one of them much harder than the rest?",
+      "**The loser picks the location.** Does it help, or does it only matter to players who know the scenarios?",
+      "**Trading.** Did anyone do it? Did anyone lie?",
+      "**The cards.** Do the backs line up on your printer, and can you tell any card from the others by its back?",
+      "**Time.** How long did each game take, and the whole campaign?"
+     ]
+    },
+    {
+     "p": "Send reports to [skirmishgames.app@gmail.com](mailto:skirmishgames.app@gmail.com). Three reports take a scenario from \"Needs playtest\" to \"Playtested\"."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,238 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Firecracker Street",
+    "author": "Ivan and Claude",
+    "tagline": "Ten thousand firecrackers, one paper dragon and a man with a satchel who picked the wrong float.",
+    "setting": "",
+    "terrainSet": "",
+    "genres": [
+      "Crime",
+      "Action",
+      "Mystery"
+    ],
+    "version": "1.0",
+    "background": "New Year in Chinatown, Los Angeles, and Broadway has been closed since four o'clock. There are families six deep on the pavements, lion dancers working the shop doors and a paper dragon the length of a bus coming down the middle of the street on the back of a flatbed. The noise is continuous. You could fire a pistol here and people would clap.\n\nThat is why the courier chose it. Every month he carries a satchel from a man he has never seen to a man he never asks about, and this month Danny Ruiz was supposed to be behind him. Ruiz is dead, the courier has heard, and he has panicked. He threw the satchel onto the dragon float and ran. The float has not stopped.\n\nThe LAPD has the south side of the street. The Crew has the north side. Between them is a parade, and going round it is not possible.",
+    "hooks": [
+      "You are the LAPD: get the satchel off that float without starting a stampede.",
+      "You are the Crew: the satchel has your money in it. Ruiz's friends can have the paperwork."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "sides",
+      "note": "The Crew within 6\" of the north edge. The LAPD within 6\" of the south edge"
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "One city block on a 3' x 3' table, with the parade route running west to east through the middle. The dragon float starts at the west end. A restaurant and a row of shops line the north side, and a print shop and a camera shop the south. Food stalls and parked vans stand along the pavements.",
+      "plotPoints": "Place them as shown on the map: the Satchel on the dragon float, the Betting Slips in the restaurant, the Marshal's Radio in the north-west, the Printing Plates in the print shop and the Photographer in the south-east. The Satchel moves with the float until it is claimed.",
+      "rewards": "Shuffle five random Reward cards."
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Satchel",
+        "text": "A month of payments and the name of who sent them, wedged behind a papier-mache claw. Until it is claimed it moves with the float.",
+        "peril": "The flatbed is moving, the rail is loose and the dragon's jaw snaps shut on a timer.",
+        "challenge": "Climb a moving parade float in front of ten thousand people and cut the satchel free before the next string goes off.",
+        "tags": [],
+        "reward": "",
+        "x": 10,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Betting Slips",
+        "text": "**The Lead.** A year of slips from the restaurant's back room, all placed by one man under five different names.",
+        "peril": "The card game in the back room has stopped, and nobody at the table is smiling.",
+        "challenge": "Sort the right slips from a shoebox of thousands while the cook decides whether you are a customer.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 10
+      },
+      {
+        "kind": "minor",
+        "name": "The Marshal's Radio",
+        "text": "Whoever has the radio runs the parade. While your league holds it, you move the float at the end of each turn instead: 0\" to 6\" along the route, in either direction.",
+        "peril": "The marshal's horse has had enough of the noise and its back legs are nearest to you.",
+        "challenge": "Take the radio, find the right channel and sound like a man who gives orders.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 10
+      },
+      {
+        "kind": "minor",
+        "name": "The Printing Plates",
+        "text": "Two steel plates for a very good hundred-dollar bill. Worth 2 victory points instead of 1.",
+        "peril": "The press is still running and there is no guard on it.",
+        "challenge": "Get the plates off the drum while they are hot and wrap them before anyone sees whose face is on them.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 26
+      },
+      {
+        "kind": "minor",
+        "name": "The Photographer",
+        "text": "She has been shooting the parade all night and the courier is in half of it. When you claim her, draw two Fortune cards and then discard one.",
+        "peril": "She is up a fire escape that is only holding on at one end.",
+        "challenge": "Get her down, get the film and convince her you are the one she should give it to.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 26
+      }
+    ],
+    "rules": [
+      {
+        "name": "The Dragon Float",
+        "text": "The float blocks line of sight. At the end of each turn, move it 4\" east along the parade route, with the Satchel if nobody has claimed it. Characters in its way are pushed aside to the nearest clear spot. When it can go no further, it turns round and comes back."
+      },
+      {
+        "name": "Firecrackers",
+        "text": "At the start of each turn, after cards are drawn, the Director drops a string of firecrackers: a 3\" circle anywhere on the parade route. Until the end of the turn it is a perilous area and obscuring."
+      },
+      {
+        "name": "End of the Parade",
+        "text": "At the end of Turn 6, score 3 victory points for the Satchel, 2 for the Printing Plates and 1 for each other minor plot point. The league with the most victory points wins. A tie is a draw."
+      },
+      {
+        "name": "Twist: The Dragon Burns",
+        "text": "End of Turn 4, after the float moves. A spark gets into the paper. The float stops for good, and the Marshal's Radio can no longer move it. From now on the float and everything within 2\" of it is a perilous area."
+      },
+      {
+        "name": "Campaign: A Location",
+        "text": "When the game ends, the winner scores 1 campaign point and draws one clue. The league holding the Betting Slips, the Lead in this scenario, also draws one clue, even if it lost. The full rules, the clue deck and the scoring are in the Five Names campaign guide.\n\nPlaying it on its own: skip the clues and campaign points. The Betting Slips is still worth 1 victory point."
+      }
+    ],
+    "victory": "See End of the Parade: 3 for the Satchel, 2 for the Printing Plates and 1 for each other minor plot point.",
+    "award": "",
+    "notes": "One of four locations in Five Names. The float is a moving wall with the prize on top, so the best place to wait is where it will be, not where it is. The Director gets the firecrackers, which gives a reason to win the initiative on turns when nobody is near a plot point. The Marshal's Radio looks minor and is not: a league holding it can bring the Satchel to its own side of the block. Burning the float at the end of Turn 4 stops that from lasting all game. Play the crowd as a crowd, not a target.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Can both leagues get to the float by Turn 3?",
+        "Is the Marshal's Radio too strong for the Crew, who start nearer to it?",
+        "Do the firecrackers change what people do, or are they just noise?",
+        "Is the Satchel still worth taking after the float catches fire?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "exit",
+          "label": "Parade Route",
+          "w": 36,
+          "h": 7,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Dragon Float",
+          "w": 6,
+          "h": 3,
+          "x": 10,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Restaurant",
+          "w": 9,
+          "h": 7,
+          "x": 29,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Shops",
+          "w": 10,
+          "h": 5,
+          "x": 18,
+          "y": 4
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Print Shop",
+          "w": 9,
+          "h": 7,
+          "x": 8,
+          "y": 28
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Camera Shop",
+          "w": 9,
+          "h": 5,
+          "x": 19,
+          "y": 32
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Food Stalls",
+          "w": 5,
+          "h": 2,
+          "x": 17,
+          "y": 12
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Food Stalls",
+          "w": 5,
+          "h": 2,
+          "x": 20,
+          "y": 24
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "News Van",
+          "w": 5,
+          "h": 2,
+          "x": 4,
+          "y": 12.5
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Fire Escape",
+          "w": 2,
+          "h": 4,
+          "x": 31,
+          "y": 26
+        },
+        {
+          "shape": "circle",
+          "kind": "obscuring",
+          "label": "Steam Vents",
+          "w": 3,
+          "h": 3,
+          "x": 23,
+          "y": 9
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "firecracker-street"
+  }
+}

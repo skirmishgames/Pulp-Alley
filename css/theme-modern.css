@@ -248,3 +248,33 @@ a.bg-chip, a.bg-chip:visited { color: var(--accent); }
   #sc-guide .sc-guide-nav button { padding: 7px 10px; border-color: var(--border); }
   #sc-guide .sc-guide-sec { padding: 18px 14px; }
 }
+
+/* Campaign guide (#scenarios/guide/<movie>) and printable decks */
+.cg-callout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin: 14px 0; padding: 14px 16px; background: var(--panel-2); border: 1px solid var(--border); border-left: 5px solid var(--mustard); }
+.cg-callout p { margin: 0; max-width: 60ch; line-height: 1.5; }
+.cg { padding: 24px 28px; }
+.cg > h2 { margin: 0; font-size: 40px; }
+.cg-eye { margin: 0 0 2px; font: 700 13px var(--font-display); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+.cg-intro { max-width: 68ch; font-size: 18px; line-height: 1.55; }
+.cg-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 4px; padding-top: 16px; border-top: 1px solid var(--border); }
+.cg-nav button { min-height: 34px; padding: 4px 12px; background: var(--panel); color: var(--text); border: 1px solid var(--border); font: 600 13px var(--font-ui); cursor: pointer; }
+.cg-nav button:hover { border-color: var(--accent); }
+.cg-sec { max-width: 760px; padding-top: 26px; scroll-margin-top: 70px; outline: none; }
+.cg-sec h3 { margin: 0 0 10px; font: 700 24px/1.1 var(--font-display); }
+.cg-sec p, .cg-sec li { font-size: 16px; line-height: 1.6; }
+.cg-sec p { margin: 0 0 12px; }
+.cg-sec .sc-steps { margin: 0 0 14px; }
+.cg-sec a, .sc-credit a:not([class]) { color: var(--accent); }
+.cg-table { overflow-x: auto; margin: 0 0 14px; }
+.cg-table .sc-table { font-size: 15px; }
+.cg-table .sc-table th, .cg-table .sc-table td { display: table-cell; line-height: 1.5; }
+.cg-table tbody th { white-space: nowrap; }
+.cg-sec details { border: 1px solid var(--border); padding: 12px 14px; }
+.cg-sec summary { cursor: pointer; font-weight: 600; }
+.cg-sec details[open] summary { margin-bottom: 12px; }
+.cg-tests { margin-top: 28px; padding: 20px 22px; border: 1px solid var(--border); border-left: 5px solid var(--mustard); background: var(--panel-2); }
+.cd-steps { max-width: 72ch; margin-top: 12px; }
+.cd-card { font: inherit; color: inherit; text-align: left; padding: 0; }
+@media (max-width: 700px) { .cg { padding: 18px 14px; } .cg > h2 { font-size: 32px; } }
+/* --legend-bg is transparent in this theme, so labels that used it as a text colour were invisible. */
+.sc-glance-row dt, .sc-setup-row dt { color: var(--text-dim); }

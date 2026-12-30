@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-30",
   "sets": [
     {
       "id": "star-wars",
@@ -207,6 +207,18 @@
       "theme": "Escape from New York",
       "added": "2026-12-25",
       "summary": "Cabbie's armoured taxi and the Duke's chandelier sedan under the Gadgets, Guns and Vehicles rules."
+    },
+    {
+      "id": "five-names-clue-deck",
+      "genres": ["Crime", "Mystery"],
+      "kind": "deck",
+      "title": "Five Names Clue Deck",
+      "file": "fancards/five-names-clue-deck.json",
+      "author": "Ivan and Claude",
+      "theme": "Five Names",
+      "summary": "The printable clue deck for the Five Names campaign: five suspects, two dead ends and a Case Notes card for each player, on one double-sided sheet.",
+      "guide": "#scenarios/guide/five-names",
+      "added": "2026-12-30"
     }
   ]
 }

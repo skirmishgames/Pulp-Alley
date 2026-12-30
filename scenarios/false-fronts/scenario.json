@@ -1,0 +1,251 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "False Fronts",
+    "author": "Ivan and Claude",
+    "tagline": "Every wall on this street is painted plywood. The man behind it is real.",
+    "setting": "",
+    "terrainSet": "",
+    "genres": [
+      "Crime",
+      "Action",
+      "Mystery"
+    ],
+    "version": "1.0",
+    "background": "The backlot of Monarch Pictures, an hour after dark. A New York street that has never been to New York: brownstones one inch thick, a bank with no inside, a fire escape that goes nowhere. Two centuries of cities have burned down here and been repainted by Monday. Tonight there is no crew and no camera. There is one car waiting at the studio gate with its engine running.\n\nHe is in the middle of the street, looking at his watch. Five names were on Danny Ruiz's list. Four of them are somewhere else tonight with an alibi. The fifth sold a policeman to his killers and a crew to the police, took money for both and meant to be over the border by morning. He has brought his own people, and he has told them to leave no witnesses.\n\nThe LAPD comes through the wardrobe department. The Crew comes over the back wall. For once they are here for the same man. They have very different plans for him.",
+    "hooks": [
+      "You are the LAPD: he goes to trial. Danny Ruiz gets his name on the wall and this man gets a number.",
+      "You are the Crew: he sold you. There is no court for that, so you have come in person."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "sides",
+      "note": "The Crew within 6\" of the north edge. The LAPD within 6\" of the south edge"
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A film studio's New York street on a 3' x 3' table. Four false fronts, each 6\" long, stand in two rows either side of the street. They block line of sight until they fall. A soundstage is on the west side and the wardrobe trailer on the east. The studio gate is in the middle of the east edge.",
+      "plotPoints": "Place them as shown on the map: the Fifth Name in the centre, the Payroll Book in the north-west, the Stunt Driver in the north-east, the Payoff in the south-east and the Rigging Board in the south-west. For the Fifth Name, use the culprit's own miniature and Leader card. Place his Gang within 6\" of him.",
+      "rewards": "Shuffle five random Reward cards."
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Fifth Name",
+        "text": "The man who sold them all. He can be attempted only while he is down. See The Man Himself.",
+        "peril": "He is on his back in the street with one hand inside his jacket, and he is smiling.",
+        "challenge": "Kick the gun away, get the cuffs or the rope on and drag him out of the light before his people see he is down.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Payroll Book",
+        "text": "Every payment he ever made, in his own writing. If your league also holds the Fifth Name at the end of the game, he is worth 4 victory points instead of 3.",
+        "peril": "It is in the soundstage office, and somebody has started a small neat fire in the waste-paper bin.",
+        "challenge": "Pull the book out of the flames and beat out the pages that matter.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 12
+      },
+      {
+        "kind": "minor",
+        "name": "The Stunt Driver",
+        "text": "The best wheelman in the business, and tonight he has the getaway car. While your league holds him, the Fifth Name does not move at the end of the turn.",
+        "peril": "He has been told to run down anybody who comes near the car, and he has had a lot of practice.",
+        "challenge": "Get into the passenger seat and give him a better offer.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 12
+      },
+      {
+        "kind": "minor",
+        "name": "The Payoff",
+        "text": "The price of one policeman, in used twenties, in a hat box. Worth 2 victory points instead of 1.",
+        "peril": "The trailer steps are booby-trapped with a stage squib, which is still quite a lot of explosive.",
+        "challenge": "Find the one real hat box in a trailer with two hundred of them.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 24
+      },
+      {
+        "kind": "minor",
+        "name": "The Rigging Board",
+        "text": "Ropes, sandbags and forty numbered cleats: everything that keeps the street standing up. While your league holds it, you decide which false front falls and which way, instead of the Director.",
+        "peril": "The sandbags overhead are held by one rope, and it has started to fray.",
+        "challenge": "Find the right cleat out of forty, in the dark, and let it go at the right moment.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 24
+      }
+    ],
+    "rules": [
+      {
+        "name": "Name the Culprit",
+        "text": "Before deployment, each player secretly writes down a prime suspect and a backup. Reveal both, then open the envelope. If your prime suspect is the culprit, score 2 campaign points and draw two extra Fortune cards at the start of Turn 1. If your backup is the culprit, score 1 campaign point and draw one extra Fortune card.\n\nPlaying it on its own: pick the culprit at random and skip this rule."
+      },
+      {
+        "name": "The Man Himself",
+        "text": "The Fifth Name and his Gang are non-player characters: use his Leader card and his Gang card. They are hostile to both leagues and activate after them. Each one moves up to 6\" towards the closest player character and attacks if able, except the Fifth Name, who stands his ground and only attacks. Ignore any ability that needs Fortune cards.\n\nHe is never knocked out. If he would be, he stays down instead, and he rolls to recover as normal. He can be attempted only while he is down. Once a league claims him, remove his miniature: the character holding him has him.\n\nThe culprit also changes one thing about the game. See The Five Suspects."
+      },
+      {
+        "name": "The Five Suspects",
+        "text": "**Arjen Rudd** (Consulate Security): his car has diplomatic plates. He starts for the gate at the end of Turn 2, not Turn 3.\n**General McAllister** (Shadow Company Mercenaries): place his Gang anywhere on the table over 9\" from any player character, after both leagues deploy.\n**Jack Travis** (Travis's Gunmen): stolen police ammunition. Targets of his Gang cannot roll cover saves.\n**Wah Sing Ku** (Triad Enforcers): he does not wait to be found. Until the end of Turn 2, he moves and attacks like his Gang.\n**Roger Van Zant** (Van Zant's Hitmen): he paid for spares. The first time his Gang is knocked out, place it touching the Studio Gate at full Health at the end of that turn."
+      },
+      {
+        "name": "The Car Is Waiting",
+        "text": "From the end of Turn 3, at the end of each turn, the Fifth Name moves 4\" towards the Studio Gate by the shortest clear path, if he is not down, not claimed and not in contact with a player character. If he reaches the gate he is gone, and nobody can score him."
+      },
+      {
+        "name": "False Fronts",
+        "text": "At the end of each turn, the Director pushes over one standing false front, to either side. Lay it flat: it no longer blocks line of sight, and the 6\" x 4\" patch it covers is a difficult area for the rest of the game. Every character under it encounters a peril as the wall comes down."
+      },
+      {
+        "name": "The Fifth Name Falls",
+        "text": "At the end of Turn 6, score 3 victory points for the Fifth Name, 2 for the Payoff and 1 for each other minor plot point. The league with the most victory points wins. A tie is a draw."
+      },
+      {
+        "name": "Twist: Strike the Set",
+        "text": "End of Turn 4, in place of False Fronts. The rigging lets go. Every false front still standing falls now, one after another, each to the side the Director chooses. If a league holds the Rigging Board, it chooses instead."
+      },
+      {
+        "name": "Campaign: The Finale",
+        "text": "The winner scores 2 campaign points. No clues are drawn. Add up the campaign points from every game and from Name the Culprit: the most points wins Five Names. On a tie, the league whose prime suspect was right wins. If that does not settle it, the winner of this game does. If it is still tied, the case stays open. The full rules, the clue deck and the scoring are in the Five Names campaign guide."
+      }
+    ],
+    "victory": "See The Fifth Name Falls: 3 for the Fifth Name, 2 for the Payoff and 1 for each other minor plot point. The Fifth Name is worth 4 to a league that also holds the Payroll Book.",
+    "award": "",
+    "notes": "Always the last game of Five Names. It plays differently for each culprit, so the envelope matters to the table as well as the score. The two leagues have a common enemy for three turns and a prize to fight over after that. Somebody has to put him down, and whoever does it is rarely the one standing closest when he falls. The false fronts start as the only cover on the street and end as the floor.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Can two leagues put the Fifth Name down before he reaches the gate?",
+        "Which culprit did you face, and was he too hard or too easy?",
+        "Are the two extra Fortune cards for a right name noticeable?",
+        "Does anyone hold the Stunt Driver long enough to matter?",
+        "How long does this game take with the extra characters?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "False Front",
+          "w": 6,
+          "h": 1,
+          "x": 13,
+          "y": 14
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "False Front",
+          "w": 6,
+          "h": 1,
+          "x": 23,
+          "y": 14
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "False Front",
+          "w": 6,
+          "h": 1,
+          "x": 13,
+          "y": 22
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "False Front",
+          "w": 6,
+          "h": 1,
+          "x": 23,
+          "y": 22
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Soundstage",
+          "w": 7,
+          "h": 8,
+          "x": 4.5,
+          "y": 11
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Wardrobe Trailer",
+          "w": 7,
+          "h": 5,
+          "x": 31,
+          "y": 25
+        },
+        {
+          "shape": "rect",
+          "kind": "exit",
+          "label": "Studio Gate",
+          "w": 3,
+          "h": 6,
+          "x": 34.5,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Camera Crane",
+          "w": 3,
+          "h": 2,
+          "x": 10,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Prop Taxi",
+          "w": 5,
+          "h": 2.5,
+          "x": 18,
+          "y": 9
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Lighting Truck",
+          "w": 5,
+          "h": 2.5,
+          "x": 18,
+          "y": 27
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Cable Trunks",
+          "w": 4,
+          "h": 4,
+          "x": 5,
+          "y": 24
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "false-fronts"
+  }
+}

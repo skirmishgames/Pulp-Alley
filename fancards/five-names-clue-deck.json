@@ -1,0 +1,166 @@
+{
+ "set": {
+  "id": "five-names-clue-deck",
+  "title": "Five Names Clue Deck"
+ },
+ "header": "Clue file",
+ "backs": {
+  "clue": [
+   "CLUE",
+   "CLUE FILE"
+  ],
+  "notes": [
+   "NOTES",
+   "CASE NOTES"
+  ]
+ },
+ "cards": [
+  {
+   "id": "s1",
+   "name": "Arjen Rudd",
+   "label": "Suspect 1",
+   "group": "South African Consulate",
+   "icon": "gold-bar",
+   "text": "Consul-general. Moves drug money out of Los Angeles behind diplomatic immunity.",
+   "foot": "Drawn as a clue: innocent\nIn the envelope: guilty"
+  },
+  {
+   "id": "s2",
+   "name": "General McAllister",
+   "label": "Suspect 2",
+   "group": "Shadow Company",
+   "icon": "star-medal",
+   "text": "Retired general. His ex-special forces men smuggle heroin into the city.",
+   "foot": "Drawn as a clue: innocent\nIn the envelope: guilty"
+  },
+  {
+   "id": "s3",
+   "name": "Jack Travis",
+   "label": "Suspect 3",
+   "group": "Travis's Crew",
+   "icon": "cargo-crate",
+   "text": "Former police lieutenant. Steals guns from police storage and sells them on the street.",
+   "foot": "Drawn as a clue: innocent\nIn the envelope: guilty"
+  },
+  {
+   "id": "s4",
+   "name": "Wah Sing Ku",
+   "label": "Suspect 4",
+   "group": "Triads",
+   "icon": "cash",
+   "text": "In Los Angeles to buy the Four Fathers' freedom with counterfeit money.",
+   "foot": "Drawn as a clue: innocent\nIn the envelope: guilty"
+  },
+  {
+   "id": "s5",
+   "name": "Roger Van Zant",
+   "label": "Suspect 5",
+   "group": "Van Zant",
+   "icon": "briefcase",
+   "text": "Investor who launders drug money. McCauley's Crew stole his bearer bonds.",
+   "foot": "Drawn as a clue: innocent\nIn the envelope: guilty"
+  },
+  {
+   "id": "x1",
+   "name": "Dead End",
+   "label": "Dead end",
+   "group": "No suspect",
+   "icon": "footsteps",
+   "dim": true,
+   "text": "The witness changed his story and left town. This card clears nobody.",
+   "foot": "Dead end: keep it secret"
+  },
+  {
+   "id": "x2",
+   "name": "Dead End",
+   "label": "Dead end",
+   "group": "No suspect",
+   "icon": "walkie-talkie",
+   "dim": true,
+   "text": "The tip came from someone who wanted you looking the other way. This card clears nobody.",
+   "foot": "Dead end: keep it secret"
+  },
+  {
+   "id": "n1",
+   "name": "Case Notes",
+   "label": "Player",
+   "back": "notes",
+   "notes": [
+    [
+     "Innocent",
+     [
+      "Arjen Rudd",
+      "General McAllister",
+      "Jack Travis",
+      "Wah Sing Ku",
+      "Roger Van Zant"
+     ]
+    ],
+    [
+     "Locations played",
+     [
+      "Going Twice",
+      "Firecracker Street",
+      "On Stilts",
+      "Last Bus Out"
+     ]
+    ],
+    [
+     "Games won",
+     [
+      "Game 1",
+      "Game 2",
+      "Game 3",
+      "Finale (2)"
+     ]
+    ]
+   ],
+   "lines": [
+    "League",
+    "Prime suspect (2)",
+    "Backup (1)"
+   ]
+  },
+  {
+   "id": "n2",
+   "name": "Case Notes",
+   "label": "Player",
+   "back": "notes",
+   "notes": [
+    [
+     "Innocent",
+     [
+      "Arjen Rudd",
+      "General McAllister",
+      "Jack Travis",
+      "Wah Sing Ku",
+      "Roger Van Zant"
+     ]
+    ],
+    [
+     "Locations played",
+     [
+      "Going Twice",
+      "Firecracker Street",
+      "On Stilts",
+      "Last Bus Out"
+     ]
+    ],
+    [
+     "Games won",
+     [
+      "Game 1",
+      "Game 2",
+      "Game 3",
+      "Finale (2)"
+     ]
+    ]
+   ],
+   "lines": [
+    "League",
+    "Prime suspect (2)",
+    "Backup (1)"
+   ]
+  }
+ ]
+}

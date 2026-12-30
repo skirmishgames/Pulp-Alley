@@ -1,0 +1,234 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "The Body in the Pool",
+    "author": "Ivan and Claude",
+    "tagline": "The pool has been dry since spring. This morning there is a detective in it.",
+    "setting": "",
+    "terrainSet": "",
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Action"
+    ],
+    "version": "1.0",
+    "background": "The Palmetto Motor Court in Hollywood, twenty to six in the morning. Two floors of peeling pink stucco around a swimming pool nobody has filled since spring. At the bottom of it, face up in last year's leaves, lies Detective Danny Ruiz. He had been undercover for eleven months. Somebody drove him here, walked him to the edge and shot him, and then somebody made a phone call.\n\nThe LAPD wants the man who gave that order. So does the Crew. Ruiz had been working on them, and the night he died, a job of theirs was sold to the other side: the alarm codes, the van, the time. The same voice sold both. In Ruiz's shirt pocket there is a list of five names, and one of them is his.\n\nA maid found the body eight minutes ago. The first unmarked car is already in the car park, and a sedan with its lights off has just rolled in from the alley. Ruiz always wore a wire. Nobody knows if it was still running.",
+    "hooks": [
+      "You are the LAPD: he was one of yours. Get the wire and find out who burned him.",
+      "You are the Crew: somebody sold you out, and the dead man knew his name."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "corners",
+      "note": "The LAPD within 12\" of the south-west corner. The Crew within 12\" of the north-east corner. Nobody deploys within 8\" of a plot point"
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A run-down motel court on a 3' x 3' table. The drained pool is in the centre. The office is in the north-west and Room 14 in the south-east, with rooms along the north and west sides. Palm trees, parked cars, an ice machine and the neon sign give cover in between.",
+      "plotPoints": "Place them as shown on the map: the Wire on the body in the pool, the Motel Register in the office, the Night Clerk by the ice machine, the Overnight Bag in Room 14 and the Pump Room Valve beside the west rooms.",
+      "rewards": "Shuffle five random Reward cards."
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Wire",
+        "text": "A tape recorder taped under Ruiz's shirt. If it was running, the last voice on it belongs to the man who had him killed.",
+        "peril": "The side of the pool is slick with wet leaves and it is a long drop onto broken tile.",
+        "challenge": "Peel the tape off a dead man's ribs without snapping the reel, while everyone in the car park watches you do it.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Motel Register",
+        "text": "**The Lead.** Somebody signed for a room last night with a name that is not theirs. The handwriting is.",
+        "peril": "The office dog has been asleep under the desk. It is not asleep now.",
+        "challenge": "Find last night's page among coffee rings and phone numbers, and tear it out before the manager comes back from the pool.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 9
+      },
+      {
+        "kind": "minor",
+        "name": "The Night Clerk",
+        "text": "He saw the car, the driver and both leagues' faces. Worth 2 victory points to the LAPD instead of 1: they need a witness.",
+        "peril": "He keeps a sawn-off behind the ice machine and he is scared enough to use it.",
+        "challenge": "Talk him down, or walk him out through the laundry before he starts shouting names.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 9
+      },
+      {
+        "kind": "minor",
+        "name": "The Overnight Bag",
+        "text": "Ruiz's case notes under two clean shirts, eleven months of them, and most are about the Crew. Worth 2 victory points to the Crew instead of 1.",
+        "peril": "Room 14 has been searched already, and whoever did it left a wire across the door.",
+        "challenge": "Get past the door, find the false bottom in the bag and be gone before the glass stops falling.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 27
+      },
+      {
+        "kind": "minor",
+        "name": "The Pump Room Valve",
+        "text": "A rusted wheel on a pipe, and the only thing on this property that still works. Whoever holds it decides what happens to the pool. See the Twist.",
+        "peril": "The pump room is ankle deep in water and there is a bare cable hanging in it.",
+        "challenge": "Free a wheel that has not turned since spring before the pressure takes the pipe apart.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 27
+      }
+    ],
+    "rules": [
+      {
+        "name": "Crime Scene",
+        "text": "Curtains are moving in every window. Until any plot point is claimed or Turn 4 starts, whichever comes first, no character may run, rush or attack."
+      },
+      {
+        "name": "Canvass",
+        "text": "At the end of Turn 6, score 3 victory points for the Wire and 1 for each minor plot point, except the Night Clerk, worth 2 to the LAPD, and the Overnight Bag, worth 2 to the Crew. The league with the most victory points wins. A tie is a draw."
+      },
+      {
+        "name": "Twist: The Pool Fills",
+        "text": "End of Turn 3. The pump kicks in and brown water comes over the leaves. Every character in the Drained Pool encounters a peril and is then placed touching the nearest edge of it. For the rest of the game the pool is deep water. If the Wire is still in the pool, the body floats: the Director places the Wire touching any edge of the pool. If a league holds the Pump Room Valve, it places the Wire instead, or it may stop the twist from happening at all."
+      },
+      {
+        "name": "Campaign: The Crime Scene",
+        "text": "When the game ends, the winner scores 1 campaign point and draws one clue. The league holding the Motel Register, the Lead in this scenario, also draws one clue, even if it lost. The full rules, the clue deck and the scoring are in the Five Names campaign guide.\n\nPlaying it on its own: skip the clues and campaign points. The Motel Register is still worth 1 victory point."
+      }
+    ],
+    "victory": "See Canvass: 3 for the Wire, 1 for each minor plot point, with the Night Clerk worth 2 to the LAPD and the Overnight Bag worth 2 to the Crew.",
+    "award": "",
+    "notes": "Always the first game of Five Names. Crime Scene is adapted from the Investigation scenario in Vice Alley (2014): both leagues walk in politely and the first one to pick something up ends the truce. Expect that on Turn 2 or 3. The pool is the best and worst place to stand. The Pump Room Valve is far from the Wire on purpose, so somebody has to leave the middle to keep the middle open.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Does the truce last long enough to matter? Note the turn it ends.",
+        "Does anyone hold the Pump Room Valve before the end of Turn 3?",
+        "Is the Wire still easy enough to reach after the pool fills?",
+        "Do both leagues want the Motel Register, or only the one that is losing?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Drained Pool",
+          "w": 10,
+          "h": 8,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Office",
+          "w": 8,
+          "h": 7,
+          "x": 6.5,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "North Rooms",
+          "w": 12,
+          "h": 5,
+          "x": 18,
+          "y": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "West Rooms",
+          "w": 5,
+          "h": 8,
+          "x": 3,
+          "y": 20
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Room 14",
+          "w": 8,
+          "h": 7,
+          "x": 28.5,
+          "y": 28
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Ice Machine",
+          "w": 2,
+          "h": 3,
+          "x": 24.5,
+          "y": 8
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Palms",
+          "w": 3,
+          "h": 3,
+          "x": 11,
+          "y": 14
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Palms",
+          "w": 3,
+          "h": 3,
+          "x": 25,
+          "y": 22
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Parked Cars",
+          "w": 6,
+          "h": 3,
+          "x": 29,
+          "y": 17
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Neon Sign",
+          "w": 4,
+          "h": 2,
+          "x": 18,
+          "y": 30
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Laundry Lines",
+          "w": 4,
+          "h": 3,
+          "x": 12.5,
+          "y": 23.5
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "the-body-in-the-pool"
+  }
+}

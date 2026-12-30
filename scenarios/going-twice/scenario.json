@@ -1,0 +1,238 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Going Twice",
+    "author": "Ivan and Claude",
+    "tagline": "Everything here is stolen, everything is for sale and nobody shoots before the hammer falls.",
+    "setting": "",
+    "terrainSet": "",
+    "genres": [
+      "Crime",
+      "Heist",
+      "Action"
+    ],
+    "version": "1.0",
+    "background": "One in the morning in a warehouse in Vernon, between a rendering plant and the railway. On paper it is a salvage auction. In practice, everything on the shelves fell off a truck, came out of an evidence room or belonged to somebody who will not be asking for it. There are folding chairs, a stage and a man in a good suit with a gavel. There is one rule, and it is painted on the wall: NOT UNTIL IT IS SOLD.\n\nLot 88 is a safe deposit box. It belonged to Danny Ruiz. He rented it under his mother's name, and three days after his funeral it turned up here with a reserve price on it. The LAPD cannot raid the place without losing the box. The Crew cannot rob it without losing every fence in the city. So both of them have sent people to sit in the folding chairs with their coats buttoned.\n\nThe good suit clears his throat. The room goes quiet. Somebody at the back is already counting exits.",
+    "hooks": [
+      "You are the LAPD: buy it if you can. If you cannot, nobody has said you must leave quietly.",
+      "You are the Crew: you have never paid for anything in your life. Tonight you might have to."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "sides",
+      "note": "The Crew within 6\" of the north edge. The LAPD within 6\" of the south edge"
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A warehouse floor on a 3' x 3' table. The stage is in the centre with a block of folding chairs on either side of it. The office is on the west side, the caged store in the north-east and the paint store in the south-east. Tall shelving breaks up the floor.",
+      "plotPoints": "Place them as shown on the map: Lot 88 on the stage, the Sales Ledger in the office, Paddle 12 on the registration desk, the Auctioneer by the caged store and the Crate of Rifles in the south-west.",
+      "rewards": "Shuffle five random Reward cards."
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "Lot 88",
+        "text": "Danny Ruiz's safe deposit box, unopened. It cannot be attempted until the hammer falls. See The Hammer.",
+        "peril": "The box is on a lit stage in the middle of the room and every gun in the building is now pointed at it.",
+        "challenge": "Get a sixty-pound steel box off a stage and under a coat before the lights go out.",
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 18
+      },
+      {
+        "kind": "minor",
+        "name": "The Sales Ledger",
+        "text": "**The Lead.** Who brought in Lot 88, and what they were paid for it.",
+        "peril": "The bookkeeper is a very large man and he has just locked the office door behind you.",
+        "challenge": "Find one line in a book written in three kinds of code, before he finds his keys again.",
+        "tags": [],
+        "reward": "",
+        "x": 8,
+        "y": 14
+      },
+      {
+        "kind": "minor",
+        "name": "Paddle 12",
+        "text": "The house's own bidding paddle. The league holding it when the hammer falls adds 2 to its bid.",
+        "peril": "Someone has already been thrown through the registration desk tonight and the glass is everywhere.",
+        "challenge": "Sign in as somebody rich, and mean it, while the girl at the desk reads your face.",
+        "tags": [],
+        "reward": "",
+        "x": 28,
+        "y": 22
+      },
+      {
+        "kind": "minor",
+        "name": "The Auctioneer",
+        "text": "A nervous man who knows what every bidder in the room can afford. When you claim him, your opponent discards one Fortune card.",
+        "peril": "His minder is standing one step behind him and has not blinked since you walked in.",
+        "challenge": "Buy him, scare him or stand on his foot until he tells you what the other side has got.",
+        "tags": [],
+        "reward": "",
+        "x": 27,
+        "y": 9
+      },
+      {
+        "kind": "minor",
+        "name": "The Crate of Rifles",
+        "text": "Forty kilos of somebody else's war. Worth 2 victory points instead of 1. The character holding it may not run.",
+        "peril": "The stack it sits under was loaded by an idiot and is starting to lean.",
+        "challenge": "Drag it out from the bottom of the stack and keep it moving before the rest comes down.",
+        "tags": [],
+        "reward": "",
+        "x": 9,
+        "y": 27
+      }
+    ],
+    "rules": [
+      {
+        "name": "House Rules",
+        "text": "Until the hammer falls, no character may attack or rush, and nobody may attempt Lot 88. The minor plot points can be attempted as normal: helping yourself to the small lots is considered bad manners, not a crime."
+      },
+      {
+        "name": "The Hammer",
+        "text": "End of Turn 2. Each player secretly sets aside any number of cards from their Fortune hand, or none, and both reveal together. Each card counts 1, and Paddle 12 adds 2. The highest bid wins. On a tie, the Director wins. The winner discards the cards it bid and the loser takes its own back.\n\nThe winning bidder has the receipt: for the rest of the game, its characters skip the peril when they attempt Lot 88 and go straight to the challenge. House Rules ends now for everybody."
+      },
+      {
+        "name": "Sold",
+        "text": "At the end of Turn 6, score 3 victory points for Lot 88, 2 for the Crate of Rifles and 1 for each other minor plot point. The league with the most victory points wins. A tie is a draw."
+      },
+      {
+        "name": "Twist: Fire Sale",
+        "text": "End of Turn 4. A stray round finds the paint thinner. The Paint Store and everything within 3\" of it is now a perilous area and obscuring. At the end of Turn 5 the fire spreads to everything within 6\" of the Paint Store."
+      },
+      {
+        "name": "Campaign: A Location",
+        "text": "When the game ends, the winner scores 1 campaign point and draws one clue. The league holding the Sales Ledger, the Lead in this scenario, also draws one clue, even if it lost. The full rules, the clue deck and the scoring are in the Five Names campaign guide.\n\nPlaying it on its own: skip the clues and campaign points. The Sales Ledger is still worth 1 victory point."
+      }
+    ],
+    "victory": "See Sold: 3 for Lot 88, 2 for the Crate of Rifles and 1 for each other minor plot point.",
+    "award": "",
+    "notes": "One of four locations in Five Names. The bid is the heart of it. Your Fortune cards are your money, and they are also how you stay alive once the shooting starts, so overpaying hurts. A normal hand at the hammer is four cards: three on Turn 1 and one more on Turn 2. Paddle 12 and the Auctioneer both change the bid, and each is a short walk from a different league. Losing the auction does not shut you out. It means you take the box the hard way.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "How many cards did each player bid? Is a bid of 0 ever right?",
+        "Is skipping the peril worth what the winner paid?",
+        "Does Paddle 12 decide the auction too often?",
+        "Do Turns 1 and 2 have enough to do with no fighting?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Stage",
+          "w": 8,
+          "h": 5,
+          "x": 18,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Folding Chairs",
+          "w": 10,
+          "h": 4,
+          "x": 18,
+          "y": 11.5
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Folding Chairs",
+          "w": 10,
+          "h": 4,
+          "x": 18,
+          "y": 24.5
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Office",
+          "w": 8,
+          "h": 7,
+          "x": 6.5,
+          "y": 13
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Caged Store",
+          "w": 7,
+          "h": 6,
+          "x": 31,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Paint Store",
+          "w": 7,
+          "h": 6,
+          "x": 30,
+          "y": 30
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Shelving",
+          "w": 2,
+          "h": 6,
+          "x": 11.5,
+          "y": 21
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Shelving",
+          "w": 2,
+          "h": 6,
+          "x": 24.5,
+          "y": 15
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Registration Desk",
+          "w": 5,
+          "h": 2,
+          "x": 29,
+          "y": 22
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Stacked Crates",
+          "w": 3,
+          "h": 5,
+          "x": 5.5,
+          "y": 27
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Forklift",
+          "w": 3,
+          "h": 2,
+          "x": 18,
+          "y": 30
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "going-twice"
+  }
+}

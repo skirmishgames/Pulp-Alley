@@ -48,10 +48,22 @@ function checkData() {
   const about = readJSON('scenarios/themes.json').themes;
   for (const t of new Set(sc.entries.map(e => e.theme))) if (!about[t]) fail('scenarios/themes.json', `no description for ${t}`);
   for (const [t, a] of Object.entries(about)) if (a.art && !fs.existsSync(path.join(ROOT, 'scenarios', a.art))) fail('scenarios/themes.json', `${t} cover ${a.art} is missing`);
-  return { scenarios: sc.entries.map(e => e.id), themes };
+  // Campaign guides: the file parses and every link inside the site leads somewhere.
+  const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const guides = [];
+  for (const [t, a] of Object.entries(about)) {
+    if (!a.guide) continue;
+    guides.push(slug(t));
+    try {
+      const text = JSON.stringify(readJSON(path.join('scenarios', a.guide)));
+      for (const [, id] of text.matchAll(/#scenarios\/([a-z0-9-]+)/g)) if (!ids.has(id)) fail(a.guide, `links to missing scenario ${id}`);
+      for (const [, id] of text.matchAll(/#fan-cards\/([a-z0-9-]+)/g)) if (!fc.sets.some(s => s.id === id)) fail(a.guide, `links to missing card set ${id}`);
+    } catch (err) { fail(a.guide, err.message); }
+  }
+  return { scenarios: sc.entries.map(e => e.id), themes, guides, decks: fc.sets.filter(s => s.kind === 'deck').map(s => s.id) };
 }
 
-async function checkPages(scenarios, themes) {
+async function checkPages(scenarios, themes, guides, decks) {
   const server = http.createServer((q, s) => handler(q, s, { public: ROOT }));
   await new Promise(r => server.listen(0, r));
   const base = `http://localhost:${server.address().port}/index.html`;
@@ -72,7 +84,7 @@ async function checkPages(scenarios, themes) {
     await page.goto(base);
     await page.waitForTimeout(500);
     const tabs = await page.$$eval('.tab-btn[data-tab]', b => [...new Set(b.map(x => x.dataset.tab))]);
-    const routes = ['', ...tabs.map(t => '#' + t), ...themes.map(t => '#scenarios/theme/' + t), ...scenarios.map(id => '#scenarios/' + id)];
+    const routes = ['', ...tabs.map(t => '#' + t), ...themes.map(t => '#scenarios/theme/' + t), ...scenarios.map(id => '#scenarios/' + id), ...guides.map(t => '#scenarios/guide/' + t), ...decks.map(id => '#fan-cards/' + id)];
 
     for (const r of routes) {
       here = r || '#home';
@@ -83,6 +95,10 @@ async function checkPages(scenarios, themes) {
       if (!shown) fail(here, 'page did not open or is empty');
       if (r.startsWith('#scenarios/theme/')) {
         if (!await page.locator('#tab-scenarios .sc-fan-item').count()) fail(here, 'movie page lists no scenarios');
+      } else if (r.startsWith('#scenarios/guide/')) {
+        if (!await page.locator('#tab-scenarios .cg-sec').count()) fail(here, 'campaign guide is empty');
+      } else if (r.startsWith('#fan-cards/')) {
+        await page.locator('#cd-pdf:enabled').waitFor({ timeout: 8000 }).catch(() => fail(here, 'deck did not draw'));
       } else if (r.startsWith('#scenarios/')) {
         const title = await page.locator(`#tab-scenarios`).innerText();
         if (!/Peril/i.test(title)) fail(here, 'scenario page did not render its plot points');
@@ -96,8 +112,8 @@ async function checkPages(scenarios, themes) {
 }
 
 (async () => {
-  const { scenarios, themes } = checkData();
-  await checkPages(scenarios, themes);
+  const { scenarios, themes, guides, decks } = checkData();
+  await checkPages(scenarios, themes, guides, decks);
   if (failures.length) {
     console.error(`\n${failures.length} problem(s):`);
     failures.forEach(f => console.error('  ' + f));

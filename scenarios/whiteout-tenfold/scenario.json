@@ -1,0 +1,386 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Whiteout: Tenfold",
+    "author": "Ivan and Claude",
+    "tagline": "No guns, no radio and no second chance to be first.",
+    "setting": "No Signal",
+    "terrainSet": "Tenfold Dungeon: Smuggler's Den",
+    "genres": [
+      "Sci-Fi",
+      "Jungle",
+      "Action"
+    ],
+    "version": "1.0",
+    "background": "The nav core points north, straight through the dead colony. The relay station is a day's walk away on a clear day. Harrow has about nine of those a year, and this is not one of them. The storm comes over the ridge like a wall falling down.\n\nThe Rescue and the Claim both know what is at stake now. Whoever reaches the relay first gets to choose the ground. Whoever comes second gets to charge at it. The charge in the air has killed every weapon in both crews, so for once the fastest way to win is to be fast.\n\nThere are two ways through and neither is on the map any more. The wind takes the first shout, and the second. Then the light goes white, and both crews start to run.",
+    "hooks": [
+      "You are the Rescue: the relay is calling somebody. Get there before anyone answers.",
+      "You are the Claim: second place gets nothing. Lose them in the rain."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "Both leagues within 4\" of the south edge: one in the west half, one in the east half, more than 6\" from every enemy."
+    },
+    "turnLimit": "7",
+    "turnNote": "The game ends as soon as a league gets half its characters across.",
+    "rewards": "7 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "Tenfold Dungeon: Smuggler's Den, 3x3 mat. The dead mining colony. Open ground between the buildings is street, out in the storm. Saloon: Centre, with four doors (large doors north and south). Warehouse: East, turned north to south, doors south, west and north. Motel (large): South-west, doors south, east and north. General Store: North-west, doors south and north. Black Market: North, doors south and north. Clip on 14 doors as shown on the map. A water tank and a dead hauler block line of sight. The riverbed in the north-east is perilous.",
+      "plotPoints": "Place the plot points as shown on the map: the Pylon Line in the centre, the Dry Riverbed to the east, the Surveyor south-west, the Harness north-west and the Winch Line north. Roll off. The winner chooses the west or east half.",
+      "rewards": "Shuffle 7 Reward cards, because both leagues can find the same trail. For league rewards, each trail counts as held by the league that found it first."
+    },
+    "adventureDeck": {
+      "stack": "named",
+      "note": "The two trail cards stay beside their markers. A character that finds a trail uses the printed reward at once, and the other league can still attempt it."
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Pylon Line",
+        "text": "A trail. The colonists strung pylons from here to the relay, and the saloon still has the route map on its wall. It opens the Pylon Gate in the middle of the north edge. See Finding the Way.\n\n**Peril:** The roof is coming off a sheet at a time and the lamps are still wired to the mast outside.\n**Challenge:** Match the marks on the plate to a horizon you can hardly see, and be right the first time.",
+        "peril": "",
+        "challenge": "",
+        "card": 47,
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 17
+      },
+      {
+        "kind": "minor",
+        "name": "The Dry Riverbed",
+        "text": "A trail. The flood gauge in the warehouse shows which channel is still empty, for now. It opens the Riverbed Mouth in the north-east, where the last stretch is perilous. See Finding the Way.\n\n**Peril:** Floodwater is coming up through the floor and the shelving has started to lean.\n**Challenge:** Read forty years of high-water marks and pick the channel that will not kill you.",
+        "peril": "",
+        "challenge": "",
+        "card": 27,
+        "tags": [],
+        "reward": "",
+        "x": 30,
+        "y": 20
+      },
+      {
+        "kind": "minor",
+        "name": "Ines Okoro, Surveyor",
+        "text": "The last of the ship's crew still on her feet. She has learned to walk in this wind. Once per turn, one character of the league holding her may run without encountering the storm's peril.\n\n**Peril:** She has dug in with a rock hammer and swings it at anything that moves.\n**Challenge:** Shout your name over the wind until she believes you are real.",
+        "peril": "",
+        "challenge": "",
+        "card": 33,
+        "tags": [],
+        "reward": "",
+        "x": 5.5,
+        "y": 23
+      },
+      {
+        "kind": "minor",
+        "name": "The Grounding Harness",
+        "text": "A lineman's rig, all copper braid and buckles. The holder ignores the perils from Ion Storm and from the twist.\n\n**Peril:** Its last owner is still wearing it, and the charge has not all gone.\n**Challenge:** Unbuckle a dead man with numb fingers while the sky counts down to the next strike.",
+        "peril": "",
+        "challenge": "",
+        "card": 17,
+        "tags": [],
+        "reward": "",
+        "x": 5.2,
+        "y": 9.5
+      },
+      {
+        "kind": "minor",
+        "name": "The Winch Line",
+        "text": "Two hundred metres of cable on a motor that still turns. As an action, the holder places one friendly character that is not engaged, and is within 12\" by a clear path, in contact with the holder.\n\n**Peril:** The drum is spinning free and the loose cable is whipping round at head height.\n**Challenge:** Catch the hook, lock the drum and get it running the right way.",
+        "peril": "",
+        "challenge": "",
+        "card": 43,
+        "tags": [],
+        "reward": "",
+        "x": 26,
+        "y": 8
+      }
+    ],
+    "rules": [
+      {
+        "name": "Ion Storm",
+        "text": "The air is one long spark and no weapon will fire. No character may shoot, shoot back or place a burst. Line of sight is limited to 6\". A character that moves over 6\" in an activation encounters a peril before it moves. A character that spends its whole move inside a room ignores this."
+      },
+      {
+        "name": "Finding the Way",
+        "text": "The Pylon Line and the Dry Riverbed are trails, and nobody carries them. When a character completes one, its league has found that trail and the marker stays where it is, so the other league can still find it too. A character may leave the table only by an exit its league has opened. It must reach the north edge inside that exit, and it does not come back."
+      },
+      {
+        "name": "First Across",
+        "text": "At the end of an activation, if at least half of a league's starting characters (round up) have left by an exit, that league wins at once. Knocked-out characters do not count as having left. A gang counts as one character. If nobody has won by the end of Turn 7, the league with more characters off the table wins. A tie is a draw."
+      },
+      {
+        "name": "Twist: Something in the Rain",
+        "text": "End of Turn 3. The storm hides you from everything except the thing that lives in it. From Turn 4, at the end of each turn, every character on the table with no friendly character within 6\" encounters a peril. Characters inside a room are safe from this."
+      },
+      {
+        "name": "Campaign: Part 2 of 3",
+        "text": "The league that lost Part 1 chooses which half of the south edge it deploys on. After a draw, roll off. Each trick from Dead Air works once, at the start of a turn. A league may play one trick per turn. Unused tricks are lost.\n\n**Moved Marker (Nav Core):** move one trail that nobody has found up to 4\", keeping it in the same room.\n**Bad Directions (Pilot):** choose one enemy character. It cannot move more than 3\" this turn.\n**Storm Window (Flight Recorder):** this turn your characters do not encounter the storm's peril for running.\n\nThe winner scores 1 campaign point and starts Part 3 closer to the relay. Playing standalone, roll off for the choice of side and use no tricks."
+      },
+      {
+        "name": "Walls and Doors",
+        "text": "Room walls block line of sight and cannot be crossed. Rooms are entered or left only through their clip-on doors, marked on the map. All doors start open and can be seen through. The storm is outside, so the rooms are shelter: see Ion Storm and the twist. Weapons will not fire indoors either."
+      }
+    ],
+    "victory": "See First Across: get half your league off the table before the other side does.",
+    "award": "",
+    "notes": "Part 2 of the No Signal campaign, followed by Last Transmission. This is a race, so there are no victory points to count. Walking is safe and slow, running is fast and hurts. Cutting through the rooms lets you run for free but means using the doors. One character finding a trail opens it for the whole league, so send your best one and keep the rest moving. Brawling still works: an engaged character is not going anywhere. The minor plot points are all help for the race. Skip them if you are ahead.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Does the race finish around Turn 5 or 6, or is it over too soon?",
+        "Is the east half better because it is closer to the Riverbed?",
+        "Did anyone brawl to slow the other league down?",
+        "Adventure Deck: Does Remarkable Discovery (3 successes) hold up the Pylon Line for too long?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "West league",
+          "w": 18,
+          "h": 4,
+          "x": 9,
+          "y": 34
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "East league",
+          "w": 18,
+          "h": 4,
+          "x": 27,
+          "y": 34
+        },
+        {
+          "shape": "rect",
+          "kind": "exit",
+          "label": "Pylon Gate",
+          "w": 10,
+          "h": 2,
+          "x": 18,
+          "y": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "exit",
+          "label": "Riverbed Mouth",
+          "w": 8,
+          "h": 2,
+          "x": 32,
+          "y": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Saloon",
+          "w": 14.57,
+          "h": 11.81,
+          "x": 18,
+          "y": 17
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Warehouse",
+          "w": 7.13,
+          "h": 11.57,
+          "x": 30.5,
+          "y": 20
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Motel (large)",
+          "w": 7.13,
+          "h": 7.13,
+          "x": 5.5,
+          "y": 23
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "General Store",
+          "w": 9.84,
+          "h": 4.02,
+          "x": 5.2,
+          "y": 9.5
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Black Market",
+          "w": 6.1,
+          "h": 4.33,
+          "x": 26,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "perilous",
+          "label": "Riverbed",
+          "w": 4.6,
+          "h": 6,
+          "x": 32.8,
+          "y": 5
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Water tank",
+          "w": 3,
+          "h": 3,
+          "x": 15,
+          "y": 6.5
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Hauler",
+          "w": 7,
+          "h": 2.5,
+          "x": 18,
+          "y": 27.5
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 3.5,
+          "h": 1,
+          "x": 18,
+          "y": 22.9
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 3.5,
+          "h": 1,
+          "x": 18,
+          "y": 11.1
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 10.72,
+          "y": 17
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 25.28,
+          "y": 18
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 30.5,
+          "y": 25.78
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 30.5,
+          "y": 14.22
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 26.94,
+          "y": 22
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 5.5,
+          "y": 26.56
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 1,
+          "h": 2.4,
+          "x": 9.06,
+          "y": 23
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 5.5,
+          "y": 19.44
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 5.2,
+          "y": 11.5
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 5.2,
+          "y": 7.5
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 26,
+          "y": 10.16
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "w": 2.4,
+          "h": 1,
+          "x": 26,
+          "y": 5.84
+        }
+      ],
+      "extras": []
+    },
+    "cards": [],
+    "id": "whiteout-tenfold"
+  }
+}

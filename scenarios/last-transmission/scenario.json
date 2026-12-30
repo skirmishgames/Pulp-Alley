@@ -1,0 +1,294 @@
+{
+  "app": "pulp-alley-workshop",
+  "type": "scenario",
+  "schema": 1,
+  "scenario": {
+    "title": "Last Transmission",
+    "author": "Ivan and Claude",
+    "tagline": "It has been calling for forty years. Tonight something picks up.",
+    "setting": "No Signal",
+    "terrainSet": "",
+    "genres": [
+      "Sci-Fi",
+      "Jungle",
+      "Action"
+    ],
+    "version": "1.0",
+    "background": "The relay should have died with the colony. Instead the mast is lit from top to bottom and warm to the touch, and somebody has swept the steps. This is what brought the Long Shadow down. It was never a distress call. It is an invitation, and it has gone out every nine seconds for forty years.\n\nThe Rescue want it switched off before another ship follows it in. The Claim have worked out what a navy would pay for a transmitter that nothing can jam. Both plans begin the same way: somebody has to walk up to the mast and pull out the core. Beside it stands a machine twice the height of a man, with moss on its shoulders and its head bowed.\n\nThe storm has passed. The guns work again. Everyone here knows by now what happens to people who fire them.",
+    "hooks": [
+      "You are the Rescue: shut it down and bring the core out, so nobody else follows it in.",
+      "You are the Claim: one working relay core, one buyer, no questions."
+    ],
+    "players": "2",
+    "modes": [
+      "Versus"
+    ],
+    "deployment": {
+      "preset": "special",
+      "note": "South-west and south-east corners. Roll off: the winner picks a corner. Both leagues deploy within 12\" of their corner. In the campaign, see Part 3 of 3."
+    },
+    "turnLimit": "6",
+    "turnNote": "",
+    "rewards": "5 random Reward cards",
+    "table": "3x3",
+    "setup": {
+      "terrain": "A relay station in a jungle clearing on a 3' x 3' table. The relay platform, 12\" by 9\", stands north of centre. It is open ground until the twist, with two mast legs on it that block line of sight. A causeway in thick mist (obscuring) runs south from it to the caretaker's tripwire garden (difficult). Two generator huts and two stacks of cable drums block line of sight. The spare parts yard and the machine pit are difficult. Two arcing cables are perilous, and a patch of overgrowth in the south is obscuring.",
+      "plotPoints": "Place the plot points as shown on the map: the Relay Core north of centre, the Star Chart and the Caretaker on the way in, the Crystals to the west and the Tuning Key to the east. Stand the Sentinel 4\" north of the Relay Core. Any big droid, robot or statue will do.",
+      "rewards": ""
+    },
+    "adventureDeck": {
+      "stack": "named",
+      "note": ""
+    },
+    "plotPoints": [
+      {
+        "kind": "major",
+        "name": "The Relay Core",
+        "text": "The part that has been calling for forty years, about the size of a car battery. Worth 3 victory points, or 5 if its holder has left the table with it. Attempting it wakes the Sentinel.\n\n**Peril:** The deck around the mast is carrying more current than it was ever built for.\n**Challenge:** Shut down a machine that does not want to be shut down, one breaker at a time, with your hair standing up.",
+        "peril": "",
+        "challenge": "",
+        "card": 38,
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 9
+      },
+      {
+        "kind": "minor",
+        "name": "The Star Chart",
+        "text": "The list of everyone the relay has been calling, and one line of reply. Worth 2 victory points.\n\n**Peril:** The chart glows in the floor plates, and the plates are hot enough to smoke.\n**Challenge:** Copy the reply before the relay notices you reading it.",
+        "peril": "",
+        "challenge": "",
+        "card": 31,
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 16.5
+      },
+      {
+        "kind": "minor",
+        "name": "The Caretaker",
+        "text": "The last colonist. He has kept the relay running since he was nine and nobody ever told him to stop. Once per turn, one character of the league holding him may ignore a peril from perilous terrain. Worth 1 victory point.\n\n**Peril:** He has rigged the approach with cans, wire and something that used to be a mining charge.\n**Challenge:** Tell him the colony is gone, gently, and get him to show you the safe way in.",
+        "peril": "",
+        "challenge": "",
+        "card": 28,
+        "tags": [],
+        "reward": "",
+        "x": 18,
+        "y": 24
+      },
+      {
+        "kind": "minor",
+        "name": "The Signal Crystals",
+        "text": "Relay spares, humming in their crate. Once per game, before the Sentinel activates, the holder may throw one: place a marker within 12\". This turn the Sentinel moves toward the marker and attacks nobody. Worth 1 victory point.\n\n**Peril:** Two of them have cracked and they are singing to each other. The pitch is rising.\n**Challenge:** Pack them apart, keep them level and do not hum along.",
+        "peril": "",
+        "challenge": "",
+        "card": 40,
+        "tags": [],
+        "reward": "",
+        "x": 5.5,
+        "y": 15
+      },
+      {
+        "kind": "minor",
+        "name": "The Tuning Key",
+        "text": "The tool the builders used. While your league holds it, your attempts on the Relay Core add one Fortune die. Before the Sentinel activates, you may also discard one Fortune card to hold it still for that turn. Worth 1 victory point.\n\n**Peril:** The rack it hangs on is turning, with teeth, and has not been oiled since the colony died.\n**Challenge:** Time the gap, lift the key clear and work out which end is which.",
+        "peril": "",
+        "challenge": "",
+        "card": 21,
+        "tags": [],
+        "reward": "",
+        "x": 30.5,
+        "y": 15
+      }
+    ],
+    "rules": [
+      {
+        "name": "The Sentinel",
+        "text": "The station's guard machine stands north of the Relay Core and sleeps until a character first attempts the Core. That turn and every turn after, it activates once both leagues have finished. It is a non-player character with Health d10, Brawl 3d10, Dodge 1d8, Might 3d10, Finesse 1d6 and Cunning 1d6, and it never shoots.\n\nIt hunts signals. Its target is the character holding the Relay Core. If nobody on the table holds it, its target is the closest character that shot this turn. With no target, it stays where it is. Unless engaged, it moves up to 6\" toward its target by the shortest clear path, going round other characters. Then it brawls one enemy it is touching, its target first. If it is knocked out, place it back on the platform at the end of the next turn, awake."
+      },
+      {
+        "name": "Last One Out",
+        "text": "A character may leave the table within 12\" of its own deployment corner. It keeps what it holds and does not come back. At the end of Turn 6, score the plot points your characters hold: 5 victory points for the Relay Core if its holder left the table, or 3 if not, 2 for the Star Chart and 1 for each other minor. Most victory points wins. A tie is a draw."
+      },
+      {
+        "name": "Twist: Somebody Answers",
+        "text": "End of Turn 3. The relay gets its reply, and every hunter on the moon hears it. From Turn 4, each character that shoots, shoots back or places a burst encounters a peril at the end of that turn. The relay platform also overloads: it is perilous for the rest of the game."
+      },
+      {
+        "name": "Campaign: Part 3 of 3",
+        "text": "The league that won Whiteout chooses its corner and deploys within 12\" of it. The other league deploys within 6\" of the other corner. After a draw, roll off for the corner and both deploy within 12\". The winner of this game scores 2 campaign points. Most campaign points wins No Signal. On a tie, the player who held more plot points at the end of all three parts combined wins. Playing standalone, treat it as a draw in Whiteout."
+      }
+    ],
+    "victory": "See Last One Out: most victory points at the end of Turn 6.",
+    "award": "",
+    "notes": "Part 3 of the No Signal campaign. The Sentinel moves 6\" and the Core's holder can run 12\", so the machine is a clock and not a wall. It catches people who stop to fight. Until somebody touches the Core it is only scenery, so there is time to collect the Key or the Crystals first. After Turn 3 shooting costs you again, as it did in Dead Air. For Star Wars, an Imperial Dark Trooper or a KX-series droid makes a good Sentinel.",
+    "playtest": {
+      "status": "needs",
+      "feedback": 0,
+      "focus": [
+        "Did the Sentinel threaten the Core holder, or could they always outrun it?",
+        "Does the Whiteout winner get too big a head start?",
+        "Is 5 victory points for escaping with the Core too much?",
+        "Adventure Deck: Does Forced Shutdown keep the Core out of reach with the Sentinel awake?"
+      ]
+    },
+    "map": {
+      "terrain": [
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "West corner",
+          "w": 10,
+          "h": 10,
+          "x": 5,
+          "y": 31
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "East corner",
+          "w": 10,
+          "h": 10,
+          "x": 31,
+          "y": 31
+        },
+        {
+          "shape": "rect",
+          "kind": "zone",
+          "label": "Relay platform",
+          "w": 12,
+          "h": 9,
+          "x": 18,
+          "y": 9
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Mast leg",
+          "w": 1.5,
+          "h": 1.5,
+          "x": 14,
+          "y": 7
+        },
+        {
+          "shape": "circle",
+          "kind": "blocking",
+          "label": "Mast leg",
+          "w": 1.5,
+          "h": 1.5,
+          "x": 22,
+          "y": 7
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Causeway mist",
+          "w": 4,
+          "h": 5,
+          "x": 18,
+          "y": 16.5
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Generator hut",
+          "w": 4,
+          "h": 4,
+          "x": 10.5,
+          "y": 19
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Generator hut",
+          "w": 4,
+          "h": 4,
+          "x": 25.5,
+          "y": 19
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Spare parts yard",
+          "w": 5,
+          "h": 5,
+          "x": 5.5,
+          "y": 15
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Machine pit",
+          "w": 5,
+          "h": 5,
+          "x": 30.5,
+          "y": 15
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Tripwire garden",
+          "w": 6,
+          "h": 4,
+          "x": 18,
+          "y": 24
+        },
+        {
+          "shape": "rect",
+          "kind": "obscuring",
+          "label": "Overgrowth",
+          "w": 7,
+          "h": 3,
+          "x": 18,
+          "y": 31
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Cable drums",
+          "w": 4,
+          "h": 3,
+          "x": 4,
+          "y": 8
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Cable drums",
+          "w": 4,
+          "h": 3,
+          "x": 32,
+          "y": 8
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Arcing cable",
+          "w": 2.5,
+          "h": 2.5,
+          "x": 11.5,
+          "y": 25.5
+        },
+        {
+          "shape": "circle",
+          "kind": "perilous",
+          "label": "Arcing cable",
+          "w": 2.5,
+          "h": 2.5,
+          "x": 24.5,
+          "y": 25.5
+        }
+      ],
+      "extras": [
+        {
+          "label": "Sentinel",
+          "x": 18,
+          "y": 5
+        }
+      ]
+    },
+    "cards": [],
+    "id": "last-transmission"
+  }
+}

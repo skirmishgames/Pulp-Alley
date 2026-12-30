@@ -5,6 +5,7 @@
   "scenario": {
     "title": "The Citadel Vault: Tenfold",
     "author": "Ivan and Claude",
+    "art": "art.jpg",
     "tagline": "The shield gate is shut, the beach is burning and the file is on a very high shelf.",
     "setting": "Rogue One (2016)",
     "terrainSet": "Tenfold Dungeon: Daedalus Station",

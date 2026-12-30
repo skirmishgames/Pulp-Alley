@@ -6683,6 +6683,7 @@
         "Is Bodhi reachable by both sides on Turn 2?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "holy-city/art.jpg",
       "file": "holy-city/scenario.json",
       "map": {
         "table": "3x3",
@@ -6841,6 +6842,7 @@
         "Do two bridges create enough routes?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "rain-on-eadu/art.jpg",
       "file": "rain-on-eadu/scenario.json",
       "map": {
         "table": "3x3",
@@ -7022,6 +7024,7 @@
         "Does the beach team matter to either side?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "the-citadel-vault/art.jpg",
       "file": "the-citadel-vault/scenario.json",
       "map": {
         "table": "3x3",
@@ -10899,6 +10902,7 @@
         "Do the reserve guards seal the door too hard?"
       ],
       "license": "Shared for free, personal use.",
+      "art": "the-citadel-vault-tenfold/art.jpg",
       "file": "the-citadel-vault-tenfold/scenario.json",
       "map": {
         "table": "3x3",

@@ -11429,7 +11429,8 @@
         "of": 4,
         "label": "Game 1",
         "note": "Always first."
-      }
+      },
+      "art": "the-body-in-the-pool/art.jpg"
     },
     {
       "id": "going-twice",
@@ -11589,7 +11590,8 @@
         "of": 4,
         "label": "Location",
         "note": "Pick two of the four locations."
-      }
+      },
+      "art": "going-twice/art.jpg"
     },
     {
       "id": "firecracker-street",
@@ -11749,7 +11751,8 @@
         "of": 4,
         "label": "Location",
         "note": "Pick two of the four locations."
-      }
+      },
+      "art": "firecracker-street/art.jpg"
     },
     {
       "id": "on-stilts",
@@ -11917,7 +11920,8 @@
         "of": 4,
         "label": "Location",
         "note": "Pick two of the four locations."
-      }
+      },
+      "art": "on-stilts/art.jpg"
     },
     {
       "id": "last-bus-out",
@@ -12077,7 +12081,8 @@
         "of": 4,
         "label": "Location",
         "note": "Pick two of the four locations."
-      }
+      },
+      "art": "last-bus-out/art.jpg"
     },
     {
       "id": "false-fronts",
@@ -12238,7 +12243,8 @@
         "of": 4,
         "label": "Finale",
         "note": "Always last, after two locations."
-      }
+      },
+      "art": "false-fronts/art.jpg"
     }
   ]
 }

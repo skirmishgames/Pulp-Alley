@@ -59,7 +59,8 @@
     },
     "Five Names": {
       "description": "Los Angeles, the early nineties. A detective is dead, a crew has been sold out and five men could have done it. An investigation campaign for two players: win games, collect clues and name the culprit before the finale. Uses characters from Lethal Weapon and Heat.",
-      "guide": "guides/five-names.json"
+      "guide": "guides/five-names.json",
+      "art": "covers/five-names.jpg"
     }
   }
 }

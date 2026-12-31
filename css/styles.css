@@ -1190,6 +1190,9 @@ body.copying-roster-sheet #roster-print-sheet {
 .os-table td:nth-child(3), .os-table th:nth-child(3) { width: 70px; }
 .os-table td:nth-child(4), .os-table th:nth-child(4) { width: 180px; }
 #os-list { max-width: 700px; }
+.os-jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; scroll-margin-top: 130px; }
+.os-anchor { scroll-margin-top: 110px; }
+.os-top { display: block; margin: 6px 0 0 auto; padding: 4px 0; background: none; border: 0; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; }
 .os-table tbody tr:nth-child(even) { background: var(--panel-2); }
 .os-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .os-modes { color: var(--text-dim); }

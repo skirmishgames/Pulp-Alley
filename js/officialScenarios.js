@@ -32,20 +32,36 @@
   const link = (url, text, cls) => `<a class="${cls}" href="${url}" target="_blank" rel="noopener">${esc(text)}</a>`;
   const total = GROUPS.reduce((n, g) => n + g.rows.length, 0);
 
+  // Jump buttons. Scrolling is done in script so the page address stays put.
+  const SHORT = ['Core Rules', 'Perilous Island', '2018', 'China Station', '2020', '2021', '#49 to #53', 'Lemuria', 'Tomb of the Serpent', 'Vice Alley', 'Specials', 'Newer releases'];
+  const jump = document.getElementById('os-jump');
+  const goTo = el => {
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    el.focus({ preventScroll: true });
+  };
+  jump.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (b) goTo(document.getElementById(b.dataset.to));
+  });
+  root.addEventListener('click', e => { if (e.target.closest('.os-top')) goTo(jump); });
+
   function render() {
     const q = searchEl.value.trim().toLowerCase(), mode = modeEl.value;
     let shown = 0;
-    root.innerHTML = GROUPS.map(g => {
+    const shownGroups = [];
+    root.innerHTML = GROUPS.map((g, i) => {
       if (g.links) {
         if (q || mode) return '';
-        return `<h3 class="os-head">${esc(g.name)}</h3><p class="hint">${esc(g.note)}</p><ul class="os-links">` +
+        shownGroups.push(i);
+        return `<h3 class="os-head os-anchor" id="os-g${i}" tabindex="-1">${esc(g.name)}</h3><p class="hint">${esc(g.note)}</p><ul class="os-links">` +
           g.links.map(([text, url]) => `<li>${link(url, text, 'os-link')}</li>`).join('') + '</ul>';
       }
       const rows = g.rows.filter(r => (!mode || r[3].includes(mode)) &&
         (!q || `${r[1]} ${r[4]} ${g.name}`.toLowerCase().includes(q)));
       if (!rows.length) return '';
       shown += rows.length;
-      return `<div class="os-group"><h3 class="os-head">${esc(g.name)}</h3>` +
+      shownGroups.push(i);
+      return `<div class="os-group os-anchor" id="os-g${i}" tabindex="-1"><h3 class="os-head">${esc(g.name)}</h3>` +
         link(g.url, 'Get it: ' + g.label, 'btn-secondary os-get') + '</div>' +
         '<div class="ri-table-wrap"><table class="ri-table os-table"><thead><tr><th>#</th><th>Scenario</th><th>Players</th><th>Modes</th></tr></thead><tbody>' +
         rows.map(([n, title, players, modes, text, url]) =>
@@ -53,8 +69,9 @@
           (text ? `<span class="os-text">${esc(text)}</span>` : '') +
           (url ? link(url, 'Free PDF', 'os-link') : '') + `</td><td class="os-num">${players}</td>` +
           `<td class="os-modes">${[...modes].map(m => MODES[m]).join(', ')}</td></tr>`).join('') +
-        '</tbody></table></div>';
+        '</tbody></table></div><button type="button" class="os-top">↑ Back to top</button>';
     }).join('');
+    jump.innerHTML = shownGroups.map(i => `<button type="button" class="btn-secondary" data-to="os-g${i}">${esc(SHORT[i])}</button>`).join('');
     countEl.textContent = `Showing ${shown} of ${total} scenarios.`;
     emptyEl.style.display = shown ? 'none' : '';
   }

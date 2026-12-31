@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="css/fonts.css?v=43a62ee2">
-<link rel="stylesheet" href="css/styles.css?v=433b0982">
+<link rel="stylesheet" href="css/styles.css?v=2353dcbe">
 <link rel="stylesheet" href="css/theme-modern.css?v=1f4480a5">
 <link rel="stylesheet" href="css/learn.css?v=1c35ae13">
 <script>
@@ -47,7 +47,6 @@
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-fan">Fan Made</button>
       <div class="menu-panel" id="menu-fan" hidden>
         <button class="tab-btn" data-tab="fan-cards">Cards</button>
-        <button class="tab-btn" data-tab="scenarios">Scenarios</button>
         <button class="tab-btn" data-tab="fan-vehicles">Vehicles</button>
         <button class="tab-btn" data-tab="fan-gadgets">Gadgets</button>
       </div>
@@ -56,7 +55,10 @@
     <div class="menu" data-menu="scenarios">
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-scenarios">Scenarios</button>
       <div class="menu-panel" id="menu-scenarios" hidden>
+        <button class="tab-btn" data-tab="scenarios">One-shots</button>
+        <button class="tab-btn" data-tab="campaigns">Campaigns</button>
         <button class="tab-btn" data-tab="official-scenarios">Official scenarios</button>
+        <span class="menu-label">Create</span>
         <button class="tab-btn" data-tab="scenario-gen">Scenario Generator</button>
         <button class="tab-btn" data-tab="scenario-design">Scenario Design</button>
         <button class="tab-btn" data-tab="scenario-guide">Design guide</button>
@@ -103,15 +105,15 @@
   <section class="panel home-latest">
     <h2>Latest fan scenarios</h2>
     <div id="home-latest-list" class="home-latest-list"><p class="hint">Loading…</p></div>
-    <a class="home-more" href="#scenarios">See all fan scenarios →</a>
+    <a class="home-more" href="#scenarios">See all one-shots →</a> <a class="home-more" href="#campaigns">See all campaigns →</a>
   </section>
 
   <nav class="home-groups" aria-label="Sections">
       <div class="menu-tile"><a class="menu-head" href="#designer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="1.5"/><circle cx="12" cy="9" r="2.6"/><path d="M7.5 17c.8-2.6 2.5-3.8 4.5-3.8s3.7 1.2 4.5 3.8"/></svg><span>Cards design</span></a><div class="menu-chips"><a href="#designer">Character</a><a href="#adventure">Adventure</a><a href="#vehicles">Vehicle</a><a href="#dividers">Binder dividers</a></div></div>
       <div class="menu-tile"><a class="menu-head" href="#gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="5.5" width="12" height="16" rx="1.5"/><path d="M5 18.5V4a1.5 1.5 0 0 1 1.5-1.5H16"/></svg><span>My cards</span></a><a class="menu-go" href="#gallery"><strong>Open my cards</strong><span>Saved in your browser</span></a><div class="menu-chips"><a href="#print">Print sheet</a></div></div>
-      <div class="menu-tile"><a class="menu-head" href="#fan-cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="11" height="15" rx="1.5"/><rect x="9.5" y="3" width="11" height="15" rx="1.5"/><path d="M15 8.5l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/></svg><span>Fan made</span></a><div class="menu-chips"><a href="#fan-cards">Cards</a><a href="#scenarios">Scenarios</a><a href="#fan-vehicles">Vehicles</a><a href="#fan-gadgets">Gadgets</a></div></div>
+      <div class="menu-tile"><a class="menu-head" href="#fan-cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="11" height="15" rx="1.5"/><rect x="9.5" y="3" width="11" height="15" rx="1.5"/><path d="M15 8.5l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/></svg><span>Fan made</span></a><div class="menu-chips"><a href="#fan-cards">Cards</a><a href="#fan-vehicles">Vehicles</a><a href="#fan-gadgets">Gadgets</a></div></div>
       <div class="menu-tile"><a class="menu-head" href="#roster"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17.5" rx="1.5"/><path d="M9 4V2.5h6V4"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4.5"/></svg><span>League roster</span></a><a class="menu-go" href="#roster"><strong>Build your league</strong><span>Slots checked for you</span></a></div>
-      <div class="menu-tile"><a class="menu-head" href="#scenarios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2.5 6 2.5 6-2.5v14.5L15 20.5 9 18 3 20.5z"/><path d="M9 3.5V18M15 6v14.5"/></svg><span>Scenarios</span></a><div class="menu-chips"><a href="#official-scenarios">Official</a><a href="#scenario-gen">Generator</a><a href="#scenario-design">Design</a><a href="#scenario-guide">Design guide</a><a href="#submit">Submit yours</a></div></div>
+      <div class="menu-tile"><a class="menu-head" href="#scenarios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2.5 6 2.5 6-2.5v14.5L15 20.5 9 18 3 20.5z"/><path d="M9 3.5V18M15 6v14.5"/></svg><span>Scenarios</span></a><div class="menu-chips"><a href="#scenarios">One-shots</a><a href="#campaigns">Campaigns</a><a href="#official-scenarios">Official</a><a href="#scenario-gen">Generator</a><a href="#scenario-design">Design</a><a href="#scenario-guide">Design guide</a><a href="#submit">Submit yours</a></div></div>
       <div class="menu-tile"><a class="menu-head" href="#quickref"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="1.5"/><path d="M8.5 7.5h7M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg><span>Rules</span></a><div class="menu-chips"><a href="#quickref">Quick reference</a><a href="#rules-index">Rules index</a><a href="#glossary">Glossary</a><a href="#learn">Learn to play</a></div></div>
   </nav>
   <nav class="home-more-row" aria-label="More">
@@ -833,6 +835,7 @@
 <section id="tab-fan-gadgets" class="tab-panel"><div id="fg-root"></div></section>
 <section id="tab-dividers" class="tab-panel"><div id="dv-root"></div></section>
 <section id="tab-scenarios" class="tab-panel"><div id="sc-fan"></div></section>
+<section id="tab-campaigns" class="tab-panel"><div id="sc-camp"></div></section>
 <section id="tab-official-scenarios" class="tab-panel">
   <div class="panel">
     <div class="gallery-toolbar">
@@ -1207,7 +1210,7 @@
       <h2>About Pulp Alley Workshop</h2>
       <p>Pulp Alley Workshop is a free, unofficial toolkit for <strong>Pulp Alley</strong>, the pulp adventure skirmish game by David Phipps. Make Leaders, Sidekicks, Allies, Followers and Gangs, plus Associates and Villain or Creature NPCs. Picking a Card Type fills in Level, Health and starting dice under the Core Rules (pp. 8-9), and the Ability Library holds 153 abilities and 41 Background Perks to build from.</p>
       <p>League Roster checks your league against the Core Rules roster slots (p. 8), Print lays saved cards out for cutting, Adventure Cards lets you design your own Challenge, Peril, Reward and Spoiler cards for scenarios, and Quick Reference gives you a two-page cheat sheet for the table.</p>
-      <p>Scenarios lets you write your own scenarios in the shape of the official ones, with a map, plot points, special rules and attached NPC and Reward cards, then print them as a PDF. Fan scenarios holds scenarios shared by other players, and Submit explains how to send yours in.</p>
+      <p>Scenarios lets you write your own scenarios in the shape of the official ones, with a map, plot points, special rules and attached NPC and Reward cards, then print them as a PDF. One-shots and Campaigns hold scenarios shared by other players, and Submit explains how to send yours in.</p>
     </div>
 
     <div class="about-block">
@@ -1429,7 +1432,7 @@
 <script src="js/rulesIndex.js?v=3739e0f7"></script>
 <script src="js/glossary.js?v=75614197"></script>
 <script src="js/officialScenarios.js?v=f2ec998a"></script>
-<script src="js/app.js?v=22b69767"></script>
+<script src="js/app.js?v=7dc4e437"></script>
 <script src="js/quickRef.js?v=3b31cdfb"></script>
 <script src="js/adventureRenderer.js?v=6e5b94c8"></script>
 <script src="js/adventure.js?v=4d3234ac"></script>
@@ -1438,7 +1441,7 @@
 <script src="js/vehicleRenderer.js?v=44237dcd"></script>
 <script src="js/vehicles.js?v=f6aca85e"></script>
 <script src="js/scenarioData.js?v=0f79f586"></script>
-<script src="js/scenarios.js?v=842cd761"></script>
+<script src="js/scenarios.js?v=048c814c"></script>
 <script src="js/scenarioGenData.js?v=d499f138"></script>
 <script src="js/scenarioGen.js?v=79758d0b"></script>
 <script src="js/home.js?v=90058ce7"></script>

@@ -1455,6 +1455,11 @@ body.sheet-open { overflow: hidden; }
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
 .menu-panel[hidden] { display: none; }
+.menu-label { padding: 10px 12px 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-dim); border-top: 1px solid var(--border); }
+.sc-camp { display: flex; flex-direction: column; gap: 4px; }
+.sc-camp > .sc-theme-card { flex: 1; }
+.sc-also { font-size: 13px; font-weight: 600; color: var(--accent); }
+#sc-camp > .sc-crumbs { max-width: 1180px; margin-left: auto; margin-right: auto; }
 .menu-panel .tab-btn { text-align: left; width: 100%; padding: 10px 12px; }
 .menu-panel .tab-btn.active { background: var(--mustard); color: #241b13; }
 

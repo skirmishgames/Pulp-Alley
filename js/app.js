@@ -119,6 +119,7 @@ function routeFromHash() {
   if (tab === 'scenarios' && sub === 'theme' && rest) { activateTab('scenarios', { keepHash: true }); if (typeof scRenderFanList === 'function') scRenderFanList(rest); return; }
   if (tab === 'scenarios' && sub === 'guide' && rest) { activateTab('scenarios', { keepHash: true }); if (typeof scRenderCampaignGuide === 'function') scRenderCampaignGuide(rest); return; }
   if (tab === 'scenarios' && sub) { activateTab('scenarios', { keepHash: true }); if (typeof scOpenFan === 'function') scOpenFan(sub); return; }
+  if (tab === 'campaigns' && sub) { activateTab('campaigns', { keepHash: true }); if (typeof scRenderCampaigns === 'function') scRenderCampaigns(sub); return; }
   if (/^fan-(cards|vehicles|gadgets)$/.test(tab) && sub) { activateTab(tab, { keepHash: true }); if (typeof fcOpenSet === 'function') fcOpenSet(sub); return; }
   if (tab === 'learn' && sub) { activateTab('learn', { keepHash: true }); if (window.lpOpen) window.lpOpen(sub); return; }
   if (tab === 'buying-guide' && sub) { activateTab('buying-guide', { keepHash: true }); requestAnimationFrame(() => bgScrollTo(sub)); return; }

@@ -1023,14 +1023,59 @@ function scRenderThemePage(root, idx, about, slug) {
   const theme = [...new Set((idx.entries || []).map(scThemeOf))].find(t => scThemeSlug(t) === slug);
   if (!theme) { root.append(back, scH('div', { class: 'panel' }, scH('p', {}, 'There are no scenarios under that movie.'))); return; }
   const ents = idx.entries.filter(e => scThemeOf(e) === theme).sort(scPlayOrder);
-  const panel = scH('div', { class: 'panel' }, scH('h2', {}, theme), about[theme] ? scH('p', { class: 'hint' }, about[theme].description) : null, scThemeArt(theme, about[theme]),
-    about[theme] && about[theme].guide ? scGuideCallout(theme) : null);
-  const section = (title, list) => panel.append(...(title ? [scH('h3', { class: 'sc-theme-sec' }, title)] : []), scH('div', { class: 'sc-fan-list' }, list.map(scFanItem)));
-  const campaigns = [...new Set(ents.filter(e => e.campaign).map(e => e.campaign.name))];
-  campaigns.forEach(name => section(`${name} campaign, in play order`, ents.filter(e => e.campaign && e.campaign.name === name)));
-  const single = ents.filter(e => !e.campaign);
-  if (single.length) section(campaigns.length ? 'Stand-alone scenarios' : '', single);
+  const single = ents.filter(e => !e.campaign), campaigns = scCampaignNames(ents);
+  const panel = scH('div', { class: 'panel' }, scH('h2', {}, theme), about[theme] ? scH('p', { class: 'hint' }, about[theme].description) : null, scThemeArt(theme, about[theme]));
+  if (single.length) panel.append(scH('div', { class: 'sc-fan-list' }, single.map(scFanItem)));
+  if (campaigns.length) panel.append(scH('h3', { class: 'sc-theme-sec' }, campaigns.length === 1 ? 'Campaign' : 'Campaigns'),
+    scH('div', { class: 'sc-fan-list' }, campaigns.map(n => scCampaignCard(n, ents.filter(e => e.campaign), about))));
   root.append(back, panel);
+}
+// Campaigns have their own page (#campaigns) and one page each
+// (#campaigns/<slug>). The One-shots page lists everything else.
+function scCampaignHref(name) { return '#campaigns/' + scThemeSlug(name); }
+function scCampaignNames(entries) {
+  return [...new Set(entries.filter(e => e.campaign).map(e => e.campaign.name))].sort((a, b) => a.localeCompare(b));
+}
+function scCampaignCard(name, entries, about) {
+  const parts = entries.filter(e => e.campaign && e.campaign.name === name);
+  const theme = scThemeOf(parts[0]);
+  const singles = entries.filter(e => !e.campaign && scThemeOf(e) === theme).length;
+  return scH('div', { class: 'sc-camp' },
+    scH('a', { class: 'sc-theme-card sc-camp-card', href: scCampaignHref(name) },
+      scThemeArt(theme, about[theme]),
+      scH('h3', {}, name),
+      about[theme] && about[theme].description ? scH('p', { class: 'sc-fan-sum' }, about[theme].description) : null,
+      scH('div', { class: 'sc-row' },
+        theme === name ? null : scH('span', { class: 'sc-badge grey' }, theme),
+        scH('span', { class: 'sc-badge sc-campaign' }, parts.length + ' parts'))),
+    singles ? scH('a', { class: 'sc-also', href: scThemeHref(theme) }, `Also: ${singles === 1 ? '1 one-shot' : singles + ' one-shots'}`) : null);
+}
+async function scRenderCampaigns(slug) {
+  const root = scRoot('sc-camp'); if (!root) return;
+  let idx, about;
+  try { [idx, about] = await Promise.all([scLoadIndex(), scLoadThemes()]); } catch (e) { root.innerHTML = ''; root.appendChild(scH('p', {}, e.message)); return; }
+  root.innerHTML = '';
+  const entries = idx.entries || [], names = scCampaignNames(entries);
+  if (!slug) {
+    root.appendChild(scH('div', { class: 'panel' }, scH('h2', {}, 'Campaigns'),
+      scH('p', { class: 'hint' }, 'Linked scenarios made by fans, played in order. Pick a campaign to see its parts.'),
+      scH('div', { class: 'sc-fan-list' }, names.map(n => scCampaignCard(n, entries, about)))));
+    return;
+  }
+  const back = scH('div', { class: 'sc-row sc-crumbs' }, scH('a', { class: 'btn-secondary sc-linkbtn', href: '#campaigns' }, '← All campaigns'));
+  const name = names.find(n => scThemeSlug(n) === slug);
+  if (!name) { root.append(back, scH('div', { class: 'panel' }, scH('p', {}, 'There is no campaign at this address.'))); return; }
+  const parts = entries.filter(e => e.campaign && e.campaign.name === name).sort(scPlayOrder);
+  const theme = scThemeOf(parts[0]);
+  const singles = entries.filter(e => !e.campaign && scThemeOf(e) === theme).length;
+  root.append(back, scH('div', { class: 'panel' }, scH('h2', {}, name + ' campaign'),
+    about[theme] && about[theme].description ? scH('p', { class: 'hint' }, about[theme].description) : null,
+    scThemeArt(theme, about[theme]),
+    about[theme] && about[theme].guide ? scGuideCallout(theme) : null,
+    scH('h3', { class: 'sc-theme-sec' }, 'In play order'),
+    scH('div', { class: 'sc-fan-list' }, parts.map(scFanItem)),
+    singles ? scH('p', {}, scH('a', { class: 'sc-also', href: scThemeHref(theme) }, `Also: ${theme} one-shots`)) : null));
+  window.scrollTo(0, 0);
 }
 // A campaign's rules, when its movie has a "guide" file in themes.json, on
 // their own page at #scenarios/guide/<slug>.
@@ -1103,14 +1148,16 @@ async function scRenderFanList(slug) {
   const mode = scH('select', { 'aria-label': 'Type' }, scH('option', { value: '' }, 'Any type'));
   const played = scH('select', { 'aria-label': 'Playtested' }, scH('option', { value: '' }, 'Played or not'), scH('option', { value: 'yes' }, 'Playtested'), scH('option', { value: 'no' }, 'Needs playtest'));
   root.appendChild(scH('div', { class: 'panel' },
-    scH('div', { class: 'gallery-toolbar' }, scH('h2', {}, 'Fan scenarios'),
+    scH('div', { class: 'gallery-toolbar' }, scH('h2', {}, 'One-shot scenarios'),
       scH('div', { class: 'gallery-meta' }, q, genre, players, mode, played,
         scH('button', { type: 'button', class: 'btn-secondary', onclick: () => activateTab('scenario-design') }, '✎ Write your own'),
         scH('button', { type: 'button', class: 'btn-primary', onclick: () => activateTab('submit') }, '✉ Submit yours'))),
-    scH('p', { class: 'hint' }, 'Scenarios made by fans, credited to their designers and free to play. Pick a movie to see its scenarios, or search them all. Read one here, print it as a PDF, or copy it into Scenario Design to change it. You need the Pulp Alley Core Rules to play.'),
+    scH('p', { class: 'hint' }, 'Stand-alone scenarios made by fans, credited to their designers and free to play. Pick a movie to see its scenarios, or search them all. Read one here, print it as a PDF, or copy it into Scenario Design to change it. You need the Pulp Alley Core Rules to play.'),
     list));
   let idx, about;
   try { [idx, about] = await Promise.all([scLoadIndex(), scLoadThemes()]); } catch (e) { list.innerHTML = ''; list.appendChild(scH('p', {}, e.message)); return; }
+  const all = idx.entries || [];
+  idx = Object.assign({}, idx, { entries: all.filter(e => !e.campaign) });
   // Movie themes in use, alphabetical, with Original last.
   const usedThemes = [...new Set((idx.entries || []).map(scThemeOf))].sort(scThemeSort);
   // Only genres that at least one fan scenario uses, so no choice leads to an empty list.
@@ -1131,7 +1178,11 @@ async function scRenderFanList(slug) {
     const term = q.value.trim().toLowerCase();
     // Nothing searched or filtered: show the movie cards.
     if (!term && !genre.value && !players.value && !mode.value && !played.value) {
-      list.append(...usedThemes.map(t => scThemeCard(t, (idx.entries || []).filter(e => scThemeOf(e) === t), about[t])));
+      list.append(...usedThemes.map(t => {
+        const camps = scCampaignNames(all.filter(e => scThemeOf(e) === t));
+        return scH('div', { class: 'sc-camp' }, scThemeCard(t, idx.entries.filter(e => scThemeOf(e) === t), about[t]),
+          camps.length ? scH('a', { class: 'sc-also', href: camps.length === 1 ? scCampaignHref(camps[0]) : '#campaigns' }, camps.length === 1 ? 'Also: a campaign' : `Also: ${camps.length} campaigns`) : null);
+      }));
       return;
     }
     const items = (idx.entries || []).filter(e => (!genre.value || scGenresOf(e).includes(genre.value)) && (!players.value || scPlayerCounts(e.players).includes(+players.value)) && (!mode.value || (e.modes || []).includes(mode.value)) && (!played.value || (played.value === 'yes') === !!e.playtested) &&
@@ -1165,7 +1216,8 @@ async function scShowFan(id) {
     ({ sc, base } = await scLoadFan(e));
   } catch (err) { status.textContent = err.message; return; }
   status.remove();
-  crumb.href = scThemeHref(scThemeOf(e)); crumb.textContent = '← ' + scThemeOf(e);
+  crumb.href = e.campaign ? scCampaignHref(e.campaign.name) : scThemeHref(scThemeOf(e));
+  crumb.textContent = '← ' + (e.campaign ? e.campaign.name + ' campaign' : scThemeOf(e));
   if (history.replaceState) history.replaceState(null, '', '#scenarios/' + encodeURIComponent(id));
   sc.playtest = Object.assign({}, sc.playtest, { feedback: e.feedback || 0, status: e.playtested ? 'playtested' : 'needs', focus: e.focus || sc.playtest.focus || [] });
   if (e.version) sc.version = e.version;
@@ -1218,7 +1270,7 @@ function scRenderSubmit() {
   } }, '⬇ Download submission file');
   root.appendChild(scH('div', { class: 'panel sc-submit' },
     scH('h2', { class: 'ac-h' }, 'Submit your scenario'),
-    scH('p', {}, 'Fan scenarios appear on the Fan scenarios page, credited to you, for every Pulp Alley player to read, print and play. Submissions come in by email and I check each one by hand before it goes up.'),
+    scH('p', {}, 'Fan scenarios appear on the One-shots or Campaigns page, credited to you, for every Pulp Alley player to read, print and play. Submissions come in by email and I check each one by hand before it goes up.'),
     scH('ol', { class: 'sc-steps' },
       scH('li', {}, scH('strong', {}, 'Write it in Scenario Design. '), 'Fill in every section and place the plot points on the map. Attach any NPC or Reward cards it needs.'),
       scH('li', {}, scH('strong', {}, 'Download a submission file. '), 'The form below packs the scenario, its map and its cards into one file.'),
@@ -1367,6 +1419,7 @@ function scGuideLayout() {
 document.addEventListener('tabchange', (e) => {
   if (e.detail === 'scenario-design') scRenderDesign();
   if (e.detail === 'scenarios' && !/^#scenarios\/./.test(location.hash)) scRenderFanList();
+  if (e.detail === 'campaigns' && !/^#campaigns\/./.test(location.hash)) scRenderCampaigns();
   if (e.detail === 'submit') scRenderSubmit();
   if (e.detail === 'scenario-guide' && !scRoot('sc-guide').childElementCount) scRenderGuide();
 });

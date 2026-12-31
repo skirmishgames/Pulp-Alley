@@ -92,7 +92,8 @@ async function checkPages(scenarios, themes, guides, decks) {
     await page.goto(base);
     await page.waitForTimeout(500);
     const tabs = await page.$$eval('.tab-btn[data-tab]', b => [...new Set(b.map(x => x.dataset.tab))]);
-    const routes = ['', ...tabs.map(t => '#' + t), ...themes.map(t => '#scenarios/theme/' + t), ...scenarios.map(id => '#scenarios/' + id), ...guides.map(t => '#scenarios/guide/' + t), ...decks.map(id => '#fan-cards/' + id)];
+    const campaigns = [...new Set(readJSON(path.join('scenarios', 'index.json')).entries.filter(e => e.campaign).map(e => e.campaign.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')))];
+    const routes = ['', ...campaigns.map(c => '#campaigns/' + c), ...tabs.map(t => '#' + t), ...themes.map(t => '#scenarios/theme/' + t), ...scenarios.map(id => '#scenarios/' + id), ...guides.map(t => '#scenarios/guide/' + t), ...decks.map(id => '#fan-cards/' + id)];
 
     for (const r of routes) {
       here = r || '#home';
@@ -102,7 +103,9 @@ async function checkPages(scenarios, themes, guides, decks) {
       const shown = await page.$eval(`#tab-${tab}`, el => el.classList.contains('active') && el.innerText.trim().length > 0).catch(() => false);
       if (!shown) fail(here, 'page did not open or is empty');
       if (r.startsWith('#scenarios/theme/')) {
-        if (!await page.locator('#tab-scenarios .sc-fan-item').count()) fail(here, 'movie page lists no scenarios');
+        if (!await page.locator('#tab-scenarios .sc-fan-item, #tab-scenarios .sc-camp-card').count()) fail(here, 'movie page lists no scenarios');
+      } else if (r.startsWith('#campaigns/')) {
+        if (await page.locator('#tab-campaigns .sc-fan-item').count() < 2) fail(here, 'campaign page lists no parts');
       } else if (r.startsWith('#scenarios/guide/')) {
         if (!await page.locator('#tab-scenarios .cg-sec').count()) fail(here, 'campaign guide is empty');
       } else if (r.startsWith('#fan-cards/')) {

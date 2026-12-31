@@ -1008,12 +1008,14 @@ function scFanItem(e) {
 function scThemeArt(t, about) {
   return about && about.art ? scH('img', { class: 'sc-theme-art', src: 'scenarios/' + about.art, alt: 'Cover art for ' + t }) : null;
 }
+// The movie card and page describe the one-shots, where a movie has its own text for them.
+function scOneShotBlurb(a) { return (a && (a.oneShots || a.description)) || ''; }
 function scThemeCard(t, ents, about = {}) {
   const campaigns = [...new Set(ents.filter(e => e.campaign).map(e => e.campaign.name))];
   return scH('a', { class: 'sc-theme-card', href: scThemeHref(t) },
     scThemeArt(t, about),
     scH('h3', {}, t),
-    about.description ? scH('p', { class: 'sc-fan-sum' }, about.description) : null,
+    scOneShotBlurb(about) ? scH('p', { class: 'sc-fan-sum' }, scOneShotBlurb(about)) : null,
     scH('div', { class: 'sc-row' },
       scH('span', { class: 'sc-badge grey' }, ents.length === 1 ? '1 scenario' : ents.length + ' scenarios'),
       campaigns.length ? scH('span', { class: 'sc-badge sc-campaign' }, campaigns.length === 1 ? 'Campaign' : campaigns.length + ' campaigns') : null));
@@ -1024,7 +1026,7 @@ function scRenderThemePage(root, idx, about, slug) {
   if (!theme) { root.append(back, scH('div', { class: 'panel' }, scH('p', {}, 'There are no scenarios under that movie.'))); return; }
   const ents = idx.entries.filter(e => scThemeOf(e) === theme).sort(scPlayOrder);
   const single = ents.filter(e => !e.campaign), campaigns = scCampaignNames(ents);
-  const panel = scH('div', { class: 'panel' }, scH('h2', {}, theme), about[theme] ? scH('p', { class: 'hint' }, about[theme].description) : null, scThemeArt(theme, about[theme]));
+  const panel = scH('div', { class: 'panel' }, scH('h2', {}, theme), about[theme] ? scH('p', { class: 'hint' }, single.length ? scOneShotBlurb(about[theme]) : about[theme].description) : null, scThemeArt(theme, about[theme]));
   if (single.length) panel.append(scH('div', { class: 'sc-fan-list' }, single.map(scFanItem)));
   if (campaigns.length) panel.append(scH('h3', { class: 'sc-theme-sec' }, campaigns.length === 1 ? 'Campaign' : 'Campaigns'),
     scH('div', { class: 'sc-fan-list' }, campaigns.map(n => scCampaignCard(n, ents.filter(e => e.campaign), about))));
@@ -1033,18 +1035,24 @@ function scRenderThemePage(root, idx, about, slug) {
 // Campaigns have their own page (#campaigns) and one page each
 // (#campaigns/<slug>). The One-shots page lists everything else.
 function scCampaignHref(name) { return '#campaigns/' + scThemeSlug(name); }
+// A campaign can have its own blurb and picture in themes.json
+// (theme.campaigns[name]); otherwise it uses the movie's.
+function scCampaignAbout(about, theme, name) {
+  const t = about[theme] || {};
+  return Object.assign({ description: t.description, art: t.art }, (t.campaigns || {})[name]);
+}
 function scCampaignNames(entries) {
   return [...new Set(entries.filter(e => e.campaign).map(e => e.campaign.name))].sort((a, b) => a.localeCompare(b));
 }
 function scCampaignCard(name, entries, about) {
   const parts = entries.filter(e => e.campaign && e.campaign.name === name);
-  const theme = scThemeOf(parts[0]);
+  const theme = scThemeOf(parts[0]), mine = scCampaignAbout(about, theme, name);
   const singles = entries.filter(e => !e.campaign && scThemeOf(e) === theme).length;
   return scH('div', { class: 'sc-camp' },
     scH('a', { class: 'sc-theme-card sc-camp-card', href: scCampaignHref(name) },
-      scThemeArt(theme, about[theme]),
+      scThemeArt(name, mine),
       scH('h3', {}, name),
-      about[theme] && about[theme].description ? scH('p', { class: 'sc-fan-sum' }, about[theme].description) : null,
+      mine.description ? scH('p', { class: 'sc-fan-sum' }, mine.description) : null,
       scH('div', { class: 'sc-row' },
         theme === name ? null : scH('span', { class: 'sc-badge grey' }, theme),
         scH('span', { class: 'sc-badge sc-campaign' }, parts.length + ' parts'))),
@@ -1068,9 +1076,10 @@ async function scRenderCampaigns(slug) {
   const parts = entries.filter(e => e.campaign && e.campaign.name === name).sort(scPlayOrder);
   const theme = scThemeOf(parts[0]);
   const singles = entries.filter(e => !e.campaign && scThemeOf(e) === theme).length;
+  const mine = scCampaignAbout(about, theme, name);
   root.append(back, scH('div', { class: 'panel' }, scH('h2', {}, name + ' campaign'),
-    about[theme] && about[theme].description ? scH('p', { class: 'hint' }, about[theme].description) : null,
-    scThemeArt(theme, about[theme]),
+    mine.description ? scH('p', { class: 'hint' }, mine.description) : null,
+    scThemeArt(name, mine),
     about[theme] && about[theme].guide ? scGuideCallout(theme) : null,
     scH('h3', { class: 'sc-theme-sec' }, 'In play order'),
     scH('div', { class: 'sc-fan-list' }, parts.map(scFanItem)),

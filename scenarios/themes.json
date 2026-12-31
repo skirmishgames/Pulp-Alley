@@ -10,7 +10,26 @@
     },
     "John Wick": {
       "description": "Assassins, contracts and the rules of the Continental. Four three-part campaigns for two players, one for each film, plus a stand-alone duel on the steps of Sacre-Coeur.",
-      "art": "covers/john-wick.jpg"
+      "art": "covers/john-wick.jpg",
+      "campaigns": {
+        "John Wick": {
+          "description": "John goes after Viggo's son, then Viggo's money, then Viggo himself. Three linked parts for two players.",
+          "art": "the-red-circle/art.jpg"
+        },
+        "John Wick: Chapter 2": {
+          "description": "An uninvited visit to a party in Rome, a price on the subway and a showdown among mirrors. Three linked parts for two players.",
+          "art": "coronation-in-the-catacombs/art.jpg"
+        },
+        "John Wick: Chapter 3": {
+          "description": "An hour before excommunicado, a detour to Casablanca and a fight for the Continental. Three linked parts for two players.",
+          "art": "shelf-life/art.jpg"
+        },
+        "John Wick: Chapter 4": {
+          "description": "A raid on a Continental, a price for rejoining the family and a drive round the Arc de Triomphe. Three linked parts for two players.",
+          "art": "round-the-arc/art.jpg"
+        }
+      },
+      "oneShots": "A duel on the steps of Sacre-Coeur, plus Tenfold Dungeon versions of two Chapter 4 fights."
     },
     "Judge Dredd": {
       "description": "The law of Mega-City One: a sealed tower block, a war between blocks and a clone army under the Statue of Liberty.",
@@ -40,11 +59,18 @@
     },
     "Rogue One": {
       "description": "The road to the Death Star plans: an ambush on Jedha, a storm on Eadu and two fights for Scarif. Four linked parts for two players.",
-      "art": "covers/rogue-one.jpg"
+      "art": "covers/rogue-one.jpg",
+      "oneShots": "A Tenfold Dungeon version of the fight for the Citadel vault on Scarif."
     },
     "James Bond": {
       "description": "007 across the films: the four-part GoldenEye campaign, plus stand-alone fights in Fort Knox, Scaramanga's funhouse, at Skyfall and on a mountain road, and a rescue from Blofeld's clinic for co-op or solo. For one or two players.",
-      "art": "covers/james-bond.jpg"
+      "art": "covers/james-bond.jpg",
+      "campaigns": {
+        "GoldenEye": {
+          "description": "Bond goes from a stolen helicopter in Monte Carlo to a hidden dish in Cuba, by way of St Petersburg and a missile train. Four linked parts for two players."
+        }
+      },
+      "oneShots": "007 in Fort Knox, in Scaramanga's funhouse, at Skyfall, on a mountain road and at Blofeld's clinic. For one or two players."
     },
     "Miami Vice": {
       "description": "Miami, 1984: Crockett, Tubbs and the vice squad against Calderone's cartel, from a marina buy to the raid on his villa. Four linked parts for two players.",

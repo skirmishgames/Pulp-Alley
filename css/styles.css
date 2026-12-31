@@ -1182,6 +1182,19 @@ body.copying-roster-sheet #roster-print-sheet {
 .gl-entry dd { margin: 0; line-height: 1.5; max-width: 72ch; }
 .gl-page { color: var(--text-dim); font-size: 12px; white-space: nowrap; margin-left: 4px; }
 @media (max-width: 600px) { .gl-entry { grid-template-columns: 1fr; } }
+.os-group { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 22px 0 8px; }
+.os-group .os-head { margin: 0; }
+.os-get { text-decoration: none; }
+.os-head { margin: 22px 0 8px; }
+.os-table td:first-child, .os-table th:first-child { width: 44px; }
+.os-table td:nth-child(3), .os-table th:nth-child(3) { width: 70px; }
+.os-table td:nth-child(4), .os-table th:nth-child(4) { width: 170px; }
+.os-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.os-modes { color: var(--text-dim); }
+.os-text { display: block; color: var(--text-dim); font-size: 13px; }
+.os-link { color: var(--accent); }
+.os-links { line-height: 2; }
+@media (max-width: 600px) { .os-table { table-layout: fixed; } .os-table td, .os-table th { padding: 8px 6px; letter-spacing: 0; } .os-table td:nth-child(3), .os-table th:nth-child(3) { width: 70px; } .os-table td:nth-child(4), .os-table th:nth-child(4) { width: 72px; font-size: 12px; } }
 .ri-qs-toggle input { width: auto; flex: none; margin: 0; }
 .ri-qs-btn {
   margin-left: 8px; padding: 1px 9px; border-radius: 999px; border: 1px solid var(--accent); background: transparent;

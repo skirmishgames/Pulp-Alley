@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="css/fonts.css?v=43a62ee2">
-<link rel="stylesheet" href="css/styles.css?v=509059a1">
+<link rel="stylesheet" href="css/styles.css?v=dd997599">
 <link rel="stylesheet" href="css/theme-modern.css?v=1f4480a5">
 <link rel="stylesheet" href="css/learn.css?v=1c35ae13">
 <script>
@@ -67,6 +67,7 @@
       <div class="menu-panel" id="menu-rules" hidden>
         <button class="tab-btn" data-tab="quickref">Quick Reference</button>
         <button class="tab-btn" data-tab="rules-index">Rules Index</button>
+        <button class="tab-btn" data-tab="glossary">Glossary</button>
       </div>
     </div>
     <button class="tab-btn top-tab" data-tab="resources">Resources</button>
@@ -110,7 +111,7 @@
       <div class="menu-tile"><a class="menu-head" href="#fan-cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="11" height="15" rx="1.5"/><rect x="9.5" y="3" width="11" height="15" rx="1.5"/><path d="M15 8.5l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/></svg><span>Fan made</span></a><div class="menu-chips"><a href="#fan-cards">Cards</a><a href="#scenarios">Scenarios</a><a href="#fan-vehicles">Vehicles</a><a href="#fan-gadgets">Gadgets</a></div></div>
       <div class="menu-tile"><a class="menu-head" href="#roster"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17.5" rx="1.5"/><path d="M9 4V2.5h6V4"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4.5"/></svg><span>League roster</span></a><a class="menu-go" href="#roster"><strong>Build your league</strong><span>Slots checked for you</span></a></div>
       <div class="menu-tile"><a class="menu-head" href="#scenarios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2.5 6 2.5 6-2.5v14.5L15 20.5 9 18 3 20.5z"/><path d="M9 3.5V18M15 6v14.5"/></svg><span>Scenarios</span></a><div class="menu-chips"><a href="#scenario-gen">Generator</a><a href="#scenario-design">Design</a><a href="#scenario-guide">Design guide</a><a href="#submit">Submit yours</a></div></div>
-      <div class="menu-tile"><a class="menu-head" href="#quickref"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="1.5"/><path d="M8.5 7.5h7M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg><span>Rules</span></a><div class="menu-chips"><a href="#quickref">Quick reference</a><a href="#rules-index">Rules index</a><a href="#learn">Learn to play</a></div></div>
+      <div class="menu-tile"><a class="menu-head" href="#quickref"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="1.5"/><path d="M8.5 7.5h7M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg><span>Rules</span></a><div class="menu-chips"><a href="#quickref">Quick reference</a><a href="#rules-index">Rules index</a><a href="#glossary">Glossary</a><a href="#learn">Learn to play</a></div></div>
   </nav>
   <nav class="home-more-row" aria-label="More">
     <a href="#resources">Resources</a><a href="#buying-guide">Buying guide</a><a href="#about">About</a>
@@ -883,6 +884,22 @@
   </div>
 </section>
 
+<!-- ===================== GLOSSARY ===================== -->
+<section id="tab-glossary" class="tab-panel">
+  <div class="panel">
+    <div class="gallery-toolbar">
+      <h2>Glossary</h2>
+      <div class="gallery-meta ri-controls">
+        <input type="search" id="gl-search" class="ri-search" placeholder="Search terms, e.g. engaged, cover" autocomplete="off" aria-label="Search glossary terms">
+      </div>
+    </div>
+    <p class="hint">Dave's quick reference to the common terms in the Pulp Alley rules. Page numbers are the printed pages in the Core Rules.</p>
+    <p id="gl-count" class="ri-count" aria-live="polite"></p>
+    <dl id="gl-list" class="gl-list"></dl>
+    <p id="gl-empty" class="hint" style="display:none">No terms match. Try a shorter word.</p>
+  </div>
+</section>
+
 <!-- ===================== BUYING GUIDE ===================== -->
 <section id="tab-buying-guide" class="tab-panel">
   <div class="panel about-panel bg-panel">
@@ -1389,6 +1406,7 @@
 <script src="js/rulesIndexData.js?v=80e19ab5"></script>
 <script src="js/rulesIndexQuickstart.js?v=2d570080"></script>
 <script src="js/rulesIndex.js?v=3739e0f7"></script>
+<script src="js/glossary.js?v=75614197"></script>
 <script src="js/app.js?v=22b69767"></script>
 <script src="js/quickRef.js?v=3b31cdfb"></script>
 <script src="js/adventureRenderer.js?v=6e5b94c8"></script>

@@ -1175,6 +1175,13 @@ body.copying-roster-sheet #roster-print-sheet {
 .ri-letter:hover:not(:disabled):not(.active) { border-color: var(--accent); color: var(--accent); }
 .ri-letter.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .ri-letter:disabled { opacity: .35; cursor: default; }
+.gl-list { margin: 0; border: 1px solid var(--border); border-radius: var(--radius); }
+.gl-entry { display: grid; grid-template-columns: 160px 1fr; gap: 4px 16px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.gl-entry:last-child { border-bottom: none; }
+.gl-entry dt { font-weight: 600; }
+.gl-entry dd { margin: 0; line-height: 1.5; max-width: 72ch; }
+.gl-page { color: var(--text-dim); font-size: 12px; white-space: nowrap; margin-left: 4px; }
+@media (max-width: 600px) { .gl-entry { grid-template-columns: 1fr; } }
 .ri-qs-toggle input { width: auto; flex: none; margin: 0; }
 .ri-qs-btn {
   margin-left: 8px; padding: 1px 9px; border-radius: 999px; border: 1px solid var(--accent); background: transparent;

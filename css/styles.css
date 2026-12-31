@@ -491,7 +491,7 @@ button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); 
 .gallery-meta { display: flex; align-items: center; gap: 14px; }
 #selected-count { color: var(--text-dim); font-size: 13px; }
 .gallery-search { width: 180px; }
-.theme-filter-select { width: 150px; }
+.theme-filter-select { width: 180px; }
 
 .gallery-grid {
   display: grid;
@@ -1188,7 +1188,9 @@ body.copying-roster-sheet #roster-print-sheet {
 .os-head { margin: 22px 0 8px; }
 .os-table td:first-child, .os-table th:first-child { width: 44px; }
 .os-table td:nth-child(3), .os-table th:nth-child(3) { width: 70px; }
-.os-table td:nth-child(4), .os-table th:nth-child(4) { width: 170px; }
+.os-table td:nth-child(4), .os-table th:nth-child(4) { width: 180px; }
+#os-list { max-width: 700px; }
+.os-table tbody tr:nth-child(even) { background: var(--panel-2); }
 .os-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .os-modes { color: var(--text-dim); }
 .os-text { display: block; color: var(--text-dim); font-size: 13px; }

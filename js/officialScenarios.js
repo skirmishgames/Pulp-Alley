@@ -13,14 +13,14 @@
   const S4 = 'https://wargamesbuildings.co.uk/product/';
 
   const SOURCES = [
-    { name: 'Core Rules', url: STORE + '001-dc-pulp-alley-core-rules-2nd-edition-download', shop: 'Pulp Alley',
+    { name: 'Core Rules', print: STORE + '001-pulp-alley-core-rules-2nd-edition', url: STORE + '001-dc-pulp-alley-core-rules-2nd-edition-download', shop: 'Pulp Alley',
       about: 'The six starter scenarios in the rulebook. Open-ended set-ups that fit any league and any period.', rows: [
-      [1, 'Smash & Grab', '1-4', 'VCS', 'AC', 'Rival crews race to grab whatever is worth having.'],
-      [2, 'The Lost Keys', '1-4', 'VCS', 'AM', 'Something valuable is locked away and the way in has gone missing.'],
-      [3, 'The Trail of Clues', '1-4', 'VCS', 'M', 'One lead points to the next, and others are following it too.'],
-      [4, 'The Sign of Four', '1-4', 'VCS', 'M', 'A cryptic sign and several leads, not all of them honest.'],
-      [5, 'Dangerous Delivery', '1-2', 'VCS', 'A', 'Precious cargo has to get through hostile ground.'],
-      [6, 'The Death Trap', '1-2', 'VCS', 'A', 'A Leader has walked into a trap and needs a way out.']] },
+      [1, 'Smash & Grab', '1-4', 'VCS', 'AC', "A free-for-all grab. Several leagues have turned up at the same spot, everything worth having is up for grabs, and nobody intends to leave empty-handed. A good first game in any setting."],
+      [2, 'The Lost Keys', '1-4', 'VCS', 'AM', "Something valuable sits behind a lock and the keys are scattered. Your league has to work out where to look before a rival gets there first, and the clock is not generous."],
+      [3, 'The Trail of Clues', '1-4', 'VCS', 'M', "One clue leads to another, and each find points further down the trail. Every league is following the same case, so knowing what others do not is the whole advantage."],
+      [4, 'The Sign of Four', '1-4', 'VCS', 'M', "A mysterious sign has drawn every league to the same ground. The leads look promising, but not all of them are what they seem, and a false trail can send you the wrong way."],
+      [5, 'Dangerous Delivery', '1-2', 'VCS', 'A', "One side has to get across the table with the goods and get out. The other side is determined that they never will. A straight attack-and-escape story for two players."],
+      [6, 'The Death Trap', '1-2', 'VCS', 'A', "An old enemy has had enough of your interference. A Leader is cut off and surrounded, and the rest of the league has to fight through before it is too late."]] },
     { name: 'Perilous Island', url: STORE + '1002-perilous-island-dc', shop: 'Pulp Alley',
       about: 'A linked story: a search for a missing expedition that ends on an island best left alone.', rows: [
       [1, 'Hidalgo Fire', '1-4', 'VS', 'A', "Darrow's daughter is working a remote desert dig, and she may have answers."],
@@ -36,104 +36,104 @@
       [11, 'The Escape', '1-3', 'VS', 'AH', 'One last dash to get off the island alive.']] },
     { name: 'Scenario of the Month 2018', short: 'SotM 2018', url: STORE + '002-18-pulp-alley-scenarios-download', shop: 'Pulp Alley', get: 'Pulp Alley: Scenarios',
       about: 'The first year, collected in one book: murders, rescues, idols and the walking dead.', rows: [
-      [1, 'The Lost Cause', '1-4', 'VCS', 'AW', "A councillor is on the run from the colonel's soldiers."],
-      [2, 'Four Faces of Dr Fang', '1-4', 'VCS', 'MC', 'Murders in the alleys, and you are the suspect.'],
-      [3, 'Crossroads Showdown', '1-4', 'VCS', 'XA', 'Two roads meet and nobody intends to give way.'],
-      [4, 'The Diamond Murders', '1-4', 'VCS', 'MC', 'A trail of bodies and gems leads to a mastermind.'],
-      [5, 'Escape from Ormuz', '1-4', 'VCS', 'A', 'The Professor is locked up behind enemy sentries.'],
-      [6, 'The Fire Idol', '1', 'V', 'A', 'The volcano is restless and the idol must be fetched.'],
-      [7, 'The Fantastic Device', '1-4', 'VS', 'SH', "A doomsday cult has got hold of Cerny's invention."],
-      [8, 'Massacre Road', '1-4', 'VS', 'AC', 'Escorting someone important down a road that smells of ambush.'],
-      [9, 'Mystery at the Gallop', '1-4', 'VS', 'M', 'A classic whodunit that ranges across town.'],
-      [10, 'Deadrise', '1-4', 'VS', 'H', 'The dead are up and you are on your own.'],
-      [11, 'The 11th Guest', '1-4', 'VS', 'MH', 'Stranded overnight in an old hotel with a killer.'],
-      [12, 'Arctic Rescue', '1-4', 'VS', 'A', 'A plane is down on the ice with an inventor and a secret aboard.']] },
+      [1, 'The Lost Cause', '1-4', 'VCS', 'AW', "Years of civil war have torn apart the small nation of San Marcos, and an end to it may finally be close. A councillor carrying that hope is being hunted by the colonel's soldiers across villages and plantations."],
+      [2, 'Four Faces of Dr Fang', '1-4', 'VCS', 'MC', "Eight gruesome murders in a few days have Vice Alley on edge. Strangers are watched closely, and your name has come up. Find the real killer before the neighbourhood makes up its own mind."],
+      [3, 'Crossroads Showdown', '1-4', 'VCS', 'XA', "The sleepy border town of Sarita is the prize in a fight over the smuggling racket. Hired guns are picking sides, and the last league standing will run the town."],
+      [4, 'The Diamond Murders', '1-4', 'VCS', 'MC', "Foreign racketeers are flooding King City with fake diamonds, and the syndicate always seems one step ahead of the special deputy sent to stop it. The bodies are starting to pile up."],
+      [5, 'Escape from Ormuz', '1-4', 'VCS', 'A', "The famous inventor Professor Zdenko Cerny has been seized by the secret society G13 and locked in their island fortress. Get him out before they force his secrets from him."],
+      [6, 'The Fire Idol', '1', 'V', 'A', "A witchdoctor has called on the power of the Fire Idol to drive foreigners from his ancestral land. Smoke is pouring from the volcano and an eruption may be close."],
+      [7, 'The Fantastic Device', '1-4', 'VS', 'SH', "A doomsday cult has got its hands on one of Cerny's inventions, Device 1138, which looks like an ordinary brown suitcase. The world is in real trouble until someone gets it back."],
+      [8, 'Massacre Road', '1-4', 'VS', 'AC', "Mother Gerhardt and her family run most of the state's smuggling from an old barn on a dirt road. The big syndicate in King City wants in, and the Gerhardts are not about to share."],
+      [9, 'Mystery at the Gallop', '1-4', 'VS', 'M', "A stay at the Gallop Hotel draws you into a strange and dangerous mystery. Gather the clues and bring the criminal to justice before it is too late."],
+      [10, 'Deadrise', '1-4', 'VS', 'H', "A savage post-apocalyptic world where the dead are rising. There is no treasure and no mission here. The only goal is to stay alive."],
+      [11, 'The 11th Guest', '1-4', 'VS', 'MH', "A storm washes out a bridge and stranded holiday travellers spend the night in an old hotel. The guests gather in the bar, and the evening takes a dark turn."],
+      [12, 'Arctic Rescue', '1-4', 'VS', 'A', "A plane testing a secret bombsight has come down somewhere north of the Arctic Circle. Lead the rescue and bring back the inventor and the device before others reach them."]] },
     { name: 'China Station (2019)', short: 'China Station', url: STORE + '002-19dc-china-station', shop: 'Pulp Alley',
       about: 'A year in one troubled treaty port: soldiers, smugglers, pirates and something older.', rows: [
-      [13, 'Enemy Patrol', '1-4', 'VCS', 'AW', 'Your friends are scattered and patrols are everywhere.'],
-      [14, 'Breakout', '1-4', 'VCS', 'A', 'One of your own is behind bars.'],
-      [15, 'House of Lau', '1-4', 'VCS', 'CM', 'The House of Fallen Flowers is a fine place to hide, if they will have you.'],
-      [16, 'Big Trouble', '1-4', 'VCS', 'W', "Commander Hakka's soldiers are rounding up hostages."],
-      [17, 'Inferno', '1-4', 'VCS', 'CM', 'Arsonists roam the night, and someone is paying them.'],
-      [18, 'The Hijackers', '1-2', 'VS', 'CA', 'A mysterious crate, a fast road and people who want it.'],
-      [19, 'The Scroll', '1-4', 'VS', 'MA', 'The city is full of fake treasure maps. One may be real.'],
-      [20, 'River Pirates', '1-4', 'VS', 'A', 'Bandits are heading upriver with your map.'],
-      [21, 'The Tomb', '1', 'S', 'AH', "Old stories say the scrolls reveal Dagon's tomb."],
-      [22, 'The Fog', '1-4', 'VCS', 'H', 'A glowing fog rolls in and people start losing their minds.'],
-      [23, 'Moon Festival', '1-4', 'VS', 'A', 'A festival contest where dirty tricks get cheers.'],
-      [24, 'Trade War', '1-4', 'VS', 'CW', 'Private armies fight over the smuggling trade.']] },
+      [13, 'Enemy Patrol', '1-4', 'VCS', 'AW', "A foreign warship has sunk your vessel off the coast of China. You swim ashore to find Commander Hakka's patrols rounding up survivors, and your colleagues are out there somewhere."],
+      [14, 'Breakout', '1-4', 'VCS', 'A', "One of your people was taken in the night and is being held in Commander Hakka's camp. Break them out before it is too late."],
+      [15, 'House of Lau', '1-4', 'VCS', 'CM', "The House of Fallen Flowers is the best-known address in China Station, and any sailor will point the way. Madame Lau's is where secrets collect and where trouble eventually follows."],
+      [16, 'Big Trouble', '1-4', 'VCS', 'W', "Stung by a recent embarrassment, Commander Hakka has sent soldiers into the streets to terrorise residents and take hostages. Someone has to protect the town."],
+      [17, 'Inferno', '1-4', 'VCS', 'CM', "Arsonists are rampaging through China Station after dark. Stop them, catch the ringleader and get him to say who is behind it."],
+      [18, 'The Hijackers', '1-2', 'VS', 'CA', "On a twisting stretch of country road, two leagues fight over a mysterious crate. One is set on delivering it and the other is racing to stop them."],
+      [19, 'The Scroll', '1-4', 'VS', 'MA', "Ancient treasure maps have been appearing all over China Station, and most are clever fakes. One of them may be the real thing."],
+      [20, 'River Pirates', '1-4', 'VS', 'A', "Bandits have stolen an old treasure map and are making their escape upriver. Catch them and take back the scroll before they disappear."],
+      [21, 'The Tomb', '1', 'S', 'AH', "Legend says that bringing the ancient scrolls together under a full moon will reveal Dagon's tomb. It is only an old story, and you are about to test it."],
+      [22, 'The Fog', '1-4', 'VCS', 'H', "A glowing fog is swallowing China Station, and people caught in it are losing their minds. Survive the horrors and solve the mystery before you join them."],
+      [23, 'Moon Festival', '1-4', 'VS', 'A', "Merchants and notables sponsor teams for the annual autumn festival, and outsiders may enter. Competitors soon learn the contests are not about fair play."],
+      [24, 'Trade War', '1-4', 'VS', 'CW', "Factions are fighting over the smuggling trade around China Station. To settle it quickly, you have been recruited to lead one of the private armies."]] },
     { name: 'Scenario of the Month 2020', short: 'SotM 2020', url: STORE + '2020-dc-scenario-of-the-month-series-2020-pdfs-only', shop: 'Pulp Alley',
       about: 'Twelve stand-alone stories, from diner standoffs to Innsmouth and an arctic station.', rows: [
-      [25, 'The Diner', '1-4', 'VCS', 'C', 'A sit-down between rivals that was never going to end politely.'],
-      [26, 'The Hostage', '1-4', 'VCS', 'AH', 'Cultists are holding someone who matters.'],
-      [27, 'The Bounty', '1-4', 'VCS', 'XA', 'A bandit leader has a price on his head and a village around him.'],
-      [28, 'The Courier', '1-4', 'VCS', 'MW', 'Someone in this quiet village is carrying secret plans.'],
-      [29, 'Bullets & Ballots', '1-4', 'VS', 'C', 'Election day, the rough way.'],
-      [30, 'The Preacher', '1-4', 'CS', 'H', 'A haunted churchyard and one man who can lay it to rest.'],
-      [31, 'Innsmouth Gold', '1', 'S', 'HM', 'A gold idol, a rotting port town and the things beneath it.'],
-      [32, 'The Escape', '1-4', 'VCS', 'A', 'Your Leader is in prison and will not wait politely.'],
-      [33, 'Rocket Science', '1-4', 'VCS', 'SA', 'A desert launch site that some want to fly and others to fail.'],
-      [34, 'The Hollow', '1-4', 'VCS', 'HM', "A Hessian's cursed grave and the horror it woke."],
-      [35, 'Experiment 11-6', '1-4', 'CS', 'SH', 'A government lab has torn a hole in time.'],
-      [36, 'From Another World', '1-4', 'VCS', 'SH', 'Something from the stars is loose in an arctic station.']] },
+      [25, 'The Diner', '1-4', 'VCS', 'C', "Rival leaders agree to meet on neutral ground and bury the hatchet. You have quietly arranged for your people to move in on your signal, and you may not be the only one with a plan."],
+      [26, 'The Hostage', '1-4', 'VCS', 'AH', "Strange chanting rings through the night. Followers of the Serpent Cult have kidnapped Zdenko Cerny and are holding him in a warehouse, and what he knows must not fall into their hands."],
+      [27, 'The Bounty', '1-4', 'VCS', 'XA', "The outlaw El Indio has been terrorising the region and there is a large reward for him, dead or alive. You have tracked his gang to the village of Tucumcari. It may be a trap."],
+      [28, 'The Courier', '1-4', 'VCS', 'MW', "A courier is travelling in disguise with a valuable package. Find out who it is and stop the delivery, without spooking them so early that they vanish."],
+      [29, 'Bullets & Ballots', '1-4', 'VS', 'C', "It is election day and the political bosses have sent their supporters into the streets to win votes by any means necessary. Whoever comes out ahead takes control of the city."],
+      [30, 'The Preacher', '1-4', 'CS', 'H', "Angry spirits have driven the residents from their homes. A mysterious preacher may be able to send them back, if you can keep him alive and keep your own nerve."],
+      [31, 'Innsmouth Gold', '1', 'S', 'HM', "A shifty trader had no idea what his old statue was worth, and now you have the gold idol. All that remains is to leave the town of Innsmouth, which does not want you to."],
+      [32, 'The Escape', '1-4', 'VCS', 'A', "Your Leader has been captured. While they work on a way out from inside, the rest of the league can cause trouble outside to help the escape along."],
+      [33, 'Rocket Science', '1-4', 'VCS', 'SA', "Goddard's rocket is preparing to launch and the site is buzzing. You may be there to protect the project from a saboteur or to stop the launch yourself."],
+      [34, 'The Hollow', '1-4', 'VCS', 'HM', "Near midnight you are stranded in a sleepy little town with a dark secret about a headless Hessian rider. To see morning, you need to solve the mystery and end an old evil."],
+      [35, 'Experiment 11-6', '1-4', 'CS', 'SH', "Dr. Park's research into parallel dimensions has broken through inside a top-secret facility, and it has gone badly wrong. Rescue the test subject and close the portal."],
+      [36, 'From Another World', '1-4', 'VCS', 'SH', "Something has attacked a remote Arctic outpost, and it is not from Earth. Hold the station and make sure it never reaches the rest of the world."]] },
     { name: 'Scenario of the Month 2021', short: 'SotM 2021', url: STORE + '2021-dc-scenario-of-the-month-series-2021-pdfs-only', shop: 'Pulp Alley',
       about: 'A year-long lost-island adventure, mostly co-op and solo: lagoons, temples, caverns and a way home.', rows: [
-      [37, 'The Lost Lagoon', '1-4', 'CS', 'AH', 'Washed up on a hostile shore with someone to save.'],
-      [38, "The Devil's Bargain", '1-4', 'CS', 'A', 'The traders were friendly until everyone fell asleep.'],
-      [39, 'The Fire Princess', '1-4', 'CS', 'AM', 'A princess will not believe she is about to be overthrown.'],
-      [40, 'Temple of Horrors', '1-4', 'CS', 'AH', 'A friend is trapped in a temple full of spiders.'],
-      [41, 'The Hidden Jungle', '1-4', 'CS', 'A', 'The only way out runs through predator country.'],
-      [42, 'The Bug Hunt', '1-4', 'CS', 'AH', 'A cliff to climb and insects the size of dogs.'],
-      [43, 'The Last of Them', '1-4', 'CS', 'H', 'The ruins are not as empty as they look.'],
-      [44, 'Into the Deep', '1-4', 'CS', 'A', 'Underground, and the water is rising.'],
-      [45, 'The Cages', '1-4', 'CS', 'A', 'Everyone is caged but one.'],
-      [46, 'City in the Jungle', '1-4', 'CS', 'A', 'An ancient city keeps a very special egg.'],
-      [47, 'The Final Sacrifice', '1-4', 'CS', 'AH', 'Darrow is held in the caverns below.'],
-      [48, 'Secret Submarine', '1-4', 'CS', 'A', 'Your last ride off the island is about to leave without you.']] },
+      [37, 'The Lost Lagoon', '1-4', 'CS', 'AH', "The opening chapter of the lost-island story. Lord Darrow's search for proof of a lost civilisation has ended in a sunken steamer, and on the beach of a strange lagoon the locals are launching a canoe for a ritual sacrifice."],
+      [38, "The Devil's Bargain", '1-4', 'CS', 'A', "The survivors reach an isolated trading post looking for help. The traders are shifty-eyed and surly, and something suggests they have been out here too long."],
+      [39, 'The Fire Princess', '1-4', 'CS', 'AM', "After days of hard travel the expedition reaches the village of the Fire Princess. She is welcoming, but there are rumours that a rival faction means to overthrow her."],
+      [40, 'Temple of Horrors', '1-4', 'CS', 'AH', "Scattered and hunted in the deep jungle, Lord Darrow and a few others take shelter in what looks like a long-deserted temple. It is not deserted."],
+      [41, 'The Hidden Jungle', '1-4', 'CS', 'A', "A hidden valley full of plants long thought extinct lies between towering cliffs. It is as if the party has walked thousands of years into the past, and the way out is on the far side."],
+      [42, 'The Bug Hunt', '1-4', 'CS', 'AH', "Trapped between jungle predators and a sheer cliff, the survivors have one way forward: up. The climb leads through caves that are already occupied."],
+      [43, 'The Last of Them', '1-4', 'CS', 'H', "The ruins on top of the cliff are magnificent and Darrow is thrilled. The foraging parties find no game at all, and some say they have seen something moving."],
+      [44, 'Into the Deep', '1-4', 'CS', 'A', "A rescue into the dark, damp caves beneath the ruins turns into a maze of half-flooded tunnels. Finding your companions is one problem and finding the way back is another."],
+      [45, 'The Cages', '1-4', 'CS', 'A', "You are prisoners in the fortress of the mysterious Doctor, and the only hope is a daring escape past walls, cells and laboratories."],
+      [46, 'City in the Jungle', '1-4', 'CS', 'A', "The trail leads into an ancient city buried in the jungle, the home of the Enocheans. To get into the inner city you first need to secure a very particular egg."],
+      [47, 'The Final Sacrifice', '1-4', 'CS', 'AH', "The chase goes deep into alien ruins and a twisted structure like a misshapen pyramid. Somewhere inside, a ritual is about to begin."],
+      [48, 'Secret Submarine', '1-4', 'CS', 'A', "The finale. The Doctor is leaving the island by secret submarine, and that submarine may be your last chance to get off Perilous Island too."]] },
     { name: 'Scenario of the Month 2025', short: 'SotM 2025', url: STORE + '2025-scenario-of-the-month-series-download', shop: 'Pulp Alley',
       about: 'Twelve stand-alone stories in very different settings, from old Scotland to Venusian temples and a Christmas sleigh chase.', rows: [
-      [49, 'The Horn of Eodor', '1-4', 'VCS', 'F', "A scheming lord hires an outlaw to steal the king's ancient horn."],
-      [50, 'Night Train to Nogales', '1-4', 'CS', 'AH', 'A serpent cult has a stolen emerald and a speeding train.'],
-      [51, 'REO Speed Wagon vs the Dinosaur', '1-4', 'CS', 'A', 'An Allosaurus is gaining on your truck.'],
-      [52, "The Reiver's Moon", '1-2', 'VS', 'AW', 'A Highland feud rides into the lawless Borders by night.'],
-      [53, 'The Lady from Shanghai', '1-4', 'CS', 'CM', 'Patrols, a mysterious package and a woman who trades in secrets.'],
-      [54, 'Alien Bug Hunt', '1-4', 'CS', 'SH', 'A silent Venusian temple that is not as dead as the scanner says.'],
-      [55, 'The Sarita Shootout', '1-4', 'VCS', 'X', 'A South Texas cantina, a jealous vaquero and one smile too many.'],
-      [56, 'The Soerabaja Run', '1-4', 'CS', 'CA', 'Dutch soldiers are coming and your smuggling crew is scattered across town.'],
-      [57, 'Airship Down', '1-4', 'CS', 'AS', 'Sky pirates, a storm and a weather machine aboard a Navy airship.'],
-      [58, 'Orlock in Love', '1-4', 'CS', 'HF', 'Paris, 1625: a vampire finds something to lose.'],
-      [59, 'Rocket Ranch', '1-4', 'VS', 'CS', "Foreign agents creep up on Robert Goddard's workshop near Roswell."],
-      [60, "Santa's Rescue", '1-2', 'VS', 'FA', 'Frost Elves chase a powered sleigh on Christmas night.']] },
+      [49, 'The Horn of Eodor', '1-4', 'VCS', 'F', "The scheming Lord Skula has waited years for a chance to weaken King Theohest. He hires Garrek, a former Ranger turned mercenary, to steal the Horn of Eodor from under the castle guard and its protective magic."],
+      [50, 'Night Train to Nogales', '1-4', 'CS', 'AH', "The Serpent Cult has lifted a huge emerald called the Serpent's Eye from a museum and seized a train bound for Mexico City. It is now racing through Arizona under a full moon, and someone has to get aboard."],
+      [51, 'REO Speed Wagon vs the Dinosaur', '1-4', 'CS', 'A', "A pickup truck tears through a dense island jungle with a thirty-foot Allosaurus, known to the islanders as Great Gonga, right behind it. Minerva says she has a plan. It begins with driving faster."],
+      [52, "The Reiver's Moon", '1-2', 'VS', 'AW', "Clan Munro and Clan MacGregor have feuded for generations over land and honour. Word reaches the Munro chieftain that Mary MacGregor is travelling through the Borders, and he sees his chance."],
+      [53, 'The Lady from Shanghai', '1-4', 'CS', 'CM', "Shanghai, 1930. Captain Wolf and his crew have minutes to find the Negotiator, a woman whose secrets could topple empires, while patrols with shoot-on-sight orders work the alleys."],
+      [54, 'Alien Bug Hunt', '1-4', 'CS', 'SH', "A team explores a black stone temple covered in Venusian warnings about the Guardians of the Core. The scanner says nothing is alive down there. Something is chittering anyway."],
+      [55, 'The Sarita Shootout', '1-4', 'VCS', 'X', "A cowhand in the South Texas town of Sarita falls for Rosa, who dances in the cantina. So has Jorge Valdez, a young vaquero with a quick temper and a quicker pistol."],
+      [56, 'The Soerabaja Run', '1-4', 'CS', 'CA', "Captain Wolf's smugglers have made a fortune under the noses of the Dutch authorities, and tonight their luck runs out. Soldiers are on the way and the crew has to gather at the ship."],
+      [57, 'Airship Down', '1-4', 'CS', 'AS', "September 1925. The Navy airship USS Shenandoah flies straight into a storm to test Cerny's weather control device, with the secret agent known as the Phantom Ace at the controls. Others want the machine."],
+      [58, 'Orlock in Love', '1-4', 'CS', 'HF', "Paris, 1625. Count Orlok saves Élodie de Varenne from cutthroats on the Pont Neuf, and for once his face does not send someone running. A gothic romance with claws."],
+      [59, 'Rocket Ranch', '1-4', 'VS', 'CS', "October 1933. Foreign agents creep up on Robert Goddard's lonely workshop in the New Mexico desert to steal his rocket plans before dawn."],
+      [60, "Santa's Rescue", '1-2', 'VS', 'FA', "Kris Kringle takes a prototype powered sleigh on a test run for his last stop of the season, in Enid, Oklahoma. It is not a quiet flight, and young Gauge is along to help."]] },
     { name: 'Scenario of the Month 2026: The Time Shards', short: 'SotM 2026', url: STORE + '2026-dc-scenario-of-the-month-series-2026-pdf-only-copy', shop: 'Pulp Alley',
       about: 'A year-long campaign: Danger Inc. is flung through time to recover the twelve Velorim stones.', rows: [
-      [61, "One O'Clock", '1-2', 'VCS', 'SM', 'A stranger, an obelisk and a watch that drags you through time.'],
-      [62, "Two O'Clock", '1-2', 'VS', 'A', 'A sumo tournament in old Japan, and a rival is after the same stone.'],
-      [63, "Three O'Clock", '1-2', 'CS', 'AS', '67 million years back, with a triceratops behind you.'],
-      [64, "Four O'Clock", '1-2', 'VCS', 'AM', 'The Lighthouse of Alexandria, and the ships below are on fire.'],
-      [65, "Five O'Clock", '1-2', 'VCS', 'XH', 'Something sacred has been disturbed on the Oklahoma plains.'],
-      [66, "Six O'Clock", '1-2', 'VCS', 'SM', 'A pine wilderness, and a question about who is pulling the strings.'],
-      [67, "Seven O'Clock", '1-2', 'VCS', 'AF', 'A Norse chieftain wants volunteers to hunt a beast.'],
-      [68, "Eight O'Clock", '1-2', 'VCS', 'A', 'A glowing stone lies in a sunken steamer on a piranha lake.'],
-      [69, "Nine O'Clock", '1-2', 'VCS', 'A', 'Samarkand in 1220, a date the Professor does not like.'],
-      [70, "Ten O'Clock", '1-2', 'VCS', 'HF', 'A mist where all the centuries have drifted together.'],
-      [71, "Eleven O'Clock", '1-2', 'VCS', 'FA', 'A city of Serpent-Men millions of years ago.'],
-      [72, 'Midnight', '1-2', 'VCS', 'FH', 'Lost in the Dreamlands, looking for the road home.']] },
+      [61, "One O'Clock", '1-2', 'VCS', 'SM', "The campaign opens as A.J. Danger and company find themselves in a blank white void beside a towering obelisk. A stranger tells them time itself is in danger and only the twelve Velorim stones can mend it."],
+      [62, "Two O'Clock", '1-2', 'VS', 'A', "Feudal Japan. A Daimyo who has lost a battle is hosting a sumo tournament to refill his ranks, and the festive crowds at his gate hide an ominous mood."],
+      [63, "Three O'Clock", '1-2', 'CS', 'AS', "Sixty-seven million years ago, Danger Inc. is running from a furious triceratops when the jungle ends at the edge of a sheer drop. The way on is up."],
+      [64, "Four O'Clock", '1-2', 'VCS', 'AM', "The team arrives in a dusty storeroom packed with ancient scrolls, close to the sea in Alexandria. The great lighthouse and a harbour in trouble are waiting outside."],
+      [65, "Five O'Clock", '1-2', 'VCS', 'XH', "A blazing afternoon on the Oklahoma plains turns into a swirling red vortex, and A.J. finds herself face to face with a tall figure. Something here has been disturbed."],
+      [66, "Six O'Clock", '1-2', 'VCS', 'SM', "Five travellers step out of a portal into a deep pine forest. Mak has started asking why the people they meet through history have not made more of a fuss, and it is a good question."],
+      [67, "Seven O'Clock", '1-2', 'VCS', 'AF', "A grey-bearded Norse chieftain is tired of burying his people and calls for volunteers to hunt the beast that has been taking them. He points straight at the outlanders."],
+      [68, "Eight O'Clock", '1-2', 'VCS', 'A', "Brazil, 1828. A paddle steamer carrying a strongbox with the Glowing Stone went down in a storm on a jungle lake. The wreck is still there, and so are the piranhas."],
+      [69, "Nine O'Clock", '1-2', 'VCS', 'A', "The travellers appear in a busy marketplace in Samarkand in February 1220. The Professor knows the date matters before he can remember why."],
+      [70, "Ten O'Clock", '1-2', 'VCS', 'HF', "A.J. is lost in a mist with no horizon, where the ground shifts from cobblestones to desert sand and voices speak in many languages. The centuries seem to have run together."],
+      [71, "Eleven O'Clock", '1-2', 'VCS', 'FA', "Recovering the stones should have been the end. Instead the team is looking down on a black-towered city of Serpent-Men, ringed by steaming jungle and volcanoes."],
+      [72, 'Midnight', '1-2', 'VCS', 'FH', "The finale. Under a violet sky with two moons, the travellers learn from Mad Aziz that they are in the Dreamlands. There are roads out, if they can find the right one."]] },
     { name: 'Scenario of the Month 2027', short: 'SotM 2027', url: STORE + '2027-dc-scenario-of-the-month-series-2027-pdfs-only', shop: 'Pulp Alley',
       about: 'The current series. One release so far.', rows: [
-      [73, 'Dirty Money', '1-4', 'VCS', 'C', 'A reporter tracks a counterfeiting ring to Vice Alley.']] },
+      [73, 'Dirty Money', '1-4', 'VCS', 'C', "January 1931. Counterfeit bills are turning up in gambling dens and department stores along the coast. Star reporter Betty Bixler has bought the address of a secret printing operation in Vice Alley."]] },
     { name: 'The Lost World of Lemuria', short: 'Lemuria', url: STORE + '1007-dc-the-lost-world-of-lemuria-download', shop: 'Pulp Alley',
       about: 'Sword-and-sorcery adventure in a lost world of beasts, masked revels and buried machines.', rows: [
-      [1, 'Arena of Blood', '1-4', 'VS', 'FA', 'Beasts and the mighty Zargon await in the arena.'],
-      [2, 'Beast Hunt', '1-4', 'VS', 'FA', 'Exotic quarry deep in the jungle.'],
-      [3, 'Caravan Attack', '1-4', 'VS', 'FA', 'A priestess travels with refugees, and bandits know it.'],
-      [4, 'Dangerous Waters', '1-4', 'VS', 'FA', 'Treasure under a drowned village.'],
-      [5, 'Death Rides in the Sky', '1-4', 'VS', 'F', 'An orb in a temple ruin, and pterosaurs overhead.'],
-      [6, 'Festival of Masks', '1-4', 'VS', 'FM', 'A masked revel full of secrets and possible allies.'],
-      [7, 'Hand of Muk', '1-4', 'VS', 'F', "The Queen's Guard is coming for the shaman."],
-      [8, 'Hill Raiders', '1-4', 'VS', 'FW', 'Raiders descend on a village.'],
-      [9, 'Into the Darkness', '1-4', 'VS', 'FS', 'Ancient pumps have failed and the city will flood.'],
-      [10, 'Prisoner of Zbata', '1-4', 'VS', 'FA', 'A young prince is held in a fortified villa.'],
-      [11, 'Tunnels of Doom', '1-4', 'VS', 'FH', 'A child is missing in the mines below.']] },
+      [1, 'Arena of Blood', '1-4', 'VS', 'FA', "The strange surface dwellers are the day's entertainment. Thousands of Lemurians fill the arena to watch you fight ravenous beasts, and it is a chance to prove your worth."],
+      [2, 'Beast Hunt', '1-4', 'VS', 'FA', "The wild country holds caves rumoured to be home to a legendary Lemurian dragon. Hunting here is not for the timid."],
+      [3, 'Caravan Attack', '1-4', 'VS', 'FA', "Troops disguised as common bandits are attacking a refugee caravan. In the middle of it, someone important is worth protecting."],
+      [4, 'Dangerous Waters', '1-4', 'VS', 'FA', "The rising sea has swallowed whole villages along the coast, leaving only rooftops. Treasures lie in the buildings below for anyone willing to go after them."],
+      [5, 'Death Rides in the Sky', '1-4', 'VS', 'F', "A strange crystal orb that helped build Lemuria's protective barriers lies among old ruins. Others want it, and the sky is not safe."],
+      [6, 'Festival of Masks', '1-4', 'VS', 'FM', "Costumed revellers fill the streets for the annual celebration. Behind the masks are powerful nobles whose support could change your fortunes."],
+      [7, 'Hand of Muk', '1-4', 'VS', 'F', "The Queen's troopers are scouring the area for the man known as the Hand of Muk. Reach him first."],
+      [8, 'Hill Raiders', '1-4', 'VS', 'FW', "You are passing through a small village when highland raiders attack. Without help, its food and livestock will be carried off."],
+      [9, 'Into the Darkness', '1-4', 'VS', 'FS', "The ancient machinery that holds back the water is failing. Repair it before the city floods."],
+      [10, 'Prisoner of Zbata', '1-4', 'VS', 'FA', "A young prince is secretly held in the shadow of Fortress Zbata by soldiers loyal to the Queen. Freeing him could turn other nobles against her."],
+      [11, 'Tunnels of Doom', '1-4', 'VS', 'FH', "The search for a missing child leads to an abandoned mine. If the child still lives, you have to find him fast."]] },
     { name: 'Tomb of the Serpent', url: 'https://www.wargamevault.com/en/product/208833/pulp-alley-tomb-of-the-serpent-expansion', shop: 'Wargame Vault',
       about: 'A linked relic hunt against the Servants of Apophis, from the marketplace to the tomb.', rows: [
       [0, "The Serpent's Eye", '1-4', 'VS', 'AC', 'A thief has vanished into a crowded market.'],
@@ -150,21 +150,21 @@
       [11, "Serpent's Tomb", '1-3', 'VS', 'AH', 'Face Apophis in his own house.']] },
     { name: 'Vice Alley', url: STORE + '1104-dc-vice-alley-download', shop: 'Pulp Alley',
       about: 'Gangland set-ups for competitive play: heists, hits, raids and investigations.', rows: [
-      [1, 'Social Affair', '2-4', 'V', 'C', 'Polite company, sharp ears, best behaviour.'],
-      [2, 'Crime Wave', '2-4', 'V', 'C', 'The neighbourhood is boiling over.'],
-      [3, 'Gang War', '2-4', 'V', 'C', 'Old scores come due.'],
-      [4, 'The Raid', '2', 'V', 'C', 'One side holds the joint, the other busts in.'],
-      [5, 'The Heist', '2', 'V', 'C', 'A carefully planned job.'],
-      [6, 'The Hit', '2', 'V', 'C', 'Someone important has an appointment and an enemy.'],
-      [7, 'Gangbusters', '2', 'V', 'C', 'A wanted man who knows too much.'],
-      [8, 'Investigation', '2', 'V', 'CM', 'Building a case against the big villain.'],
-      [9, 'Queens Gambit', '2', 'V', 'C', 'The final showdown with the boss.']] },
+      [1, 'Social Affair', '2-4', 'V', 'C', "A society occasion where everyone is on their best behaviour and listening hard. Charm and sharp ears matter as much as fists."],
+      [2, 'Crime Wave', '2-4', 'V', 'C', "The Syndicate is on a rampage and low-level thugs are terrorising the people of King City. The streets belong to whoever can hold them."],
+      [3, 'Gang War', '2-4', 'V', 'C', "Old scores between gangs come due in open war for territory."],
+      [4, 'The Raid', '2', 'V', 'C', "A raid strikes at the heart of a rival: cut off their supporters, wreck their supplies and disrupt the operation."],
+      [5, 'The Heist', '2', 'V', 'C', "A job with a plan. It can be played as a robbery, a hijacking, a safe-cracking, a grift or even a quiet assassination."],
+      [6, 'The Hit', '2', 'V', 'C', "An important target has an appointment to keep. One side has to get them there and the other has to make sure they never arrive."],
+      [7, 'Gangbusters', '2', 'V', 'C', "The vigilante is after a criminal who knows too much about the Specter's operation, and the other side wants that criminal silent."],
+      [8, 'Investigation', '2', 'V', 'CM', "The vigilante gathers the evidence needed to unmask the Specter, while the opposition tries to carry it off."],
+      [9, 'Queens Gambit', '2', 'V', 'C', "The showdown with the Red Queen. An extremely dangerous finale to the Vice Alley story."]] },
     { name: 'Special scenarios (Sally 4th)', short: 'Sally 4th Specials', url: 'https://wargamesbuildings.co.uk/product-category/pulp_alley/pulp-alley-free-character-cards/', shop: 'Sally 4th', get: 'free downloads',
       about: 'Free scenarios from the UK distributor: Vikings, Border clans, sea divers and fantasy cities.', rows: [
       [1, 'The Low Road', '1-4', 'VS', 'W', 'A Borders feud over a lonely croft.'],
       [2, 'Thunderfall', '1-4', 'VCS', 'AS', 'Divers, sharks and a lost nuclear weapon.'],
-      [3, 'Frostshield', '1-4', 'VCS', 'F', 'A city has little time to shield itself from the Frost.', S4 + 'pulp-alley-scenario-frostguard-free-pdf-download/'],
-      [4, 'The WaterSpire Contract', '1-4', 'VCS', 'FC', 'A small parcel for Tybalt Capulet, due by noon.', S4 + 'pulp-alley-scenario-waterspire-the-contract-free-pdf-download/'],
+      [3, 'Frostshield', '1-4', 'VCS', 'F', "A race against the Frost. The city has little time to shield itself, and your league is part of the effort to get it done.", S4 + 'pulp-alley-scenario-frostguard-free-pdf-download/'],
+      [4, 'The WaterSpire Contract', '1-4', 'VCS', 'FC', "The first WaterSpire episode. A small parcel is meant for Tybalt Capulet and it is due by noon. Each player leads a pair of seasoned characters through the city.", S4 + 'pulp-alley-scenario-waterspire-the-contract-free-pdf-download/'],
       [5, 'The Lair of the Worm', '1-4', 'VCS', 'HF', 'Something haunts a remote abbey.', S4 + 'pulp-alley-scenario-the-lair-of-the-worm-free-pdf-download/'],
       [6, 'The Winter King', '1-4', 'VCS', 'FM', 'The king is dead, but was there another heir?', S4 + 'pulp-alley-scenario-the-winter-king/']] },
     { name: 'Shadow Over Fukagawa', url: STORE + '2026-ks5-dc-scenario-shadow-over-fukagawa-pdf-only', shop: 'Pulp Alley',
@@ -190,20 +190,22 @@
 
   const buy = (src, url) => ext(url || src.url, url ? 'Free PDF' : `Get it at ${src.shop}`, 'os-buy');
 
-  function card(s) {
-    return `<article class="os-card"><p class="os-src">${esc(s.src.short || s.src.name)} · #${s.n}</p>` +
-      `<h3>${esc(s.title)}</h3><p class="os-text">${esc(s.text)}</p>` +
-      `<p class="os-tags">${s.genres.map(g => `<span class="sc-chip">${g}</span>`).join('')}</p>` +
-      `<p class="os-meta">${[s.players && s.players + (s.players === '1' ? ' player' : ' players'), [...s.modes].map(m => MODES[m]).join(', ')].filter(Boolean).join(' · ')}</p>` +
-      buy(s.src, s.url) + '</article>';
+  const chips = list => `<p class="os-tags">${list.map(g => `<span class="sc-chip">${g}</span>`).join('')}</p>`;
+
+  function row(s) {
+    const meta = [s.players && s.players + (s.players === '1' ? ' player' : ' players'), [...s.modes].map(m => MODES[m]).join(', ')].filter(Boolean);
+    return `<li class="os-row"><div class="os-main"><h3>${esc(s.title)}</h3><p class="os-src">${esc(s.src.short || s.src.name)} · #${s.n}</p>` +
+      `<p class="os-text">${esc(s.text)}</p></div>` +
+      `<div class="os-side">${chips(s.genres)}${meta.map(m => `<p class="os-meta">${m}</p>`).join('')}${buy(s.src, s.url)}</div></li>`;
   }
 
-  function sourceCard(src, i) {
+  function sourceRow(src, i) {
     const genres = [...new Set(src.rows.flatMap(r => [...r[4]]))].map(g => GENRES[g]);
-    return `<article class="os-card"><h3>${esc(src.name)}</h3><p class="os-src">${src.rows.length} scenario${src.rows.length === 1 ? '' : 's'} · ${esc(src.shop)}</p>` +
-      `<p class="os-text">${esc(src.about)}</p><p class="os-tags">${genres.map(g => `<span class="sc-chip">${g}</span>`).join('')}</p>` +
-      `<div class="os-actions"><button type="button" class="btn-secondary" data-source="${i}">See scenarios</button>` +
-      ext(src.url, `Get it at ${src.shop}`, 'os-buy') + '</div></article>';
+    return `<li class="os-row"><div class="os-main"><h3>${esc(src.name)}</h3><p class="os-src">${src.rows.length} scenario${src.rows.length === 1 ? '' : 's'} · ${esc(src.shop)}</p>` +
+      `<p class="os-text">${esc(src.about)}</p>${chips(genres)}</div>` +
+      `<div class="os-side"><button type="button" class="btn-secondary" data-source="${i}">See scenarios</button>` +
+      ext(src.url, `Get it at ${src.shop}`, 'os-buy') +
+      (src.print ? ext(src.print, 'Printed book', 'os-buy') : '') + '</div></li>';
   }
 
   function paginate(total, size) {
@@ -217,10 +219,10 @@
   function render() {
     document.querySelectorAll('[data-os-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.osView === view)));
     $('os-filters').hidden = view !== 'scenarios';
-    const size = window.matchMedia('(max-width: 600px)').matches ? 6 : 12;
+    const size = window.matchMedia('(max-width: 600px)').matches ? 5 : 8;
     if (view === 'sources') {
       paginate(SOURCES.length, size);
-      root.innerHTML = SOURCES.slice(page * size, (page + 1) * size).map((src, k) => sourceCard(src, page * size + k)).join('');
+      root.innerHTML = SOURCES.slice(page * size, (page + 1) * size).map((src, k) => sourceRow(src, page * size + k)).join('');
       $('os-count').textContent = `${SOURCES.length} books and series.`;
       $('os-shop').hidden = true; $('os-empty').style.display = 'none';
       return;
@@ -230,14 +232,15 @@
       (!n || plays(s.players, n)) && (!mode || s.modes.includes(mode)) &&
       (!q || `${s.title} ${s.text} ${s.src.name}`.toLowerCase().includes(q)));
     paginate(found.length, size);
-    root.innerHTML = found.slice(page * size, (page + 1) * size).map(card).join('');
+    root.innerHTML = found.slice(page * size, (page + 1) * size).map(row).join('');
     $('os-count').textContent = `${found.length} of ${ALL.length} scenarios.`;
     $('os-empty').style.display = found.length ? 'none' : '';
     const shop = $('os-shop');
     shop.hidden = src === '';
     if (src !== '') {
       const s = SOURCES[+src];
-      shop.innerHTML = `<p><strong>${esc(s.name)}.</strong> ${esc(s.about)}</p>` + ext(s.url, `Get ${s.get || 'it'} at ${s.shop}`, 'btn-primary sc-linkbtn');
+      shop.innerHTML = `<p><strong>${esc(s.name)}.</strong> ${esc(s.about)}</p>` + ext(s.url, `Get ${s.get || 'it'} at ${s.shop}`, 'btn-primary sc-linkbtn') +
+        (s.print ? ext(s.print, 'Printed book', 'btn-secondary sc-linkbtn') : '');
     }
   }
 

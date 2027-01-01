@@ -13,7 +13,7 @@
       "Heist",
       "Action"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "The house is on a bend in the hills above Los Angeles, all glass and white carpet, and most of it is not on the hill at all. It stands out over the canyon on steel legs. A shell company owns it. Another shell company owns that one. Danny Ruiz had spent six weeks finding out who was behind the second one, and there is a safe in the living room that would have told him.\n\nLast week the ground moved. Not much: a few cups, a few car alarms. But a crew came to jack up the south legs, took one look at what they were bolted to and never came back. Their jacks are still under the deck, holding up a corner of the building.\n\nThe owner is out. The LAPD has come up the canyon road with a warrant. The Crew has come down the ridge without one. The first person through the door hears it before they see it: a long, low creak, coming from underneath.",
     "hooks": [
       "You are the LAPD: your warrant covers the house. It does not say how much of the house will be left.",
@@ -33,7 +33,7 @@
     "table": "3x3",
     "setup": {
       "terrain": "A hillside house on a 3' x 3' table. The four floor sections in the middle are open plan: the West Wing, Living Room and East Wing in a row, and the Deck to the south. Mark their edges clearly, because they will not all be there at the end. They do not block line of sight. The stone chimney does. South of the deck is the slope, which is difficult.",
-      "plotPoints": "Place them as shown on the map: the Wall Safe in the Living Room, the Phone Records in the West Wing, the Housekeeper in the East Wing, the Rolled Canvas on the Deck and the Jack Controls on the slope below.",
+      "plotPoints": "Place them as shown on the map: the Wall Safe in the Living Room, the Rolled Canvas in the West Wing, the Housekeeper in the East Wing, the Phone Records on the Deck and the Jack Controls on the slope below.",
       "rewards": "Shuffle five random Reward cards."
     },
     "adventureDeck": {
@@ -56,13 +56,13 @@
       {
         "kind": "minor",
         "name": "The Phone Records",
-        "text": "**The Lead.** Eleven calls to the Palmetto Motor Court, all made from the study in this house.",
-        "peril": "The bookcase has come off the wall and is leaning on the desk you need.",
-        "challenge": "Reach under four hundred kilos of law books and pull out the right folder.",
+        "text": "**The Lead.** Eleven calls to the Palmetto Motor Court, all made from the study in this house. The files were carried out to the Deck to be burned.",
+        "peril": "The deck rail is gone and the file boxes are sliding towards the space where it was.",
+        "challenge": "Find the right folder before the wind takes the rest of the pages.",
         "tags": [],
         "reward": "",
-        "x": 10,
-        "y": 13,
+        "x": 18,
+        "y": 22,
         "card": 5
       },
       {
@@ -81,12 +81,12 @@
         "kind": "minor",
         "name": "The Rolled Canvas",
         "text": "It was in a museum in Rotterdam until 1988. Worth 2 victory points to the Crew instead of 1.",
-        "peril": "The deck rail is gone and the deck is tilting towards the space where it was.",
-        "challenge": "Lift four feet of priceless canvas off the wall in a rising wind and do not, whatever happens, crease it.",
+        "peril": "The floor has tilted and the grand piano is starting to roll your way.",
+        "challenge": "Lift four feet of priceless canvas off the wall of a moving room and do not, whatever happens, crease it.",
         "tags": [],
         "reward": "",
-        "x": 18,
-        "y": 22,
+        "x": 10,
+        "y": 13,
         "card": 40
       },
       {
@@ -105,7 +105,7 @@
     "rules": [
       {
         "name": "The House Is Going",
-        "text": "At the end of Turn 2, the Director picks one floor section that is still standing. It cracks: it is now a perilous area.\n\nAt the end of Turns 3, 4 and 5, do these in order. First, the cracked section falls. Then the Director picks another standing section, and it cracks.\n\nWhen a section falls, every character in it suffers one hit and is placed on the Slope directly below. Unclaimed plot points in it are placed on the Slope directly below too. Remove the section: nobody can enter that space for the rest of the game."
+        "text": "At the end of Turn 2, the Director picks one floor section that is still standing. It cracks: it is now a perilous area.\n\nAt the end of Turns 3, 4 and 5, do these in order. First, the cracked section falls. Then the Director picks another standing section, and it cracks.\n\nWhen a section falls, every character in it suffers one hit and is moved due south to the nearest spot on the Slope. Unclaimed plot points in it are moved there the same way. Remove the section: nobody can enter that space for the rest of the game."
       },
       {
         "name": "What Is Left",
@@ -117,7 +117,7 @@
       },
       {
         "name": "Campaign: A Location",
-        "text": "When the game ends, the winner scores 1 campaign point and draws one clue. The league holding the Phone Records, the Lead in this scenario, also draws one clue, even if it lost. The full rules, the clue deck and the scoring are in the Five Names campaign guide.\n\nPlaying it on its own: skip the clues and campaign points. The Phone Records is still worth 1 victory point."
+        "text": "When the game ends, the winner scores 1 campaign point and draws one clue. The league holding the Phone Records, the Lead in this scenario, also draws one clue, even if it lost. The full rules, the clue deck and the scoring are in the Five Names campaign guide.\n\nPlaying it on its own: skip the clues and campaign points. The Phone Records are still worth 1 victory point."
       }
     ],
     "victory": "See What Is Left: 3 for the Wall Safe and 1 for each minor plot point, with the Housekeeper worth 2 to the LAPD and the Rolled Canvas worth 2 to the Crew.",

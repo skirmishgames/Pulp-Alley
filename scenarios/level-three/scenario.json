@@ -8,7 +8,7 @@
     "art": "art.jpg",
     "tagline": "There is a bomb under the courthouse garage, a tape in a dead man's trunk and nobody wants to cut the wrong wire.",
     "setting": "",
-    "version": "1.2",
+    "version": "1.3",
     "background": "Level three of the county courthouse garage, eight in the morning, with the strip lights buzzing and water dripping off every pipe. In a dusty sedan parked in bay 3-14 sits the trunk of a murdered informant, and in the trunk sits a cassette tape. On it he names every officer a drug ring paid for five years. The trial starts upstairs in an hour. Someone has wired a bomb to a concrete pillar three bays away.\n\nThe Law is any police league that got the anonymous call. Half of them think it is a hoax, and the other half know better. The Crew is the ring's clean-up team. They planted the device to bury the tape under ten tons of concrete, and now they are back because the bomber dropped the detonator pager in the stairwell on the way out. The Crew wants the tape destroyed or in their hands. The Law wants it upstairs in one piece.\n\nThe bomb squad's first tech went in alone and is lying wounded behind a van. The getaway money is still in the Crew's van at the far wall, and the bomb's timer is counting down in red. Both leagues hit level three at once, one down the ramp and one up the stairs. The timer says six minutes. Nobody trusts the timer.",
     "hooks": [
       "You are the Law: defuse the bomb and get the tape upstairs to the trial in one piece.",
@@ -39,60 +39,70 @@
       {
         "kind": "major",
         "name": "The Informant's Tape",
-        "text": "A cassette in the trunk of the sedan in bay 3-14. Whoever holds it at the end decides how the trial goes. If the Device goes off while the tape is still in the trunk, it is destroyed: see Verdict. Worth 3 victory points.\n\n**Peril:** The sedan's trunk is wired with a second, smaller charge, and the trip wire is fishing line you can barely see.\n**Challenge:** Pop the trunk without snapping the line, then find one cassette among a dead man's boxes of junk.",
+        "text": "A cassette in the trunk of the sedan in bay 3-14. Whoever holds it at the end decides how the trial goes. If the Device goes off while the tape is still in the trunk, it is destroyed: see Verdict. Worth 3 victory points.",
         "tags": [],
         "reward": "",
         "x": 26,
         "y": 18,
-        "card": 44
+        "card": 44,
+        "peril": "The sedan's trunk is wired with a second, smaller charge, and the trip wire is fishing line you can barely see.",
+        "challenge": "Pop the trunk without snapping the line, then find one cassette among a dead man's boxes of junk."
       },
       {
         "kind": "minor",
         "name": "The Detonator Pager",
-        "text": "The bomber's pager, dropped on the stairwell landing. It can bring the blast forward: see Countdown. Worth 1 victory point.\n\n**Peril:** The stairwell light is out, and the pager is buzzing on the edge of a landing with no railing.\n**Challenge:** Work out which button does what on a pager wired into something you cannot see.",
+        "text": "The bomber's pager, dropped on the stairwell landing. It can bring the blast forward: see Countdown. Worth 1 victory point.",
         "tags": [
           "Information"
         ],
         "reward": "",
         "x": 18,
         "y": 29,
-        "card": 29
+        "card": 29,
+        "peril": "The stairwell light is out, and the pager is buzzing on the edge of a landing with no railing.",
+        "challenge": "Work out which button does what on a pager wired into something you cannot see."
       },
       {
         "kind": "minor",
         "name": "The Wounded Bomb Tech",
-        "text": "The squad's first tech, bleeding behind a van with his tools still in his hand. A character holding him adds one Fortune die when attempting the Device. Worth 1 victory point.\n\n**Peril:** He is behind a van in the crossfire, and every bullet that misses hits the van.\n**Challenge:** Get pressure on his wound and get him talking about wires before he passes out.",
+        "text": "The squad's first tech, bleeding behind a van with his tools still in his hand. A character holding him adds one Fortune die when attempting the Device. Worth 1 victory point.",
         "tags": [
           "Encounter"
         ],
         "reward": "",
         "x": 7,
         "y": 18,
-        "card": 33
+        "card": 33,
+        "peril": "He is behind a van in the crossfire, and every bullet that misses hits the van.",
+        "challenge": "Get pressure on his wound and get him talking about wires before he passes out."
       },
       {
         "kind": "minor",
         "name": "The Getaway Bag",
-        "text": "A sports bag stuffed with the bomber's fee, in the back of the Crew's van. Worth 2 victory points.\n\n**Peril:** The van's back doors are booby-trapped with a shotgun shell on a string.\n**Challenge:** Unload the van in a hurry and find the right bag among the toolboxes and spare wire.",
+        "text": "A sports bag stuffed with the bomber's fee, in the back of the Crew's van. Worth 2 victory points.",
         "tags": [
           "Contraband"
         ],
         "reward": "",
         "x": 29,
         "y": 27,
-        "card": 43
+        "card": 43,
+        "peril": "The van's back doors are booby-trapped with a shotgun shell on a string.",
+        "challenge": "Unload the van in a hurry and find the right bag among the toolboxes and spare wire."
       },
       {
         "kind": "minor",
         "name": "The Device",
-        "text": "The bomb, strapped to a pillar. When the Law claims it, it is defused and can no longer go off. When the Crew claims it, the timer keeps running and the Crew can carry it. Worth 1 victory point.\n\n**Peril:** A mercury switch sits on top of the bomb. One bump to the pillar and it might all be over.\n**Challenge:** Red wire or blue wire. Get it right, or at least get your hands steady.",
+        "text": "The bomb, strapped to a pillar. When the Law claims it, it is defused and can no longer go off. When the Crew claims it, the timer keeps running and the Crew can carry it. Worth 1 victory point.",
         "tags": [
           "Wildcard"
         ],
         "reward": "",
         "x": 18,
         "y": 20,
-        "card": 21
+        "card": 21,
+        "peril": "A mercury switch sits on top of the bomb. One bump to the pillar and it might all be over.",
+        "challenge": "Red wire or blue wire. Get it right, or at least get your hands steady."
       }
     ],
     "rules": [
@@ -106,7 +116,7 @@
       },
       {
         "name": "Twist: Sprinklers (End of Turn 2)",
-        "text": "The trunk's smaller charge is not the only surprise: a smoke canister the bomber left in the ventilation goes off, and the sprinkler system opens up. For the rest of the game, line of sight is limited to 12\" everywhere on the table, and the whole floor is slick with water. The ramp and the stairwell become difficult. Long shots across the garage are over."
+        "text": "A smoke canister the bomber left in the ventilation goes off, and the sprinkler system opens up. For the rest of the game, line of sight is limited to 12\" everywhere on the table, and the whole floor is slick with water. The ramp and the stairwell become difficult. Long shots across the garage are over."
       }
     ],
     "victory": "See Verdict: victory points, with the Getaway Bag worth 2. The Crew scores the tape if it is destroyed in the blast. The game ends early if the Device goes off.",

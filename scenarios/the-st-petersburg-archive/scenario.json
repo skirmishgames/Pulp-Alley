@@ -12,7 +12,7 @@
       "Espionage",
       "Action"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "Severnaya is a smoking hole in the snow. One programmer who would not join Janus walked out of it: Natalya Simonova, who saw General Ourumov take the weapon and use it.\n\nBond and Natalya are under interrogation in the military archive, where the Defence Minister is finally starting to listen. Ourumov cannot afford that. He has soldiers on every stair and Janus guns at the back door.\n\nA shot rings out in the interview room. Now the only people who know the truth are being hunted through the stacks.",
     "hooks": [
       "You are MI6: get your witness, your proof and yourselves out.",
@@ -43,52 +43,62 @@
       {
         "kind": "major",
         "name": "Natalya's Testimony",
-        "text": "The statement that hangs Ourumov. Worth 3 victory points.\n\n**Peril:** The stacks are toppling one into the next like dominoes.\n**Challenge:** Reach the witness and keep her talking while bullets chew through the files.",
+        "text": "The statement that hangs Ourumov. Worth 3 victory points.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 18,
-        "card": 41
+        "card": 41,
+        "peril": "The stacks are toppling one into the next like dominoes.",
+        "challenge": "Get the whole account on tape while bullets chew through the files."
       },
       {
         "kind": "minor",
         "name": "Minister Mishkin",
-        "text": "The one official who might believe you, down but breathing. If MI6 holds him, Natalya's Testimony is worth 1 extra point to MI6. Worth 1 victory point.\n\n**Peril:** The man who shot him is still watching the door.\n**Challenge:** Stop the bleeding and get a signature on the arrest order.",
+        "text": "The one official who might believe you, down but breathing. If MI6 holds him, Natalya's Testimony is worth 1 extra point to MI6. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 7,
         "y": 30,
-        "card": 33
+        "card": 33,
+        "peril": "The man who shot him is still watching the door.",
+        "challenge": "Stop the bleeding and get a signature on the arrest order."
       },
       {
         "kind": "minor",
         "name": "The Armoury Locker",
-        "text": "Confiscated weapons and a familiar pistol. When claimed, its owner draws one Fortune card. Worth 1 victory point.\n\n**Peril:** A sentry dog has slipped its chain.\n**Challenge:** Break the lock quietly while boots ring on the stair.",
+        "text": "Confiscated weapons and a familiar pistol. When claimed, its owner draws one Fortune card. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 30,
         "y": 27,
-        "card": 10
+        "card": 10,
+        "peril": "A sentry dog has slipped its chain.",
+        "challenge": "Break the lock quietly while boots ring on the stair."
       },
       {
         "kind": "minor",
         "name": "The Camera Tapes",
-        "text": "What the security cameras saw. A side holding them may make its opponent discard one Fortune card, once. Worth 1 victory point.\n\n**Peril:** The tape room is filling with smoke from a burning stack.\n**Challenge:** Find the right reel out of hundreds and get it into your coat.",
+        "text": "What the security cameras saw. A side holding them may make its opponent discard one Fortune card, once. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 6,
-        "y": 12,
-        "card": 24
+        "y": 10,
+        "card": 24,
+        "peril": "The tape room is filling with smoke from a burning stack.",
+        "challenge": "Find the right reel out of hundreds and get it into your coat."
       },
       {
         "kind": "minor",
         "name": "The Window Rope",
-        "text": "A quick way down, and out. When claimed, its owner may immediately move that character up to 6\". Worth 1 victory point.\n\n**Peril:** The gallery rail is rotten and the drop is long.\n**Challenge:** Rig a line from the gallery and trust it with your weight.",
+        "text": "A quick way down, and out. When claimed, its owner may immediately move that character up to 6\". Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 30,
-        "y": 11,
-        "card": 43
+        "y": 10,
+        "card": 43,
+        "peril": "The gallery rail is rotten and the drop is long.",
+        "challenge": "Rig a line from the gallery and trust it with your weight."
       }
     ],
     "rules": [
@@ -98,7 +108,7 @@
       },
       {
         "name": "Twist: Tank in the Street",
-        "text": "End of Turn 3. A borrowed tank clips the outer wall. An 8\" square in the south-east corner becomes perilous, and the MI6 player draws one Fortune card."
+        "text": "End of Turn 3. A borrowed tank clips the outer wall. The east gallery becomes perilous, and the MI6 player draws one Fortune card."
       },
       {
         "name": "Campaign: Part 2 of 4",
@@ -184,7 +194,7 @@
           "w": 5,
           "h": 12,
           "x": 4,
-          "y": 18
+          "y": 16
         },
         {
           "shape": "rect",
@@ -193,7 +203,7 @@
           "w": 5,
           "h": 12,
           "x": 32,
-          "y": 18
+          "y": 16
         },
         {
           "shape": "rect",

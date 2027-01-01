@@ -13,7 +13,7 @@
       "Sci-Fi",
       "Action"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "Beneath the Statue of Liberty, in a laboratory the Council swore was closed twenty years ago, the Janus Project is running again. Rows of gestation vats glow across the floor, each holding a man grown from a single template. Janus was built to breed perfect Judges. Tonight it is breeding Rico, and every clone that climbs out of a vat will have his face, his hands and his idea of justice.\n\nRico is Dredd's brother, grown from the same template and sentenced once already for a massacre he still calls justice. He has the lab, Dr. Ilsa Hayden's science and an ABC Warrior with no off switch. Dredd, framed for murder and supposed to be in a prison colony, has Judge Hershey, a hacker who would rather be anywhere else, and one chance. If the clones hatch, the city has a new Council by morning.\n\nThe Judges come in through a flooded service tunnel at the bottom of the island. Rico watches them on the lab monitors and does not bother to sound an alarm. He walks to the master console and starts the hatching cycle early. The first vat drains with a hiss, and something inside it opens its eyes.",
     "hooks": [
       "You are the Judges: shut Janus down, smash the vats and prove who framed Dredd.",
@@ -44,9 +44,9 @@
       {
         "kind": "major",
         "name": "The Janus Master Console",
-        "text": "The control desk that runs every vat in the lab, keyed to Rico's DNA. While a character of the Judges' league holds it, no vat hatches: see Clone Cycle and the twist. Worth 3 victory points.\n\n**Peril:** Coolant lines have burst around the platform, and the floor is slick with gestation fluid that eats through boot leather.\n**Challenge:** Override Rico's DNA lock and wrestle the hatching cycle to a halt while the console counts down to the next birth.",
-        "peril": "",
-        "challenge": "",
+        "text": "The control desk that runs every vat in the lab, keyed to Rico's DNA. While a character of the Judges' league holds it, no vat hatches: see Clone Cycle and the twist. Worth 3 victory points.",
+        "peril": "Coolant lines have burst around the platform, and the floor is slick with gestation fluid that eats through boot leather.",
+        "challenge": "Override Rico's DNA lock and wrestle the hatching cycle to a halt while the console counts down to the next birth.",
         "tags": [],
         "reward": "",
         "x": 18,
@@ -56,9 +56,9 @@
       {
         "kind": "minor",
         "name": "The Janus Schematics",
-        "text": "The original plans for the project, sealed in the records station since the Council shut it down. A character holding them may smash a vat without encountering a peril. Worth 1 victory point.\n\n**Peril:** The records station sits behind a laser grid that flickers back to life every few seconds.\n**Challenge:** Pull the right file out of twenty years of sealed archives before the station purges itself.",
-        "peril": "",
-        "challenge": "",
+        "text": "The original plans for the project, sealed in the records station since the Council shut it down. A character holding them may smash a vat without encountering a peril. Worth 1 victory point.",
+        "peril": "The records station sits behind a laser grid that flickers back to life every few seconds.",
+        "challenge": "Pull the right file out of twenty years of sealed archives before the station purges itself.",
         "tags": [],
         "reward": "",
         "x": 29,
@@ -68,9 +68,9 @@
       {
         "kind": "minor",
         "name": "Technician Voss",
-        "text": "A lab technician who has fed the vats for Rico at gunpoint. While the Judges' league holds him, it chooses which vat hatches each turn, and no vat hatches at the end of the turn he was claimed. While the Janus Conspiracy holds him, two vats hatch each turn instead of one. Worth 1 victory point.\n\n**Peril:** Voss has locked himself in with the life-support pumps running at full pressure, and the seals are screaming.\n**Challenge:** Get the shaking technician to open the door and tell you which vats are closest to waking.",
-        "peril": "",
-        "challenge": "",
+        "text": "A lab technician who has fed the vats for Rico at gunpoint. While the Judges' league holds him, it chooses which vat hatches each turn, and no vat hatches at the end of the turn he was claimed. While the Janus Conspiracy holds him, two vats hatch each turn instead of one. Worth 1 victory point.",
+        "peril": "Voss has locked himself in with the life-support pumps running at full pressure, and the seals are screaming.",
+        "challenge": "Get the shaking technician to open the door and tell you which vats are closest to waking.",
         "tags": [],
         "reward": "",
         "x": 6.5,
@@ -80,9 +80,9 @@
       {
         "kind": "minor",
         "name": "The Dredd Sample",
-        "text": "The vial of Dredd's DNA that Rico used to frame his brother for murder. Proof of everything. Worth 2 victory points to the Judges' league, 1 to the Janus Conspiracy.\n\n**Peril:** The cold store's cryo vents fire without warning, and the frost burns as badly as fire.\n**Challenge:** Find the right vial among hundreds of identical samples before the cold store's seals give out.",
-        "peril": "",
-        "challenge": "",
+        "text": "A sealed sample of the template Rico shares with Dredd, the reason the DNA evidence named the wrong brother. Proof of everything. Worth 2 victory points to the Judges' league, 1 to the Janus Conspiracy.",
+        "peril": "The cold store's cryo vents fire without warning, and the frost burns as badly as fire.",
+        "challenge": "Find the right vial among hundreds of identical samples before the cold store's seals give out.",
         "tags": [],
         "reward": "",
         "x": 29.5,
@@ -92,9 +92,9 @@
       {
         "kind": "minor",
         "name": "The First Clone",
-        "text": "A finished clone standing in an open pod, awake but not yet thinking. While unclaimed, it wanders: at the end of each turn, move it 3\" in a random direction instead of the usual 1d8\", stopping at the table edge. A character holding it cannot run, because the clone walks at its own pace. Worth 1 victory point.\n\n**Peril:** The clone is stronger than any man in the room and does not yet understand that it can hurt people.\n**Challenge:** Take the clone by the hand and lead it away before it decides which of you is its brother.",
-        "peril": "",
-        "challenge": "",
+        "text": "A finished clone standing in an open pod, awake but not yet thinking. While unclaimed, it wanders: at the end of each turn, move it 3\" in a random direction instead of the usual 1d8\", stopping at the table edge. A character holding it cannot run, because the clone walks at its own pace. Worth 1 victory point.",
+        "peril": "The clone is stronger than any man in the room and does not yet understand that it can hurt people.",
+        "challenge": "Take the clone by the hand and lead it away before it decides which of you is its brother.",
         "tags": [
           "Wandering"
         ],

@@ -13,7 +13,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.2",
+    "version": "1.3",
     "background": "In Mega-City One a grudge between neighbours gets settled with rocket launchers. Pinewood Block and Haldane Block have hated each other for three generations, over parking, over noise, over a wedding nobody will talk about. Tonight it went past insults. A Justice Department armoury truck clipped a skywalk above the plaza between the two blocks and came down hard, its rear doors hanging open on a cargo of riot guns.\n\nEvery gang in the sector can see that truck from its windows. Pinewood's juves want the guns to finish the feud for good. Haldane's crew want them so Pinewood can't have them. In a three-player game, an outfit from across the sector has come to rob both. None of them cares about the law. All of them know it is coming, and whoever is holding the hardware when it lands goes to the iso-cubes for twenty years.\n\nThe plaza is already burning. Residents are throwing furniture off the balconies, a city servo-robot is staggering through the crossfire with a hacker hiding inside it, and the block chairman is bellowing orders through a megaphone that nobody obeys. Overhead, a siren is getting louder. The gangs pour out of the stairwells at once.",
     "hooks": [
       "You are Pinewood: take the guns and end the feud for good.",
@@ -26,7 +26,7 @@
     ],
     "deployment": {
       "preset": "corners",
-      "note": "Roll off, then each league deploys within 12\" of a different corner. In a two-player game take opposite corners. The Judges arrive at an empty corner: see The Law Arrives."
+      "note": "Roll off, then each league deploys within 12\" of a different corner. In a two-player game use the north-east and south-west corners. The Judges arrive at an empty corner: see The Law Arrives."
     },
     "turnLimit": "6",
     "turnNote": "",
@@ -45,54 +45,64 @@
       {
         "kind": "major",
         "name": "The Armoury Truck",
-        "text": "A crashed Justice Department truck at the centre of the plaza, its cargo of riot guns spilling across the road. Whoever drags the gun crates clear owns the sector by morning. Worth 3 victory points.\n\n**Peril:** The truck's fuel cell is cracked and venting, and every ricochet off the hull throws sparks toward it.\n**Challenge:** Haul the gun crates out of the twisted cargo bay while the truck's alarm screams for every Judge in the sector.",
+        "text": "A crashed Justice Department truck at the centre of the plaza, its cargo of riot guns spilling across the road. Whoever drags the gun crates clear owns the sector by morning. Worth 3 victory points.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 18,
-        "card": 47
+        "card": 47,
+        "peril": "The truck's fuel cell is cracked and venting, and every ricochet off the hull throws sparks toward it.",
+        "challenge": "Haul the gun crates out of the twisted cargo bay while the truck's alarm screams for every Judge in the sector."
       },
       {
         "kind": "minor",
         "name": "The Pirate Broadcast",
-        "text": "A hacked dish on a rooftop stall, patched into the Justice Department's own call system. Its holder fed Justice Central a fake call, so as far as the Judges know, that gang is the victim. While a league holds it, the Judges ignore that league's characters unless one of them holds the Armoury Truck. Worth 1 victory point.\n\n**Peril:** The dish stands on a sagging roof over a three-storey drop, and the whole stall groans in the wind.\n**Challenge:** Talk your way past the Judges' call screener in a calm, convincing voice while gunfire rattles behind you.",
+        "text": "A hacked dish on a rooftop stall, patched into the Justice Department's own call system. Its holder fed Justice Central a fake call, so as far as the Judges know, that gang is the victim. While a league holds it, the Judges ignore that league's characters unless one of them holds the Armoury Truck. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 28,
         "y": 10,
-        "card": 14
+        "card": 14,
+        "peril": "The dish stands on a sagging roof over a three-storey drop, and the whole stall groans in the wind.",
+        "challenge": "Talk your way past the Judges' call screener in a calm, convincing voice while gunfire rattles behind you."
       },
       {
         "kind": "minor",
         "name": "Fergie, Inside the Robot",
-        "text": "A freshly paroled hacker hiding inside a city servo-robot. While unclaimed, the robot wanders: at the end of each turn, roll 1d4 (1 north, 2 east, 3 south, 4 west) and move it 3\" that way, stopping at table edges and buildings. A league holding Fergie at the end of a turn draws one Fortune card, because he empties the block's credit machines for them. Worth 1 victory point.\n\n**Peril:** The robot's circuits are fried, and its hydraulic arm swings at anything that comes close.\n**Challenge:** Pry open the chest panel and persuade the terrified hacker inside that you are the lesser evil.",
+        "text": "A freshly paroled hacker hiding inside a city servo-robot. While unclaimed, the robot wanders: at the end of each turn, roll 1d4 (1 north, 2 east, 3 south, 4 west) and move it 3\" that way, stopping at table edges and buildings. A league holding Fergie at the end of a turn draws one Fortune card, because he empties the block's credit machines for them. Worth 1 victory point.",
         "tags": [
           "Wandering"
         ],
         "reward": "",
         "x": 9,
         "y": 26,
-        "card": 33
+        "card": 33,
+        "peril": "The robot's circuits are fried, and its hydraulic arm swings at anything that comes close.",
+        "challenge": "Pry open the chest panel and persuade the terrified hacker inside that you are the lesser evil."
       },
       {
         "kind": "minor",
         "name": "The Sugar Crate",
-        "text": "A smuggler's crate of illegal sugar, worth more on the street than the guns. Worth 2 victory points, but the Judges always go for this crate's holder first.\n\n**Peril:** The crate is wedged under a collapsed food stall, and the stall's owner is still guarding it with a cleaver.\n**Challenge:** Prise the crate free and hide the sugar before a Judge's scanner picks it up from across the plaza.",
+        "text": "A smuggler's crate of illegal sugar, worth more on the street than the guns. Worth 2 victory points, but the Judges always go for this crate's holder first.",
         "tags": [],
         "reward": "",
         "x": 9,
         "y": 10,
-        "card": 40
+        "card": 40,
+        "peril": "The crate is wedged under a collapsed food stall, and the stall's owner is still guarding it with a cleaver.",
+        "challenge": "Prise the crate free and hide the sugar before a Judge's scanner picks it up from across the plaza."
       },
       {
         "kind": "minor",
         "name": "The Chairman's Megaphone",
-        "text": "The block chairman's loud-hailer, the only voice the rioters might listen to. At the end of each turn, the league holding it may move the Residents' Mob up to 6\". Worth 1 victory point.\n\n**Peril:** The chairman is shouting from the roof of a burning car, and his residents are throwing bottles back.\n**Challenge:** Take the megaphone and convince a hundred furious residents that you are giving the orders now.",
+        "text": "The block chairman's loud-hailer, the only voice the rioters might listen to. At the end of each turn, the league holding it may move the Residents' Mob up to 6\". Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 27,
         "y": 26,
-        "card": 39
+        "card": 39,
+        "peril": "The chairman is shouting from the roof of a burning car, and his residents are throwing bottles back.",
+        "challenge": "Take the megaphone and convince a hundred furious residents that you are giving the orders now."
       }
     ],
     "rules": [

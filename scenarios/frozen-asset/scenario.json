@@ -43,52 +43,62 @@
       {
         "kind": "major",
         "name": "Dax Orrin, in Carbonite",
-        "text": "A man frozen mid-shout in a slab of carbonite, standing in the freeze pit at the centre of the platform. He is too heavy to run with until he thaws: see Dead Weight. Worth 3 victory points, or 5 on your team's landing pad.\n\n**Peril:** Coolant lines hiss white around the pit. One slip on the frosted grating and the cold takes your fingers before you feel it.\n**Challenge:** Unclamp the slab from its cradle and tip a ton of carbonite onto a repulsor sled without cracking the man inside.",
+        "text": "A man frozen mid-shout in a slab of carbonite, standing in the freeze pit at the centre of the platform. He is too heavy to run with until he thaws: see Dead Weight. Worth 3 victory points, or 5 on your team's landing pad.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 18,
-        "card": 38
+        "card": 38,
+        "peril": "Coolant lines hiss white around the pit. One slip on the frosted grating and the cold takes your fingers before you feel it.",
+        "challenge": "Unclamp the slab from its cradle and tip a ton of carbonite onto a repulsor sled without cracking the man inside."
       },
       {
         "kind": "minor",
         "name": "The Baron's Freeze Ledger",
-        "text": "A datapad listing who paid to have Dax frozen, and how much. Blackmail material for whoever goes home without him. Worth 2 victory points to a team that does not hold Dax at the end, 1 to a team that does.\n\n**Peril:** The vault door runs on a timer the Baron never switched off. It will slam shut whether you are clear or not.\n**Challenge:** Slice the datapad before it wipes itself. Three wrong codes and the only proof is scrap.",
+        "text": "A datapad listing who paid to have Dax frozen, and how much. Blackmail material for whoever goes home without him. Worth 2 victory points to a team that does not hold Dax at the end, 1 to a team that does.",
         "tags": [],
         "reward": "",
         "x": 7,
         "y": 14,
-        "card": 29
+        "card": 29,
+        "peril": "The vault door runs on a timer the Baron never switched off. It will slam shut whether you are clear or not.",
+        "challenge": "Slice the datapad before it wipes itself. Three wrong codes and the only proof is scrap."
       },
       {
         "kind": "minor",
         "name": "Foreman Grubb, the Ugnaught",
-        "text": "The lift foreman, who knows every gantry on Hollow Reach and will run the cargo lifts for whoever looks most dangerous. While held, only his team may ride the lifts: see Two Crews, One Contract. Worth 1 victory point.\n\n**Peril:** Grubb keeps a shock prod under the workbench and uses it first. Questions come after.\n**Challenge:** Convince him your crew is the one that pays, and the one that walks off this platform alive.",
+        "text": "The lift foreman, who knows every gantry on Hollow Reach and will run the cargo lifts for whoever looks most dangerous. While held, only his team may ride the lifts: see Two Crews, One Contract. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 11,
         "y": 23,
-        "card": 33
+        "card": 33,
+        "peril": "Grubb keeps a shock prod under the workbench and uses it first. Questions come after.",
+        "challenge": "Convince him your crew is the one that pays, and the one that walks off this platform alive."
       },
       {
         "kind": "minor",
         "name": "The Baron's Bribe Case",
-        "text": "Hard credits and promissory chits, packed for a quick getaway. The first time a character takes it, each player on the other team discards one Fortune card of their choice. Worth 1 victory point.\n\n**Peril:** The case is wired to a blaster in the desk drawer. Lift it wrong and the drawer fires.\n**Challenge:** Crack a two-key lock with one key, a vibro-knife and very steady hands.",
+        "text": "Hard credits and promissory chits, packed for a quick getaway. The first time a character takes it, each player on the other team discards one Fortune card of their choice. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 29,
         "y": 22,
-        "card": 19
+        "card": 19,
+        "peril": "The case is wired to a blaster in the desk drawer. Lift it wrong and the drawer fires.",
+        "challenge": "Crack a two-key lock with one key, a vibro-knife and very steady hands."
       },
       {
         "kind": "minor",
         "name": "The Thaw Controls",
-        "text": "The chamber's control booth, with the heating cycle half run. The team holding the Thaw Controls at the end of Turn 3 decides when the thaw comes: see the twist. Worth 1 victory point.\n\n**Peril:** Sparks rain from a cracked panel and the booth reeks of burnt wiring and Tibanna gas.\n**Challenge:** Read Ugnaught script fast enough to halt the thaw cycle, or kick it forward, before the panel shorts.",
+        "text": "The chamber's control booth, with the heating cycle half run. The team holding the Thaw Controls at the end of Turn 3 decides when the thaw comes: see the twist. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 25,
         "y": 13,
-        "card": 21
+        "card": 21,
+        "peril": "Sparks rain from a cracked panel and the booth reeks of burnt wiring and Tibanna gas.",
+        "challenge": "Read Ugnaught script fast enough to halt the thaw cycle, or kick it forward, before the panel shorts."
       }
     ],
     "rules": [

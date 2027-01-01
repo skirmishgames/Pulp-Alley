@@ -8,8 +8,8 @@
     "art": "art.jpg",
     "tagline": "He has a motorbike and a head start. You have a horse.",
     "setting": "",
-    "version": "1.2",
-    "background": "Washington on a bright afternoon. A shopping mall on one side of the park, a grand hotel on the other, and between them lawns, hedges, joggers and a mounted police patrol. Salim Abu Aziz, leader of the Crimson Jihad, has just walked out of a meeting that went very badly for the men he brought with him. Now he is on a motorbike, and he knows exactly where he is going: up.\n\nOmega Sector has chased Aziz for weeks, and this is the first time anyone has seen his face. Harry Tasker's team wants him in cuffs before he vanishes again. Aziz's own cell has orders to cover his escape, keep the hunters off him and leave nothing behind that points to the Florida Keys. Both sides are one wrong turn away from losing him in a city of a million people.\n\nThe fight in the mall restroom left two men down, a bag of guns on the wet tiles and a pager skidding across the floor. Aziz's bike is already bouncing down the steps into the park. The hotel's lobby doors stand wide open, the express elevator is running all the way to the rooftop pool, and nobody has told the horse what is about to happen.",
+    "version": "1.3",
+    "background": "Washington on a bright afternoon. A shopping mall on one side of the park, a grand hotel on the other, and between them lawns, hedges, joggers and a mounted police patrol. Salim Abu Aziz, leader of the Crimson Jihad, has just walked out of a meeting that went very badly for the men he brought with him. Now he is on a motorbike, and he knows exactly where he is going: up.\n\nOmega Sector has chased Aziz for weeks, and this is the first time anyone has seen his face. Harry Tasker's team wants him in cuffs before he vanishes again. Aziz's own cell has orders to cover his escape, keep the hunters off him and leave nothing behind that points to the Florida Keys. Both sides are one wrong turn away from losing him in a city of a million people.\n\nThe fight in the mall restroom left two men down and a bag of guns lying on the wet tiles. Aziz's bike is already bouncing down the steps into the park. The hotel's lobby doors stand wide open, the express elevator is running all the way to the rooftop pool, and nobody has told the horse what is about to happen.",
     "hooks": [
       "You are Omega Sector, and the man on the motorbike is the reason you have not slept in a month.",
       "You are Aziz's cell, and your only job today is to make sure he reaches the roof."
@@ -39,52 +39,62 @@
       {
         "kind": "major",
         "name": "Salim Abu Aziz",
-        "text": "The leader of the Crimson Jihad, gunning a motorbike across the park. See On the Run for how he moves and how he is carried.\n\n**Peril:** He is riding straight at you, engine screaming, with a pistol in his free hand.\n**Challenge:** Drag him off the bike and keep hold of him while he fights like a cornered cat.",
+        "text": "The leader of the Crimson Jihad, gunning a motorbike across the park. See On the Run for how he moves and how he is carried.",
         "tags": [],
         "reward": "",
         "x": 10,
         "y": 20,
-        "card": 2
+        "card": 2,
+        "peril": "He is riding straight at you, engine screaming, with a pistol in his free hand.",
+        "challenge": "Drag him off the bike and keep hold of him while he fights like a cornered cat."
       },
       {
         "kind": "minor",
         "name": "Aziz's Pager",
-        "text": "It fell out of his jacket in the restroom fight, and every message on it says where he is heading next. At the end of each turn, the league holding the Pager chooses how far Aziz moves, anything up to 6\", instead of the usual 6\".\n\n**Peril:** It skidded under the lawn sprinklers, and a park maintenance cart is reversing straight over the spot.\n**Challenge:** Snatch it up and read the last message before the battery dies.",
+        "text": "It fell out of his jacket as he tore across the lawn, and every message on it says where he is heading next. At the end of each turn, the league holding the Pager chooses how far Aziz moves, anything up to 6\", instead of the usual 6\".",
         "tags": [],
         "reward": "",
         "x": 12,
         "y": 29,
-        "card": 30
+        "card": 30,
+        "peril": "It skidded under the lawn sprinklers, and a park maintenance cart is reversing straight over the spot.",
+        "challenge": "Snatch it up and read the last message before the battery dies."
       },
       {
         "kind": "minor",
         "name": "The Mounted Officer",
-        "text": "A park police officer on a big bay horse, with no idea why a stranger with a gun is running at him. A character holding him has borrowed the horse: it may move up to 16\" instead of 12\", and On the Run does not limit its move while it holds Aziz.\n\n**Peril:** The horse is spooked by the gunfire and kicking at anyone who comes near.\n**Challenge:** Talk your way into the saddle, or simply take it, before he gets to his radio.",
+        "text": "A park police officer on a big bay horse, with no idea why a stranger with a gun is running at him. A character holding him has borrowed the horse: it may move up to 16\" instead of 12\", and On the Run does not limit its move while it holds Aziz.",
         "tags": [],
         "reward": "",
         "x": 20,
         "y": 26,
-        "card": 14
+        "card": 14,
+        "peril": "The horse is spooked by the gunfire and kicking at anyone who comes near.",
+        "challenge": "Talk your way into the saddle, or simply take it, before he gets to his radio."
       },
       {
         "kind": "minor",
         "name": "The Gym Bag",
-        "text": "Left on the restroom floor, full of compact automatic weapons. A character holding it may take this action: place the 3\" Burst (see Burst rules), whatever abilities its card has.\n\n**Peril:** The floor is flooded from a shattered basin, and live wiring hangs from a smashed hand dryer.\n**Challenge:** Haul the bag clear and check the guns are loaded before somebody comes back for it.",
+        "text": "Left on the restroom floor, full of compact automatic weapons. A character holding it may take this action: place the 3\" Burst (see Burst rules), whatever abilities its card has.",
         "tags": [],
         "reward": "",
         "x": 9,
         "y": 9,
-        "card": 40
+        "card": 40,
+        "peril": "The floor is flooded from a shattered basin, and live wiring hangs from a smashed hand dryer.",
+        "challenge": "Haul the bag clear and check the guns are loaded before somebody comes back for it."
       },
       {
         "kind": "minor",
         "name": "The Elevator Key",
-        "text": "The hotel's master key for the express elevator, on a ring behind the front desk. See the Twist: while a league holds it, enemy characters cannot ride the elevator.\n\n**Peril:** The lobby is full of screaming guests and a loaded luggage trolley is careering across the marble.\n**Challenge:** Vault the front desk and find the right key on a ring of dozens before the manager finds you.",
+        "text": "The hotel's master key for the express elevator, on a ring behind the front desk. See the Twist: while a league holds it, enemy characters cannot ride the elevator.",
         "tags": [],
         "reward": "",
         "x": 27,
         "y": 27,
-        "card": 32
+        "card": 32,
+        "peril": "The lobby is full of screaming guests and a loaded luggage trolley is careering across the marble.",
+        "challenge": "Vault the front desk and find the right key on a ring of dozens before the manager finds you."
       }
     ],
     "rules": [

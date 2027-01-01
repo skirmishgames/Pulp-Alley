@@ -12,7 +12,7 @@
       "Heist",
       "Action"
     ],
-    "version": "1.2",
+    "version": "1.3",
     "background": "Mid-morning under a freeway on the south side of Los Angeles. An armoured car takes the same service road at the same time every week, carrying, among other things, a packet of bearer bonds that belong to a money launderer named Roger Van Zant. Today a stolen tow truck is waiting at the end of the block with its engine running.\n\nThe crew have timed it to the second. They know how long dispatch takes to notice a silent truck, how long the nearest units need to get through traffic, and which way they are leaving. The only loose part is the new man they hired for the day, who talks too much and likes his gun too much. Across town, a Robbery-Homicide lieutenant is about to be handed the case of his year.\n\nThe tow truck hits broadside at speed. The armoured car goes over on its side, glass everywhere, the guards dazed and bleeding from the ears. A patrol car that happened to be two streets away swings toward the noise. The crew pull their masks down and start the clock.",
     "hooks": [
       "You are the Crew: take the bonds, leave the rest, and be gone before the street fills with cars.",
@@ -43,58 +43,68 @@
       {
         "kind": "major",
         "name": "The Bearer Bonds",
-        "text": "A flat packet of negotiable bonds in the back of the overturned car. The Crew scores 3 victory points for them only once carried off the table. The LAPD scores 3 if an LAPD character holds them at the end. They cannot be attempted in Turn 1 unless the attempting character's league holds the Spare Charge.\n\n**Peril:** The rear door is buckled and hanging by one hinge, with a guard's hand still on the other side of it.\n**Challenge:** Get through the door, find the one packet that matters among the sacks and leave the rest where they lie.",
+        "text": "A flat packet of negotiable bonds in the back of the overturned car. The Crew scores 3 victory points for them only once carried off the table. The LAPD scores 3 if an LAPD character holds them at the end.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 18,
-        "card": 40
+        "card": 40,
+        "peril": "The rear door is buckled and hanging by one hinge, with a guard's hand still on the other side of it.",
+        "challenge": "Get through the door, find the one packet that matters among the sacks and leave the rest where they lie."
       },
       {
         "kind": "minor",
         "name": "The Dispatch Radio",
-        "text": "A radio in the tow truck cab tuned to the police band. While a Crew character holds it, the rest of the LAPD arrive one turn later. When an LAPD character claims it, the LAPD player draws one Fortune card. Worth 1 victory point.\n\n**Peril:** The cab door is jammed against the wreck, and broken glass covers the only step up.\n**Challenge:** Pick the police traffic out of the noise and work out how close the nearest unit really is.",
+        "text": "A radio in the tow truck cab tuned to the police band. While a Crew character holds it, the rest of the LAPD arrive one turn later. When an LAPD character claims it, the LAPD player draws one Fortune card. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 12,
         "y": 17,
-        "card": 27
+        "card": 27,
+        "peril": "The cab door is jammed against the wreck, and broken glass covers the only step up.",
+        "challenge": "Pick the police traffic out of the noise and work out how close the nearest unit really is."
       },
       {
         "kind": "minor",
         "name": "The Man Under the Overpass",
-        "text": "A man who sleeps by the pillars and saw the whole thing. He heard one robber call another by a nickname. Worth 2 victory points to the LAPD, or 1 to the Crew.\n\n**Peril:** His dog is loose among the bedding and does not care who is carrying a rifle.\n**Challenge:** Get him to say what he heard, or get him far enough away that he never says it to anyone.",
+        "text": "A man who sleeps by the pillars and saw the whole thing. He heard one robber call another by a nickname. Worth 2 victory points to the LAPD, or 1 to the Crew.",
         "tags": [],
         "reward": "",
         "x": 24,
         "y": 6,
-        "card": 8
+        "card": 8,
+        "peril": "His dog is loose among the bedding and does not care who is carrying a rifle.",
+        "challenge": "Get him to say what he heard, or get him far enough away that he never says it to anyone."
       },
       {
         "kind": "minor",
         "name": "The Spare Charge",
-        "text": "A second shaped charge, set down by the diesel and nearly forgotten. It opens the Bearer Bonds to its holder's league in Turn 1. Worth 1 victory point.\n\n**Peril:** Diesel is still spreading across the asphalt toward a road flare somebody dropped.\n**Challenge:** Lift the charge clear and pull its wires without giving it a reason to go off.",
+        "text": "A second shaped charge, set down by the diesel and nearly forgotten. Its holder's league gains a +1 bonus on the Bearer Bonds challenge. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 26,
         "y": 26,
-        "card": 11
+        "card": 11,
+        "peril": "Diesel is still spreading across the asphalt toward a road flare somebody dropped.",
+        "challenge": "Lift the charge clear and pull its wires without giving it a reason to go off."
       },
       {
         "kind": "minor",
         "name": "The Ambulance Keys",
-        "text": "The crew's second vehicle, parked and waiting. While a Crew character holds the keys, Crew characters may also leave the table from the north edge. Worth 1 victory point.\n\n**Peril:** The back doors are open and loose equipment rolls out under anyone who gets close.\n**Challenge:** Find the keys where the last man left them and get the engine to catch first time.",
+        "text": "The crew's second vehicle, parked and waiting. While a Crew character holds the keys, Crew characters may also leave the table from the north edge. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 14,
         "y": 7,
-        "card": 17
+        "card": 17,
+        "peril": "The back doors are open and loose equipment rolls out under anyone who gets close.",
+        "challenge": "Find the keys where the last man left them and get the engine to catch first time."
       }
     ],
     "rules": [
       {
         "name": "Armoured Car Guards",
-        "text": "Two Guards are non-player characters with Level 1 Brawler Backup stats. They are dazed and do nothing in Turn 1. From Turn 2, at the end of each turn, each Guard never moves and, if not engaged, attacks the closest Crew character within 6\". A knocked-out Guard is removed. The LAPD treat them as friends."
+        "text": "Two Guards are non-player characters with Level 1 Brawler Backup stats. They are dazed and never move. At the end of each turn, each Guard that is not engaged attacks the closest Crew character within 6\". A knocked-out Guard is removed. The LAPD treat them as friends."
       },
       {
         "name": "Clear the Scene",

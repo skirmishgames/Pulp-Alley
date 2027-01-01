@@ -12,8 +12,8 @@
       "Action",
       "Crime"
     ],
-    "version": "1.2",
-    "background": "The New York Public Library after hours: green lamps, long oak tables and stacks that go back further than anyone has checked. In one of those stacks is a hollowed book, and in the book are a crucifix and a marker. They are the last favours John Wick has.\n\nWick broke the first rule of the Continental. In one hour he is excommunicado and fourteen million dollars richer for anyone who catches him. Some people have decided not to wait.\n\nThe tallest man anyone has ever seen closes his own book, stands up and keeps standing.",
+    "version": "1.3",
+    "background": "The New York Public Library after hours: green lamps, long oak tables and stacks that go back further than anyone has checked. In one of those stacks is a hollowed book, and in the book are a crucifix and a marker. They are the last favours John Wick has.\n\nWick broke the first rule of the Continental. In one hour he is excommunicado, with a fourteen million dollar price on his head. Some people have decided not to wait.\n\nThe tallest man anyone has ever seen closes his own book, stands up and keeps standing.",
     "hooks": [
       "Get the book and get out of the building.",
       "The hour is almost up. Be first in the queue."
@@ -43,52 +43,62 @@
       {
         "kind": "major",
         "name": "The Hollow Book",
-        "text": "Wick's last favours, filed where nobody reads. A Wick character may carry it off the south edge.\n\n**Peril:** The stack leans as you pull at the shelves, and it is very heavy.\n**Challenge:** Find the right spine among thousands before someone finds you.",
+        "text": "Wick's last favours, filed where nobody reads. Only Wick's Circle may claim it, and its holder may carry it off the south edge.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 8,
-        "card": 19
+        "card": 19,
+        "peril": "The stack leans as you pull at the shelves, and it is very heavy.",
+        "challenge": "Find the right spine among thousands before someone finds you."
       },
       {
         "kind": "minor",
         "name": "Ernest",
-        "text": "A giant with a contract and a quotation for every occasion. While unclaimed, at the end of each turn move him 4\" toward the Wick Leader, stopping in contact. While he is unclaimed and within 3\" of the Wick Leader, the Leader cannot run. A league that claims him has talked him into helping: its characters add one Fortune die to Brawl rolls.\n\n**Peril:** His reach is longer than you think, and he is already swinging.\n**Challenge:** Put him down, or persuade him that the price is not worth it.",
+        "text": "A giant with a contract and a quotation for every occasion. While unclaimed, at the end of each turn move him 4\" toward the Wick Leader, stopping in contact. While he is unclaimed and within 3\" of the Wick Leader, the Leader cannot move more than 6\". A league that claims him has talked him into helping: its characters add one Fortune die to Brawl rolls.",
         "tags": [],
         "reward": "",
         "x": 27,
         "y": 13,
-        "card": 2
+        "card": 2,
+        "peril": "His reach is longer than you think, and he is already swinging.",
+        "challenge": "Put him down, or persuade him that the price is not worth it."
       },
       {
         "kind": "minor",
         "name": "The Librarian",
-        "text": "She knows every shelf. While a league holds her, its characters add one Fortune die to attempts on the Hollow Book.\n\n**Peril:** She has a letter opener and strong views on noise.\n**Challenge:** Ask nicely, quickly and in the right order.",
+        "text": "She knows every shelf. While a league holds her, its characters add one Fortune die to attempts on the Hollow Book.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 20,
-        "card": 28
+        "card": 28,
+        "peril": "She has a letter opener and strong views on noise.",
+        "challenge": "Ask nicely, quickly and in the right order."
       },
       {
         "kind": "minor",
         "name": "The Antique Arms Case",
-        "text": "A display of old revolvers. The character holding it adds one Fortune die to Shoot rolls.\n\n**Peril:** The case is alarmed, and the alarm brings friends.\n**Challenge:** Build one working pistol out of the parts on show.",
+        "text": "A display of old revolvers. The character holding it adds one Fortune die to Shoot rolls.",
         "tags": [],
         "reward": "",
         "x": 8,
         "y": 13,
-        "card": 43
+        "card": 43,
+        "peril": "The case is alarmed, and the alarm brings friends.",
+        "challenge": "Build one working pistol out of the parts on show."
       },
       {
         "kind": "minor",
         "name": "The Cab Outside",
-        "text": "The character holding it may, once per game, move up to 24\" in one activation.\n\n**Peril:** The driver has seen the price on his phone.\n**Challenge:** Get in and convince him to take the coin instead.",
+        "text": "The character holding it may, once per game, move up to 24\" in one activation.",
         "tags": [],
         "reward": "",
         "x": 26,
         "y": 28,
-        "card": 33
+        "card": 33,
+        "peril": "The driver has seen the price on his phone.",
+        "challenge": "Get in and convince him to take the coin instead."
       }
     ],
     "rules": [

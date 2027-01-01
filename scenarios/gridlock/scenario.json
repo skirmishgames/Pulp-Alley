@@ -7,7 +7,7 @@
     "author": "Ivan and Claude",
     "tagline": "Four lanes of stalled cars, one garbage truck and nowhere to go.",
     "setting": "",
-    "version": "1.2",
+    "version": "1.3",
     "background": "Rush hour has turned the freeway under the overpass into a car park. Four lanes are locked solid for a mile in each direction, horns going, drivers out of their cars to see what the hold-up is. A city garbage truck sits stalled in the middle lane with its hopper full and its driver crouched behind the cab. Above, a news helicopter has already started to circle. Nobody down here is going anywhere fast, and that includes the money.\n\nMerrimen's Crew loaded the money into a stolen city garbage truck because nobody looks twice at one. Major Crimes picked the truck up on the freeway and now have it boxed in. Both sides think the only thing that matters out here is in that hopper. Neither has noticed the battered sedan idling on the off-ramp, or the two men in it who have not looked at the truck once.\n\nA tow truck blocks the last open lane and the jam closes completely. The crew bail out with rifles. Major Crimes come up the lanes on foot, badges on chains, using the stalled cars for cover. On the off-ramp the sedan's engine keeps running. Somewhere a driver screams, and the first shot echoes off the underside of the overpass.",
     "hooks": [
       "You are Merrimen's Crew: get the bags out of the truck and walk out of this jam.",
@@ -27,7 +27,7 @@
     "table": "3x3",
     "setup": {
       "terrain": "A jammed freeway on a 3' x 3' table, lanes running north to south. The overpass shadow crosses the table 12\" from the north edge. The garbage truck sits dead centre with stalled cars scattered across the lanes and a burning sedan south-east of the truck. The off-ramp runs along the east edge.",
-      "plotPoints": "Place the plot points as shown on the map: the Garbage Truck at the centre, the Driver at the truck's south end, the Dashboard Scanner at the north-west car, the Spilled Bag in the west lane and the Lane Splitter between the cars on the east side. Place the getaway sedan on the off-ramp, but not The Real Load: it appears at the Twist. The Real Load. Peril: the sedan's trunk is wired shut and the car is creeping down the ramp. Challenge: pop the trunk and haul out the real bags before the driver floors it.",
+      "plotPoints": "Place the plot points as shown on the map: the Garbage Truck at the centre, the Driver at the truck's south end, the Dashboard Scanner at the north-west car, the Spilled Bag in the west lane and the Lane Splitter between the cars on the east side. Place the getaway sedan on the off-ramp, but not The Real Load: it appears at the Twist.",
       "rewards": "Shuffle five random Reward cards."
     },
     "adventureDeck": {
@@ -38,52 +38,62 @@
       {
         "kind": "major",
         "name": "The Garbage Truck",
-        "text": "A city garbage truck with its hopper packed full and the money bagged somewhere under the trash. Both sides came for what is inside it. See the Twist: it may not be what it seems.\n\n**Peril:** The hopper hydraulics are still live and the compactor blade groans every time somebody climbs the side.\n**Challenge:** Dig through a tonne of rotting trash for the bags and heave them over the lip while rounds ping off the steel.",
+        "text": "A city garbage truck with its hopper packed full and the money bagged somewhere under the trash. Both sides came for what is inside it. See the Twist: it may not be what it seems.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 18,
-        "card": 3
+        "card": 3,
+        "peril": "The hopper hydraulics are still live and the compactor blade groans every time somebody climbs the side.",
+        "challenge": "Dig through a tonne of rotting trash for the bags and heave them over the lip while rounds ping off the steel."
       },
       {
         "kind": "minor",
         "name": "The Driver",
-        "text": "The truck's driver, flat on the asphalt behind the front wheel with his hands over his head. He still has the keys. When claimed, if the Garbage Truck is unclaimed, the claiming league may move it (plot point and truck model) up to 3\" in any direction along the lane.\n\n**Peril:** He is not alone under there: the cab door hangs open, the engine is ticking over and the parking brake is half off.\n**Challenge:** Drag him out by the collar and get him back behind the wheel, or take the keys and work out the gears yourself.",
+        "text": "The truck's driver, flat on the asphalt behind the front wheel with his hands over his head. He still has the keys. When claimed, if the Garbage Truck is unclaimed, the claiming league may move it (plot point and truck model) up to 3\" in any direction along the lane.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 25,
-        "card": 33
+        "card": 33,
+        "peril": "He is not alone under there: the cab door hangs open, the engine is ticking over and the parking brake is half off.",
+        "challenge": "Drag him out by the collar and get him back behind the wheel, or take the keys and work out the gears yourself."
       },
       {
         "kind": "minor",
         "name": "Dashboard Scanner",
-        "text": "A police scanner left running on a commuter's dashboard, calling out where every unit in the jam is moving. While a character holds it, Panic in the Lanes does not affect that character.\n\n**Peril:** The car's owner is still inside, frozen at the wheel, and the windshield has already taken a round.\n**Challenge:** Reach through the broken window and work the scanner loose while the owner panics and grabs your sleeve.",
+        "text": "A police scanner left running on a commuter's dashboard, calling out where every unit in the jam is moving. While a character holds it, Panic in the Lanes does not affect that character.",
         "tags": [],
         "reward": "",
         "x": 10,
         "y": 10,
-        "card": 23
+        "card": 23,
+        "peril": "The car's owner is still inside, frozen at the wheel, and the windshield has already taken a round.",
+        "challenge": "Reach through the broken window and work the scanner loose while the owner panics and grabs your sleeve."
       },
       {
         "kind": "minor",
         "name": "Spilled Bag",
-        "text": "One bag that split open when the truck braked, sitting in the west lane with bills blowing across the asphalt. Worth 2 victory points instead of 1 at the end of the game.\n\n**Peril:** The bag lies in an open lane with no cover for twenty feet and every rifle on the freeway has a clear line to it.\n**Challenge:** Stuff the loose bills back into the split bag and get it off the asphalt before the wind takes the rest.",
+        "text": "One bag that split open when the truck braked, sitting in the west lane with bills blowing across the asphalt. Worth 2 victory points instead of 1 at the end of the game.",
         "tags": [],
         "reward": "",
         "x": 12,
         "y": 21,
-        "card": 17
+        "card": 17,
+        "peril": "The bag lies in an open lane with no cover for twenty feet and every rifle on the freeway has a clear line to it.",
+        "challenge": "Stuff the loose bills back into the split bag and get it off the asphalt before the wind takes the rest."
       },
       {
         "kind": "minor",
         "name": "Lane Splitter",
-        "text": "A courier's motorbike dropped between two cars, engine still running. A character holding it may move up to 16\" instead of 12\".\n\n**Peril:** Petrol is pooling under the bike from a cracked tank, and the car beside it is smoking.\n**Challenge:** Haul the bike upright and kick it into gear before the courier comes back for it or the fuel catches.",
+        "text": "A courier's motorbike dropped between two cars, engine still running. A character holding it may move up to 16\" instead of 12\".",
         "tags": [],
         "reward": "",
         "x": 28,
         "y": 23,
-        "card": 11
+        "card": 11,
+        "peril": "Petrol is pooling under the bike from a cracked tank, and the car beside it is smoking.",
+        "challenge": "Haul the bike upright and kick it into gear before the courier comes back for it or the fuel catches."
       }
     ],
     "rules": [
@@ -97,7 +107,7 @@
       },
       {
         "name": "Twist: Shredded",
-        "text": "End of Turn 3. A bag tears open and it is full of shredded paper. The Garbage Truck is now worth 1 victory point. Place The Real Load, a major plot point worth 3, at the sedan, with two Inside Men beside it: non-player characters with Level 1 Brawler Backup stats who stay beside the sedan and move with it. From Turn 4, at the end of each turn, each one that is not engaged attacks the closest character from either league within 6\". A knocked-out Inside Man is removed. They leave if the sedan drives off. At the end of Turns 4 and 5, if it is unclaimed, move the sedan and the Real Load 6\" south. At the end of Turn 6, if it is still unclaimed, the sedan drives off and nobody scores it."
+        "text": "End of Turn 3. A bag tears open and it is full of shredded paper. The Garbage Truck is now worth 1 victory point. Place The Real Load, a major plot point worth 3, at the sedan, with two Inside Men beside it: non-player characters with Level 1 Brawler Backup stats who stay beside the sedan and move with it. From Turn 4, at the end of each turn, each one that is not engaged attacks the closest character from either league within 6\". A knocked-out Inside Man is removed. They leave if the sedan drives off. At the end of Turns 4 and 5, if it is unclaimed, move the sedan and the Real Load 6\" south. At the end of Turn 6, if it is still unclaimed, the sedan drives off and nobody scores it.\n\n**Peril:** The sedan's trunk is wired shut and the car is creeping down the ramp.\n\n**Challenge:** Pop the trunk and haul out the real bags before the driver floors it."
       },
       {
         "name": "Campaign: Part 4 of 4",

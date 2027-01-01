@@ -8,7 +8,7 @@
     "art": "art.jpg",
     "tagline": "She knows everything. And right now, she is somewhere on this ship.",
     "setting": "",
-    "version": "1.2",
+    "version": "1.3",
     "background": "The Vengeance runs a clean manifest: corporate freight, standard maintenance staff, and one high-priority container marked Bio Research Material, Restricted. Nobody outside three board members and the ship's captain knows that container is a reinforced cell, or that it holds Dr. Yara Solis, the senior research director who walked out of Helix Industries six weeks ago with a head full of other people's crimes and nowhere to put them. She was caught. Her testimony was sealed. The Vengeance was supposed to deliver her somewhere she would quietly stop being a problem.\n\nSomeone found out. Wren's Irregulars, a small professional crew who ask no questions and finish the job, cut through the maintenance airlock from a disguised salvage freighter running dark alongside. They have floor plans, a countdown, and a contact name: Chief Mechanic Dawes, a ship's hand who wants off the Vengeance more than he wants anything else. On the Bridge, Corporate Security Chief Harkov took the hull-breach alarm thirty seconds ago and already has his people moving.\n\nBoth teams are heading for the same place. The Brig sits off the main corridor spine past several bulkhead junctions, and the cell door needs a physical keycard last seen in the Captain's Cabin. The corridors are about to get very crowded. The ship's AI has already begun its lockdown sequence, and it does not care which side anybody is on.",
     "hooks": [
       "You are Wren's Irregulars, hired to get Dr. Yara Solis off the ship alive.",
@@ -20,16 +20,16 @@
     ],
     "deployment": {
       "preset": "sides",
-      "note": "Extraction (Wren's Irregulars) from the Engine Room edge. Security (Corporate Detail) from the Bridge edge."
+      "note": "Wren's Irregulars from the south edge, around the Engine Room. Corporate Security from the north edge, around the Bridge."
     },
     "turnLimit": "7",
     "turnNote": "",
     "rewards": "5 Reward cards and 1 Red Herring (see Set-up)",
     "table": "3x3",
     "setup": {
-      "terrain": "The starship Vengeance, built with Tenfold Dungeon: Starship Vengeance on a 3' x 3' mat. The Bridge and Engine Room sit at opposite edges with corridors forming a spine between them. The Brig is reached only through a side corridor. The Maintenance Corridor must touch both side edges: after turn 4 it is the only way off the ship.",
-      "plotPoints": "Place the plot points as shown on the map: the Brig Access Codes in the Captain's Cabin, Dawes in the Engine Room, the Arms Locker in the Maintenance Corridor, the Console on the Bridge, and Dr. Solis in the Brig.",
-      "rewards": "Shuffle the Red Herring spoiler into the five Reward cards. If you draw the Red Herring, the plot point is not passed: the manifest lied. Move that plot point 1d8\" in a random direction, then shuffle the Red Herring back into the Reward cards. Dr. Solis does not move while she is still in the cell."
+      "terrain": "Tenfold Dungeon: Starship Vengeance, 3x3 mat. The space between rooms is open deck. Bridge: North. Engine Room: South, with the cut airlock in its south wall. Corridor: The spine, flush between the Bridge and the Engine Room, with doors at both ends and both sides. Captain's Cabin: West. Maintenance Corridor: Below the cabin, its west door a hatch on the table edge. Brig: East. Engine Corridor: Above the Brig, its east door a hatch on the table edge. Clip on 16 doors as shown on the map. Four barriers on the deck block line of sight.",
+      "plotPoints": "Place the plot points as shown on the map: the Brig Access Codes in the Captain's Cabin, Dawes in the Engine Room, the Arms Locker in the Maintenance Corridor, the Console on the Bridge and Dr. Solis in the Brig.",
+      "rewards": "Shuffle the Red Herring spoiler into the five Reward cards. If you draw the Red Herring, the plot point is not passed: the manifest lied. Move that plot point 1d8\" in a random direction, stopping at walls, then shuffle the Red Herring back into the Reward cards. Dr. Solis does not move while she is still in the cell."
     },
     "adventureDeck": {
       "stack": "shuffled",
@@ -40,52 +40,62 @@
       {
         "kind": "major",
         "name": "Dr. Yara Solis",
-        "text": "The prisoner herself, locked inside the Brig tile. She cannot be claimed until a character holding the Brig Access Codes attempts her, or until Chief Mechanic Dawes cuts the door from Turn 4. The cell is physically sealed and nothing else opens it.\n\n**Peril:** A ceiling turret tracks anything that crosses the Brig's threshold. It does not care whose uniform you wear.\n**Challenge:** Get Solis out of the restraint frame and on her feet. She is sedated, suspicious and has no reason to trust you.",
+        "text": "The prisoner herself, locked inside the Brig. She cannot be claimed until a character holding the Brig Access Codes attempts her, or until Chief Mechanic Dawes cuts the door from Turn 4. The cell is physically sealed and nothing else opens it.",
         "tags": [],
         "reward": "",
-        "x": 29,
+        "x": 28.9,
         "y": 25,
-        "card": 43
+        "card": 43,
+        "peril": "A ceiling turret tracks anything that crosses the Brig's threshold. It does not care whose uniform you wear.",
+        "challenge": "Get Solis out of the restraint frame and on her feet. She is sedated, suspicious and has no reason to trust you."
       },
       {
         "kind": "minor",
         "name": "Brig Access Codes",
-        "text": "A physical keycard in the Captain's Cabin. Standard issue, no copies, and the fast way into Dr. Solis's cell. A character must hold this to attempt her at all before Turn 4.\n\n**Peril:** The cabin's emergency vents are cycling. Linger by the captain's desk and the air thins fast.\n**Challenge:** Open the captain's wall safe and fool its palm reader into accepting a hand it has never met.",
+        "text": "A physical keycard in the Captain's Cabin. Standard issue, no copies, and the fast way into Dr. Solis's cell. A character must hold this to attempt her at all before Turn 4.",
         "tags": [],
         "reward": "",
-        "x": 9,
-        "y": 12,
-        "card": 29
+        "x": 8.5,
+        "y": 15,
+        "card": 29,
+        "peril": "The cabin's emergency vents are cycling. Linger by the captain's desk and the air thins fast.",
+        "challenge": "Open the captain's wall safe and fool its palm reader into accepting a hand it has never met."
       },
       {
         "kind": "minor",
         "name": "Chief Mechanic Dawes",
-        "text": "An unaligned ship's technician hiding in the Engine Room, not picking sides, just desperate to get off the Vengeance. He is the slow way into the cell: a character holding Dawes may attempt Dr. Solis without the keycard, but not before Turn 4. Cutting a cell door takes time and makes noise.\n\n**Peril:** Dawes has crawled into a coolant junction. The pipes around him are scalding and spitting steam.\n**Challenge:** Convince him you are his ticket off this ship, then keep him moving once the shooting starts.",
+        "text": "An unaligned ship's technician hiding in the Engine Room, not picking sides, just desperate to get off the Vengeance. He is the slow way into the cell: a character holding Dawes may attempt Dr. Solis without the keycard, but not before Turn 4. Cutting a cell door takes time and makes noise.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 28,
-        "card": 10
+        "card": 10,
+        "peril": "Dawes has crawled into a coolant junction. The pipes around him are scalding and spitting steam.",
+        "challenge": "Convince him you are his ticket off this ship, then keep him moving once the shooting starts."
       },
       {
         "kind": "minor",
         "name": "Emergency Arms Locker",
-        "text": "A break-seal weapons cache in the Maintenance Corridor, personal defence weapons behind a foamed-in blast panel. The character who claims it draws two cards from the Reward stack instead of one and keeps either Reward card; the other goes back.\n\n**Peril:** The panel's release charges are old. Pull the wrong tab and they blow in your face.\n**Challenge:** Cut through the hardened foam and break the seals before the locker's alarm brings company.",
+        "text": "A break-seal weapons cache in the Maintenance Corridor, personal defence weapons behind a foamed-in blast panel. The character who claims it draws two cards from the Reward stack instead of one and keeps either Reward card; the other goes back.",
         "tags": [],
         "reward": "",
-        "x": 12,
-        "y": 19.5,
-        "card": 21
+        "x": 7.5,
+        "y": 21.5,
+        "card": 21,
+        "peril": "The panel's release charges are old. Pull the wrong tab and they blow in your face.",
+        "challenge": "Cut through the hardened foam and break the seals before the locker's alarm brings company."
       },
       {
         "kind": "minor",
         "name": "Bridge Override Console",
-        "text": "The ship's security management terminal, sitting on the Bridge in plain sight. The league holding it is pushing back against the AI and keeps the corridors passable for its own figures. See Alert Escalation.\n\n**Peril:** The AI has charged the deck plating around the console. Every step closer crackles.\n**Challenge:** Wrestle security control back from the AI line by line while it rewrites itself against you.",
+        "text": "The ship's security management terminal, sitting on the Bridge in plain sight. The league holding it is pushing back against the AI and keeps the corridors passable for its own figures. See Alert Escalation.",
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 9,
-        "card": 39
+        "y": 8,
+        "card": 39,
+        "peril": "The AI has charged the deck plating around the console. Every step closer crackles.",
+        "challenge": "Wrestle security control back from the AI line by line while it rewrites itself against you."
       }
     ],
     "rules": [
@@ -95,26 +105,30 @@
       },
       {
         "name": "Get Her Off The Ship",
-        "text": "The two leagues win differently. Wren's Irregulars win by claiming Dr. Solis and moving the character holding her off the table through their own deployment edge. Corporate Security wins if Dr. Solis is still aboard when the turn limit expires, whether that is because Security is holding her or because nobody managed to get her out. Security does not have to win the firefight. They only have to win the clock. Red Herring: the plot point is not passed. Move it 1d8\" in a random direction and shuffle the card back in."
+        "text": "The two leagues win differently. Wren's Irregulars win by claiming Dr. Solis and moving the character holding her off the table through their own deployment edge. Corporate Security wins if Dr. Solis is still aboard when the turn limit expires, whether that is because Security is holding her or because nobody managed to get her out. Security does not have to win the firefight. They only have to win the clock."
       },
       {
         "name": "Alert Escalation",
-        "text": "The ship's AI is hunting. All corridor tiles count as Difficult terrain during Turns 1 and 2. From Turn 3 onward every corridor tile becomes Perilous for every figure on the table. Exception: the league holding the Bridge Override Console keeps the corridors at Difficult for its own figures only, for as long as it holds the console."
+        "text": "The ship's AI is hunting. The Corridor, the Maintenance Corridor and the Engine Corridor are difficult areas during Turns 1 and 2. From Turn 3 they are perilous areas for every character. Exception: the league holding the Bridge Override Console treats the corridors as difficult, not perilous, for as long as it holds the console."
       },
       {
         "name": "Twist: Lockdown Complete",
-        "text": "End of Turn 4. The AI finishes its sequence and seals the maintenance airlock the Irregulars cut open. The Engine Room edge is closed for the rest of the game and no figure may leave the table that way. Wren's crew must now carry Dr. Solis out through either end of the Maintenance Corridor at the table's side edge instead. Security learns this at the same moment: each Security figure that is not engaged may immediately move up to 6\". The route Extraction has been counting on for four turns is simply gone."
+        "text": "End of Turn 4. The AI finishes its sequence and seals the airlock the Irregulars cut open. The south edge is closed for the rest of the game and nobody may leave the table that way. Wren's crew must now carry Dr. Solis out through one of the two hatches instead: the west door of the Maintenance Corridor or the east door of the Engine Corridor. Security learns this at the same moment: each Security character that is not engaged may immediately move up to 6\". The route the Irregulars have been counting on for four turns is gone."
+      },
+      {
+        "name": "Walls and Doors",
+        "text": "Room walls block line of sight and cannot be crossed. Rooms are entered or left only through their clip-on doors, marked on the map. All doors start open and can be seen through, and the cell is a locked frame inside the Brig, so characters may enter the room before it is opened. The two edge hatches are shut until Lockdown Complete. A corridor is 3.5\" wide: a character cannot move past an enemy inside one."
       }
     ],
     "victory": "See Get Her Off The Ship. The two leagues win in different ways.",
     "award": "",
-    "notes": "Security has the shorter walk to the Captain's Cabin and can sit on the keycard early, but that pulls figures off the Bridge Override Console and hands Extraction two cheap turns in the corridors. That pull is the best decision in the scenario. Announce Alert Escalation at the end of Turn 2. Telegraph Lockdown Complete in character: a klaxon, a status board going red, one turn of warning, then seal the edge. Extraction will have spent four turns treating the Engine Room as home, so watch the player's face when it stops being an exit.",
+    "notes": "The Captain's Cabin is a straight race: both leagues can reach the keycard on Turn 2. If Security wins it they can sit on it, but that pulls characters off the Bridge Override Console and hands the Irregulars easier corridors. That pull is the best decision in the scenario. Dawes starts next to the Irregulars and is their insurance, slow but sure. Announce Alert Escalation at the end of Turn 2. Telegraph Lockdown Complete in character at the end of Turn 3: a klaxon, a status board going red, then seal the edge a turn later. The Irregulars will have spent four turns treating the Engine Room as home, so watch the player's face when it stops being an exit.",
     "playtest": {
       "status": "needs",
       "feedback": 0,
       "focus": [
-        "Does Security sit on the keycard, and is that too strong?",
-        "Is the Lockdown on turn 4 a fair surprise with one turn of warning?",
+        "Is the race for the keycard on turn 2 even, and is sitting on it too strong?",
+        "After the Lockdown, can the Irregulars reach either hatch before turn 7?",
         "Are the corridors too punishing from turn 3?",
         "Adventure Deck: Is Dr. Solis's random card a fair surprise, or can a bad draw or the Red Herring decide the game?"
       ]
@@ -125,82 +139,244 @@
           "shape": "rect",
           "kind": "building",
           "label": "Bridge",
-          "w": 20,
-          "h": 9.5,
           "x": 18,
-          "y": 4.75
+          "y": 6.3,
+          "w": 14.57,
+          "h": 11.81
         },
         {
           "shape": "rect",
           "kind": "building",
           "label": "Engine Room",
-          "w": 20,
-          "h": 8.5,
           "x": 18,
-          "y": 31.75
+          "y": 29.7,
+          "w": 14.57,
+          "h": 11.81
         },
         {
           "shape": "rect",
-          "kind": "difficult",
+          "kind": "building",
           "label": "Corridor",
-          "w": 3,
-          "h": 9,
           "x": 18,
-          "y": 12
+          "y": 18,
+          "w": 3.54,
+          "h": 11.57
         },
         {
           "shape": "rect",
-          "kind": "difficult",
-          "label": "Maintenance corridor",
-          "w": 36,
-          "h": 3,
-          "x": 18,
-          "y": 19.5
-        },
-        {
-          "shape": "rect",
-          "kind": "difficult",
-          "label": "Corridor",
-          "w": 8,
-          "h": 3,
-          "x": 22,
-          "y": 26
-        },
-        {
-          "shape": "rect",
-          "kind": "difficult",
+          "kind": "building",
           "label": "Captain's Cabin",
-          "w": 8,
-          "h": 6,
-          "x": 9,
-          "y": 12
+          "x": 8.5,
+          "y": 15,
+          "w": 7.13,
+          "h": 4.45
         },
         {
           "shape": "rect",
-          "kind": "blocking",
-          "label": "Observation",
-          "w": 7,
-          "h": 5,
-          "x": 27,
-          "y": 11
+          "kind": "building",
+          "label": "Maintenance Corridor",
+          "x": 5.9,
+          "y": 21.5,
+          "w": 11.57,
+          "h": 3.54
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Engine Corridor",
+          "x": 30.1,
+          "y": 19,
+          "w": 11.57,
+          "h": 3.54
         },
         {
           "shape": "rect",
           "kind": "building",
           "label": "Brig",
-          "w": 6,
-          "h": 6,
-          "x": 29,
-          "y": 25
+          "x": 28.9,
+          "y": 25,
+          "w": 7.13,
+          "h": 4.45
         },
         {
           "shape": "rect",
-          "kind": "difficult",
-          "label": "Science Lab",
-          "w": 7,
-          "h": 5,
-          "x": 10,
-          "y": 27
+          "kind": "blocking",
+          "label": "Barrier",
+          "x": 30,
+          "y": 11,
+          "w": 4,
+          "h": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Barrier",
+          "x": 14.3,
+          "y": 20,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Barrier",
+          "x": 6,
+          "y": 29,
+          "w": 4,
+          "h": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Barrier",
+          "x": 22.3,
+          "y": 16,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 18,
+          "y": 12.2,
+          "w": 2.4,
+          "h": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 10.72,
+          "y": 7,
+          "w": 1,
+          "h": 2.4
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 25.28,
+          "y": 7,
+          "w": 1,
+          "h": 2.4
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 18,
+          "y": 23.8,
+          "w": 2.4,
+          "h": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 10.72,
+          "y": 28,
+          "w": 1,
+          "h": 2.4
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 18,
+          "y": 35.5,
+          "w": 3.5,
+          "h": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 16.23,
+          "y": 18,
+          "w": 1,
+          "h": 2.4
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 19.77,
+          "y": 18,
+          "w": 1,
+          "h": 2.4
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 8.5,
+          "y": 17.22,
+          "w": 2.4,
+          "h": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 11.68,
+          "y": 21.5,
+          "w": 1,
+          "h": 2.4
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 24.32,
+          "y": 19,
+          "w": 1,
+          "h": 2.4
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 30.1,
+          "y": 20.77,
+          "w": 2.4,
+          "h": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 28.9,
+          "y": 22.78,
+          "w": 2.4,
+          "h": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 32.46,
+          "y": 25,
+          "w": 1,
+          "h": 2.4
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 0.5,
+          "y": 21.5,
+          "w": 1,
+          "h": 2.4
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 35.5,
+          "y": 19,
+          "w": 1,
+          "h": 2.4
         }
       ],
       "extras": []
@@ -210,6 +386,7 @@
     "genres": [
       "Sci-Fi",
       "Espionage"
-    ]
+    ],
+    "terrainSet": "Tenfold Dungeon: Starship Vengeance"
   }
 }

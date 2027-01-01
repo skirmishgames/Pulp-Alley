@@ -43,52 +43,62 @@
       {
         "kind": "major",
         "name": "The Payoff Bag",
-        "text": "A gym bag on the hood of the meeting car, parked in the open in front of the screen. Worth 3 victory points.\n\n**Peril:** The car sits in open ground under the screen. From the dark behind it, a shotgun has had this spot covered for an hour.\n**Challenge:** Unzip the bag, check enough of it to know it's real, and drag it off the hood without ever standing up straight.",
+        "text": "A gym bag on the hood of the meeting car, parked in the open in front of the screen. Worth 3 victory points.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 17,
-        "card": 13
+        "card": 13,
+        "peril": "The car sits in open ground under the screen. From the dark behind it, a shotgun has had this spot covered for an hour.",
+        "challenge": "Unzip the bag, check enough of it to know it's real, and drag it off the hood without ever standing up straight."
       },
       {
         "kind": "minor",
         "name": "The Spotter's Walkie-Talkie",
-        "text": "Dropped beside an abandoned car by a shooter who moved in a hurry, still tuned to their channel. When it is claimed, the claiming player draws two Fortune cards. Worth 1 victory point.\n\n**Peril:** It crackles into life at the worst moment, and every head in the lot turns toward the sound.\n**Challenge:** Work out the call signs and who is where, before anyone notices the channel has gone quiet.",
+        "text": "Dropped beside an abandoned car by a shooter who moved in a hurry, still tuned to their channel. When it is claimed, the claiming player draws two Fortune cards. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 8,
         "y": 10,
-        "card": 30
+        "card": 30,
+        "peril": "It crackles into life at the worst moment, and every head in the lot turns toward the sound.",
+        "challenge": "Work out the call signs and who is where, before anyone notices the channel has gone quiet."
       },
       {
         "kind": "minor",
         "name": "Van Zant's Bagman",
-        "text": "The nervous accountant who drove the payoff car, now hiding behind the snack bar. Worth 2 victory points to the LAPD as a witness, or 1 to the Crew. If the Crew holds him at the end, the Crew also wins a tied game: he knows where Van Zant lives.\n\n**Peril:** He is crouched behind the snack-bar fryers with the gas still on and a lit cigarette shaking in his hand.\n**Challenge:** Drag him out by the collar and make him understand which side of this he wants to be on.",
+        "text": "The nervous accountant who drove the payoff car, now hiding behind the snack bar. Worth 2 victory points to the LAPD as a witness, or 1 to the Crew. If the Crew holds him at the end, the Crew also wins a tied game: he knows where Van Zant lives.",
         "tags": [],
         "reward": "",
         "x": 12,
         "y": 23,
-        "card": 8
+        "card": 8,
+        "peril": "He is crouched behind the snack-bar fryers with the gas still on and a lit cigarette shaking in his hand.",
+        "challenge": "Drag him out by the collar and make him understand which side of this he wants to be on."
       },
       {
         "kind": "minor",
         "name": "The Rifle in the Booth",
-        "text": "A scoped rifle stashed in the projection booth, which looks over the whole lot. Its holder adds one Fortune die to Shoot rolls. Worth 1 victory point.\n\n**Peril:** The booth stairs are rotten through, and the old projector hangs by one bolt over the doorway.\n**Challenge:** Clear the jam, chamber a round and find the lot through a scope fogged with dust.",
+        "text": "A scoped rifle stashed in the projection booth, which looks over the whole lot. Its holder adds one Fortune die to Shoot rolls. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 20,
         "y": 23,
-        "card": 43
+        "card": 43,
+        "peril": "The booth stairs are rotten through, and the old projector hangs by one bolt over the doorway.",
+        "challenge": "Clear the jam, chamber a round and find the lot through a scope fogged with dust."
       },
       {
         "kind": "minor",
         "name": "The Lot Lights",
-        "text": "The switch box at the foot of the screen. At the start of each turn, its holder's league chooses: lights on, and no character outside terrain may be hidden or hide this turn, or lights off, as normal. Worth 1 victory point.\n\n**Peril:** The box is wired to the screen's old transformer, buzzing and too hot to touch.\n**Challenge:** Find the right breaker in a row of unlabelled switches, by feel, in the dark.",
+        "text": "The switch box at the foot of the screen. At the start of each turn, its holder's league chooses: lights on, and no character outside terrain may be hidden or hide this turn, or lights off, as normal. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 8,
-        "card": 23
+        "card": 23,
+        "peril": "The box is wired to the screen's old transformer, buzzing and too hot to touch.",
+        "challenge": "Find the right breaker in a row of unlabelled switches, by feel, in the dark."
       }
     ],
     "rules": [

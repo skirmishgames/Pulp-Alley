@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.2",
+    "version": "1.3",
     "background": "The new exhibition at a Manhattan museum is a maze of mirrors, coloured light and recorded voices telling visitors to reflect on themselves. Tonight the galleries are full of black suits, and Santino D'Antonio is somewhere in the middle of them.\n\nSantino knows a simple rule: if he can reach the Continental, nobody can touch him there. All he has to do is walk out of the north doors. Ares, who speaks with her hands and fights with a knife, will buy him the time.\n\nThe narrator welcomes you to the installation. The lights turn red. A hundred John Wicks raise their pistols.",
     "hooks": [
       "He does not get to sanctuary.",
@@ -31,7 +31,7 @@
     "rewards": "5 random Reward cards",
     "table": "3x3",
     "setup": {
-      "terrain": "A mirror gallery on a 3' x 3' table. Eight mirror walls (block line of sight) form a staggered maze across the middle. The lit plinths (obscuring) sit between them and the reflecting pool (difficult) is central. The North Doors plot point is the Camorra's goal; claiming it is enough, nobody has to leave the table.",
+      "terrain": "A mirror gallery on a 3' x 3' table. Eight mirror walls (block line of sight and cannot be crossed) form a staggered maze across the middle. The lit plinths (obscuring) sit between them and the reflecting pool (difficult) is central. The North Doors plot point is the Camorra's goal; claiming it is enough, nobody has to leave the table.",
       "plotPoints": "Place all five plot points openly, as shown on the map.",
       "rewards": ""
     },
@@ -43,52 +43,62 @@
       {
         "kind": "major",
         "name": "The North Doors",
-        "text": "The way to sanctuary. Only the Camorra Leader may claim them, from Turn 3.\n\n**Peril:** The last gallery is long, bright and offers nowhere to stand unseen.\n**Challenge:** Force the fire bar and get through before the alarm seals them.",
+        "text": "The way to sanctuary. Only the Camorra Leader may claim them, from Turn 3.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 7,
-        "card": 11
+        "card": 11,
+        "peril": "The last gallery is long, bright and offers nowhere to stand unseen.",
+        "challenge": "Force the fire bar and get through before the alarm seals them."
       },
       {
         "kind": "minor",
         "name": "The Control Room",
-        "text": "Lights and mirrors answer to this desk. The league holding it may move one mirror wall up to 4\" at the start of each turn, never onto a character.\n\n**Peril:** The guard has barricaded himself in and shoots at shadows.\n**Challenge:** Work the desk until the maze does what you want.",
+        "text": "Lights and mirrors answer to this desk. The league holding it may move one mirror wall up to 4\" at the start of each turn, never onto a character.",
         "tags": [],
         "reward": "",
         "x": 8,
         "y": 19,
-        "card": 21
+        "card": 21,
+        "peril": "The guard has barricaded himself in and shoots at shadows.",
+        "challenge": "Work the desk until the maze does what you want."
       },
       {
         "kind": "minor",
         "name": "The Contract Phone",
-        "text": "Santino's line to the contract on Wick. Worth it at game end: see Sanctuary.\n\n**Peril:** It sits in a lit case with pressure plates on every side.\n**Challenge:** Lift it out without setting the case screaming.",
+        "text": "Santino's line to the contract on Wick. Worth it at game end: see Sanctuary.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 18,
-        "card": 19
+        "card": 19,
+        "peril": "It sits in a lit case with pressure plates on every side.",
+        "challenge": "Lift it out without setting the case screaming."
       },
       {
         "kind": "minor",
         "name": "The Blade",
-        "text": "A long knife from an exhibit case. The character holding it adds one Fortune die to Brawl rolls.\n\n**Peril:** Broken glass carpets the floor around the case.\n**Challenge:** Draw it clean and get your guard up.",
+        "text": "A long knife from an exhibit case. The character holding it adds one Fortune die to Brawl rolls.",
         "tags": [],
         "reward": "",
         "x": 28,
         "y": 22,
-        "card": 17
+        "card": 17,
+        "peril": "Broken glass carpets the floor around the case.",
+        "challenge": "Draw it clean and get your guard up."
       },
       {
         "kind": "minor",
         "name": "The Narrator's Booth",
-        "text": "The recorded voice, live. When a league claims it, that league draws two Fortune cards.\n\n**Peril:** The speakers are deafening, and you cannot hear who is behind you.\n**Challenge:** Cut the recording and put your own voice out to confuse the other side.",
+        "text": "The recorded voice, live. When a league claims it, that league draws two Fortune cards.",
         "tags": [],
         "reward": "",
         "x": 10,
         "y": 27,
-        "card": 39
+        "card": 39,
+        "peril": "The speakers are deafening, and you cannot hear who is behind you.",
+        "challenge": "Cut the recording and put your own voice out to confuse the other side."
       }
     ],
     "rules": [
@@ -98,7 +108,7 @@
       },
       {
         "name": "Sanctuary",
-        "text": "The Camorra win the moment their Leader claims the North Doors. Wick's Circle wins the moment the Camorra Leader is knocked out. If Turn 6 ends and neither has happened, the league holding the Contract Phone wins. If nobody holds it, the Camorra win."
+        "text": "The Camorra win the moment their Leader claims the North Doors. Wick's Circle wins the moment the Camorra Leader is knocked out. If Turn 6 ends and neither has happened, Wick's Circle wins if it holds the Contract Phone. Otherwise the game is a draw."
       },
       {
         "name": "Twist: The Lights Change",

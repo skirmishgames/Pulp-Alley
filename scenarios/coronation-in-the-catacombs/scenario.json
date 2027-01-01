@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.2",
+    "version": "1.3",
     "background": "Under the ruins of old Rome, Gianna D'Antonio is taking her family's seat at the High Table. There is a band, a crowd, a private bathing chamber and, winding under all of it, miles of tunnels that have not seen daylight in two thousand years.\n\nSantino D'Antonio holds John Wick's blood marker, and he has called it in: his sister must not keep the seat. Wick has no choice about the job. Gianna's bodyguard Cassian has no intention of letting anyone near her.\n\nThe tailor has delivered the suit, the sommelier has delivered the weapons, and they are waiting in the dark where Wick asked for them. The music starts.",
     "hooks": [
       "Honour the marker. Then get out of Rome alive.",
@@ -43,58 +43,68 @@
       {
         "kind": "major",
         "name": "Gianna D'Antonio",
-        "text": "Alone in her chamber. Only Wick's Circle may claim her. The character that claims her is the Marked Man: see Get Out of Rome.\n\n**Peril:** Her guards stand in the doorway, and the floor is wet marble.\n**Challenge:** Get the door shut behind you and finish what the marker demands.",
+        "text": "Alone in her chamber. Only Wick's Circle may claim her. The character that claims her is the Marked Man: see Get Out of Rome.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 7,
-        "card": 39
+        "card": 39,
+        "peril": "Her guards stand in the doorway, and the floor is wet marble.",
+        "challenge": "Get the door shut behind you and finish what the marker demands."
       },
       {
         "kind": "minor",
         "name": "The Sommelier's Stash",
-        "text": "Weapons laid down in the dark. The character holding it adds one Fortune die to Shoot rolls.\n\n**Peril:** The alcove is rigged by a man who expects the wrong visitor.\n**Challenge:** Find the case by touch and load before the light reaches you.",
+        "text": "Weapons laid down in the dark. The character holding it adds one Fortune die to Shoot rolls.",
         "tags": [],
         "reward": "",
         "x": 8,
         "y": 26,
-        "card": 19
+        "card": 19,
+        "peril": "The alcove is rigged by a man who expects the wrong visitor.",
+        "challenge": "Find the case by touch and load before the light reaches you."
       },
       {
         "kind": "minor",
         "name": "The Tailored Suit",
-        "text": "A jacket lined to stop bullets. The character holding it adds one Fortune die to Health checks.\n\n**Peril:** The fitting room is full of guests who carry guns under their silk.\n**Challenge:** Get the jacket on and button it while the room turns on you.",
+        "text": "A jacket lined to stop bullets. The character holding it adds one Fortune die to Health checks.",
         "tags": [],
         "reward": "",
         "x": 28,
         "y": 26,
-        "card": 43
+        "card": 43,
+        "peril": "The fitting room is full of guests who carry guns under their silk.",
+        "challenge": "Get the jacket on and button it while the room turns on you."
       },
       {
         "kind": "minor",
         "name": "The Tunnel Map",
-        "text": "Every passage under the party. While a league holds it, when one of its characters ends a move inside a tunnel run, it may immediately be placed in the other run, the same distance from the north edge and not in contact with an enemy.\n\n**Peril:** The ceiling is coming down a handful at a time.\n**Challenge:** Read the old markings and work out which passage still goes through.",
+        "text": "Every passage under the party. While a league holds it, when one of its characters ends a move inside a tunnel run, it may immediately be placed in the other run, the same distance from the north edge and not in contact with an enemy.",
         "tags": [],
         "reward": "",
         "x": 9,
         "y": 13,
-        "card": 26
+        "card": 26,
+        "peril": "The ceiling is coming down a handful at a time.",
+        "challenge": "Read the old markings and work out which passage still goes through."
       },
       {
         "kind": "minor",
         "name": "The Band",
-        "text": "When a league claims it, that league draws two Fortune cards.\n\n**Peril:** The stage is high, lit and in everyone's view.\n**Challenge:** Make the music loud enough to cover whatever comes next.",
+        "text": "When a league claims it, that league draws two Fortune cards.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 19,
-        "card": 15
+        "card": 15,
+        "peril": "The stage is high, lit and in everyone's view.",
+        "challenge": "Make the music loud enough to cover whatever comes next."
       }
     ],
     "rules": [
       {
         "name": "Get Out of Rome",
-        "text": "The Marked Man escapes by ending a move touching the south edge. Wick's Circle scores 2 victory points for claiming Gianna and 3 more if the Marked Man escapes. The Camorra score 3 if Gianna is never claimed, or 3 if the Marked Man is knocked out before escaping."
+        "text": "The Marked Man escapes by ending a move touching the south edge. Wick's Circle scores 2 victory points for claiming Gianna and 3 more if the Marked Man escapes. The Camorra score 3 if Gianna is never claimed or the Marked Man is knocked out before escaping, or 2 if the Marked Man is still on the table when Turn 6 ends."
       },
       {
         "name": "Family Business",

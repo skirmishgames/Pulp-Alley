@@ -13,7 +13,7 @@
       "Crime",
       "Sci-Fi"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "The bridge stretches into the dark, littered with wrecks. Somewhere at the far end is a wall, a winch and a way out.\n\nThe President is alive. The tape is in one piece. Brain thinks he remembers where the mines are.\n\nThen chandeliers appear in the rear window.",
     "hooks": [
       "You are Snake: get the President to the wall.",
@@ -109,7 +109,7 @@
       },
       {
         "name": "Over the Wall",
-        "text": "From Turn 3, the President's carrier may move off the north side if Snake's league holds the Winch. A character carrying the President moves no more than 8\" per activation."
+        "text": "From Turn 3, the President's carrier may move off the north side if Snake's league holds the Winch. A character carrying the President, or a vehicle with him aboard, moves no more than 8\" per activation."
       },
       {
         "name": "Run Them Down",
@@ -120,7 +120,7 @@
         "text": "The Part 3 winner draws one extra Fortune card on turn 1. The winner of this game takes the campaign. Playing standalone, ignore this rule."
       }
     ],
-    "victory": "If the President goes over the wall, Snake's side scores 5. Otherwise whoever holds him at the end of Turn 6 scores 5 (the Duke scores 5 if nobody does). 2 for the Tape and 1 for each other minor held or carried off. Most victory points wins.",
+    "victory": "If the President goes over the wall, Snake's side scores 5. Otherwise whoever holds him at the end of Turn 6 scores 5 (the Duke scores 5 if nobody does). 2 for the Tape and 1 for each other minor held or carried off. Most victory points wins. On a tie, the side that scored the President wins.",
     "award": "",
     "notes": "Snake's side has a long way to go and must stop for the Winch. The Duke should use the Cadillac to get between the carrier and the wall.",
     "playtest": {

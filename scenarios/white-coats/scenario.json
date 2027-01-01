@@ -12,7 +12,7 @@
       "Espionage",
       "Action"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "The Institute sits on a shelf of rock above the tree line, two hours from the nearest road and eleven minutes from the nearest cable car. Its brochure promises rest, clean air and complete discretion. Its patients arrive with famous names and leave with new faces, and its bills are paid by a company that does not exist.\n\nOne of those patients is a bookkeeper. For nineteen years he carried SPECTRE's accounts in his head, because Ernst Stavro Blofeld does not care for paper. Then he tried to defect. Now he is Patient Nine, and every morning a man in a white coat removes a little more of what he knows. London wants him while there is still something left to ask about.\n\nTwo teams went up on separate cars with separate cover stories. At noon the clinic switched the cable car off, and half of the staff stopped answering to the names on their badges. The other half really are doctors. You have until the next car to find the bookkeeper, and Blofeld is somewhere in the building doing his rounds.",
     "hooks": [
       "You are two teams working as one party. Get Patient Nine and enough evidence to sink the Institute, and do not let Blofeld leave with one of your own.",
@@ -134,7 +134,7 @@
     ],
     "victory": "Hold Patient Nine and score 5 or more victory points as a party, or 4 or more when playing solo. See Checking Out.",
     "award": "",
-    "notes": "Say the buddy rule out loud before you start: Blofeld only takes somebody who has been left alone. A friend standing within 3\" is enough to stop him, so pairs are safer than a wide sweep, and a wide sweep is the only way to reach five plot points in time. That is the scenario. The Cable Car Key is the insurance policy. It sits in the far corner beside his way out, and it takes the sting out of a capture late in the game. Suggested leagues from the James Bond set: James Bond, Felix Leiter and Vesper Lynd for one player, and Alec Trevelyan as 006, back when he was still on our side, with Wai Lin and Jack Wade for the other. Use SPECTRE Agents models for the Orderlies.",
+    "notes": "Say the buddy rule out loud before you start: Blofeld only takes somebody who has been left alone. A friend standing within 3\" is enough to stop him, so pairs are safer than a wide sweep, and a wide sweep is the quickest way to more plot points. That is the scenario. The Cable Car Key is the insurance policy. It sits in the far corner beside his way out, and it takes the sting out of a capture late in the game. Suggested leagues from the James Bond set: James Bond, Felix Leiter and Vesper Lynd for one player, and Alec Trevelyan as 006, back when he was still on our side, with Wai Lin and Jack Wade for the other. Use SPECTRE Agents models for the Orderlies.",
     "playtest": {
       "status": "needs",
       "feedback": 0,

@@ -13,7 +13,7 @@
       "Jungle",
       "Action"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "The colonists built their relay inside the old temple, because the walls were already there. It should have died with them. Instead the mast is lit from top to bottom and warm to the touch, and somebody has swept the steps. This is what brought the Long Shadow down. It was never a distress call. It is an invitation, and it has gone out every nine seconds for forty years.\n\nThe Rescue want it switched off before another ship follows it in. The Claim have worked out what a navy would pay for a transmitter that nothing can jam. Both plans begin the same way: somebody has to walk up to the mast and pull out the core. Beside it stands a machine twice the height of a man, with moss on its shoulders and its head bowed.\n\nThe storm has passed. The guns work again. Everyone here knows by now what happens to people who fire them.",
     "hooks": [
       "You are the Rescue: shut it down and bring the core out, so nobody else follows it in.",
@@ -44,9 +44,9 @@
       {
         "kind": "major",
         "name": "The Relay Core",
-        "text": "The part that has been calling for forty years, about the size of a car battery. Worth 3 victory points, or 5 if its holder has left the table with it. Attempting it wakes the Sentinel.\n\n**Peril:** The deck around the mast is carrying more current than it was ever built for.\n**Challenge:** Shut down a machine that does not want to be shut down, one breaker at a time, with your hair standing up.",
-        "peril": "",
-        "challenge": "",
+        "text": "The part that has been calling for forty years, about the size of a car battery. Worth 3 victory points, or 5 if its holder has left the table with it. Attempting it wakes the Sentinel.",
+        "peril": "The deck around the mast is carrying more current than it was ever built for.",
+        "challenge": "Shut down a machine that does not want to be shut down, one breaker at a time, with your hair standing up.",
         "card": 38,
         "tags": [],
         "reward": "",
@@ -56,9 +56,9 @@
       {
         "kind": "minor",
         "name": "The Star Chart",
-        "text": "The list of everyone the relay has been calling, and one line of reply. Worth 2 victory points.\n\n**Peril:** The chart is cut into the floor and glowing, and the stones are hot enough to smoke.\n**Challenge:** Copy the reply before the relay notices you reading it.",
-        "peril": "",
-        "challenge": "",
+        "text": "The list of everyone the relay has been calling, and one line of reply. Worth 2 victory points.",
+        "peril": "The chart is cut into the floor and glowing, and the stones are hot enough to smoke.",
+        "challenge": "Copy the reply before the relay notices you reading it.",
         "card": 31,
         "tags": [],
         "reward": "",
@@ -68,9 +68,9 @@
       {
         "kind": "minor",
         "name": "The Caretaker",
-        "text": "The last colonist. He has kept the relay running since he was nine and nobody ever told him to stop. Once per turn, one character of the league holding him may ignore a peril from perilous terrain. Worth 1 victory point.\n\n**Peril:** He has rigged the approach with cans, wire and something that used to be a mining charge.\n**Challenge:** Tell him the colony is gone, gently, and get him to show you the safe way in.",
-        "peril": "",
-        "challenge": "",
+        "text": "The last colonist. He has kept the relay running since he was nine and nobody ever told him to stop. Once per turn, one character of the league holding him may ignore a peril from perilous terrain. Worth 1 victory point.",
+        "peril": "He has rigged the approach with cans, wire and something that used to be a mining charge.",
+        "challenge": "Tell him the colony is gone, gently, and get him to show you the safe way in.",
         "card": 28,
         "tags": [],
         "reward": "",
@@ -80,9 +80,9 @@
       {
         "kind": "minor",
         "name": "The Signal Crystals",
-        "text": "Relay spares, humming in their crate. Once per game, before the Sentinel activates, the holder may throw one: place a marker within 12\". This turn the Sentinel moves toward the marker and attacks nobody. Worth 1 victory point.\n\n**Peril:** Two of them have cracked and they are singing to each other. The pitch is rising.\n**Challenge:** Pack them apart, keep them level and do not hum along.",
-        "peril": "",
-        "challenge": "",
+        "text": "Relay spares, humming in their crate. Once per game, before the Sentinel activates, the holder may throw one: place a marker within 12\". This turn the Sentinel moves toward the marker and attacks nobody. Worth 1 victory point.",
+        "peril": "Two of them have cracked and they are singing to each other. The pitch is rising.",
+        "challenge": "Pack them apart, keep them level and do not hum along.",
         "card": 40,
         "tags": [],
         "reward": "",
@@ -92,9 +92,9 @@
       {
         "kind": "minor",
         "name": "The Tuning Key",
-        "text": "The tool the builders used. While your league holds it, your attempts on the Relay Core add one Fortune die. Before the Sentinel activates, you may also discard one Fortune card to hold it still for that turn. Worth 1 victory point.\n\n**Peril:** Vines have grown over the rack it hangs on, and one of them is not a vine.\n**Challenge:** Lift the key clear without disturbing what is coiled round it.",
-        "peril": "",
-        "challenge": "",
+        "text": "The tool the builders used. While your league holds it, your attempts on the Relay Core add one Fortune die. Before the Sentinel activates, you may also discard one Fortune card to hold it still for that turn. Worth 1 victory point.",
+        "peril": "Vines have grown over the rack it hangs on, and one of them is not a vine.",
+        "challenge": "Lift the key clear without disturbing what is coiled round it.",
         "card": 21,
         "tags": [],
         "reward": "",
@@ -117,7 +117,7 @@
       },
       {
         "name": "Campaign: Part 3 of 3",
-        "text": "The league that won Whiteout chooses its corner and deploys within 12\" of it. The other league deploys within 6\" of the other corner. After a draw, roll off for the corner and both deploy within 12\". The winner of this game scores 2 campaign points. Most campaign points wins No Signal. On a tie, the player who held more plot points at the end of all three parts combined wins. Playing standalone, treat it as a draw in Whiteout."
+        "text": "The league that won Whiteout chooses its corner and deploys within 12\" of it. The other league deploys within 6\" of the other corner. After a draw, roll off for the corner and both deploy within 12\". The winner of this game scores 2 campaign points. Most campaign points wins No Signal. On a tie, the player who held more plot points at the end of all three parts combined wins. If that is level too, the campaign is a draw. Playing standalone, treat it as a draw in Whiteout."
       },
       {
         "name": "Walls and Doors",

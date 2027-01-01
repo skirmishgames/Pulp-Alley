@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.2",
+    "version": "1.3",
     "background": "Santino has repaid the favour by putting a seven million dollar contract on John Wick. Every phone in Manhattan's underworld buzzes at once. The violinist, the man with the broom and the woman with the pram all turn out to be working tonight.\n\nWick needs to get underground and across town, where a king who rules from the rooftops might still help him. Santino's people and a very angry bodyguard need to stop him before the doors close.\n\nThe station is packed with commuters who see nothing. The board says the next train is two minutes out.",
     "hooks": [
       "Get on the train. Every face in the station wants to be paid.",
@@ -31,7 +31,7 @@
     "rewards": "5 random Reward cards",
     "table": "3x3",
     "setup": {
-      "terrain": "A subway station on a 3' x 3' table. The track and train (difficult) run along the north edge with the platform below it. Kiosks and stairwells (block line of sight) break up the concourse, commuter crowds (obscuring) stand in two knots and turnstiles (difficult) cross the south.",
+      "terrain": "A subway station on a 3' x 3' table. The track and train (difficult) run along the north edge with the platform below it. Two stairwells (block line of sight) break up the concourse, commuter crowds (obscuring) stand in two knots and turnstiles (difficult) cross the south.",
       "plotPoints": "Place all five plot points openly, as shown on the map.",
       "rewards": ""
     },
@@ -43,52 +43,62 @@
       {
         "kind": "major",
         "name": "The Train Doors",
-        "text": "Only the Wick Leader may claim them, and only in Turn 4 or Turn 6, when the train is in the station.\n\n**Peril:** The platform edge is crowded, and one shove puts you on the rails.\n**Challenge:** Get inside and keep the doors shut until the carriage moves.",
+        "text": "Only the Wick Leader may claim them, and only in Turn 4 or Turn 6, when the train is in the station.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 8,
-        "card": 11
+        "card": 11,
+        "peril": "The platform edge is crowded, and one shove puts you on the rails.",
+        "challenge": "Get inside and keep the doors shut until the carriage moves."
       },
       {
         "kind": "minor",
         "name": "The Street Violinist",
-        "text": "A killer between movements. The league holding the violin draws one Fortune card when it claims it and chooses where the next Contract Taker appears.\n\n**Peril:** The bow hides something long and sharp.\n**Challenge:** Get the list of who else is in the station out of them.",
+        "text": "A killer between movements. The league holding the violin draws one Fortune card when it claims it and chooses where the next Contract Taker appears.",
         "tags": [],
         "reward": "",
         "x": 9,
         "y": 18,
-        "card": 15
+        "card": 15,
+        "peril": "The bow hides something long and sharp.",
+        "challenge": "Get the list of who else is in the station out of them."
       },
       {
         "kind": "minor",
         "name": "The Pencil",
-        "text": "Something small and sharp from a newsstand. The character holding it adds one Fortune die to Brawl rolls.\n\n**Peril:** The newsagent keeps more than magazines under the counter.\n**Challenge:** Grab it and turn round in time.",
+        "text": "Something small and sharp from a newsstand. The character holding it adds one Fortune die to Brawl rolls.",
         "tags": [],
         "reward": "",
         "x": 26,
         "y": 17,
-        "card": 17
+        "card": 17,
+        "peril": "The newsagent keeps more than magazines under the counter.",
+        "challenge": "Grab it and turn round in time."
       },
       {
         "kind": "minor",
         "name": "The Transit Office",
-        "text": "Speakers and signals for the whole station. The league holding it may move one commuter crowd up to 6\" at the start of each turn.\n\n**Peril:** A transit cop is inside, and he has locked the door.\n**Challenge:** Get on the public address and send the crowd where you want it.",
+        "text": "Speakers and signals for the whole station. The league holding it may move one commuter crowd up to 6\" at the start of each turn.",
         "tags": [],
         "reward": "",
         "x": 27,
         "y": 28,
-        "card": 26
+        "card": 26,
+        "peril": "A transit cop is inside, and he has locked the door.",
+        "challenge": "Get on the public address and send the crowd where you want it."
       },
       {
         "kind": "minor",
         "name": "A Street Surgeon's Kit",
-        "text": "Stitches and worse. While a league holds it, once per turn one of its characters may re-roll a failed Recovery check.\n\n**Peril:** The kit's owner is halfway through a patient and will not be hurried.\n**Challenge:** Patch yourself up with shaking hands while the board counts down.",
+        "text": "Stitches and worse. While a league holds it, once per turn one of its characters may re-roll a failed Recovery check.",
         "tags": [],
         "reward": "",
         "x": 12,
         "y": 28,
-        "card": 43
+        "card": 43,
+        "peril": "The kit's owner is halfway through a patient and will not be hurried.",
+        "challenge": "Patch yourself up with shaking hands while the board counts down."
       }
     ],
     "rules": [

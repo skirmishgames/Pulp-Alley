@@ -7,7 +7,7 @@
     "author": "Ivan and Claude",
     "tagline": "Every dollar in the county stops here for one night. Tonight some of it keeps going.",
     "setting": "",
-    "version": "1.2",
+    "version": "1.3",
     "background": "The depot is a windowless concrete block south of downtown, where armoured trucks back up to a steel roller door every night and unload the takings from half the banks in the county. Inside, the money is sorted, counted and wrapped in a count room behind a time-locked vault door. Guards walk the floor in shifts, a supervisor holds the lock codes, and cameras cover everything that matters. Nobody has robbed it in twenty years.\n\nMerrimen's Crew have spent weeks building to this: plans from a bartender's napkins, a dark grid courtesy of a substation, a stolen garbage truck idling in the alley. Tonight they walk through the loading dock in borrowed uniforms. Major Crimes have chased the crew from a bar to a power station, and Big Nick has finally worked out where all of it leads. He is on his way with everyone he can find.\n\nThe roller door rattles up on schedule and the first armoured truck backs in. The guard at the dock checks a clipboard, waves the uniforms through and turns back to his coffee. Across the depot a phone starts ringing and nobody answers it. In the count room the vault timer ticks towards its next opening, and out on the access road the first unmarked sedan turns in with its lights off.",
     "hooks": [
       "You are Merrimen's Crew: get into the Count Room, load the money and still have it when the count ends.",
@@ -38,52 +38,62 @@
       {
         "kind": "major",
         "name": "The Vault",
-        "text": "The count room vault, stacked with wrapped bricks of cash waiting for the morning trucks. Time Lock: the Vault cannot be attempted before Turn 4, or before Turn 3 if the depot is dark (see Campaign), unless the attempting character's league holds the Shift Supervisor.\n\n**Peril:** The vault door is still swinging on its hinges and a pressure mat under the threshold feeds an alarm nobody has tested in years.\n**Challenge:** Load the cash into canvas bags, brick by brick, while the timer counts down to the door sealing itself again.",
+        "text": "The count room vault, stacked with wrapped bricks of cash waiting for the morning trucks. Time Lock: the Vault cannot be attempted before Turn 4, or before Turn 3 if the depot is dark (see Campaign), unless the attempting character's league holds the Shift Supervisor.",
         "tags": [],
         "reward": "",
         "x": 22,
         "y": 18,
-        "card": 44
+        "card": 44,
+        "peril": "The vault door is still swinging on its hinges and a pressure mat under the threshold feeds an alarm nobody has tested in years.",
+        "challenge": "Load the cash into canvas bags, brick by brick, while the timer counts down to the door sealing itself again."
       },
       {
         "kind": "minor",
         "name": "Coin Cart",
-        "text": "A steel cart of bagged coin and banded notes left on the Sorting Floor between counts. Heavy, slow and worth having. Worth 2 victory points instead of 1 at the end of the game.\n\n**Peril:** The cart is parked under a conveyor that is still running, and loose coin bags keep dropping off the end of it.\n**Challenge:** Free the cart's jammed wheel and shove it clear of the conveyor before someone notices it moving.",
+        "text": "A steel cart of bagged coin and banded notes left on the Sorting Floor between counts. Heavy, slow and worth having. Worth 2 victory points instead of 1 at the end of the game.",
         "tags": [],
         "reward": "",
         "x": 15,
         "y": 18,
-        "card": 3
+        "card": 3,
+        "peril": "The cart is parked under a conveyor that is still running, and loose coin bags keep dropping off the end of it.",
+        "challenge": "Free the cart's jammed wheel and shove it clear of the conveyor before someone notices it moving."
       },
       {
         "kind": "minor",
         "name": "Camera Feeds",
-        "text": "The recorder in the Security Office, with a screen for every corner of the depot. While a character holds the Camera Feeds, their league's characters gain a +1 bonus to all opposed spotting checks.\n\n**Peril:** The office door is locked and the guard inside has heard the commotion. He is reaching for the phone.\n**Challenge:** Pull the right tape out of the recorder and get the monitors showing what you need before the system reboots.",
+        "text": "The recorder in the Security Office, with a screen for every corner of the depot and the shutter controls beside it. While a league holds the Camera Feeds, Lockdown does not stop its characters entering or leaving the Count Room.",
         "tags": [],
         "reward": "",
         "x": 30,
         "y": 6,
-        "card": 21
+        "card": 21,
+        "peril": "The office door is locked and the guard inside has heard the commotion. He is reaching for the phone.",
+        "challenge": "Pull the right tape out of the recorder and get the monitors showing what you need before the system reboots."
       },
       {
         "kind": "minor",
         "name": "The Shift Supervisor",
-        "text": "The night supervisor, eating dinner in the Break Room, with the vault codes on a lanyard round his neck. While a league holds him, its characters may attempt the Vault before the Time Lock lifts.\n\n**Peril:** Two off-shift guards are playing cards at his table and none of them want to be interrupted.\n**Challenge:** Get him on his feet and walk him to the vault, with a gun in his back or a very good story.",
+        "text": "The night supervisor, eating dinner in the Break Room, with the vault codes on a lanyard round his neck. While a league holds him, its characters may attempt the Vault before the Time Lock lifts.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 30,
-        "card": 39
+        "card": 39,
+        "peril": "Two off-shift guards are playing cards at his table and none of them want to be interrupted.",
+        "challenge": "Get him on his feet and walk him to the vault, with a gun in his back or a very good story."
       },
       {
         "kind": "minor",
         "name": "Fire Alarm",
-        "text": "A red pull station on the north wall that sends every guard in the building to the nearest exit. When claimed, the claiming player may move each Depot Guard up to 6\" in any direction.\n\n**Peril:** The corridor to it runs past a stack of pallets that has been leaning further every week.\n**Challenge:** Smash the glass, pull the handle and keep your head down while the sprinkler heads decide whether to join in.",
+        "text": "A red pull station on the north wall that sends every guard in the building to the nearest exit. When claimed, the claiming player may move each Depot Guard up to 6\" in any direction.",
         "tags": [],
         "reward": "",
         "x": 20,
         "y": 7,
-        "card": 10
+        "card": 10,
+        "peril": "The corridor to it runs past a stack of pallets that has been leaning further every week.",
+        "challenge": "Smash the glass, pull the handle and keep your head down while the sprinkler heads decide whether to join in."
       }
     ],
     "rules": [

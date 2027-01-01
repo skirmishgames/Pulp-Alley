@@ -12,7 +12,7 @@
       "Action",
       "Horror"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "Cable 54 broadcasts news, game shows and soap operas around the clock. Underneath the picture it sends something else: the signal that keeps eight million people from noticing who is running their city. The dish that sends it sits on the station roof.\n\nWhat is left of the resistance has found a way inside. They know the dish has to go, and they know nobody is walking out of this building unnoticed. The aliens and their well-paid friends are downstairs celebrating the end of the terrorist problem.\n\nThen a guard looks twice at a visitor's shoes. The party stops, the alarm starts and the roof is suddenly the only direction that matters.",
     "hooks": [
       "You are the Resistance: reach the roof and wreck the transmitter. Nothing else needs to survive.",
@@ -31,7 +31,7 @@
     "rewards": "5 random Reward cards",
     "table": "3x3",
     "setup": {
-      "terrain": "A television station and its roof. The roof deck (perilous at the edges) fills the north with the dish at its centre. The control room (building) and the banquet hall (difficult) sit mid-table, the lobby to the south-east is open, studio flats (obscuring) stand to the south-west, and two air units (block line of sight) guard the approach to the roof.",
+      "terrain": "A television station and its roof. The roof deck (perilous at the edges) fills the north with the dish at its centre. The control room (building) and the banquet hall (difficult) sit mid-table, the lobby (difficult) lies to the south-east, loose cables (perilous) spit south of centre, studio flats (obscuring) stand to the south-west, and two air units (block line of sight) guard the approach to the roof.",
       "plotPoints": "Place the plot points as shown: the Transmitter on the roof, the Control Desk in the control room, the Collaborators' Payroll in the banquet hall, the Security Pass by the studio flats and the News Anchor near the lobby.",
       "rewards": ""
     },
@@ -43,7 +43,7 @@
       {
         "kind": "major",
         "name": "The Transmitter",
-        "text": "The satellite dish that carries the signal. Only the Resistance may attempt it, and only once a Resistance character holds the Security Pass or Turn 3 has begun. Claiming it destroys it: every alien is exposed for the rest of the game and lenses no longer matter. Worth 3 victory points.",
+        "text": "The satellite dish that carries the signal. Only the Resistance may attempt it, and only once a Resistance character holds the Security Pass or Turn 4 has begun. Claiming it destroys it: every alien is exposed for the rest of the game and lenses no longer matter. Worth 3 victory points.",
         "peril": "Wind tears across the open roof, and a searchlight from above pins anything that moves near the dish.",
         "challenge": "Wreck the feed horn and tear out the cables while the whole station screams about it.",
         "tags": [],
@@ -55,7 +55,7 @@
       {
         "kind": "minor",
         "name": "The Security Pass",
-        "text": "A laminated staff card that opens the roof door early: see Locked Roof. Worth 1 victory point.",
+        "text": "A laminated staff card that opens the roof door early: while a Resistance character holds it, the Transmitter may be attempted before Turn 4. Worth 1 victory point.",
         "peril": "The metal detector by the studio door is live, and the man beside it has stopped smiling.",
         "challenge": "Lift the card off its lanyard and walk on as if you work here.",
         "tags": [],
@@ -119,15 +119,15 @@
         "text": "Lens Grinder saved: the Resistance Leader and Sidekick wear contacts. They always count as lenses on and never count toward the headache. Safe House List saved: the Resistance may deploy within 9\" of the south edge. Aliens won Part 1: the Alien player starts with four Fortune cards. Playing standalone, ignore this rule."
       }
     ],
-    "victory": "At the end of Turn 6, the Resistance scores 3 for a destroyed Transmitter, 2 for the News Anchor and Payroll and 1 for each other minor it holds. The Aliens score 3 if the Transmitter still stands, 2 for the Payroll, 1 for any other minor they hold and 1 for each Resistance Leader or Sidekick knocked out. Most victory points wins. The winner takes the campaign; after a draw, the winner of Part 1 does.",
+    "victory": "At the end of Turn 6, the Resistance scores 3 for a destroyed Transmitter, 2 each for the News Anchor and Payroll and 1 for each other minor it holds. The Aliens score 3 if the Transmitter still stands, 2 for the Payroll, 1 for any other minor they hold and 1 for each Resistance Leader or Sidekick knocked out. Most victory points wins. The winner takes the campaign; after a draw, the winner of Part 1 does.",
     "award": "",
-    "notes": "The Pass is worth a detour: it can open the roof in Turn 1 or 2, before the aliens have set their guard. The Resistance does not get the extra starting card here. Once the dish goes, say so out loud and flip every alien model or token at once. That is the moment the campaign has been building to.",
+    "notes": "The Pass is worth a detour: it can open the roof in Turn 3, a turn early. The Resistance does not get the extra starting card here. Once the dish goes, say so out loud and flip every alien model or token at once. That is the moment the campaign has been building to.",
     "playtest": {
       "status": "needs",
       "feedback": 0,
       "focus": [
         "Does the Resistance reach the roof often enough?",
-        "Is the Security Pass worth going for, or do players wait for Turn 3?",
+        "Is the Security Pass worth going for, or do players wait for Turn 4?",
         "Do contact lenses make Part 2 too easy?",
         "Does Backup Lands change the alien plan?",
         "Adventure Deck: Does a perilous Transmitter after one failure give the Aliens too much help?"

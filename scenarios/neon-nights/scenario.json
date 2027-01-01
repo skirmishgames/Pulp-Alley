@@ -13,7 +13,7 @@
       "Espionage",
       "Mystery"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "The hottest club on the strip: pink neon, mirrored pillars, a sunken dance floor and a VIP lounge with a rope across it. Somewhere in the crowd is Calderone's middleman, and in his jacket is the ledger that names every buyer in the county.\n\nVice has been in the parking lot for three nights. The Cartel has been told the middleman is being watched, and has come to take him home before anyone reads what he carries.\n\nThe house lights are down and the floor is packed. Draw a gun in here and people die.",
     "hooks": [
       "You are Vice: tail him, lift the ledger and keep civilians out of the morgue.",
@@ -32,7 +32,7 @@
     "rewards": "5 random Reward cards",
     "table": "3x3",
     "setup": {
-      "terrain": "A nightclub. Dance floor (difficult) in the centre, bar (obscuring) along the west wall, VIP lounge (obscuring) to the east, manager's office (building) in the north-west, two mirrored pillars (block line of sight) and a stage with cables (perilous).",
+      "terrain": "A nightclub. Dance floor (difficult) in the centre, bar (obscuring) along the west wall, VIP lounge (obscuring) to the east, manager's office (building) in the south-west, two mirrored pillars (block line of sight) and a stage with cables (perilous).",
       "plotPoints": "Place the plot points as shown on the map.",
       "rewards": ""
     },
@@ -44,7 +44,7 @@
       {
         "kind": "major",
         "name": "The Middleman",
-        "text": "He never stands still, and the ledger never leaves him.",
+        "text": "He never stands still, and the ledger never leaves him. Wandering: while unclaimed, he moves 1d8\" in a random direction at the end of each turn.",
         "peril": "Two very large friends close ranks around him on the crowded floor.",
         "challenge": "Get him talking, spinning or distracted long enough to lift the book.",
         "tags": [
@@ -122,7 +122,7 @@
         "text": "Apply the Part 1 result: its winner starts one character hidden. The winner of this game draws one extra Fortune card on turn 1 of Part 3. Playing standalone, ignore this rule."
       }
     ],
-    "victory": "3 victory points for the Middleman's ledger, 1 for each minor plot point held. Most victory points wins.",
+    "victory": "3 victory points for the Middleman's ledger, 1 for each minor plot point held. Most victory points wins. On a tie, the side holding the Middleman wins; if nobody does, the Cartel wins.",
     "award": "",
     "notes": "This is the brawling game. Castillo and the Cartel Enforcer matter for three turns, then everyone's guns come back at once. Hold the Bartender to steer the Middleman.",
     "playtest": {

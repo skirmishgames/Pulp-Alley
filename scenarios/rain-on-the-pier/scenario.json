@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.2",
+    "version": "1.3",
     "background": "A working pier on the Brooklyn side, well after midnight, rain coming sideways off the harbour. At the far end a helicopter sits with its rotors turning. Between it and the street are stacked containers, a crane, a line of black SUVs and every gunman Viggo Tarasov has left.\n\nViggo has given up his son, lost his vault and run out of favours. He intends to be in the air before anyone can ask him for anything else. John Wick has lost a friend tonight and is bleeding, and he is coming down the pier anyway.\n\nThe pilot checks his watch. Headlights swing round the last container. Somebody shouts in Russian, and the floodlights come on.",
     "hooks": [
       "End it tonight. He does not get on that helicopter.",
@@ -43,52 +43,62 @@
       {
         "kind": "major",
         "name": "The Helicopter",
-        "text": "Viggo's way out. Only the Bratva Leader may attempt it, and not before Turn 4: see Lift-Off.\n\n**Peril:** The downdraught throws grit and spray, and the deck is as slick as ice.\n**Challenge:** Haul yourself aboard and scream at the pilot to go.",
+        "text": "Viggo's way out. Only the Bratva Leader may attempt it, and not before Turn 4: see Lift-Off.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 7,
-        "card": 39
+        "card": 39,
+        "peril": "The downdraught throws grit and spray, and the deck is as slick as ice.",
+        "challenge": "Haul yourself aboard and scream at the pilot to go."
       },
       {
         "kind": "minor",
         "name": "The Pilot",
-        "text": "Paid by the hour and very nervous. If the Bratva hold him, their Leader may attempt the Helicopter from Turn 3. If Wick's Circle holds him, not until Turn 5.\n\n**Peril:** He has a flare pistol in his lap and no idea who is on which side.\n**Challenge:** Convince him which passengers he is flying, and when.",
+        "text": "Paid by the hour and very nervous. If the Bratva hold him, their Leader may attempt the Helicopter from Turn 3. If Wick's Circle holds him, not until Turn 5.",
         "tags": [],
         "reward": "",
-        "x": 10,
-        "y": 11,
-        "card": 14
+        "x": 8,
+        "y": 22,
+        "card": 14,
+        "peril": "He has a flare pistol in his lap and no idea who is on which side.",
+        "challenge": "Convince him which passengers he is flying, and when."
       },
       {
         "kind": "minor",
         "name": "A Friend's Rifle",
-        "text": "A scoped rifle left on a container roof. The character holding it adds one Fortune die to Shoot rolls.\n\n**Peril:** The only way up is a wet ladder in full view of the pier.\n**Challenge:** Find the rifle in the dark and get it sighted.",
+        "text": "A scoped rifle left on a container roof. The character holding it adds one Fortune die to Shoot rolls.",
         "tags": [],
         "reward": "",
         "x": 22,
         "y": 23,
-        "card": 43
+        "card": 43,
+        "peril": "The only way up is a wet ladder in full view of the pier.",
+        "challenge": "Find the rifle in the dark and get it sighted."
       },
       {
         "kind": "minor",
         "name": "The Floodlights",
-        "text": "The switch box for the whole pier. The characters of the league holding it add one Fortune die to Dodge rolls.\n\n**Peril:** Water is pooling round the box, and the cable is bare.\n**Challenge:** Trip the right breakers without cooking yourself.",
+        "text": "The switch box for the whole pier. The characters of the league holding it add one Fortune die to Dodge rolls.",
         "tags": [],
         "reward": "",
-        "x": 8,
-        "y": 21,
-        "card": 23
+        "x": 10,
+        "y": 11,
+        "card": 23,
+        "peril": "Water is pooling round the box, and the cable is bare.",
+        "challenge": "Trip the right breakers without cooking yourself."
       },
       {
         "kind": "minor",
         "name": "The Black SUV",
-        "text": "Keys in, engine warm. Once per game, the character holding it may move up to 24\" in one activation.\n\n**Peril:** The driver is still in his seat and objects to sharing.\n**Challenge:** Take the wheel and line it up down the pier.",
+        "text": "Keys in, engine warm. Once per game, the character holding it may move up to 24\" in one activation.",
         "tags": [],
         "reward": "",
         "x": 25,
         "y": 29,
-        "card": 2
+        "card": 2,
+        "peril": "The driver is still in his seat and objects to sharing.",
+        "challenge": "Take the wheel and line it up down the pier."
       }
     ],
     "rules": [

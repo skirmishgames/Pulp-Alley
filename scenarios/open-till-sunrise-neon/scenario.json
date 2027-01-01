@@ -14,7 +14,7 @@
       "Sci-Fi",
       "Action"
     ],
-    "version": "1.2",
+    "version": "1.3",
     "background": "The Red Mouth sits at the bottom of Sector 9, under so much elevated road that the sun is mostly a rumour. Its neon lips burn from dusk till dawn. Riggers, couriers, debt runners and people who have sold their real names drink here. The bass is loud, the dancers are flawless, and the back alley is stacked with bikes nobody ever came back for.\n\nThe house keeps what its guests leave behind: cred chips, dead accounts, black-market chrome and worse, years of it, loaded onto one cold wallet in the credit exchange out back. Two crews have heard. One is burned and needs a stake to drop off the grid. The other works for a client who wants a single file off that wallet and has not said why. Both walk in tonight.\n\nThen the two crews spot each other. A table goes over, the bass gets louder and nobody calls corporate security. The regulars keep dancing. Their eyes catch the light a little too well. Somebody has just dropped the shutters on the street, and the grid says sunrise is a long way off.",
     "hooks": [
       "Your crew is burned: take enough off the house to drop off the grid.",
@@ -81,7 +81,7 @@
       {
         "kind": "minor",
         "name": "The Courier's Case",
-        "text": "A locked case left under a card table by a courier who went to wash her hands. Worth 2 victory points.",
+        "text": "A locked case left under a card table by a courier who went to wash her hands. Worth 2 victory points to the league that came in from the west, 1 to the other.",
         "peril": "The dealer has not blinked since you came in, and the other players are putting their cards down.",
         "challenge": "Work the case loose from its mag clamp before the tamper charge finishes arming.",
         "tags": [],
@@ -118,11 +118,11 @@
       },
       {
         "name": "Sunrise",
-        "text": "Play 6 turns (short) or 8 turns (long), chosen before set-up. At the end of the last turn score 3 victory points for the Cold Wallet, 2 for the Courier's Case, 1 for each other plot point and 1 for the league that knocks out the Queen. Only plot points held by characters still on the table count. Most points wins. A tie goes to the league with more characters standing, then to a roll-off. If no league has a character standing, the house wins."
+        "text": "Play 6 turns (short) or 8 turns (long), chosen before set-up. At the end of the last turn score 3 victory points for the Cold Wallet, 1 for each other plot point (the Courier's Case is worth 2 to the west league) and 1 for the league that knocks out the Queen. Only plot points held by characters still on the table count. Most points wins. A tie goes to the league with more characters standing, then to a roll-off. If no league has a character standing, the house wins."
       },
       {
         "name": "Twist: Feeding Time (End of Turn 3, or 4 in a long game)",
-        "text": "This happens at the end of Turn 3 (short game) or Turn 4 (long game), or as soon as the Cold Wallet is claimed, whichever comes first. Put 4 skull tokens and 4 blank tokens in an opaque bag. Draw one for each patron, nearest the Queen first, recruits included. A skull turns that patron into a vampire and it leaves its league. A blank stays human and behaves as before.\n\nPlace the Queen at the north end of the Night Club.\n\nVampire: Level 2, Health d6, Brawl 3d6, Dodge 2d6, all else 1d6.\nQueen: Level 3, Health d8, Brawl 4d8, Dodge 3d8, all else 2d6.\n\nThey are non-player characters and never shoot. They activate after all leagues, move 6\" toward the closest character by way of doorways and attack if able. A knocked-out vampire is gone for good. At the end of each turn, roll 1d6 for each league character knocked out that turn: on a 4+ a new vampire rises where they fell."
+        "text": "This happens then, or as soon as the Cold Wallet is claimed, whichever comes first. Put 4 skull tokens and 4 blank tokens in an opaque bag. Draw one for each patron, nearest the Queen first, recruits included. A skull turns that patron into a vampire. It drops any plot point and leaves its league. A blank stays human and behaves as before.\n\nPlace the Queen at the north end of the Night Club.\n\nVampire: Level 2, Health d6, Brawl 3d6, Dodge 2d6, all else 1d6.\nQueen: Level 3, Health d8, Brawl 4d8, Dodge 3d8, all else 2d6.\n\nThey are non-player characters and never shoot. They activate after all leagues, move 6\" toward the closest league character by way of doorways and attack if able. A knocked-out vampire is gone for good. At the end of each turn, roll 1d6 for each league character knocked out that turn: on a 4+ a new vampire rises where they fell."
       }
     ],
     "victory": "See Sunrise: most victory points at the end of the last turn. If no league has a character standing, the house wins.",

@@ -12,7 +12,7 @@
       "Espionage",
       "Action"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "The road above Monte Carlo is one long ribbon of bends, with rock on one side and a great deal of air on the other. It is a lovely drive, if nobody is trying to push you off it.\n\nA courier carrying an access card has crashed halfway down. MI6 wants it back. Janus arranged the crash and would like to finish the job.\n\nBond has the DB5 and a passenger who knows what the card opens. Xenia Onatopp has a faster car and no interest in brakes.",
     "hooks": [
       "You are MI6: grab the card and get it home.",
@@ -31,7 +31,7 @@
     "rewards": "5 random Reward cards",
     "table": "3x3",
     "setup": {
-      "terrain": "A mountain road on a 3' x 3' table, winding from north to south. The cliff, rock outcrop, farmhouse, signal box and hay cart are obstacles for vehicles. The drop, gravel and scree are hazardous for vehicles.",
+      "terrain": "A mountain road on a 3' x 3' table, winding from north to south. The road is all the open ground between the cliff and the drop. The cliff, rock outcrop, farmhouse, signal box and hay cart are obstacles for vehicles. The drop, gravel and scree are hazardous for vehicles.",
       "plotPoints": "Place the plot points as shown on the map: The Access Card, The Evaluator, Janus Radio Van, Case of Champagne, The Level Crossing.",
       "rewards": ""
     },
@@ -43,52 +43,62 @@
       {
         "kind": "major",
         "name": "The Access Card",
-        "text": "The smart card that opens a very expensive door, thrown from a courier's wreck in the middle of the road. Worth 3 victory points.\n\n**Peril:** The wreck is leaking fuel across the tarmac and it has just caught light.\n**Challenge:** Get the card out of the courier's locked case before the flames reach it.",
+        "text": "The smart card that opens a very expensive door, thrown from a courier's wreck in the middle of the road. Worth 3 victory points.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 18,
-        "card": 32
+        "card": 32,
+        "peril": "The wreck is leaking fuel across the tarmac and it has just caught light.",
+        "challenge": "Get the card out of the courier's locked case before the flames reach it."
       },
       {
         "kind": "minor",
         "name": "The Evaluator",
-        "text": "A nervous woman from head office who saw everything from the lay-by. When claimed, its owner draws one Fortune card. Worth 1 victory point.\n\n**Peril:** Her car is hanging over the drop and creaking.\n**Challenge:** Talk her out of the seat and make her tell you which way they went.",
+        "text": "A nervous woman from head office who saw everything from the lay-by. When claimed, its owner draws one Fortune card. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 7,
         "y": 24,
-        "card": 7
+        "card": 7,
+        "peril": "Her car is wedged against the cliff and creaking.",
+        "challenge": "Talk her out of the seat and make her tell you which way they went."
       },
       {
         "kind": "minor",
         "name": "Janus Radio Van",
-        "text": "A listening post parked under the pines. When claimed, the opponent discards one Fortune card. Worth 1 victory point.\n\n**Peril:** A guard dog is loose between the trees.\n**Challenge:** Pick the right frequency and jam it while somebody hammers on the doors.",
+        "text": "A listening post parked under the pines. When claimed, the opponent discards one Fortune card. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 29,
         "y": 23,
-        "card": 21
+        "card": 21,
+        "peril": "A guard dog is loose between the trees.",
+        "challenge": "Pick the right frequency and jam it while somebody hammers on the doors."
       },
       {
         "kind": "minor",
         "name": "Case of Champagne",
-        "text": "Chilled, vintage and somehow still intact. Its owner may, once, pass a Recovery check automatically. Worth 1 victory point.\n\n**Peril:** The hay cart it rode in on is tipping.\n**Challenge:** Haul the case clear without breaking a single bottle.",
+        "text": "Chilled, vintage and somehow still intact. Its owner may, once, pass a Recovery check automatically. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 8,
         "y": 11,
-        "card": 40
+        "card": 40,
+        "peril": "The hay cart it rode in on is tipping.",
+        "challenge": "Haul the case clear without breaking a single bottle."
       },
       {
         "kind": "minor",
         "name": "The Level Crossing",
-        "text": "The barrier controls beside the track. Its owner may, once, make one 3\" area perilous for the rest of the turn. Worth 1 victory point.\n\n**Peril:** A goods train is due and the planks are greased with oil.\n**Challenge:** Wrench the lever over against a rusted gear.",
+        "text": "The barrier controls beside the track. Its owner may, once, make one 3\" area perilous for the rest of the turn. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 29,
         "y": 10,
-        "card": 4
+        "card": 4,
+        "peril": "A goods train is due and the planks are greased with oil.",
+        "challenge": "Wrench the lever over against a rusted gear."
       }
     ],
     "rules": [

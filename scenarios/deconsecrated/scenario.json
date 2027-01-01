@@ -43,52 +43,62 @@
       {
         "kind": "major",
         "name": "The Way Out",
-        "text": "The service door and the road to the station. Only the Wick Leader may claim it, and not before Turn 3. If it does, Wick's Circle wins.\n\n**Peril:** The corridor to the door is long and narrow, and someone has thought of it first.\n**Challenge:** Force the door, check the street and go without looking back at who stayed.",
+        "text": "The service door and the road to the station. Only the Wick Leader may claim it, and not before Turn 3. If it does, Wick's Circle wins.",
         "tags": [],
         "reward": "",
         "x": 29,
         "y": 24,
-        "card": 13
+        "card": 13,
+        "peril": "The corridor to the door is long and narrow, and someone has thought of it first.",
+        "challenge": "Force the door, check the street and go without looking back at who stayed."
       },
       {
         "kind": "minor",
         "name": "The Master Key Card",
-        "text": "The concierge's card that opens every door in the hotel. The character holding it may end its move in contact with any guest-room door and be placed in contact with any other guest-room door. Its move then ends, but it may still take its action.\n\n**Peril:** Every exit on the desk's screens has a stranger standing beside it.\n**Challenge:** Pull the card from its cradle and reset the locks before they notice.",
+        "text": "The concierge's card that opens every door in the hotel. The character holding it may end its move in contact with any guest-room door and be placed in contact with any other guest-room door. Its move then ends, but it may still take its action.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 22,
-        "card": 32
+        "card": 32,
+        "peril": "Every exit on the desk's screens has a stranger standing beside it.",
+        "challenge": "Pull the card from its cradle and reset the locks before they notice."
       },
       {
         "kind": "minor",
         "name": "The Hotel Doctor",
-        "text": "The Continental's doctor, who asks nothing. While a league holds him, once per turn one of its characters may re-roll a failed Recovery check.\n\n**Peril:** His suite is full of scalpels, sedatives and a nurse who does not like strangers.\n**Challenge:** Persuade him that your people will need him most tonight, and keep him calm when the shooting starts.",
+        "text": "The Continental's doctor, who asks nothing. While a league holds him, once per turn one of its characters may re-roll a failed Recovery check.",
         "tags": [],
         "reward": "",
         "x": 8,
         "y": 12,
-        "card": 39
+        "card": 39,
+        "peril": "His suite is full of scalpels, sedatives and a nurse who does not like strangers.",
+        "challenge": "Persuade him that your people will need him most tonight, and keep him calm when the shooting starts."
       },
       {
         "kind": "minor",
         "name": "The Weapons Gallery",
-        "text": "Glass cases of antique blades and bows. The character holding it adds one Fortune die to every Brawl and Shoot roll.\n\n**Peril:** One wrong touch and the case alarms scream. Glass is everywhere, and every case has something sharp in it.\n**Challenge:** Choose the right weapon and close the case as if nothing happened.",
+        "text": "Glass cases of antique blades and bows. The character holding it adds one Fortune die to every Brawl and Shoot roll.",
         "tags": [],
         "reward": "",
         "x": 28,
         "y": 14,
-        "card": 17
+        "card": 17,
+        "peril": "One wrong touch and the case alarms scream. Glass is everywhere, and every case has something sharp in it.",
+        "challenge": "Choose the right weapon and close the case as if nothing happened."
       },
       {
         "kind": "minor",
         "name": "The Evacuation Order",
-        "text": "The house speakers and the guest list. When a league claims it, that league draws two Fortune cards.\n\n**Peril:** Guests with luggage and staff with blades are coming down the same stair.\n**Challenge:** Get the order out and read who is leaving and who is only pretending to.",
+        "text": "The house speakers and the guest list. When a league claims it, that league draws two Fortune cards.",
         "tags": [],
         "reward": "",
         "x": 9,
         "y": 26,
-        "card": 24
+        "card": 24,
+        "peril": "Guests with luggage and staff with blades are coming down the same stair.",
+        "challenge": "Get the order out and read who is leaving and who is only pretending to."
       }
     ],
     "rules": [

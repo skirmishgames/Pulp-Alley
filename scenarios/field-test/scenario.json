@@ -43,52 +43,62 @@
       {
         "kind": "major",
         "name": "The Telemetry Core",
-        "text": "A ruggedised drive holding every second of the Warden-9's test, bolted into the rack of the control trailer. The Law wants it out. The Fixers want it burned. See Burn It or Book It.\n\n**Peril:** The trailer is shot through and smouldering. Every rack is sparking, and the droid's last burst tore the floor open under the door.\n**Challenge:** Unbolt the core from a rack that is still writing to it, before the company's remote wipe finishes the job.",
+        "text": "A ruggedised drive holding every second of the Warden-9's test, bolted into the rack of the control trailer. The Law wants it out. The Fixers want it burned. See Burn It or Book It.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 18,
-        "card": 21
+        "card": 21,
+        "peril": "The trailer is shot through and smouldering. Every rack is sparking, and the droid's last burst tore the floor open under the door.",
+        "challenge": "Unbolt the core from a rack that is still writing to it, before the company's remote wipe finishes the job."
       },
       {
         "kind": "minor",
         "name": "The Squatter's Camcorder",
-        "text": "A camcorder dropped in the ashes with the whole test on tape. Worth 2 victory points to the Law, or 1 to the Fixers, who only want it gone.\n\n**Peril:** The camp is still burning. Tents collapse in showers of sparks and a propane bottle hisses somewhere in the smoke.\n**Challenge:** Dig it out of the hot ash and pull the tape before the casing melts shut.",
+        "text": "A camcorder dropped in the ashes with the whole test on tape. Worth 2 victory points to the Law, or 1 to the Fixers, who only want it gone.",
         "tags": [],
         "reward": "",
         "x": 9,
         "y": 27,
-        "card": 43
+        "card": 43,
+        "peril": "The camp is still burning. Tents collapse in showers of sparks and a propane bottle hisses somewhere in the smoke.",
+        "challenge": "Dig it out of the hot ash and pull the tape before the casing melts shut."
       },
       {
         "kind": "minor",
         "name": "Dr. Imani Okafor, Test Engineer",
-        "text": "The Warden-9's lead engineer, hiding in the stairwell with her control tablet. Once per turn, before the Warden-9 activates, the league holding her may move it up to 6\" in any direction instead of its normal move. Worth 1 victory point.\n\n**Peril:** She has the stairwell door wedged shut with a fire extinguisher and will swing it at the first face she does not know.\n**Challenge:** Get her down the stairs and out with her tablet before the droid hears the two of you.",
+        "text": "The Warden-9's lead engineer, hiding in the stairwell with her control tablet. Once per turn, before the Warden-9 activates, the league holding her may move it up to 6\" in any direction instead of its normal move. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 27,
         "y": 26,
-        "card": 35
+        "card": 35,
+        "peril": "She has the stairwell door wedged shut with a fire extinguisher and will swing it at the first face she does not know.",
+        "challenge": "Get her down the stairs and out with her tablet before the droid hears the two of you."
       },
       {
         "kind": "minor",
         "name": "The Severance Envelope",
-        "text": "Cash the company was handing to squatters who agreed to forget the test, still in the glovebox of a wrecked company van. The first time a character takes it, the other league discards one Fortune card of their choice. Worth 1 victory point.\n\n**Peril:** The van is on its side and leaking fuel, and one of the Warden-9's rounds is still smoking in the engine block.\n**Challenge:** Pry the buckled glovebox open and get the cash clear before the fuel finds the heat.",
+        "text": "Cash the company was handing to squatters who agreed to forget the test, still in the glovebox of a wrecked company van. The first time a character takes it, the other league discards one Fortune card of their choice. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 9,
         "y": 9,
-        "card": 4
+        "card": 4,
+        "peril": "The van is on its side and leaking fuel, and one of the Warden-9's rounds is still smoking in the engine block.",
+        "challenge": "Pry the buckled glovebox open and get the cash clear before the fuel finds the heat."
       },
       {
         "kind": "minor",
         "name": "The Demolition Remote",
-        "text": "The demolition crew's detonator, left on the shack's workbench with charges still wired along the alleys. The first time a character takes it, their league chooses one of the three alleys. It collapses and becomes impassable terrain that blocks line of sight for the rest of the game. Any figure in it is first moved by its owner to the nearest point outside. Worth 1 victory point.\n\n**Peril:** The shack is stacked with blasting caps, and a stray round has set the tarpaper roof smouldering.\n**Challenge:** Find the right remote among the crew's junk and arm it without bringing the roof down on you.",
+        "text": "The demolition crew's detonator, left on the shack's workbench with charges still wired along the alleys. The first time a character takes it, their league chooses one of the three alleys. It collapses and becomes impassable terrain that blocks line of sight for the rest of the game. Any figure in it is first moved by its owner to the nearest point outside. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 26,
         "y": 9,
-        "card": 23
+        "card": 23,
+        "peril": "The shack is stacked with blasting caps, and a stray round has set the tarpaper roof smouldering.",
+        "challenge": "Find the right remote among the crew's junk and arm it without bringing the roof down on you."
       }
     ],
     "rules": [

@@ -12,7 +12,7 @@
       "Espionage",
       "Action"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "The French navy is showing off the Tiger, a helicopter hardened against electromagnetic pulse, on the deck of a frigate in Monte Carlo harbour. Admirals, reporters and a great deal of champagne are on hand.\n\nJanus wants the one aircraft that will still fly after what they have planned. Xenia Onatopp has already relieved a Canadian admiral of his pass, and of rather more than that. MI6 has noticed her and sent 007.\n\nThe crew are climbing into their flight suits. The next pair to walk out to the Tiger may not be the pair who were meant to.",
     "hooks": [
       "You are MI6: keep the Tiger on the deck and find out who is flying it.",
@@ -43,52 +43,62 @@
       {
         "kind": "major",
         "name": "The Tiger",
-        "text": "The prototype itself. Worth 3 victory points.\n\n**Peril:** The rotors are winding up at head height and the deck crew have scattered.\n**Challenge:** Strap in, find the start sequence and take the controls before the deck guard reaches the door.",
+        "text": "The prototype itself. Worth 3 victory points.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 18,
-        "card": 22
+        "card": 22,
+        "peril": "The rotors are winding up at head height and the deck crew have scattered.",
+        "challenge": "Strap in, find the start sequence and take the controls before the deck guard reaches the door."
       },
       {
         "kind": "minor",
         "name": "The Admiral's Pass",
-        "text": "The credential that opens the flight line. A side holding it draws one extra Fortune card when it attempts the Tiger. Worth 1 victory point.\n\n**Peril:** It is in the jacket of a man in a crowd that has just begun to panic.\n**Challenge:** Lift it and talk past the sentry without breaking stride.",
+        "text": "The credential that opens the flight line. A side holding it draws one extra Fortune card when it attempts the Tiger. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 30,
         "y": 9,
-        "card": 39
+        "card": 39,
+        "peril": "It is in the jacket of a man in a crowd that has just begun to panic.",
+        "challenge": "Lift it and talk past the sentry without breaking stride."
       },
       {
         "kind": "minor",
         "name": "The Flight Crew",
-        "text": "Two French pilots, bound and gagged in the hangar. Worth 1 victory point.\n\n**Peril:** Someone has left them sitting beside a leaking fuel drum.\n**Challenge:** Cut them free and get the take-off checks out of them.",
+        "text": "Two French pilots, bound and gagged in the hangar. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 7,
         "y": 9,
-        "card": 7
+        "card": 7,
+        "peril": "Someone has left them sitting beside a leaking fuel drum.",
+        "challenge": "Cut them free and get the take-off checks out of them."
       },
       {
         "kind": "minor",
         "name": "The Ejector Pin",
-        "text": "A small safety pin that decides who leaves the cockpit and how. A side holding it may make its opponent discard one Fortune card, once. Worth 1 victory point.\n\n**Peril:** A loaded hoist is swinging across the only walkway.\n**Challenge:** Find one tiny part in a tool locker while the alarm sounds.",
+        "text": "A small safety pin that decides who leaves the cockpit and how. A side holding it may make its opponent discard one Fortune card, once. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 10,
         "y": 23,
-        "card": 43
+        "card": 43,
+        "peril": "A loaded hoist is swinging across the only walkway.",
+        "challenge": "Find one tiny part in a tool locker while the alarm sounds."
       },
       {
         "kind": "minor",
         "name": "Bond's Aston",
-        "text": "The DB5 parked on the quay, with a few things in the boot. When claimed, its owner draws one Fortune card. Worth 1 victory point.\n\n**Peril:** A red Ferrari is coming the other way far too fast.\n**Challenge:** Get the hidden drawer open and pick the right toy.",
+        "text": "The DB5 parked on the quay, with a few things in the boot. When claimed, its owner draws one Fortune card. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 28,
         "y": 29,
-        "card": 19
+        "card": 19,
+        "peril": "A red Ferrari is coming the other way far too fast.",
+        "challenge": "Get the hidden drawer open and pick the right toy."
       }
     ],
     "rules": [
@@ -102,7 +112,7 @@
       },
       {
         "name": "Campaign: Part 1 of 4",
-        "text": "Part 1 is worth 1 campaign point. Its winner starts Part 2 with one extra Fortune card. Playing standalone, ignore this rule."
+        "text": "Part 1 is worth 1 campaign point. Part 2 gives its winner a bonus. Playing standalone, ignore this rule."
       },
       {
         "name": "Optional: Q Branch",

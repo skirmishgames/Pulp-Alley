@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.2",
+    "version": "1.3",
     "background": "Casablanca: white walls, blue shutters and a Continental run by Sofia Al-Azwar, who owes John Wick a marker and resents every word of it. She takes him to Berrada, the man who mints the High Table's coins, in a fortified courtyard above the medina.\n\nBerrada can point the way to the Elder, the one man above the Table. He will, for a price. The price he has in mind is one of Sofia's dogs.\n\nTea is poured. Guards line the walls. Somebody is about to say something that cannot be taken back.",
     "hooks": [
       "Get the way to the desert, and get Sofia out.",
@@ -43,58 +43,68 @@
       {
         "kind": "major",
         "name": "The Road to the Elder",
-        "text": "Berrada's one piece of advice: where to walk into the desert until you can walk no further. A Wick character may carry it off through the West gate.\n\n**Peril:** His guards close the ring as soon as you ask the question.\n**Challenge:** Make him say where to start walking, and hold every word of it.",
+        "text": "Berrada's one piece of advice: where to walk into the desert until you can walk no further. Only Wick's Circle may claim it, and its holder may carry it off through the West gate.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 9,
-        "card": 28
+        "card": 28,
+        "peril": "His guards close the ring as soon as you ask the question.",
+        "challenge": "Make him say where to start walking, and hold every word of it."
       },
       {
         "kind": "minor",
         "name": "Berrada",
-        "text": "The minter. While Wick's Circle holds him, the High Table may not shoot at the character holding him.\n\n**Peril:** He is never more than an arm's length from a loaded pistol.\n**Challenge:** Take him by the collar and make him a shield.",
+        "text": "The minter. While Wick's Circle holds him, the High Table may not shoot at the character holding him.",
         "tags": [],
         "reward": "",
         "x": 10,
         "y": 13,
-        "card": 1
+        "card": 1,
+        "peril": "He is never more than an arm's length from a loaded pistol.",
+        "challenge": "Take him by the collar and make him a shield."
       },
       {
         "kind": "minor",
         "name": "The Coin Mint",
-        "text": "When a league claims it, that league draws two Fortune cards.\n\n**Peril:** Molten metal, hot presses and workers who will not leave their posts.\n**Challenge:** Scoop up what has already cooled and get clear.",
+        "text": "When a league claims it, that league draws two Fortune cards.",
         "tags": [],
         "reward": "",
         "x": 28,
         "y": 10,
-        "card": 17
+        "card": 17,
+        "peril": "Molten metal, hot presses and workers who will not leave their posts.",
+        "challenge": "Scoop up what has already cooled and get clear."
       },
       {
         "kind": "minor",
         "name": "The Dogs",
-        "text": "Sofia's two Malinois. The character holding them adds one Fortune die to Brawl rolls.\n\n**Peril:** Frightened dogs bite whoever is closest.\n**Challenge:** Give the command in the right voice and have them heel.",
+        "text": "Sofia's two Malinois. The character holding them adds one Fortune die to Brawl rolls.",
         "tags": [],
         "reward": "",
         "x": 7,
         "y": 24,
-        "card": 34
+        "card": 34,
+        "peril": "Frightened dogs bite whoever is closest.",
+        "challenge": "Give the command in the right voice and have them heel."
       },
       {
         "kind": "minor",
         "name": "The Old Truck",
-        "text": "A pickup parked in the market. While Wick's Circle holds it, its characters may also leave from the south edge.\n\n**Peril:** The stall owner is sitting in the cab with a club.\n**Challenge:** Get it started and pointed out of town.",
+        "text": "A pickup parked in the market. While Wick's Circle holds it, its characters may also leave from the east edge.",
         "tags": [],
         "reward": "",
         "x": 29,
         "y": 27,
-        "card": 11
+        "card": 11,
+        "peril": "The stall owner is sitting in the cab with a club.",
+        "challenge": "Get it started and pointed out of town."
       }
     ],
     "rules": [
       {
         "name": "Out of Casablanca",
-        "text": "Wick's Circle wins if one of its characters carries the Road to the Elder off the table through the West gate (or the south edge while it holds the Old Truck) by the end of Turn 6. The High Table wins if it does not."
+        "text": "Wick's Circle wins if one of its characters carries the Road to the Elder off the table through the West gate (or the east edge while it holds the Old Truck) by the end of Turn 6. The High Table wins if it does not."
       },
       {
         "name": "Walls Have Men",
@@ -102,7 +112,7 @@
       },
       {
         "name": "Twist: He Shot the Dog",
-        "text": "End of Turn 2. Sofia's patience ends. For the rest of the game Wick's characters add one Fortune die to Shoot rolls, and Berrada can no longer be used as a shield."
+        "text": "End of Turn 3. Sofia's patience ends. For the rest of the game Wick's characters add one Fortune die to Shoot rolls, and Berrada can no longer be used as a shield."
       },
       {
         "name": "Campaign: Part 2 of 3",

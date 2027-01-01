@@ -13,7 +13,7 @@
       "Action",
       "Mystery"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "New Year in Chinatown, Los Angeles, and Broadway has been closed since four o'clock. There are families six deep on the pavements, lion dancers working the shop doors and a paper dragon the length of a bus coming down the middle of the street on the back of a flatbed. The noise is continuous. You could fire a pistol here and people would clap.\n\nThat is why the courier chose it. Every month he carries a satchel from a man he has never seen to a man he never asks about, and this month Danny Ruiz was supposed to be behind him. Ruiz is dead, the courier has heard, and he has panicked. He threw the satchel onto the dragon float and ran. The float has not stopped.\n\nThe LAPD has the south side of the street. The Crew has the north side. Between them is a parade, and going round it is not possible.",
     "hooks": [
       "You are the LAPD: get the satchel off that float without starting a stampede.",
@@ -80,7 +80,7 @@
       {
         "kind": "minor",
         "name": "The Printing Plates",
-        "text": "Two steel plates for a very good hundred-dollar bill. Worth 2 victory points instead of 1.",
+        "text": "Two steel plates for a very good hundred-dollar bill. Worth 2 victory points to the Crew instead of 1.",
         "peril": "The press is still running and there is no guard on it.",
         "challenge": "Get the plates off the drum while they are hot and wrap them before anyone sees whose face is on them.",
         "tags": [],
@@ -105,7 +105,7 @@
     "rules": [
       {
         "name": "The Dragon Float",
-        "text": "The float blocks line of sight. At the end of each turn, move it 4\" east along the parade route, with the Satchel if nobody has claimed it. Characters in its way are pushed aside to the nearest clear spot. When it can go no further, it turns round and comes back."
+        "text": "The float blocks line of sight. A character touching it can attempt the Satchel. At the end of each turn, move it 4\" east along the parade route, with the Satchel if nobody has claimed it. Characters in its way are pushed aside to the nearest clear spot. When it can go no further, it turns round and comes back."
       },
       {
         "name": "Firecrackers",
@@ -113,7 +113,7 @@
       },
       {
         "name": "End of the Parade",
-        "text": "At the end of Turn 6, score 3 victory points for the Satchel, 2 for the Printing Plates and 1 for each other minor plot point. The league with the most victory points wins. A tie is a draw."
+        "text": "At the end of Turn 6, score 3 victory points for the Satchel and 1 for each minor plot point, except the Printing Plates, worth 2 to the Crew. The league with the most victory points wins. A tie is a draw."
       },
       {
         "name": "Twist: The Dragon Burns",
@@ -121,12 +121,12 @@
       },
       {
         "name": "Campaign: A Location",
-        "text": "When the game ends, the winner scores 1 campaign point and draws one clue. The league holding the Betting Slips, the Lead in this scenario, also draws one clue, even if it lost. The full rules, the clue deck and the scoring are in the Five Names campaign guide.\n\nPlaying it on its own: skip the clues and campaign points. The Betting Slips is still worth 1 victory point."
+        "text": "When the game ends, the winner scores 1 campaign point and draws one clue. The league holding the Betting Slips, the Lead in this scenario, also draws one clue, even if it lost. The full rules, the clue deck and the scoring are in the Five Names campaign guide.\n\nPlaying it on its own: skip the clues and campaign points. The Betting Slips are still worth 1 victory point."
       }
     ],
-    "victory": "See End of the Parade: 3 for the Satchel, 2 for the Printing Plates and 1 for each other minor plot point.",
+    "victory": "See End of the Parade: 3 for the Satchel and 1 for each minor plot point, with the Printing Plates worth 2 to the Crew.",
     "award": "",
-    "notes": "One of four locations in Five Names. The float is a moving wall with the prize on top, so the best place to wait is where it will be, not where it is. The Director gets the firecrackers, which gives a reason to win the initiative on turns when nobody is near a plot point. The Marshal's Radio looks minor and is not: a league holding it can bring the Satchel to its own side of the block. Burning the float at the end of Turn 4 stops that from lasting all game. Play the crowd as a crowd, not a target.",
+    "notes": "One of four locations in Five Names. The float is a moving wall with the prize on top, so the best place to wait is where it will be, not where it is. The Director gets the firecrackers, which gives a reason to win the initiative on turns when nobody is near a plot point. The Marshal's Radio looks minor and is not: a league holding it can run the Satchel away from the other side or park it beside its own people. Burning the float at the end of Turn 4 stops that from lasting all game. Play the crowd as a crowd, not a target.",
     "playtest": {
       "status": "needs",
       "feedback": 0,

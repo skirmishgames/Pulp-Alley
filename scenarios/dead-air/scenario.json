@@ -13,7 +13,7 @@
       "Jungle",
       "Action"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Harrow is a jungle moon with one bad habit: things that land there stop calling home. A mining colony went quiet forty years ago. The company wrote it off and sold the maps. Two days ago the survey ship Long Shadow picked up a signal from the old relay station, dropped low for a better look and fell out of the sky.\n\nTwo crews are on the way to the wreck. The Rescue want the crew, the truth and somebody to blame. The Claim want whatever the ship found, and salvage law says a wreck with nobody on the radio belongs to the first people to stand on it. Both need the ship's nav core, because it is the only thing that knows where the signal came from.\n\nThey step out of the trees at the same moment. Somebody fires a warning shot. For a second nothing happens. Then, somewhere behind the ferns, something large turns round.",
     "hooks": [
       "You are the Rescue: somebody sent that ship, and somebody has to explain what happened to it.",
@@ -44,9 +44,9 @@
       {
         "kind": "major",
         "name": "The Nav Core",
-        "text": "The ship's memory, bolted under the pilot's chair. It knows where the relay is. Worth 3 victory points. Held at the end, it earns the Moved Marker trick for Whiteout.\n\n**Peril:** The cockpit floor has peeled away from the hull and the wiring underneath is still live.\n**Challenge:** Cut the core free of its mount before the backup battery dies and takes the map with it.",
-        "peril": "",
-        "challenge": "",
+        "text": "The ship's memory, bolted under the pilot's chair. It knows where the relay is. Worth 3 victory points. Held at the end, it earns the Moved Marker trick for Whiteout.",
+        "peril": "The cockpit floor has peeled away from the hull and the wiring underneath is still live.",
+        "challenge": "Cut the core free of its mount before the backup battery dies and takes the map with it.",
         "card": 44,
         "tags": [],
         "reward": "",
@@ -56,9 +56,9 @@
       {
         "kind": "minor",
         "name": "Ansel Reyes, the Pilot",
-        "text": "Strapped in, concussed and talking. He has watched the hunters for two days. While your league holds him, you choose which of your own marked characters is hunted, instead of your opponent. Worth 1 victory point, and earns the Bad Directions trick for Whiteout.\n\n**Peril:** He has a flare gun, a fever and no idea who you are.\n**Challenge:** Talk him down, cut the straps and get him walking before he starts shouting again.",
-        "peril": "",
-        "challenge": "",
+        "text": "Strapped in, concussed and talking. He has watched the hunters for two days. While your league holds him, you choose which of your own marked characters is hunted, instead of your opponent. Worth 1 victory point, and earns the Bad Directions trick for Whiteout.",
+        "peril": "He has a flare gun, a fever and no idea who you are.",
+        "challenge": "Talk him down, cut the straps and get him walking before he starts shouting again.",
         "card": 39,
         "tags": [],
         "reward": "",
@@ -68,9 +68,9 @@
       {
         "kind": "minor",
         "name": "The Flight Recorder",
-        "text": "Forty hours of crew audio. The last ten minutes are only rain. When your league claims it, draw one Fortune card. Worth 1 victory point, and earns the Storm Window trick for Whiteout.\n\n**Peril:** Coolant is pouring down the wall and freezing whatever it lands on.\n**Challenge:** Find the last clean stretch of tape and pull it before the housing cracks.",
-        "peril": "",
-        "challenge": "",
+        "text": "Forty hours of crew audio. The last ten minutes are only rain. When your league claims it, draw one Fortune card. Worth 1 victory point, and earns the Storm Window trick for Whiteout.",
+        "peril": "Coolant is pouring down the wall and freezing whatever it lands on.",
+        "challenge": "Find the last clean stretch of tape and pull it before the housing cracks.",
         "card": 29,
         "tags": [],
         "reward": "",
@@ -80,9 +80,9 @@
       {
         "kind": "minor",
         "name": "The Shielded Carbines",
-        "text": "Survey weapons wrapped in signal cloth, made by people who knew what lives here. The holder never gets a noise marker for shooting. Worth 1 victory point.\n\n**Peril:** The locker has buckled and a loose power cell inside it is starting to whine.\n**Challenge:** Work the door open, take the weapons and leave the cell exactly where it is.",
-        "peril": "",
-        "challenge": "",
+        "text": "Survey weapons wrapped in signal cloth, made by people who knew what lives here. The holder never gets a noise marker for shooting. Worth 1 victory point.",
+        "peril": "The locker has buckled and a loose power cell inside it is starting to whine.",
+        "challenge": "Work the door open, take the weapons and leave the cell exactly where it is.",
         "card": 19,
         "tags": [],
         "reward": "",
@@ -92,9 +92,9 @@
       {
         "kind": "minor",
         "name": "The Distress Beacon",
-        "text": "Still calling for help, on a moon where that is a bad idea. Once per turn, the holder may place one noise marker beside an enemy within 12\". Worth 1 victory point.\n\n**Peril:** Something has been chewing the casing, and it has not gone far.\n**Challenge:** Point the dish at somebody else and switch it to full power.",
-        "peril": "",
-        "challenge": "",
+        "text": "Still calling for help, on a moon where that is a bad idea. Once per turn, the holder may place one noise marker beside an enemy within 12\". Worth 1 victory point.",
+        "peril": "Something has been chewing the casing, and it has not gone far.",
+        "challenge": "Point the dish at somebody else and switch it to full power.",
         "card": 23,
         "tags": [],
         "reward": "",
@@ -117,7 +117,7 @@
       },
       {
         "name": "Campaign: Part 1 of 3",
-        "text": "No Signal is a three-part campaign for two players. Keep the same leagues throughout: one is the Rescue, the other the Claim. The winner of Part 1 and of Part 2 scores 1 campaign point each, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins.\n\nNote who holds the Nav Core, the Pilot and the Flight Recorder at the end. Each one is a one-use trick for Whiteout. Playing standalone, ignore this rule."
+        "text": "No Signal is a three-part campaign for two players. Keep the same leagues throughout: one is the Rescue, the other the Claim. The winner of Part 1 and of Part 2 scores 1 campaign point each, and the winner of Part 3 scores 2. A drawn part scores nothing. Most campaign points wins. On a tie, the player who held more plot points at the end of all three parts combined wins. If that is level too, the campaign is a draw.\n\nNote who holds the Nav Core, the Pilot and the Flight Recorder at the end. Each one is a one-use trick for Whiteout. Playing standalone, ignore this rule."
       }
     ],
     "victory": "See What You Carry Out: most victory points at the end of Turn 6.",

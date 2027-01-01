@@ -13,7 +13,7 @@
       "Heist",
       "Action"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "Fort Knox holds the gold of the United States behind a great deal of steel. Auric Goldfinger has no intention of carrying it out. He plans to make it worthless to everyone except the man who already owns the rest.\n\nHis flying circus has passed overhead and the garrison lies still on the parade ground. His column is rolling through the gates, and in the middle of it is a device meant to poison the whole reserve.\n\nBond is inside the vault, handcuffed to the bomb. Help is coming, if somebody did swap the gas.",
     "hooks": [
       "You are MI6: get to the device and stop it.",
@@ -44,58 +44,68 @@
       {
         "kind": "major",
         "name": "The Device",
-        "text": "The bomb in the vault. Worth 3 victory points.\n\n**Peril:** The vault door is grinding closed and a very large man is waiting behind it.\n**Challenge:** Get the casing open and find the right wire while the dial counts down.",
+        "text": "The bomb in the vault. Worth 3 victory points.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 18,
-        "card": 21
+        "card": 21,
+        "peril": "The vault door is grinding closed and a very large man is waiting behind it.",
+        "challenge": "Get the casing open and find the right wire while the dial counts down."
       },
       {
         "kind": "minor",
         "name": "The Laser",
-        "text": "The cutter that opens the way. Its owner may, once, make one 3\" area perilous for the rest of the turn. Worth 1 victory point.\n\n**Peril:** The beam is loose on its mount and sweeping the floor.\n**Challenge:** Wrestle it round and lock it onto the hinge.",
+        "text": "The cutter that opens the way. Its owner may, once, make one 3\" area perilous for the rest of the turn. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 25,
-        "card": 3
+        "card": 3,
+        "peril": "The beam is loose on its mount and sweeping the floor.",
+        "challenge": "Wrestle it round and lock it onto the hinge."
       },
       {
         "kind": "minor",
         "name": "The Changed Canisters",
-        "text": "Proof that the gas was swapped. When MI6 claims it, the MI6 player draws one Fortune card. When Goldfinger claims it, the MI6 player discards one. Worth 1 victory point.\n\n**Peril:** A nozzle is still hissing and nobody is sure what is in it.\n**Challenge:** Read the labels and get word to the right people.",
+        "text": "Proof that the gas was swapped. When MI6 claims it, the MI6 player draws one Fortune card. When Goldfinger claims it, the MI6 player discards one. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 30,
         "y": 30,
-        "card": 27
+        "card": 27,
+        "peril": "A nozzle is still hissing and nobody is sure what is in it.",
+        "challenge": "Read the labels and get word to the right people."
       },
       {
         "kind": "minor",
         "name": "Goldfinger's Uniform",
-        "text": "An officer's coat that fooled a great many people. Its owner may immediately move that character up to 6\". Worth 1 victory point.\n\n**Peril:** Its wearer has a golden pistol and a poor temper.\n**Challenge:** Get it off him and button it on before the next patrol.",
+        "text": "An officer's coat that fooled a great many people. Its owner may immediately move that character up to 6\". Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 7,
         "y": 8,
-        "card": 18
+        "card": 18,
+        "peril": "Its wearer has a golden pistol and a poor temper.",
+        "challenge": "Get it off him and button it on before the next patrol."
       },
       {
         "kind": "minor",
         "name": "The Electric Bars",
-        "text": "The switch for the live barriers. While Goldfinger holds it, MI6 characters draw a second Peril card when attempting the Device. Worth 1 victory point.\n\n**Peril:** A severed cable is jumping on the wet floor.\n**Challenge:** Throw the breaker with something that does not conduct.",
+        "text": "The switch for the live barriers. While Goldfinger holds it, MI6 characters draw a second Peril card when attempting the Device. Worth 1 victory point.",
         "tags": [],
         "reward": "",
-        "x": 5,
-        "y": 19,
-        "card": 11
+        "x": 7,
+        "y": 22,
+        "card": 11,
+        "peril": "A severed cable is jumping on the wet floor.",
+        "challenge": "Throw the breaker with something that does not conduct."
       }
     ],
     "rules": [
       {
         "name": "Zero Zero Seven",
-        "text": "If MI6 claims the Device, MI6 wins at once. If Goldfinger claims it, the timer is sealed and Goldfinger wins at once."
+        "text": "If MI6 claims the Device, MI6 wins at once. Goldfinger's side cannot attempt it."
       },
       {
         "name": "Sleeping Garrison",
@@ -110,9 +120,9 @@
         "text": "Before deployment, each league receives 3 Gear points to spend on Gear and Gadgets (Core Rules p. 95-96, with James Bond names in the James Bond Gadgets set under Fan Made, Gadgets). Assign each to one character. A league cannot pick the same item twice, Gadget X cannot be used on the Major plot point, and unspent points are lost."
       }
     ],
-    "victory": "See Zero Zero Seven. If nobody has claimed the Device by the end of Turn 6, Goldfinger wins.",
+    "victory": "See Zero Zero Seven. If nobody has claimed the Device by the end of Turn 6, Goldfinger wins. Victory points do not count.",
     "award": "",
-    "notes": "MI6 is Bond, Pussy Galore and Q. Goldfinger is Goldfinger, Oddjob and Goldfinger's Soldiers. Goldfinger only has to delay, so give him a body in the vault doorway. MI6 should use the Twist turn to push.",
+    "notes": "MI6 is Bond, Pussy Galore and Felix Leiter. Goldfinger is Goldfinger, Oddjob and Goldfinger's Soldiers. Goldfinger only has to delay, so give him a body in the vault doorway. MI6 should use the Twist turn to push.",
     "playtest": {
       "status": "needs",
       "feedback": 0,

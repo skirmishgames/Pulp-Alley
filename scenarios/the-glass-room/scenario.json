@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.2",
+    "version": "1.3",
     "background": "The Adjudicator gave Winston one chance to step down, and he declined over a drink. The New York Continental is now deconsecrated. Armoured High Table teams are pulling up outside in unmarked vans, and Zero's shinobi are already somewhere in the building.\n\nCharon has opened the armoury. John Wick, who was supposed to be a guest, is checking a shotgun. Winston is upstairs behind the doors of his vault with a bottle and a telephone.\n\nAt the top of the building is a room made of glass, where everything can be seen and nothing can be heard. That is where this ends.",
     "hooks": [
       "Hold the hotel until the Table is ready to talk.",
@@ -24,7 +24,7 @@
     ],
     "deployment": {
       "preset": "special",
-      "note": "Wick's Circle deploys within 14\" of the north edge. The High Table deploys within 6\" of the south edge."
+      "note": "Wick's Circle deploys within 14\" of the north edge and more than 9\" from the Glass Room. The High Table deploys within 6\" of the south edge."
     },
     "turnLimit": "6",
     "turnNote": "",
@@ -43,52 +43,62 @@
       {
         "kind": "major",
         "name": "The Glass Room",
-        "text": "Whoever holds it owns the hotel's last word. Worth 3 victory points at the end.\n\n**Peril:** Every pane is a hiding place, and the floor shows the drop beneath you.\n**Challenge:** Take the centre of the room and hold it while glass falls around you.",
+        "text": "Whoever holds it owns the hotel's last word. Worth 3 victory points at the end.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 9,
-        "card": 3
+        "card": 3,
+        "peril": "Every pane is a hiding place, and the floor shows the drop beneath you.",
+        "challenge": "Take the centre of the room and hold it while glass falls around you."
       },
       {
         "kind": "minor",
         "name": "The Armour-Piercing Rounds",
-        "text": "Heavier shells from Charon's cabinet. Attacks by the holder ignore the extra die from New Suits.\n\n**Peril:** The armoury door sticks, and someone is already inside.\n**Challenge:** Find the right calibre and load while men in armour climb the stairs.",
+        "text": "Heavier shells from Charon's cabinet. Attacks by the holder ignore the extra die from New Suits.",
         "tags": [],
         "reward": "",
         "x": 8,
         "y": 10,
-        "card": 17
+        "card": 17,
+        "peril": "The armoury door sticks, and someone is already inside.",
+        "challenge": "Find the right calibre and load while men in armour climb the stairs."
       },
       {
         "kind": "minor",
         "name": "Winston's Telephone",
-        "text": "A line to the Adjudicator. When a league claims it, that league draws two Fortune cards.\n\n**Peril:** The line is at the end of a corridor full of shadows.\n**Challenge:** Say the one thing that makes the other end listen.",
+        "text": "A line to the Adjudicator. When a league claims it, that league draws two Fortune cards.",
         "tags": [],
         "reward": "",
         "x": 28,
         "y": 9,
-        "card": 39
+        "card": 39,
+        "peril": "The line is at the end of a corridor full of shadows.",
+        "challenge": "Say the one thing that makes the other end listen."
       },
       {
         "kind": "minor",
         "name": "The Front Desk",
-        "text": "The concierge's post. The league holding it may move one of its characters up to 4\" at the end of each turn.\n\n**Peril:** The desk is the first thing everyone shoots at.\n**Challenge:** Get behind it and bring the hotel's locks under your hand.",
+        "text": "The concierge's post. The league holding it may move one of its unengaged characters up to 4\" at the end of each turn.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 21,
-        "card": 26
+        "card": 26,
+        "peril": "The desk is the first thing everyone shoots at.",
+        "challenge": "Get behind it and bring the hotel's locks under your hand."
       },
       {
         "kind": "minor",
         "name": "The Service Lift",
-        "text": "Once per game, when the character holding it activates, instead of moving it may be placed anywhere within 6\" of the north or south edge, not in contact with an enemy. It may still take its action.\n\n**Peril:** The cables groan, and the doors open onto whoever is waiting.\n**Challenge:** Force the gate, work the lever and ride it blind.",
+        "text": "Once per game, when the character holding it activates, instead of moving it may be placed anywhere within 6\" of the north or south edge, not in contact with an enemy. It may still take its action.",
         "tags": [],
         "reward": "",
         "x": 28,
         "y": 23,
-        "card": 11
+        "card": 11,
+        "peril": "The cables groan, and the doors open onto whoever is waiting.",
+        "challenge": "Force the gate, work the lever and ride it blind."
       }
     ],
     "rules": [

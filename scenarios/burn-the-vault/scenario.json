@@ -43,52 +43,62 @@
       {
         "kind": "major",
         "name": "Viggo's Vault",
-        "text": "The strongroom behind the altar. Only Wick's Circle may claim it, and claiming it sets it alight: see Light It Up.\n\n**Peril:** The stair down is narrow, and the vault door has a man with a shotgun behind it.\n**Challenge:** Get the door open and get a flame to the money before anyone can drag it out.",
+        "text": "The strongroom behind the altar. Only Wick's Circle may claim it, and claiming it sets it alight: see Light It Up.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 8,
-        "card": 11
+        "card": 11,
+        "peril": "The stair down is narrow, and the vault door has a man with a shotgun behind it.",
+        "challenge": "Get the door open and get a flame to the money before anyone can drag it out."
       },
       {
         "kind": "minor",
         "name": "The Priest",
-        "text": "He has blessed every bag that went downstairs. While Wick's Circle holds him, its characters add one Fortune die to attempts on the vault.\n\n**Peril:** The holy man carries a pistol and prays with his eyes open.\n**Challenge:** Persuade him that this is a very good night to remember which key is which.",
+        "text": "He has blessed every bag that went downstairs. While Wick's Circle holds him, its characters add one Fortune die to attempts on the vault.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 19,
-        "card": 28
+        "card": 28,
+        "peril": "The holy man carries a pistol and prays with his eyes open.",
+        "challenge": "Persuade him that this is a very good night to remember which key is which."
       },
       {
         "kind": "minor",
         "name": "The Choir Loft",
-        "text": "A rifle position over the whole nave. The character holding it adds one Fortune die to Shoot rolls.\n\n**Peril:** The loft stair creaks, and the rail is rotten where you most want to lean on it.\n**Challenge:** Get up, clear the organ pipes and set up a firing line.",
+        "text": "A rifle position over the whole nave. The character holding it adds one Fortune die to Shoot rolls.",
         "tags": [],
         "reward": "",
         "x": 8,
         "y": 11,
-        "card": 43
+        "card": 43,
+        "peril": "The loft stair creaks, and the rail is rotten where you most want to lean on it.",
+        "challenge": "Get up, clear the organ pipes and set up a firing line."
       },
       {
         "kind": "minor",
         "name": "The Blackmail Files",
-        "text": "Photographs and ledgers on half the officials in the city. Worth 2 victory points.\n\n**Peril:** A guard dog is chained beside the filing cabinet, and the chain is long.\n**Challenge:** Stuff the right folders inside your coat and leave the rest to burn.",
+        "text": "Photographs and ledgers on half the officials in the city. Worth 2 victory points.",
         "tags": [],
         "reward": "",
         "x": 28,
         "y": 13,
-        "card": 31
+        "card": 31,
+        "peril": "A guard dog is chained beside the filing cabinet, and the chain is long.",
+        "challenge": "Stuff the right folders inside your coat and leave the rest to burn."
       },
       {
         "kind": "minor",
         "name": "The Jerry Cans",
-        "text": "Fuel in the boot of a parked car. Wick's Circle may not attempt the vault before Turn 4 unless it holds the cans.\n\n**Peril:** The car has a driver asleep inside, and fumes all round him.\n**Challenge:** Haul the fuel out quietly and get the lids to seal.",
+        "text": "Fuel in the boot of a parked car. Wick's Circle may not attempt the vault before Turn 4 unless it holds the cans.",
         "tags": [],
         "reward": "",
         "x": 8,
         "y": 28,
-        "card": 4
+        "card": 4,
+        "peril": "The car has a driver asleep inside, and fumes all round him.",
+        "challenge": "Haul the fuel out quietly and get the lids to seal."
       }
     ],
     "rules": [

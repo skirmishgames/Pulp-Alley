@@ -13,7 +13,7 @@
       "Crime",
       "Sci-Fi"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "The public library still has its stone steps and its reading room. It also has an oil pump working in the basement, which makes its tenant the most useful man on the island.\n\nHarold Hellman, called Brain, advises the Duke. He also knows where every mine on the 69th Street Bridge is buried, and he once left a friend behind to save his own skin.\n\nThat friend has just walked up the steps.",
     "hooks": [
       "You are Snake: take Brain and his map, willing or not.",
@@ -73,14 +73,14 @@
         "challenge": "Give her a reason before her patience runs out.",
         "tags": [],
         "reward": "",
-        "x": 28,
-        "y": 14,
+        "x": 27,
+        "y": 23,
         "card": 39
       },
       {
         "kind": "minor",
         "name": "The Oil Pump",
-        "text": "Its holder may refuel: one of their vehicles gains one extra passenger in Part 4.",
+        "text": "The fuel that keeps the Duke's cars running. When claimed, its owner draws one Fortune card.",
         "peril": "The floor is slick with crude and the drive belt is frayed.",
         "challenge": "Keep the pump running while the pressure needle climbs.",
         "tags": [],
@@ -97,8 +97,8 @@
         "challenge": "Haul them clear without spilling a trail behind you.",
         "tags": [],
         "reward": "",
-        "x": 27,
-        "y": 23,
+        "x": 28,
+        "y": 14,
         "card": 3
       }
     ],
@@ -116,7 +116,7 @@
         "text": "The Part 1 winner starts one character hidden. The winner of this game draws one extra Fortune card on turn 1 of Part 3. Playing standalone, ignore this rule."
       }
     ],
-    "victory": "3 victory points for Brain, plus 2 if the same league also holds the Bridge Map. 1 for each other plot point held. Most victory points wins.",
+    "victory": "3 victory points for Brain, plus 2 if the same league also holds the Bridge Map. 1 for each other plot point held. Most victory points wins. On a tie, the side holding Brain wins; if nobody does, the Duke wins.",
     "award": "",
     "notes": "Maggie is the shortcut and the Map is the bonus, so neither side can do everything. Snake's player should pick one of them early.",
     "playtest": {

@@ -43,52 +43,62 @@
       {
         "kind": "major",
         "name": "Iosef Tarasov",
-        "text": "Viggo's son, half drunk and running barefoot for the exits. He moves on his own and no Bratva character may claim him: see Run, Iosef. If Wick's Circle claims him, it wins.\n\n**Peril:** Wet tiles, scalding steam and Iosef's friends who think they are tough. Every pool edge is a place to slip.\n**Challenge:** Corner him before he reaches a door, and keep him there while he screams for his father's men.",
+        "text": "Viggo's son, half drunk and running barefoot for the exits. He moves on his own and no Bratva character may claim him: see Run, Iosef. If Wick's Circle claims him, it wins.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 18,
-        "card": 39
+        "card": 39,
+        "peril": "Wet tiles, scalding steam and Iosef's friends who think they are tough. Every pool edge is a place to slip.",
+        "challenge": "Corner him before he reaches a door, and keep him there while he screams for his father's men."
       },
       {
         "kind": "minor",
         "name": "The Security Booth",
-        "text": "The club's camera room, every corridor on one wall of screens. The league holding it may steer Iosef: see Run, Iosef.\n\n**Peril:** The booth door is reinforced and the guard inside has a shotgun across his knees.\n**Challenge:** Get to the panel, find Iosef on the right screen and take over the door locks before the guard's friends arrive.",
+        "text": "The club's camera room, every corridor on one wall of screens. The league holding it may steer Iosef: see Run, Iosef.",
         "tags": [],
         "reward": "",
         "x": 8,
         "y": 14,
-        "card": 21
+        "card": 21,
+        "peril": "The booth door is reinforced and the guard inside has a shotgun across his knees.",
+        "challenge": "Get to the panel, find Iosef on the right screen and take over the door locks before the guard's friends arrive."
       },
       {
         "kind": "minor",
         "name": "Francis, the Bouncer",
-        "text": "Twenty years on the door and no wish to die for Iosef. While Wick's Circle holds Francis, the Back Door is closed and Iosef can only run for the Garage Ramp.\n\n**Peril:** Francis is very large, and the VIP crowd behind him is panicking straight into you.\n**Challenge:** Talk him into taking the night off, or make him understand that walking away is the smart choice.",
+        "text": "Twenty years on the door and no wish to die for Iosef. While Wick's Circle holds Francis, the Back Door is closed and Iosef can only run for the Garage Ramp.",
         "tags": [],
         "reward": "",
         "x": 29,
         "y": 15,
-        "card": 2
+        "card": 2,
+        "peril": "Francis is very large, and the VIP crowd behind him is panicking straight into you.",
+        "challenge": "Talk him into taking the night off, or make him understand that walking away is the smart choice."
       },
       {
         "kind": "minor",
         "name": "The House Safe",
-        "text": "The night's takings, stacked for the count in the manager's office. When a league claims it, that league draws two Fortune cards.\n\n**Peril:** The manager has a pistol in the drawer and nothing left to lose.\n**Challenge:** Clear the shelves before the doors lock. Bricks of cash, bearer bonds and a ledger nobody should read.",
+        "text": "The night's takings, stacked for the count in the manager's office. When a league claims it, that league draws two Fortune cards.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 8,
-        "card": 40
+        "card": 40,
+        "peril": "The manager has a pistol in the drawer and nothing left to lose.",
+        "challenge": "Clear the shelves before the doors lock. Bricks of cash, bearer bonds and a ledger nobody should read."
       },
       {
         "kind": "minor",
         "name": "The DJ Booth",
-        "text": "Lights, music and a crowd of a few hundred. At the start of each turn, the league holding the DJ Booth decides whether the dance floor is perilous or difficult that turn. Unheld, it is difficult.\n\n**Peril:** The crowd surges every time the bass drops, and a raised booth over a dance floor is the easiest target in the club.\n**Challenge:** Take the decks before the DJ panics, then decide whether this crowd dances or stampedes.",
+        "text": "Lights, music and a crowd of a few hundred. At the start of each turn, the league holding the DJ Booth decides whether the dance floor is perilous or difficult that turn. Unheld, it is difficult.",
         "tags": [],
         "reward": "",
         "x": 8,
         "y": 23,
-        "card": 15
+        "card": 15,
+        "peril": "The crowd surges every time the bass drops, and a raised booth over a dance floor is the easiest target in the club.",
+        "challenge": "Take the decks before the DJ panics, then decide whether this crowd dances or stampedes."
       }
     ],
     "rules": [

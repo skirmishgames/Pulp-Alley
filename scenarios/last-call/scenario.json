@@ -7,7 +7,7 @@
     "author": "Ivan and Claude",
     "tagline": "Everybody tells the bartender something. Tonight two crews want all of it.",
     "setting": "",
-    "version": "1.2",
+    "version": "1.3",
     "background": "The bar is a dim box off a strip-mall car park in Inglewood, all neon beer signs, cracked vinyl booths and a jukebox stuck on the same three songs. On a Friday it is packed shoulder to shoulder: airport shift workers, off-duty guards from the downtown banks, a pool table nobody has levelled in a decade. The bartender hears everything. He writes some of it down. Behind the bar, under the register, are the notes that make this place worth fighting over.\n\nMerrimen's Crew have been drinking here for weeks, buying rounds for the bank guards and listening. They need the plans the bartender has been sketching for them, and they need nobody else to see them first. Major Crimes have the bar under watch for the same reason: somebody here is talking to the crew, and Big Nick wants the notes, the names and the man who wrote them before the crew can use any of it.\n\nHalf an hour before close, the crew's van parks in the back alley. Two unmarked sedans pull into the front car park a minute later. Nobody draws. There are sixty witnesses in this room and every one of them has a phone. The jukebox changes record, the crowd laughs at something by the pool table, and both crews walk in from opposite doors to get the plans before last call.",
     "hooks": [
       "You are Merrimen's Crew: take the plans from behind the bar and leave without a scene.",
@@ -38,52 +38,62 @@
       {
         "kind": "major",
         "name": "The Napkin Plans",
-        "text": "A stack of bar napkins under the register, covered in the bartender's pencil sketches: floor plans, shift times, where the cameras point. Both crews came for this.\n\n**Peril:** The bartender keeps a baseball bat under the counter and a bouncer at the end of it, and both have noticed you.\n**Challenge:** Vault the counter, find the right napkins in a pile of receipts and coasters, and pocket them before the bartender turns round.",
+        "text": "A stack of bar napkins under the register, covered in the bartender's pencil sketches: floor plans, shift times, where the cameras point. Both crews came for this.",
         "tags": [],
         "reward": "",
         "x": 7,
         "y": 18,
-        "card": 24
+        "card": 24,
+        "peril": "The bartender keeps a baseball bat under the counter and a bouncer at the end of it, and both have noticed you.",
+        "challenge": "Vault the counter, find the right napkins in a pile of receipts and coasters, and pocket them before the bartender turns round."
       },
       {
         "kind": "minor",
         "name": "The Regular",
-        "text": "A bank guard on his fourth beer in the corner booth, who has been telling the crew far too much about his job. Major Crimes score him as 2 victory points instead of 1.\n\n**Peril:** He is not drinking alone: two friends from his shift are in the booth with him and they do not like strangers.\n**Challenge:** Sit down, buy the next round and get him talking, or haul him out to the car park before his friends work out what is happening.",
+        "text": "A bank guard on his fourth beer in the corner booth, who has been telling the crew far too much about his job. Major Crimes score him as 2 victory points instead of 1.",
         "tags": [],
         "reward": "",
         "x": 29,
         "y": 18,
-        "card": 7
+        "card": 7,
+        "peril": "He is not drinking alone: two friends from his shift are in the booth with him and they do not like strangers.",
+        "challenge": "Sit down, buy the next round and get him talking, or haul him out to the car park before his friends work out what is happening."
       },
       {
         "kind": "minor",
         "name": "The Cash Box",
-        "text": "The night's takings in a steel box on the kitchen shelf, waiting for the bartender to count it. Worth 2 victory points instead of 1 at the end of the game.\n\n**Peril:** The fryer is still on, the floor is slick with grease, and the cook has a cleaver in his hand.\n**Challenge:** Prise the box off its chain and get out through the swing door before the cook raises the alarm.",
+        "text": "The night's takings in a steel box on the kitchen shelf, waiting for the bartender to count it. Worth 2 victory points instead of 1 at the end of the game.",
         "tags": [],
         "reward": "",
         "x": 30,
         "y": 6,
-        "card": 4
+        "card": 4,
+        "peril": "The fryer is still on, the floor is slick with grease, and the cook has a cleaver in his hand.",
+        "challenge": "Prise the box off its chain and get out through the swing door before the cook raises the alarm."
       },
       {
         "kind": "minor",
         "name": "The Tab Book",
-        "text": "The bartender's book of running tabs: every regular's name, where they work, how much they owe. When claimed, the opposing player discards one Fortune card.\n\n**Peril:** The book sits next to the register in full view of the whole bar, and the bouncer is watching that end of the counter.\n**Challenge:** Lift it under a coat and walk away slowly enough that nobody in the room notices it has gone.",
+        "text": "The bartender's book of running tabs: every regular's name, where they work, how much they owe. When claimed, the opposing player discards one Fortune card.",
         "tags": [],
         "reward": "",
         "x": 7,
         "y": 30,
-        "card": 18
+        "card": 18,
+        "peril": "The book sits next to the register in full view of the whole bar, and the bouncer is watching that end of the counter.",
+        "challenge": "Lift it under a coat and walk away slowly enough that nobody in the room notices it has gone."
       },
       {
         "kind": "minor",
         "name": "The Delivery Bag",
-        "text": "A food delivery driver's insulated bag, carried past the pool table by a driver, holding something heavier than takeout. While it is unclaimed, at the end of each turn move it 3\" towards the south edge: the driver is heading out. If it leaves the table, nobody scores it.\n\n**Peril:** The pool game next to it has turned into an argument, and somebody is swinging a cue.\n**Challenge:** Grab the bag off the driver's shoulder or talk him out of it before he reaches the door.",
+        "text": "A food delivery driver's insulated bag, carried past the pool table by a driver, holding something heavier than takeout. While it is unclaimed, at the end of each turn move it 3\" towards the south edge: the driver is heading out. If it leaves the table, nobody scores it.",
         "tags": [],
         "reward": "",
         "x": 21,
         "y": 23,
-        "card": 40
+        "card": 40,
+        "peril": "The pool game next to it has turned into an argument, and somebody is swinging a cue.",
+        "challenge": "Grab the bag off the driver's shoulder or talk him out of it before he reaches the door."
       }
     ],
     "rules": [
@@ -97,7 +107,7 @@
       },
       {
         "name": "Twist: Lights Up",
-        "text": "End of Turn 3. The bartender hits the house lights and the crowd bolts for the doors. Witnesses ends. The Packed Floor is no longer a difficult area. Every character standing in the Packed Floor when the lights come up immediately encounters a peril as the stampede goes through them."
+        "text": "End of Turn 3. The bartender hits the house lights and the crowd bolts for the doors. The shooting ban in Witnesses ends. The Packed Floor is no longer a difficult area, but the Booths still are. Every character standing in the Packed Floor when the lights come up immediately encounters a peril as the stampede goes through them."
       },
       {
         "name": "Campaign: Part 1 of 4",

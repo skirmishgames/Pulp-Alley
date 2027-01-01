@@ -8,12 +8,12 @@
     "art": "art.jpg",
     "tagline": "No business on Continental grounds. Tell that to the men in the lobby.",
     "setting": "",
-    "terrainSet": "Tenfold Dungeon: Cyberpunk City",
+    "terrainSet": "Tenfold Dungeon: Imperial Palace",
     "genres": [
       "Action",
       "Crime"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "The Osaka Continental is a tower of glass, neon and old rules, and its manager, Koji Shimazu, has just broken the one that matters to the High Table. He has taken in John Wick. Koji knows what a friendship like this costs. His daughter Akira, the hotel's concierge, has been telling him all evening.\n\nThe Marquis de Gramont has sent his right-hand man, Chidi, with a small army. He has also sent Caine, a blind assassin who was John's friend and Koji's, and who has a daughter to keep alive. Chidi wants a body. Caine wants it over with.\n\nThe visitors are at the front desk, still being polite. Akira gives the order to evacuate. Nobody on either side has drawn yet, and everybody is choosing where to stand when the hotel stops being neutral ground.",
     "hooks": [
       "Your friend is under your roof. Get him out of this building alive.",
@@ -32,7 +32,7 @@
     "rewards": "5 random Reward cards",
     "table": "3x3",
     "setup": {
-      "terrain": "Tenfold Dungeon: Cyberpunk City, 3x3 mat. The Osaka Continental's ground floor. High-class Apartment: Centre, the manager's office, with the concierge desk south of it. Augment Clinic: West, the doctor's suite. Weapons Shop: East, the weapons gallery. Alleyway: South-east, the service corridor to the service door. The kitchen (difficult), Zen garden (difficult), lobby (difficult) and pillars (block line of sight) stay as terrain pieces. Clip on 7 doors as shown on the map. Mark five guest-room doors for the Master Key Card.",
+      "terrain": "Tenfold Dungeon: Imperial Palace, 3x3 mat. The Osaka Continental's ground floor, all marble, books and quiet money. Open mat between the rooms is the hotel lobby. Imperial Library: Centre, the manager's office, with the concierge desk south of it. Royal Bed Chamber: West, the doctor's suite. Grand Gallery: East, the weapons gallery. Inner Garden: North-east, the Zen garden (difficult). Servants Quarters: South-west, the staff rooms. Silken Hallway: South-east, the service corridor, with a door west, a door north and the service door at the table edge. Clip on 13 doors as shown on the map. Columns block line of sight and the lobby seating is difficult. Mark five guest-room doors for the Master Key Card.",
       "plotPoints": "Place The Way Out at the service door and the minor plot points as shown on the map.",
       "rewards": ""
     },
@@ -44,9 +44,9 @@
       {
         "kind": "major",
         "name": "The Way Out",
-        "text": "The service door and the road to the station. Only the Wick Leader may claim it, and not before Turn 3. If it does, Wick's Circle wins.\n\n**Peril:** The corridor to the door is long and narrow, and someone has thought of it first.\n**Challenge:** Force the door, check the street and go without looking back at who stayed.",
-        "peril": "",
-        "challenge": "",
+        "text": "The service door and the road to the station. Only the Wick Leader may claim it, and not before Turn 3. If it does, Wick's Circle wins.",
+        "peril": "The corridor to the door is long and narrow, and someone has thought of it first.",
+        "challenge": "Force the door, check the street and go without looking back at who stayed.",
         "tags": [],
         "reward": "",
         "x": 29,
@@ -56,9 +56,9 @@
       {
         "kind": "minor",
         "name": "The Master Key Card",
-        "text": "The concierge's card that opens every door in the hotel. The character holding it may end its move in contact with any guest-room door and be placed in contact with any other guest-room door. Its move then ends, but it may still take its action.\n\n**Peril:** Every exit on the desk's screens has a stranger standing beside it.\n**Challenge:** Pull the card from its cradle and reset the locks before they notice.",
-        "peril": "",
-        "challenge": "",
+        "text": "The concierge's card that opens every door in the hotel. The character holding it may end its move in contact with any guest-room door and be placed in contact with any other guest-room door. Its move then ends, but it may still take its action.",
+        "peril": "Every exit on the desk's screens has a stranger standing beside it.",
+        "challenge": "Pull the card from its cradle and reset the locks before they notice.",
         "tags": [],
         "reward": "",
         "x": 18,
@@ -68,9 +68,9 @@
       {
         "kind": "minor",
         "name": "The Hotel Doctor",
-        "text": "The Continental's doctor, who asks nothing. While a league holds him, once per turn one of its characters may re-roll a failed Recovery check.\n\n**Peril:** His suite is full of scalpels, sedatives and a nurse who does not like strangers.\n**Challenge:** Persuade him that your people will need him most tonight, and keep him calm when the shooting starts.",
-        "peril": "",
-        "challenge": "",
+        "text": "The Continental's doctor, who asks nothing. While a league holds him, once per turn one of its characters may re-roll a failed Recovery check.",
+        "peril": "His suite is full of scalpels, sedatives and a nurse who does not like strangers.",
+        "challenge": "Persuade him that your people will need him most tonight, and keep him calm when the shooting starts.",
         "tags": [],
         "reward": "",
         "x": 8,
@@ -80,25 +80,25 @@
       {
         "kind": "minor",
         "name": "The Weapons Gallery",
-        "text": "Glass cases of antique blades and bows. The character holding it adds one Fortune die to every Brawl and Shoot roll.\n\n**Peril:** One wrong touch and the case alarms scream. Glass is everywhere, and every case has something sharp in it.\n**Challenge:** Choose the right weapon and close the case as if nothing happened.",
-        "peril": "",
-        "challenge": "",
+        "text": "Glass cases of antique blades and bows. The character holding it adds one Fortune die to every Brawl and Shoot roll.",
+        "peril": "One wrong touch and the case alarms scream. Glass is everywhere, and every case has something sharp in it.",
+        "challenge": "Choose the right weapon and close the case as if nothing happened.",
         "tags": [],
         "reward": "",
-        "x": 28,
+        "x": 29,
         "y": 14,
         "card": 17
       },
       {
         "kind": "minor",
         "name": "The Evacuation Order",
-        "text": "The house speakers and the guest list. When a league claims it, that league draws two Fortune cards.\n\n**Peril:** Guests with luggage and staff with blades are coming down the same stair.\n**Challenge:** Get the order out and read who is leaving and who is only pretending to.",
-        "peril": "",
-        "challenge": "",
+        "text": "The house speakers and the guest list, in the Servants Quarters. When a league claims it, that league draws two Fortune cards.",
+        "peril": "Guests with luggage and staff with blades are coming down the same stair.",
+        "challenge": "Get the order out and read who is leaving and who is only pretending to.",
         "tags": [],
         "reward": "",
-        "x": 9,
-        "y": 26,
+        "x": 8.5,
+        "y": 24,
         "card": 24
       }
     ],
@@ -121,7 +121,7 @@
       },
       {
         "name": "Walls and Doors",
-        "text": "Room walls block line of sight and cannot be crossed. Rooms are entered or left only through their clip-on doors, marked on the map. All doors start open and can be seen through. The Alleyway is the service corridor, 3.5\" wide: a character cannot move past an enemy inside it."
+        "text": "Room walls block line of sight and cannot be crossed. Rooms are entered or left only through their clip-on doors, marked on the map. All doors start open and can be seen through. The Silken Hallway is the service corridor, 3.5\" wide: a character cannot move past an enemy inside it. It has two doors on the hotel side, so one blocker is not enough."
       }
     ],
     "victory": "See Out the Service Door: Wick's Circle escapes, or the High Table stops him.",
@@ -131,7 +131,7 @@
       "status": "needs",
       "feedback": 0,
       "focus": [
-        "Does the service corridor let the High Table block the exit too easily?",
+        "With two doors into the service corridor, can the High Table still block the exit too easily?",
         "Can the High Table simply wall off the service door during the truce?",
         "Is breaking the truce ever worth it?",
         "Adventure Deck: Does a perilous area at the Way Out after one failure decide the game, since only the Wick Leader may try?"
@@ -167,36 +167,9 @@
           "y": 22
         },
         {
-          "shape": "rect",
-          "kind": "difficult",
-          "label": "Kitchen",
-          "w": 7,
-          "h": 5,
-          "x": 8,
-          "y": 24
-        },
-        {
-          "shape": "rect",
-          "kind": "difficult",
-          "label": "Zen garden",
-          "w": 7,
-          "h": 5,
-          "x": 28,
-          "y": 6
-        },
-        {
-          "shape": "rect",
-          "kind": "difficult",
-          "label": "Lobby",
-          "w": 20,
-          "h": 3,
-          "x": 18,
-          "y": 28
-        },
-        {
           "shape": "circle",
           "kind": "blocking",
-          "label": "Pillar",
+          "label": "Column",
           "w": 2,
           "h": 2,
           "x": 13,
@@ -205,7 +178,7 @@
         {
           "shape": "circle",
           "kind": "blocking",
-          "label": "Pillar",
+          "label": "Column",
           "w": 2,
           "h": 2,
           "x": 23,
@@ -222,102 +195,183 @@
         },
         {
           "shape": "rect",
-          "kind": "building",
-          "label": "Apartment",
-          "w": 7.13,
-          "h": 7.13,
+          "kind": "difficult",
+          "label": "Lobby seating",
           "x": 18,
-          "y": 14
+          "y": 28,
+          "w": 12,
+          "h": 2.5
         },
         {
           "shape": "rect",
           "kind": "building",
-          "label": "Augment Clinic",
+          "label": "Imperial Library",
+          "x": 18,
+          "y": 14,
           "w": 7.13,
-          "h": 7.13,
+          "h": 7.13
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Royal Bed Chamber",
           "x": 8,
-          "y": 12
+          "y": 12,
+          "w": 7.13,
+          "h": 7.13
         },
         {
           "shape": "rect",
           "kind": "building",
-          "label": "Weapons Shop",
+          "label": "Grand Gallery",
+          "x": 29,
+          "y": 14,
           "w": 6.85,
-          "h": 6.85,
-          "x": 29,
-          "y": 14
+          "h": 6.85
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Inner Garden",
+          "x": 28.5,
+          "y": 6,
+          "w": 7.13,
+          "h": 4.45
         },
         {
           "shape": "rect",
           "kind": "building",
-          "label": "Alleyway",
-          "w": 11.57,
-          "h": 3.54,
+          "label": "Servants Quarters",
+          "x": 8.5,
+          "y": 24,
+          "w": 7.13,
+          "h": 4.45
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Silken Hallway",
           "x": 30.2,
-          "y": 24
+          "y": 24,
+          "w": 11.57,
+          "h": 3.54
         },
         {
           "shape": "rect",
           "kind": "door",
           "label": "",
-          "w": 2.4,
-          "h": 1,
           "x": 18,
-          "y": 17.56
-        },
-        {
-          "shape": "rect",
-          "kind": "door",
-          "label": "",
-          "w": 1,
-          "h": 2.4,
-          "x": 21.56,
-          "y": 14
-        },
-        {
-          "shape": "rect",
-          "kind": "door",
-          "label": "",
-          "w": 1,
-          "h": 2.4,
-          "x": 11.56,
-          "y": 12
-        },
-        {
-          "shape": "rect",
-          "kind": "door",
-          "label": "",
+          "y": 17.56,
           "w": 2.4,
-          "h": 1,
+          "h": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 21.56,
+          "y": 14,
+          "w": 1,
+          "h": 2.4
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 11.56,
+          "y": 12,
+          "w": 1,
+          "h": 2.4
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 8,
+          "y": 15.56,
+          "w": 2.4,
+          "h": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
           "x": 29,
-          "y": 17.42
+          "y": 17.42,
+          "w": 2.4,
+          "h": 1
         },
         {
           "shape": "rect",
           "kind": "door",
           "label": "",
-          "w": 1,
-          "h": 2.4,
           "x": 25.58,
-          "y": 14
+          "y": 14,
+          "w": 1,
+          "h": 2.4
         },
         {
           "shape": "rect",
           "kind": "door",
           "label": "",
+          "x": 24.94,
+          "y": 6,
           "w": 1,
-          "h": 2.4,
+          "h": 2.4
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 28.5,
+          "y": 8.22,
+          "w": 2.4,
+          "h": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 12.06,
+          "y": 24,
+          "w": 1,
+          "h": 2.4
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 8.5,
+          "y": 21.78,
+          "w": 2.4,
+          "h": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
           "x": 24.42,
-          "y": 24
+          "y": 24,
+          "w": 1,
+          "h": 2.4
         },
         {
           "shape": "rect",
           "kind": "door",
           "label": "",
-          "w": 1,
-          "h": 2.4,
+          "x": 31.5,
+          "y": 22.23,
+          "w": 2.4,
+          "h": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
           "x": 35.5,
-          "y": 24
+          "y": 24,
+          "w": 1,
+          "h": 2.4
         }
       ],
       "extras": [

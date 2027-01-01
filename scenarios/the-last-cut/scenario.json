@@ -7,8 +7,8 @@
     "author": "Ivan and Claude",
     "tagline": "Ortega skipped. The money did not. Tonight that gets settled.",
     "setting": "",
-    "version": "1.2",
-    "background": "Ortega's Den has no official name and no official existence. It is three connected buildings arranged around a central cantina at the edge of a frontier settlement the maps label only as Waypoint 7. The compound has a walled yard, a docking bay big enough for two light freighters, and passages running between the buildings at odd angles, the result of six years of additions nobody planned. Ortega ran his operation out of here until he miscounted which debts were safe to leave unpaid. The place has been dark for three months.\n\nWord got out that Ortega's last deal never settled. The payout, hard credits and a ledger naming every buyer in three systems, never left the compound. Two outfits chase the same rumour on the same night. Crew Velasco ran the original job and never saw a credit of it, which in their reading makes the money theirs. On the far side of the compound wall, Crew Mira work for the syndicate that bankrolled the operation in the first place. They want their stake back and they want the ledger in their own hands rather than anybody else's.\n\nBoth crews breach the perimeter through opposite entry points within minutes of each other. The cantina's strip lighting blinks on, rigged by Ortega out of spite before he ran or tripped by a pressure sensor nobody ever disabled. Two outfits now stand in the same cramped compound chasing the same prize, and there is nothing left for either of them to negotiate.",
+    "version": "1.3",
+    "background": "Ortega's Den has no official name and no official existence. It is four buildings pushed up against a central saloon at the edge of a frontier settlement the maps label only as Waypoint 7. The compound has a walled yard, a docking bay big enough for two light freighters, and doors knocked through wherever Ortega wanted one, the result of six years of additions nobody planned. Ortega ran his operation out of here until he miscounted which debts were safe to leave unpaid. The place has been dark for three months.\n\nWord got out that Ortega's last deal never settled. The payout, hard credits and a ledger naming every buyer in three systems, never left the compound. Two outfits chase the same rumour on the same night. Crew Velasco ran the original job and never saw a credit of it, which in their reading makes the money theirs. On the far side of the compound wall, Crew Mira work for the syndicate that bankrolled the operation in the first place. They want their stake back and they want the ledger in their own hands rather than anybody else's.\n\nBoth crews breach the perimeter through opposite entry points within minutes of each other. The saloon's strip lighting blinks on, rigged by Ortega out of spite before he ran or tripped by a pressure sensor nobody ever disabled. Two outfits now stand in the same cramped compound chasing the same prize, and there is nothing left for either of them to negotiate.",
     "hooks": [
       "You are Crew Velasco: you ran Ortega's last job and never saw a credit of it.",
       "You are Crew Mira: the syndicate bankrolled the job and wants its stake and the ledger back."
@@ -19,16 +19,16 @@
     ],
     "deployment": {
       "preset": "sides",
-      "note": "Crew Velasco from the Docking Bay on the south edge. Crew Mira from the Command Post on the north edge."
+      "note": "Crew Velasco from the south edge, in and around the Docking Bay. Crew Mira from the north edge, around the Warehouse."
     },
     "turnLimit": "6",
     "turnNote": "",
     "rewards": "5 Reward cards and 1 Red Herring (see Set-up)",
     "table": "3x3",
     "setup": {
-      "terrain": "Ortega's Den, a smuggler's compound built with Tenfold Dungeon: Smuggler's Den on a 3' x 3' mat. The Cantina is dead centre with the Boss's Office and Infirmary either side. Three narrow passages link the rooms; they are perilous on turn 1 and difficult after that.",
-      "plotPoints": "Place the plot points as shown on the map: the stash in the Cantina, the Cargo Manifest in the Boss's Office, Reyes in the Infirmary, the Running Money in the Loading Passage and the Ledger at the Command Post end of the Service Alley.",
-      "rewards": "Shuffle the Red Herring spoiler into the five Reward cards. If you draw the Red Herring, the plot point is not passed: it was a decoy. Move that plot point 1d8\" in a random direction, then shuffle the Red Herring back into the Reward cards."
+      "terrain": "Tenfold Dungeon: Smuggler's Den, 3x3 mat. Ortega's compound, with an open yard around it. Saloon: Dead centre. Warehouse: Flush against the north wall of the Saloon. Docking Bay: Flush against the south wall. Seedy Backroom: Flush to the west, Ortega's office. Back-alley Surgery: Flush to the east. Each of the four has one connecting door into the Saloon, and the Saloon has no outside door of its own. Clip on 15 doors as shown on the map. Four stacks of boxes in the yard block line of sight. Two tables in the Saloon are difficult.",
+      "plotPoints": "Place the plot points as shown on the map: the stash in the Saloon, the Cargo Manifest in the Seedy Backroom, Reyes in the Back-alley Surgery, the Running Money in the Docking Bay and the Ledger in the Warehouse.",
+      "rewards": "Shuffle the Red Herring spoiler into the five Reward cards. If you draw the Red Herring, the plot point is not passed: it was a decoy. Move that plot point 1d8\" in a random direction, stopping at walls, then shuffle the Red Herring back into the Reward cards."
     },
     "adventureDeck": {
       "stack": "shuffled",
@@ -39,58 +39,68 @@
       {
         "kind": "major",
         "name": "Ortega's Hidden Stash",
-        "text": "The full payout from the last job, hard credits and uncut product packed into a locked strongbox under the Cantina floor. Booby-trapped: see No Easy Money. Everybody came for this.\n\n**Peril:** The floor around the stash is rotten. Boards split underfoot over a crawlspace full of broken bottles and worse.\n**Challenge:** Pick the strongbox lock with Ortega's trap still armed. He built it to punish exactly this kind of hurry.",
+        "text": "The full payout from the last job, hard credits and uncut product packed into a locked strongbox under the Saloon floor. Booby-trapped: see No Easy Money. Everybody came for this.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 18,
-        "card": 19
+        "card": 19,
+        "peril": "The floor around the stash is rotten. Boards split underfoot over a crawlspace full of broken bottles and worse.",
+        "challenge": "Pick the strongbox lock with Ortega's trap still armed. He built it to punish exactly this kind of hurry."
       },
       {
         "kind": "minor",
         "name": "Cargo Manifest",
-        "text": "Ortega's handwritten breakdown of what is in the strongbox and how it is packed, locked in a drawer in the Boss's Office. A character holding it gains a +1 bonus on the plot point challenge for Ortega's Hidden Stash.\n\n**Peril:** The office door is wired to a sawn-off shotgun Ortega rigged for unannounced visitors.\n**Challenge:** Jimmy the drawer and find the right page in three months of Ortega's scrawled accounts.",
+        "text": "Ortega's handwritten breakdown of what is in the strongbox and how it is packed, locked in a drawer in the Seedy Backroom he used as an office. A character holding it gains a +1 bonus on the plot point challenge for Ortega's Hidden Stash.",
         "tags": [],
         "reward": "",
-        "x": 8,
+        "x": 7.14,
         "y": 18,
-        "card": 28
+        "card": 28,
+        "peril": "The office door is wired to a sawn-off shotgun Ortega rigged for unannounced visitors.",
+        "challenge": "Jimmy the drawer and find the right page in three months of Ortega's scrawled accounts."
       },
       {
         "kind": "minor",
         "name": "Reyes, the Runner",
-        "text": "Ortega's wounded lackey, left behind when the fence bolted and holed up in the Infirmary with a bad leg. He has watched people hide things in this compound for six years. When he is claimed, the claiming league may immediately move one uncontrolled minor plot point up to 3\" in any direction.\n\n**Peril:** Reyes is feverish and jumpy, with two rounds left in his pistol. He will spend both on the first face he doesn't know.\n**Challenge:** Patch his leg and talk him round, or haul him out over your shoulder while he swears at you.",
+        "text": "Ortega's wounded lackey, left behind when the fence bolted and holed up in the Back-alley Surgery with a bad leg. He has watched people hide things in this compound for six years. When he is claimed, the claiming league may immediately move one uncontrolled minor plot point up to 3\", keeping it in the same room.",
         "tags": [],
         "reward": "",
-        "x": 28,
+        "x": 28.57,
         "y": 18,
-        "card": 33
+        "card": 33,
+        "peril": "Reyes is feverish and jumpy, with two rounds left in his pistol. He will spend both on the first face he doesn't know.",
+        "challenge": "Patch his leg and talk him round, or haul him out over your shoulder while he swears at you."
       },
       {
         "kind": "minor",
         "name": "Running Money",
-        "text": "The emergency cache Ortega kept in a crate by the Loading Passage, small enough to carry and large enough to make the night worth it. Worth 2 victory points instead of 1 at the end of the game.\n\n**Peril:** The crate sits under a cargo net held up by one frayed strap, with half a tonne of scrap balanced on top.\n**Challenge:** Prise out the crate's false bottom and stuff the cash into your coat before anyone sees you do it.",
+        "text": "The emergency cache Ortega kept in a crate in the Docking Bay, small enough to carry and large enough to make the night worth it. Worth 2 victory points instead of 1 at the end of the game.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 27,
-        "card": 13
+        "card": 13,
+        "peril": "The crate sits under a cargo net held up by one frayed strap, with half a tonne of scrap balanced on top.",
+        "challenge": "Prise out the crate's false bottom and stuff the cash into your coat before anyone sees you do it."
       },
       {
         "kind": "minor",
         "name": "The Ledger",
-        "text": "A data chip at the Command Post end of the Service Alley holding every deal Ortega ever brokered: names, amounts, dates. The league holding it at the end of the game scores 1 victory point for it and also takes 1 victory point from the other league. Leverage is worth as much as cash out here.\n\n**Peril:** The chip sits in a console on a gantry high above the floor, and the railing went for scrap months ago.\n**Challenge:** Get past Ortega's password and copy the chip before the console's dying battery gives out.",
+        "text": "A data chip in the Warehouse office, holding every deal Ortega ever brokered: names, amounts, dates. The league holding it at the end of the game scores 1 victory point for it and also takes 1 victory point from the other league. Leverage is worth as much as cash out here.",
         "tags": [],
         "reward": "",
         "x": 18,
-        "y": 9,
-        "card": 44
+        "y": 8.5,
+        "card": 44,
+        "peril": "The chip sits in a console on a gantry high above the floor, and the railing went for scrap months ago.",
+        "challenge": "Get past Ortega's password and copy the chip before the console's dying battery gives out."
       }
     ],
     "rules": [
       {
         "name": "Wired Perimeter",
-        "text": "On Turn 1 only, the three passage tiles (Loading Passage, Service Alley, The Cut-Through) are perilous areas. Ortega's trip-wire alarms were still live when both crews breached. From Turn 2 the passages are difficult areas."
+        "text": "On Turn 1 only, the four doors into the Saloon are wired. A character that goes through one encounters a peril in the doorway. Ortega's alarms were still live when both crews breached. From Turn 2 the doors are safe."
       },
       {
         "name": "No Easy Money",
@@ -98,23 +108,27 @@
       },
       {
         "name": "Settling Up",
-        "text": "At the end of Turn 6, score victory points as normal: 3 for Ortega's Hidden Stash, 1 for each minor plot point. Running Money is worth 2, and the Ledger takes 1 from the other league. Most victory points wins. A tie goes to the league holding Ortega's Hidden Stash. If neither holds it, the game is a draw. Red Herring: the plot point is not passed. Move it 1d8\" in a random direction and shuffle the card back in."
+        "text": "At the end of Turn 6, score victory points as normal: 3 for Ortega's Hidden Stash, 1 for each minor plot point. Running Money is worth 2, and the Ledger takes 1 from the other league. Most victory points wins. A tie goes to the league holding Ortega's Hidden Stash. If neither holds it, the game is a draw."
       },
       {
         "name": "Twist: Uninvited Company",
-        "text": "End of Turn 3. Local scavengers working the same rumour break in at the Docking Bay. Place an impassable 2\" by 2\" barrier that blocks line of sight where the Loading Passage meets the Docking Bay, and place two Scavengers beside it. They are non-player characters with Level 1 Brawler Backup stats. Unless engaged, each Scavenger moves 6\" toward the closest character and then attacks if able. A knocked-out Scavenger is placed again at the barrier at the end of the next turn. They activate after both leagues."
+        "text": "End of Turn 3. Local scavengers working the same rumour break in from both ends and bar the way behind them. The north and south doors of the Saloon are shut and barred for the rest of the game: nobody may go through them or see through them. The only ways into the Saloon are now through the Seedy Backroom and the Back-alley Surgery.\n\nPlace one Scavenger in the Warehouse and one in the Docking Bay, each touching the barred door. Move any character in the way the shortest distance to make room. They are non-player characters with Level 1 Brawler Backup stats. They activate after both leagues: unless engaged, each moves 6\" toward the closest character by way of the doors and then attacks if able. A knocked-out Scavenger is placed again at its barred door at the end of the next turn."
+      },
+      {
+        "name": "Walls and Doors",
+        "text": "Room walls block line of sight and cannot be crossed. Rooms are entered or left only through their clip-on doors, marked on the map. All doors start open and can be seen through until the twist."
       }
     ],
     "victory": "See Settling Up: victory points as normal, with Running Money worth 2 and the Ledger taking 1 from the other league.",
     "award": "",
-    "notes": "Both crews can run straight at the Cantina from Turn 1, because nothing gates the strongbox here. That is the point of difference: the minor plot points buy advantages rather than access, so every one of them is a choice about tempo instead of a key. Expect the first game to end with somebody holding the stash and losing anyway, which is the lesson. Reyes is the sleeper pick, since moving a plot point 3\" is worth more than it sounds when the Cantina is already contested and a single inch decides who reaches the Running Money first. Telegraph the Turn 3 scavengers with noise outside the wall on Turn 2 so both crews get one turn to prepare. Build Velasco as hardened professionals, ex-military and hired guns, and Mira as syndicate enforcers with sharper gear and no hesitation at all.",
+    "notes": "Both crews can run straight at the Saloon from Turn 1, because nothing gates the strongbox. The minor plot points buy advantages rather than access, so each one is a choice about tempo. Expect the first game to end with somebody holding the stash and losing anyway, which is the lesson. Each crew has one prize on its own doorstep, the Running Money for Velasco and the Ledger for Mira, and each is worth a 2 point swing. The Seedy Backroom and the Back-alley Surgery look like side shows until the end of Turn 3. Then they are the only ways in, so the crew holding them decides who reaches the stash. Telegraph the scavengers on Turn 2 with noise outside the wall. Reyes can slide the Manifest or the Ledger 3\" out of an enemy's reach. Build Velasco as hardened professionals, ex-military and hired guns, and Mira as syndicate enforcers with sharper gear and no hesitation at all.",
     "playtest": {
       "status": "needs",
       "feedback": 0,
       "focus": [
-        "Does anyone go for the side rooms, or does everyone rush the Cantina?",
+        "Does anyone take the side rooms before turn 3, or does everyone rush the Saloon?",
         "Is No Easy Money too harsh on the first attempt?",
-        "Do the Scavengers on turn 3 change either crew's plan?",
+        "After the doors are barred, does one crew lock up the side rooms and the stash with them?",
         "Adventure Deck: How often does the Red Herring turn up, and does it hurt the league that reaches the stash first?"
       ]
     },
@@ -122,82 +136,249 @@
       "terrain": [
         {
           "shape": "rect",
-          "kind": "difficult",
-          "label": "Command Post",
-          "w": 24,
-          "h": 6,
+          "kind": "building",
+          "label": "Saloon",
           "x": 18,
-          "y": 3
-        },
-        {
-          "shape": "rect",
-          "kind": "difficult",
-          "label": "Docking Bay",
-          "w": 24,
-          "h": 6,
-          "x": 18,
-          "y": 33
-        },
-        {
-          "shape": "rect",
-          "kind": "difficult",
-          "label": "Cantina",
-          "w": 8,
-          "h": 8,
-          "x": 18,
-          "y": 18
+          "y": 18,
+          "w": 14.57,
+          "h": 11.81
         },
         {
           "shape": "rect",
           "kind": "building",
-          "label": "Boss's Office",
-          "w": 7,
-          "h": 7,
-          "x": 8,
-          "y": 18
-        },
-        {
-          "shape": "rect",
-          "kind": "difficult",
-          "label": "Infirmary",
-          "w": 7,
-          "h": 7,
-          "x": 28,
-          "y": 18
-        },
-        {
-          "shape": "rect",
-          "kind": "difficult",
-          "label": "Loading Passage",
-          "w": 4,
-          "h": 5,
+          "label": "Warehouse",
           "x": 18,
-          "y": 26.5
+          "y": 8.52,
+          "w": 11.57,
+          "h": 7.13
         },
         {
           "shape": "rect",
-          "kind": "difficult",
-          "label": "Service Alley",
-          "w": 4,
-          "h": 5,
+          "kind": "building",
+          "label": "Docking Bay",
           "x": 18,
-          "y": 10.5
+          "y": 29.81,
+          "w": 14.57,
+          "h": 11.81
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Seedy Backroom",
+          "x": 7.14,
+          "y": 18,
+          "w": 7.13,
+          "h": 4.45
+        },
+        {
+          "shape": "rect",
+          "kind": "building",
+          "label": "Back-alley Surgery",
+          "x": 28.57,
+          "y": 18,
+          "w": 6.54,
+          "h": 6.54
         },
         {
           "shape": "rect",
           "kind": "difficult",
-          "label": "Cut-Through",
-          "w": 6,
-          "h": 2.5,
-          "x": 23,
-          "y": 8
+          "label": "Table",
+          "x": 13.5,
+          "y": 15,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "shape": "rect",
+          "kind": "difficult",
+          "label": "Table",
+          "x": 22.5,
+          "y": 21,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Boxes",
+          "x": 6,
+          "y": 8,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Boxes",
+          "x": 30,
+          "y": 8,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Boxes",
+          "x": 6,
+          "y": 28,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "blocking",
+          "label": "Boxes",
+          "x": 30,
+          "y": 28,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 18,
+          "y": 12.09,
+          "w": 2.4,
+          "h": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 18,
+          "y": 23.91,
+          "w": 3.5,
+          "h": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 10.71,
+          "y": 18,
+          "w": 1,
+          "h": 2.4
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 25.29,
+          "y": 18,
+          "w": 1,
+          "h": 2.4
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 18,
+          "y": 4.96,
+          "w": 2.4,
+          "h": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 12.22,
+          "y": 8.5,
+          "w": 1,
+          "h": 2.4
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 23.78,
+          "y": 8.5,
+          "w": 1,
+          "h": 2.4
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 10.72,
+          "y": 30,
+          "w": 1,
+          "h": 2.4
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 25.28,
+          "y": 30,
+          "w": 1,
+          "h": 2.4
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 18,
+          "y": 35.5,
+          "w": 3.5,
+          "h": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 7.14,
+          "y": 15.78,
+          "w": 2.4,
+          "h": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 7.14,
+          "y": 20.22,
+          "w": 2.4,
+          "h": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 3.58,
+          "y": 18,
+          "w": 1,
+          "h": 2.4
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 28.57,
+          "y": 14.73,
+          "w": 2.4,
+          "h": 1
+        },
+        {
+          "shape": "rect",
+          "kind": "door",
+          "label": "",
+          "x": 28.57,
+          "y": 21.27,
+          "w": 2.4,
+          "h": 1
         }
       ],
       "extras": [
         {
-          "label": "Scavengers (turn 3)",
-          "x": 13,
-          "y": 30
+          "label": "Scavenger",
+          "x": 21.5,
+          "y": 10.3
+        },
+        {
+          "label": "Scavenger",
+          "x": 21.5,
+          "y": 25.5
         }
       ]
     },
@@ -206,6 +387,7 @@
     "genres": [
       "Crime",
       "Heist"
-    ]
+    ],
+    "terrainSet": "Tenfold Dungeon: Smuggler's Den"
   }
 }

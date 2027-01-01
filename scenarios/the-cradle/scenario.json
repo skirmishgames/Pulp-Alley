@@ -12,7 +12,7 @@
       "Espionage",
       "Action"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "In the Cuban jungle a lake drains away to show a radio dish the size of a stadium. Below it, Boris types and Trevelyan watches the clock.\n\nWhen the satellite comes into range, Janus will empty the Bank of England and wipe every record that it was ever full. London goes dark behind the money.\n\nNatalya can send the satellite to burn up in the atmosphere, if she gets to a console. Bond can jam the antenna, if he can climb it. Trevelyan would like to discuss old times.",
     "hooks": [
       "You are MI6: reprogram the satellite, then jam the antenna.",
@@ -24,14 +24,14 @@
     ],
     "deployment": {
       "preset": "special",
-      "note": "MI6 within 4\" of the south edge (the jungle). Janus within 4\" of the north edge (the control room). One Janus character may start on the gantry."
+      "note": "MI6 within 4\" of the south edge (the jungle). Janus within 4\" of the north edge (the base). "
     },
     "turnLimit": "7",
     "turnNote": "",
     "rewards": "5 random Reward cards",
     "table": "3x3",
     "setup": {
-      "terrain": "A jungle dish on a 3' x 3' table. The great dish (difficult) fills the centre with the antenna gantry (difficult) above it. The control room (building) is north, coolant tanks (perilous) stand beside it, and jungle (obscuring) and a wrecked plane (blocks line of sight) are in the south.",
+      "terrain": "A jungle dish on a 3' x 3' table. The great dish (difficult) fills the centre with the antenna gantry (difficult) above it. The control room (building) is on the west side, coolant tanks (perilous) stand in the north-east, and jungle (obscuring) and a wrecked plane (blocks line of sight) are in the south.",
       "plotPoints": "Place the plot points as shown on the map: The Antenna, The Console, The Explosive Pen, The Limpet Mines, The Gunship.",
       "rewards": ""
     },
@@ -43,52 +43,62 @@
       {
         "kind": "major",
         "name": "The Antenna",
-        "text": "Trevelyan's aim on the world. Worth 3 victory points. It can be attempted only after the Console has been claimed by either side.\n\n**Peril:** The catwalk is swinging high above the bare metal of the dish.\n**Challenge:** Jam the drive gears and hang on while the whole cradle shudders.",
+        "text": "Trevelyan's aim on the world. Worth 3 victory points. It can be attempted only after the Console has been claimed by either side.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 18,
-        "card": 38
+        "card": 38,
+        "peril": "The catwalk is swinging high above the bare metal of the dish.",
+        "challenge": "Jam the drive gears and hang on while the whole cradle shudders."
       },
       {
         "kind": "minor",
         "name": "The Console",
-        "text": "Where the satellite takes its orders. Worth 1 victory point.\n\n**Peril:** Boris has booby-trapped the desk and left the lid ajar.\n**Challenge:** Break his password and send the new orbit before he notices.",
+        "text": "Where the satellite takes its orders. Worth 1 victory point.",
         "tags": [],
         "reward": "",
-        "x": 8,
-        "y": 7,
-        "card": 29
+        "x": 7,
+        "y": 15,
+        "card": 29,
+        "peril": "Boris has booby-trapped the desk and left the lid ajar.",
+        "challenge": "Break his password and send the new orbit before he notices."
       },
       {
         "kind": "minor",
         "name": "The Explosive Pen",
-        "text": "Three clicks and somebody has a bad day. Its owner may, once, make one 3\" area perilous for the rest of the turn. Worth 1 victory point.\n\n**Peril:** A nervous man is clicking it over and over.\n**Challenge:** Get it off him and count the clicks.",
+        "text": "Three clicks and somebody has a bad day. Its owner may, once, make one 3\" area perilous for the rest of the turn. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 27,
         "y": 8,
-        "card": 18
+        "card": 18,
+        "peril": "A nervous man is clicking it over and over.",
+        "challenge": "Get it off him and count the clicks."
       },
       {
         "kind": "minor",
         "name": "The Limpet Mines",
-        "text": "Bond's charges, dropped on the way in. When claimed, its owner draws one Fortune card. Worth 1 victory point.\n\n**Peril:** They landed in a gully where something long is moving.\n**Challenge:** Recover the case and set the timers.",
+        "text": "Bond's charges, dropped on the way in. When claimed, its owner draws one Fortune card. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 6,
         "y": 25,
-        "card": 40
+        "card": 40,
+        "peril": "They landed in a gully where something long is moving.",
+        "challenge": "Recover the case and set the timers."
       },
       {
         "kind": "minor",
         "name": "The Gunship",
-        "text": "A Janus helicopter and a pilot who can be persuaded. When claimed, its owner may immediately move one of their characters up to 6\". Worth 1 victory point.\n\n**Peril:** The pilot has other orders and a sidearm.\n**Challenge:** Change his mind and get the rotors turning.",
+        "text": "A Janus helicopter and a pilot who can be persuaded. When claimed, its owner may immediately move one of their characters up to 6\". Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 30,
         "y": 27,
-        "card": 14
+        "card": 14,
+        "peril": "The pilot has other orders and a sidearm.",
+        "challenge": "Change his mind and get the rotors turning."
       }
     ],
     "rules": [
@@ -102,14 +112,14 @@
       },
       {
         "name": "Campaign: Part 4 of 4",
-        "text": "Part 4 is worth 2 campaign points, and the most campaign points wins. The side with more points from Parts 1 to 3 starts with one extra Fortune card. Playing standalone, ignore this rule."
+        "text": "Part 4 is worth 2 campaign points, and the most campaign points wins. The side with more points from Parts 1 to 3 starts with one extra Fortune card. The side that held the Tracking Terminal in Part 3 draws one extra card on Turn 1. Playing standalone, ignore this rule."
       },
       {
         "name": "Optional: Q Branch",
         "text": "Before deployment, each league receives 3 Gear points to spend on Gear and Gadgets (Core Rules p. 95-96, with James Bond names in the James Bond Gadgets set under Fan Made, Gadgets). Assign each to one character. A league cannot pick the same item twice, Gadget X cannot be used on the Major plot point, and unspent points are lost."
       }
     ],
-    "victory": "See Race the Orbit: the first side to claim the Antenna wins at once; Janus wins if nobody has by the end of Turn 7.",
+    "victory": "See Race the Orbit: the first side to claim the Antenna wins at once; Janus wins if nobody has by the end of Turn 7. Victory points do not count in this part.",
     "award": "",
     "notes": "Part 4, the finale. MI6 is Bond, Natalya, Jack Wade and Q. Janus is Trevelyan, Xenia, Boris and the Janus Operatives. MI6 needs two jobs in order and Janus needs to stop one, so MI6 should split: a small team to the Console and Bond waiting under the gantry.",
     "playtest": {
@@ -165,8 +175,8 @@
           "label": "Control room",
           "w": 9,
           "h": 5,
-          "x": 9,
-          "y": 7
+          "x": 7,
+          "y": 15
         },
         {
           "shape": "circle",

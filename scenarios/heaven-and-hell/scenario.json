@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.2",
+    "version": "1.3",
     "background": "To challenge the Marquis to a duel, John Wick has to stand under a family crest, and the Ruska Roma will not give him theirs for nothing. Their price is Killa Harkan, who killed one of their own.\n\nKilla holds court in a Berlin nightclub called Heaven and Hell, where water pours from the ceiling, the floor is full of dancers who do not stop for anything and the boss deals cards at a table above it all. The Marquis's people have heard Wick is coming.\n\nKilla shuffles, grins with a gold tooth and deals the cards.",
     "hooks": [
       "Bring the Roma that tooth.",
@@ -31,7 +31,7 @@
     "rewards": "5 random Reward cards",
     "table": "3x3",
     "setup": {
-      "terrain": "A nightclub on a 3' x 3' table. Killa's card room (obscuring) is raised in the north. The dance floor (difficult) fills the centre with waterfalls (obscuring) on both sides. Bars and pillars block line of sight, and stairs (difficult) climb to the card room.",
+      "terrain": "A nightclub on a 3' x 3' table. Killa's card room (obscuring) is raised in the north. The dance floor (difficult) fills the centre with waterfalls (obscuring) on both sides. The bar and pillars block line of sight, and stairs (difficult) climb to the card room.",
       "plotPoints": "Place all five plot points openly, as shown on the map.",
       "rewards": ""
     },
@@ -43,52 +43,62 @@
       {
         "kind": "major",
         "name": "Killa Harkan",
-        "text": "Large, rich and hard to kill. Only Wick's Circle may claim him.\n\n**Peril:** His axe is under the table and his guards are behind the curtain.\n**Challenge:** Bring the big man down and take the proof.",
+        "text": "Large, rich and hard to kill. Only Wick's Circle may claim him.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 7,
-        "card": 2
+        "card": 2,
+        "peril": "His axe is under the table and his guards are behind the curtain.",
+        "challenge": "Bring the big man down and take the proof."
       },
       {
         "kind": "minor",
         "name": "The Card Table",
-        "text": "Four players, high stakes. When a league claims it, that league draws two Fortune cards.\n\n**Peril:** Someone at the table is holding more than cards.\n**Challenge:** Win the hand and read what the others are about to do.",
+        "text": "Four players, high stakes. When a league claims it, that league draws two Fortune cards.",
         "tags": [],
         "reward": "",
         "x": 9,
         "y": 11,
-        "card": 26
+        "card": 26,
+        "peril": "Someone at the table is holding more than cards.",
+        "challenge": "Win the hand and read what the others are about to do."
       },
       {
         "kind": "minor",
         "name": "The Fire Axe",
-        "text": "The character holding it adds one Fortune die to Brawl rolls.\n\n**Peril:** It hangs behind a sheet of falling water on a slick ledge.\n**Challenge:** Wrench it free and turn in one motion.",
+        "text": "The character holding it adds one Fortune die to Brawl rolls.",
         "tags": [],
         "reward": "",
         "x": 8,
         "y": 24,
-        "card": 4
+        "card": 4,
+        "peril": "It hangs behind a sheet of falling water on a slick ledge.",
+        "challenge": "Wrench it free and turn in one motion."
       },
       {
         "kind": "minor",
         "name": "The Tracker's Dog",
-        "text": "A dog that bites where it is told. The character holding it adds one Fortune die to Brawl and Dodge rolls.\n\n**Peril:** The dog's owner has not agreed to lend it.\n**Challenge:** Make friends with the dog, and then with the man holding the lead.",
+        "text": "A dog that bites where it is told. The character holding it adds one Fortune die to Brawl and Dodge rolls.",
         "tags": [],
         "reward": "",
         "x": 28,
         "y": 14,
-        "card": 34
+        "card": 34,
+        "peril": "The dog's owner has not agreed to lend it.",
+        "challenge": "Make friends with the dog, and then with the man holding the lead."
       },
       {
         "kind": "minor",
         "name": "The DJ",
-        "text": "The league holding him chooses at the start of each turn whether the dance floor is perilous or difficult that turn.\n\n**Peril:** The booth hangs over the crowd on two rusted chains.\n**Challenge:** Take over the decks and drive the floor wild.",
+        "text": "The league holding him chooses at the start of each turn whether the dance floor is perilous or difficult that turn.",
         "tags": [],
         "reward": "",
         "x": 26,
         "y": 26,
-        "card": 15
+        "card": 15,
+        "peril": "The booth hangs over the crowd on two rusted chains.",
+        "challenge": "Take over the decks and drive the floor wild."
       }
     ],
     "rules": [

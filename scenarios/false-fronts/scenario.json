@@ -13,7 +13,7 @@
       "Action",
       "Mystery"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "The backlot of Monarch Pictures, an hour after dark. A New York street that has never been to New York: brownstones one inch thick, a bank with no inside, a fire escape that goes nowhere. Two centuries of cities have burned down here and been repainted by Monday. Tonight there is no crew and no camera. There is one car waiting at the studio gate with its engine running.\n\nHe is in the middle of the street, looking at his watch. Five names were on Danny Ruiz's list. Four of them are somewhere else tonight with an alibi. The fifth sold a policeman to his killers and a crew to the police, took money for both and meant to be over the border by morning. He has brought his own people, and he has told them to leave no witnesses.\n\nThe LAPD comes through the wardrobe department. The Crew comes over the back wall. For once they are here for the same man. They have very different plans for him.",
     "hooks": [
       "You are the LAPD: he goes to trial. Danny Ruiz gets his name on the wall and this man gets a number.",
@@ -117,11 +117,11 @@
       },
       {
         "name": "The Car Is Waiting",
-        "text": "From the end of Turn 3, at the end of each turn, the Fifth Name moves 4\" towards the Studio Gate by the shortest clear path, if he is not down, not claimed and not in contact with a player character. If he reaches the gate he is gone, and nobody can score him."
+        "text": "From the end of Turn 3, at the end of each turn, the Fifth Name moves 5\" towards the Studio Gate by the shortest clear path, if he is not down, not claimed and not in contact with a player character. If he reaches the gate he is gone, and nobody can score him."
       },
       {
         "name": "False Fronts",
-        "text": "At the end of each turn, the Director pushes over one standing false front, to either side. Lay it flat: it no longer blocks line of sight, and the 6\" x 4\" patch it covers is a difficult area for the rest of the game. Every character under it encounters a peril as the wall comes down."
+        "text": "At the end of Turns 2 and 3, the Director pushes over one standing false front, to either side. Lay it flat: it no longer blocks line of sight, and the 6\" x 4\" patch it covers is a difficult area for the rest of the game. Every character under it encounters a peril as the wall comes down."
       },
       {
         "name": "The Fifth Name Falls",
@@ -129,7 +129,7 @@
       },
       {
         "name": "Twist: Strike the Set",
-        "text": "End of Turn 4, in place of False Fronts. The rigging lets go. Every false front still standing falls now, one after another, each to the side the Director chooses. If a league holds the Rigging Board, it chooses instead."
+        "text": "End of Turn 4. The rigging lets go. Every false front still standing falls now, one after another, each to the side the Director chooses. If a league holds the Rigging Board, it chooses instead."
       },
       {
         "name": "Campaign: The Finale",

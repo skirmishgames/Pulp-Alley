@@ -13,7 +13,7 @@
       "Espionage",
       "Action"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "A private marina after dark: fuel pumps, a bait shop, stacked crates and a harbourmaster's office with one light on. Calderone's people are selling, and a man called Burnett is buying. He has the clothes, the car and a case full of department money.\n\nBurnett is Sonny Crockett. His partner is a New York cop who has been in Miami just long enough to make enemies. The rest of the squad is sweeping floors, pumping gas and pretending to fish.\n\nThe cartel does not trust new buyers. It does like their money. Both sides will smile until somebody gives them a reason to stop.",
     "hooks": [
       "You are Vice: walk out with the ledger and your cover intact.",
@@ -56,7 +56,7 @@
       {
         "kind": "minor",
         "name": "The Money Case",
-        "text": "Department cash, signed out and due back.",
+        "text": "Department cash, signed out and due back. Worth 2 victory points to the Cartel.",
         "peril": "The case sits on a wet, rocking gangway with black water under it.",
         "challenge": "Count it out fast enough to look like you have done this a hundred times.",
         "tags": [],
@@ -116,7 +116,7 @@
         "text": "The winner starts one character of their choice hidden in Part 2. A draw gives neither side anything. Playing standalone, ignore this rule."
       }
     ],
-    "victory": "3 victory points for the Product (5 under A Clean Buy), 2 for the Wire to Vice, 1 for each other plot point held. Most victory points wins.",
+    "victory": "3 victory points for the Product (5 under A Clean Buy), 2 for the Wire to Vice, 2 for the Money Case to the Cartel, 1 for each other plot point held. Most victory points wins.",
     "award": "",
     "notes": "The first turns are all movement. Get bodies between the enemy and the plot points while nobody can stop you. Vice wants to claim carefully; the Cartel wants to stand where Vice has to take risks.",
     "playtest": {

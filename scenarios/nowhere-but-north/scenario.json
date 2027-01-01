@@ -12,7 +12,7 @@
       "Sci-Fi",
       "Action"
     ],
-    "version": "1.0",
+    "version": "1.1",
     "background": "Los Angeles hides its river in a concrete trench. The flood channel runs dead straight between sloping grey walls, with a skin of dirty water down the middle and a bridge every few hundred yards. It is a fine place for a boy to race a dirt bike after school. It is a terrible place to be chased, because there are only two directions, and one of them is full of truck.\n\nJohn Connor came down here to get away from a policeman with an empty face. The policeman took a tow truck from its driver and followed him over the wall. He has also used a dead officer's radio, so every patrol car in the valley now believes a boy has been kidnapped by the man who shot up a police station in 1984. They are coming down the ramps ahead, and they mean well.\n\nSarah Connor got out of Pescadero a night early. She has a machine she does not trust, a friend with a van full of guns, and about ten seconds. John's bike has just stalled between the bridge piers. Behind them all, ten tons of Freightliner drops into third gear.",
     "hooks": [
       "You are the Connors: reach John, stay ahead of the truck and get him out of the channel.",
@@ -119,7 +119,7 @@
         "text": "End of Turn 4. Roll the road first, then resolve this. A shotgun blast takes out the front tire, and the truck hits a bridge pier and blows up. The road never rolls again.\n\nPut the tow truck in the centre of the rear section, facing any direction. Move any character or plot point under it aside by the shortest distance. The wreck blocks line-of-sight and movement, and everything within 3\" of it is perilous for the rest of the game.\n\nThen the T-1000 walks out of the fire. Place him touching the wreck, at full Health. He activates as normal from Turn 5, and he ignores the perilous area around the wreck."
       }
     ],
-    "victory": "See Who Has the Boy: the Connors win by taking John off the north edge from Turn 5, and the T-1000 wins by reaching him.",
+    "victory": "See Who Has the Boy: the Connors win by taking John off the north edge from Turn 5, and the T-1000 wins by reaching him. If neither happens, victory points decide.",
     "award": "",
     "notes": "Suggested leagues, four characters a side, 6 roster slots each. The Connors: Sarah Connor (Leader), T-800 (Sidekick), Enrique Salceda and Tim. The T-1000's league: T-1000 (Leader), SWAT Team Leader, SWAT Officers and LAPD Officers. All are in the Terminator 2 set.\n\nIn the film only John and the two Terminators are in the channel. Sarah, Enrique and the police are added here to make two full leagues.\n\nMoving more than 6\" means no action that turn, so every shot costs ground. The Connors start on the section that disappears first and should be off it by the end of Turn 2. The police start two sections clear, but they are heading towards the truck. Grabbing John early is good for either side and safe for neither: the Connors cannot leave before Turn 5, and the police have to keep him alive and close until the T-1000 arrives. Watch the Harley, because it is the only way to carry John at speed. Floor It is strong and expensive, so save cards for it. Unclaimed plot points on the rear section come round again at the front, so nothing is lost for good except people.",
     "playtest": {

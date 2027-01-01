@@ -13,7 +13,7 @@
       "Jungle",
       "Action"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "The nav core points north, along a line of pylons and straight through a temple that was a ruin before the colonists ever landed. The relay station is a day's walk away on a clear day. Harrow has about nine of those a year, and this is not one of them. The storm comes over the ridge like a wall falling down.\n\nThe Rescue and the Claim both know what is at stake now. Whoever reaches the relay first gets to choose the ground. Whoever comes second gets to charge at it. The charge in the air has killed every weapon in both crews, so for once the fastest way to win is to be fast.\n\nThere are two ways through and neither is on the map any more. The wind takes the first shout, and the second. Then the light goes white, and both crews start to run.",
     "hooks": [
       "You are the Rescue: the relay is calling somebody. Get there before anyone answers.",
@@ -44,9 +44,9 @@
       {
         "kind": "major",
         "name": "The Pylon Line",
-        "text": "A trail. The colonists strung pylons from here to the relay, and they ran the line straight through a ruin far older than the colony. The route plate is bolted to the altar in the courtyard. It opens the Pylon Gate in the middle of the north edge. See Finding the Way.\n\n**Peril:** The courtyard has no roof, the altar is the tallest thing in it and lightning has noticed.\n**Challenge:** Match the marks on the plate to a horizon you can hardly see, and be right the first time.",
-        "peril": "",
-        "challenge": "",
+        "text": "A trail. The colonists strung pylons from here to the relay, and they ran the line straight through a ruin far older than the colony. The route plate is bolted to the altar in the courtyard. It opens the Pylon Gate in the middle of the north edge. See Finding the Way.",
+        "peril": "The courtyard has no roof, the altar is the tallest thing in it and lightning has noticed.",
+        "challenge": "Match the marks on the plate to a horizon you can hardly see, and be right the first time.",
         "card": 47,
         "tags": [],
         "reward": "",
@@ -56,9 +56,9 @@
       {
         "kind": "minor",
         "name": "The Dry Riverbed",
-        "text": "A trail. The builders carved flood marks into this chamber, and they show which channel is still empty, for now. It opens the Riverbed Mouth in the north-east, where the last stretch is perilous. See Finding the Way.\n\n**Peril:** The water in the chamber is waist deep, rising, and something long just moved through it.\n**Challenge:** Read the old high-water marks and pick the channel that will not kill you.",
-        "peril": "",
-        "challenge": "",
+        "text": "A trail. The builders carved flood marks into this chamber, and they show which channel is still empty, for now. It opens the Riverbed Mouth in the north-east, where the last stretch is perilous. See Finding the Way.",
+        "peril": "The water in the chamber is waist deep, rising, and something long just moved through it.",
+        "challenge": "Read the old high-water marks and pick the channel that will not kill you.",
         "card": 27,
         "tags": [],
         "reward": "",
@@ -68,9 +68,9 @@
       {
         "kind": "minor",
         "name": "Ines Okoro, Surveyor",
-        "text": "The last of the ship's crew still on her feet. She has learned to walk in this wind. Once per turn, one character of the league holding her may run without encountering the storm's peril.\n\n**Peril:** She has dug in with a rock hammer and swings it at anything that moves.\n**Challenge:** Shout your name over the wind until she believes you are real.",
-        "peril": "",
-        "challenge": "",
+        "text": "The last of the ship's crew still on her feet. She has learned to walk in this wind. Once per turn, one character of the league holding her may run without encountering the storm's peril.",
+        "peril": "She has dug in with a rock hammer and swings it at anything that moves.",
+        "challenge": "Shout your name over the wind until she believes you are real.",
         "card": 33,
         "tags": [],
         "reward": "",
@@ -80,9 +80,9 @@
       {
         "kind": "minor",
         "name": "The Grounding Harness",
-        "text": "A lineman's rig, all copper braid and buckles. The holder ignores the perils from Ion Storm and from the twist.\n\n**Peril:** Its last owner is still wearing it, and the charge has not all gone.\n**Challenge:** Unbuckle a dead man with numb fingers while the sky counts down to the next strike.",
-        "peril": "",
-        "challenge": "",
+        "text": "A lineman's rig, all copper braid and buckles. The holder ignores the perils from Ion Storm and from the twist.",
+        "peril": "Its last owner is still wearing it, and the charge has not all gone.",
+        "challenge": "Unbuckle a dead man with numb fingers while the sky counts down to the next strike.",
         "card": 17,
         "tags": [],
         "reward": "",
@@ -92,9 +92,9 @@
       {
         "kind": "minor",
         "name": "The Winch Line",
-        "text": "Two hundred metres of cable on a motor that still turns. As an action, the holder places one friendly character that is not engaged, and is within 12\" by a clear path, in contact with the holder.\n\n**Peril:** The drum is spinning free and the loose cable is whipping round at head height.\n**Challenge:** Catch the hook, lock the drum and get it running the right way.",
-        "peril": "",
-        "challenge": "",
+        "text": "Two hundred metres of cable on a motor that still turns. As an action, the holder places one friendly character that is not engaged, and is within 12\" by a clear path, in contact with the holder.",
+        "peril": "The drum is spinning free and the loose cable is whipping round at head height.",
+        "challenge": "Catch the hook, lock the drum and get it running the right way.",
         "card": 43,
         "tags": [],
         "reward": "",
@@ -117,7 +117,7 @@
       },
       {
         "name": "Twist: Something in the Rain",
-        "text": "End of Turn 3. The storm hides you from everything except the thing that lives in it. From Turn 4, at the end of each turn, every character on the table with no friendly character within 6\" encounters a peril. Characters under a roof are safe from this."
+        "text": "End of Turn 2. The storm hides you from everything except the thing that lives in it. From Turn 3, at the end of each turn, every character on the table with no friendly character within 6\" encounters a peril. Characters under a roof are safe from this."
       },
       {
         "name": "Campaign: Part 2 of 3",

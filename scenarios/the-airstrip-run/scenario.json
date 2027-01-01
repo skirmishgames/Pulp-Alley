@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "A two-lane road through cane fields, past a shuttered gas station and a roadside motel, to a grass airstrip where a twin-engine plane sits with its door open.\n\nThe ledger from the club gave up the date. Calderone's shipment is moving tonight, and Mendez knows every back road between here and the strip.\n\nCrockett has the Ferrari. The Cartel has a head start. If those cases get on the plane, nobody in Miami will see them again.",
     "hooks": [
       "You are Vice: stop the shipment before it reaches the plane.",
@@ -116,14 +116,14 @@
       },
       {
         "name": "Drivers",
-        "text": "Use the vehicle rules for the Ferrari. A character cannot carry the Shipment in the Ferrari and leave the table north."
+        "text": "Use the vehicle rules for the Ferrari. A character cannot carry the Shipment in the Ferrari and leave the table north. A Cartel carrier cannot board a car."
       },
       {
         "name": "Campaign: Part 3 of 4",
         "text": "The winner of Part 2 draws one extra Fortune card on turn 1. If Vice wins this game, the Cartel leaves one Follower out of Part 4. If the Cartel wins, Vice draws one Fortune card fewer on turn 1 of Part 4. Playing standalone, ignore this rule."
       }
     ],
-    "victory": "If the Shipment leaves the north side, the Cartel scores 5. If it does not, whoever holds it at the end of Turn 6 scores 5 (Vice scores 5 if nobody holds it). Each minor plot point held is worth 1. Most victory points wins.",
+    "victory": "If the Shipment leaves the north side, the Cartel scores 3. If it does not, whoever holds it at the end of Turn 6 scores 3 (Vice scores 3 if nobody holds it). Each minor plot point held is worth 1. Most victory points wins. On a tie, the side that scored the Shipment wins.",
     "award": "",
     "notes": "The Cartel needs about four activations of the carrier to cross the table, so body-blocking matters more than speed. Vice should use the Ferrari to get ahead of the carrier, not to chase from behind.",
     "playtest": {

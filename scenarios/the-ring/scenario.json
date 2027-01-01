@@ -13,7 +13,7 @@
       "Crime",
       "Sci-Fi"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "Grand Central has not seen a train in years. It has a boxing ring, a few hundred howling inmates and a throne made from whatever the Duke liked.\n\nSnake went in after the President and came out in chains. Now he stands in the ring across from Slag, who has a bat with nails in it and no interest in points.\n\nWhile the crowd watches the fight, someone is working on the lock of an old rail car.",
     "hooks": [
       "You are Snake's friends: get the President out while every eye is on the ring.",
@@ -56,7 +56,7 @@
       {
         "kind": "minor",
         "name": "The Bell",
-        "text": "Its holder may end the current round: Snake and Slag each move 3\" apart.",
+        "text": "Once per turn, its holder may end the current round: Snake and Slag each move 3\" apart.",
         "peril": "The ringside is packed with people who have bet everything.",
         "challenge": "Reach the hammer and sound it over the noise.",
         "tags": [],
@@ -105,7 +105,7 @@
     "rules": [
       {
         "name": "The Fight",
-        "text": "Snake and Slag may only attack each other until one goes down or out. Neither may leave the ring, and no one else may target them. When one goes down or out, both are free of this rule."
+        "text": "Snake and Slag may only attack each other until one goes down or out. Neither may leave the ring, and no one else may target them. When one goes down or out, both are free of this rule. In this game Slag has Brawl 3d8 and Health d10, d8, d6."
       },
       {
         "name": "Blood on the Canvas",
@@ -116,7 +116,7 @@
         "text": "The Part 2 winner draws one extra Fortune card on turn 1. The winner of this game draws one extra Fortune card on turn 1 of Part 4. Playing standalone, ignore this rule."
       }
     ],
-    "victory": "3 victory points for the President, 2 for the Tape to Snake's side, 2 for winning the ring fight, 1 for each other plot point held. Most victory points wins.",
+    "victory": "3 victory points for the President, 2 for the Tape to Snake's side, 2 for winning the ring fight, 1 for each other plot point held. Most victory points wins. On a tie, the side holding the President wins; if nobody does, the Duke wins.",
     "award": "",
     "notes": "Snake is stuck in the ring, so his side plays without its Leader at first. That is the point. The Bell lets either side stretch the fight or break it up.",
     "playtest": {
@@ -183,7 +183,7 @@
           "w": 10,
           "h": 4,
           "x": 28,
-          "y": 9
+          "y": 13
         },
         {
           "shape": "rect",

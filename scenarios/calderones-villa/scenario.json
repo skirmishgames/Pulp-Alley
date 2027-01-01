@@ -13,7 +13,7 @@
       "Action",
       "Espionage"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "White walls, a turquoise pool, palms bending in the wind and a study with its blinds drawn. Esteban Calderone is packing.\n\nThe shipment is accounted for and the ledger is in an evidence locker. By morning there will be warrants. Calderone does not intend to be here in the morning.\n\nVice has no time for a second team. Crockett kicks the gate. Somewhere behind those walls, a man who put his name on a hit list is deciding which way to run.",
     "hooks": [
       "You are Vice: Calderone leaves in handcuffs or not at all.",
@@ -105,7 +105,7 @@
     "rules": [
       {
         "name": "The Boss Runs",
-        "text": "Calderone may leave the table through the front gate from Turn 3, if his league holds the Passport Case and the gate is not shut. While carrying the case he moves no more than 8\" per activation."
+        "text": "Calderone may leave the table through the front gate from Turn 3, if he is carrying the Passport Case and the gate is not shut. While carrying the case he moves no more than 8\" per activation."
       },
       {
         "name": "Warrant",
@@ -116,7 +116,7 @@
         "text": "Apply the Part 3 result: either the Cartel leaves one Follower out, or Vice draws one Fortune card fewer on turn 1. The winner of this game takes the campaign. Playing standalone, ignore this rule."
       }
     ],
-    "victory": "Calderone escapes: Cartel scores 5. Calderone arrested: Vice scores 5. Otherwise neither scores it. The Passport Case is worth 3 to whoever holds it at the end, and each minor plot point 1. Most victory points wins.",
+    "victory": "Calderone escapes: Cartel scores 5. Calderone arrested: Vice scores 5. Otherwise neither scores it. The Passport Case is worth 3 to whoever holds it at the end, and each minor plot point 1. Most victory points wins. On a tie, the side holding the Passport Case wins; if nobody does, Vice wins.",
     "award": "",
     "notes": "The Cartel starts closer to everything and has to choose between defending and running. Vice should take the Gate Control early. Use your leader figure for Calderone with the Calderone card.",
     "playtest": {

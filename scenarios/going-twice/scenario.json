@@ -13,7 +13,7 @@
       "Heist",
       "Action"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "One in the morning in a warehouse in Vernon, between a rendering plant and the railway. On paper it is a salvage auction. In practice, everything on the shelves fell off a truck, came out of an evidence room or belonged to somebody who will not be asking for it. There are folding chairs, a stage and a man in a good suit with a gavel. There is one rule, and it is painted on the wall: NOT UNTIL IT IS SOLD.\n\nLot 88 is a safe deposit box. It belonged to Danny Ruiz. He rented it under his mother's name, and three days after his funeral it turned up here with a reserve price on it. The LAPD cannot raid the place without losing the box. The Crew cannot rob it without losing every fence in the city. So both of them have sent people to sit in the folding chairs with their coats buttoned.\n\nThe good suit clears his throat. The room goes quiet. Somebody at the back is already counting exits.",
     "hooks": [
       "You are the LAPD: buy it if you can. If you cannot, nobody has said you must leave quietly.",
@@ -92,7 +92,7 @@
       {
         "kind": "minor",
         "name": "The Crate of Rifles",
-        "text": "Forty kilos of somebody else's war. Worth 2 victory points instead of 1. The character holding it may not run.",
+        "text": "Forty kilos of somebody else's war. Worth 2 victory points to the Crew instead of 1. The character holding it may not run.",
         "peril": "The stack it sits under was loaded by an idiot and is starting to lean.",
         "challenge": "Drag it out from the bottom of the stack and keep it moving before the rest comes down.",
         "tags": [],
@@ -113,7 +113,7 @@
       },
       {
         "name": "Sold",
-        "text": "At the end of Turn 6, score 3 victory points for Lot 88, 2 for the Crate of Rifles and 1 for each other minor plot point. The league with the most victory points wins. A tie is a draw."
+        "text": "At the end of Turn 6, score 3 victory points for Lot 88 and 1 for each minor plot point, except the Crate of Rifles, worth 2 to the Crew. The league with the most victory points wins. A tie is a draw."
       },
       {
         "name": "Twist: Fire Sale",
@@ -124,7 +124,7 @@
         "text": "When the game ends, the winner scores 1 campaign point and draws one clue. The league holding the Sales Ledger, the Lead in this scenario, also draws one clue, even if it lost. The full rules, the clue deck and the scoring are in the Five Names campaign guide.\n\nPlaying it on its own: skip the clues and campaign points. The Sales Ledger is still worth 1 victory point."
       }
     ],
-    "victory": "See Sold: 3 for Lot 88, 2 for the Crate of Rifles and 1 for each other minor plot point.",
+    "victory": "See Sold: 3 for Lot 88 and 1 for each minor plot point, with the Crate of Rifles worth 2 to the Crew.",
     "award": "",
     "notes": "One of four locations in Five Names. The bid is the heart of it. Your Fortune cards are your money, and they are also how you stay alive once the shooting starts, so overpaying hurts. A normal hand at the hammer is four cards: three on Turn 1 and one more on Turn 2. Paddle 12 and the Auctioneer both change the bid, and each is a short walk from a different league. Losing the auction does not shut you out. It means you take the box the hard way.",
     "playtest": {

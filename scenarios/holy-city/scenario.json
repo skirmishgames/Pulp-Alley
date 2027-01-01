@@ -13,7 +13,7 @@
       "War",
       "Espionage"
     ],
-    "version": "1.1",
+    "version": "1.2",
     "background": "Jedha City is old, crowded and occupied. Pilgrims still come to a temple that has been shut to them, and overhead a Star Destroyer hangs low enough to throw a shadow across the market. The Empire is stripping the kyber crystals out of the holy places and hauling them off world under armed escort.\n\nA cargo pilot named Bodhi Rook has defected with a message from an engineer on the Empire's most secret project. He is now in the hands of Saw Gerrera, a rebel too violent for the Rebellion, who trusts nobody. Jyn Erso and Cassian Andor need that pilot. The garrison needs him silenced and needs its convoy to reach the landing field.\n\nToday the convoy turns into the market street just as the Rebels do. Somebody on a rooftop pulls a pin. In a few seconds there is smoke, gunfire and a crowd running in every direction, and somewhere far above, an officer is being told that the city may be a good place to test a new weapon.",
     "hooks": [
       "You are the Rebels: get the pilot's trail and the message, and leave the fighting to the partisans.",
@@ -44,58 +44,68 @@
       {
         "kind": "major",
         "name": "Bodhi Rook's Cell",
-        "text": "A prisoner transfer gone wrong: the defector is chained in the back of the stalled transport. Worth 3 victory points to the side holding him at the end. He may be carried: the holder moves with him as normal.\n\n**Peril:** The transport's side is split open and its own ammunition is starting to cook off inside.\n**Challenge:** Break the chain and get a terrified man to his feet before he decides you are the ones to run from.",
+        "text": "Saw's men were moving the defector when the convoy cut them off: he is chained in the back of the stalled transport. Worth 3 victory points to the side holding him at the end. He may be carried: the holder moves with him as normal.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 18,
-        "card": 41
+        "card": 41,
+        "peril": "The transport's side is split open and its own ammunition is starting to cook off inside.",
+        "challenge": "Break the chain and get a terrified man to his feet before he decides you are the ones to run from."
       },
       {
         "kind": "minor",
         "name": "The Holographic Message",
-        "text": "A data chip from Galen Erso, dropped among the stalls. Worth 2 victory points to the Rebels or 1 to the Empire.\n\n**Peril:** Stallholders are dragging shutters down and a panicked crowd is pouring through the gap.\n**Challenge:** Find one small chip in the spilled goods and check it still reads.",
+        "text": "A data chip from Galen Erso, dropped among the stalls. Worth 2 victory points to the Rebels or 1 to the Empire.",
         "tags": [],
         "reward": "",
         "x": 8,
         "y": 17,
-        "card": 30
+        "card": 30,
+        "peril": "Stallholders are dragging shutters down and a panicked crowd is pouring through the gap.",
+        "challenge": "Find one small chip in the spilled goods and check it still reads."
       },
       {
         "kind": "minor",
         "name": "The Blind Guardian",
-        "text": "A temple guardian who knows every alley. Once his side holds him, its characters ignore difficult terrain. Worth 1 victory point.\n\n**Peril:** His large friend with the heavy repeater does not care for strangers who come close.\n**Challenge:** Persuade him that the Force, or at least good sense, is on your side.",
+        "text": "A temple guardian who knows every alley. Once his side holds him, its characters ignore difficult terrain. Worth 1 victory point.",
         "tags": [],
         "reward": "",
         "x": 27,
         "y": 25,
-        "card": 28
+        "card": 28,
+        "peril": "His large friend with the heavy repeater does not care for strangers who come close.",
+        "challenge": "Persuade him that the Force, or at least good sense, is on your side."
       },
       {
         "kind": "minor",
         "name": "Crate of Kyber",
-        "text": "Crystals torn from the temple walls. Worth 1 victory point, and the holder's league draws one Fortune card when it is claimed.\n\n**Peril:** The crate is cracked and the raw crystals are humming and throwing sparks.\n**Challenge:** Seal the lid and shoulder the weight before the next patrol rounds the corner.",
+        "text": "Crystals torn from the temple walls. Worth 1 victory point, and the holder's league draws one Fortune card when it is claimed.",
         "tags": [],
         "reward": "",
-        "x": 32,
+        "x": 30,
         "y": 11,
-        "card": 3
+        "card": 3,
+        "peril": "The crate is cracked and the raw crystals are humming and throwing sparks.",
+        "challenge": "Seal the lid and shoulder the weight before the next patrol rounds the corner."
       },
       {
         "kind": "minor",
         "name": "Partisan Signal Horn",
-        "text": "The partisans' call for their next volley. When claimed, choose one enemy character within 12\" of the horn: it draws a Peril card.\n\n**Peril:** The lookout who owns it is still up there, wounded and jumpy.\n**Challenge:** Climb to the roost and sound the right call, not the one that brings fire down on you.",
+        "text": "The partisans' call for their next volley. When claimed, choose one enemy character within 12\" of the horn: it draws a Peril card.",
         "tags": [],
         "reward": "",
         "x": 8,
         "y": 11,
-        "card": 26
+        "card": 26,
+        "peril": "The lookout who owns it is still up there, wounded and jumpy.",
+        "challenge": "Climb to the roost and sound the right call, not the one that brings fire down on you."
       }
     ],
     "rules": [
       {
         "name": "Saw's Partisans",
-        "text": "At the end of each turn from Turn 1, roll a d6 for each character standing in the centre 12\" of the table. On a 1, that character is caught in partisan fire and suffers a Wound, resisted with a Health check."
+        "text": "At the end of each turn from Turn 1, roll a d6 for each character standing in the 12\" by 12\" square at the centre of the table. On a 1, that character is caught in partisan fire and suffers a Wound, resisted with a Health check."
       },
       {
         "name": "Get Clear",
@@ -103,7 +113,7 @@
       },
       {
         "name": "Twist: Single Reactor Ignition",
-        "text": "End of Turn 4. The weapon fires on the city and the horizon stands up. From now on the north third of the table is perilous terrain for both sides. A character holding the Bodhi Rook or Message plot point who has left the table by the end of Turn 6 scores 1 extra victory point for it."
+        "text": "End of Turn 4. The weapon fires on the city and the horizon stands up. From now on the north third of the table is perilous terrain for both sides. Empire characters may now also leave by the west or east edge. A character holding the Bodhi Rook or Message plot point who has left the table by the end of Turn 6 scores 1 extra victory point for it."
       },
       {
         "name": "Campaign: Part 1 of 4",
@@ -112,7 +122,7 @@
     ],
     "victory": "See Get Clear: most victory points at the end of Turn 6.",
     "award": "",
-    "notes": "Part 1 of the Rogue One campaign, followed by Rain on Eadu. Suggested leagues: Jyn, Cassian and K-2SO with Chirrut and Baze against Director Krennic's garrison with Stormtroopers. The centre holds the prize and also the partisan fire, so sending one good character in and keeping the rest at the edges pays off. After the Twist the north third becomes dangerous, which hurts an Empire that sits back.",
+    "notes": "Part 1 of the Rogue One campaign, followed by Rain on Eadu. Suggested leagues: Jyn, Cassian, K-2SO and a few Rebel troopers against Director Krennic's garrison with Stormtroopers. The centre holds the prize and also the partisan fire, so sending one good character in and keeping the rest at the edges pays off. After the Twist the north third becomes dangerous, which hurts an Empire that sits back.",
     "playtest": {
       "status": "needs",
       "feedback": 0,

@@ -12,7 +12,7 @@
       "Action",
       "Crime"
     ],
-    "version": "1.2",
+    "version": "1.3",
     "background": "The duel is set for sunrise at Sacre-Coeur, at the top of the long stone stairs of Montmartre. If the man who called it is not standing at the church doors when the sun comes up, he forfeits, and the High Table settles the matter its own way. Between him and the church are the stairs, the landings, the cafes and every street of the hill.\n\nSomeone has put a contract on his head and a pirate radio station is reading it out across Paris, the price rising every hour. Two crews of hunters have come for it, and they hate each other almost as much as they want the money. The runner and his friends only need to reach the church in time. The hunters only need to put him down, again and again, and collect.\n\nThe radio van is parked on a rooftop, a cab driver is idling at the foot of the hill and somebody has left a ballistic suit at a cafe table for a friend. A tracker's hound is loose on the steps, nose to the ground. Dawn is an hour away.",
     "hooks": [
       "The duel is at sunrise at the top of the stairs. Be there, or lose everything.",
@@ -44,52 +44,62 @@
       {
         "kind": "major",
         "name": "The Appointed Hour",
-        "text": "The church doors, where the duel waits. Only the Runner's Leader may attempt it, and not before Turn 5: see Sunrise. If it claims it, the Runner wins.\n\n**Peril:** The last flight is open ground. Every hunter on the hill can see you, and the sun is coming up behind the dome.\n**Challenge:** Climb the last step, straighten your tie and walk through the doors before the bell finishes ringing.",
+        "text": "The church doors, where the duel waits. Only the Runner's Leader may attempt it, and not before Turn 5: see Sunrise. If it claims it, the Runner wins.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 8,
-        "card": 10
+        "card": 10,
+        "peril": "The last flight is open ground. Every hunter on the hill can see you, and the sun is coming up behind the dome.",
+        "challenge": "Climb the last step, straighten your tie and walk through the doors before the bell finishes ringing."
       },
       {
         "kind": "minor",
         "name": "The Pirate Radio",
-        "text": "A van on a rooftop, reading the contract to every killer in Paris. If a Hunter holds it, that league gains 1 extra Bounty each time it sends the Runner's Leader down. If the Runner holds it, each Bounty gain is 1 less (minimum 1).\n\n**Peril:** The roof edge is slick with dew and the DJ's minders are armed.\n**Challenge:** Take the microphone and change what the city hears, before the station cuts you off.",
+        "text": "A van on a rooftop, reading the contract to every killer in Paris. If a Hunter holds it, that league gains 1 extra Bounty each time it sends the Runner's Leader down. If the Runner holds it, each Bounty gain is 1 less (minimum 1).",
         "tags": [],
         "reward": "",
         "x": 10,
         "y": 14,
-        "card": 14
+        "card": 14,
+        "peril": "The roof edge is slick with dew and the DJ's minders are armed.",
+        "challenge": "Take the microphone and change what the city hears, before the station cuts you off."
       },
       {
         "kind": "minor",
         "name": "A Night Cab",
-        "text": "A cab driver idling at the kerb who will go anywhere for cash. Once per game, the character holding the cab may move up to 24\" in one activation instead of 12\", but not up or down the stairs.\n\n**Peril:** The driver keeps a revolver under the seat, and traffic does not stop for anyone.\n**Challenge:** Get in, pay him enough and convince him to drive through whatever is in the way.",
+        "text": "A cab driver idling at the kerb who will go anywhere for cash. Once per game, the character holding the cab may move up to 24\" in one activation instead of 12\", but not up or down the stairs.",
         "tags": [],
         "reward": "",
         "x": 26,
         "y": 29,
-        "card": 33
+        "card": 33,
+        "peril": "The driver keeps a revolver under the seat, and traffic does not stop for anyone.",
+        "challenge": "Get in, pay him enough and convince him to drive through whatever is in the way."
       },
       {
         "kind": "minor",
         "name": "The Ballistic Suit",
-        "text": "A tailored suit with armoured lining, left at a cafe table for a friend. The character holding it adds one Fortune die to every Health check.\n\n**Peril:** The cafe is full of early drinkers who all turn out to have guns.\n**Challenge:** Get the jacket on while bullets break the windows around you.",
+        "text": "A tailored suit with armoured lining, left at a cafe table for a friend. The character holding it adds one Fortune die to every Health check.",
         "tags": [],
         "reward": "",
         "x": 11,
         "y": 27,
-        "card": 43
+        "card": 43,
+        "peril": "The cafe is full of early drinkers who all turn out to have guns.",
+        "challenge": "Get the jacket on while bullets break the windows around you."
       },
       {
         "kind": "minor",
         "name": "The Tracker's Hound",
-        "text": "A tracker's dog loose on the hill, following one scent. While unclaimed, at the end of each turn move it 4\" toward the Runner's Leader, stopping if it touches a character. A Hunter character holding it adds one Fortune die to Brawl and Shoot rolls against the Runner's Leader.\n\n**Peril:** A very large dog with very sharp teeth, and it decides who it likes.\n**Challenge:** Win the dog over with the right words and the right hand, then keep it from running off.",
+        "text": "A tracker's dog loose on the hill, following one scent. While unclaimed, at the end of each turn move it 4\" toward the Runner's Leader, stopping if it touches a character. A Hunter character holding it adds one Fortune die to Brawl and Shoot rolls against the Runner's Leader.",
         "tags": [],
         "reward": "",
         "x": 26,
         "y": 12,
-        "card": 34
+        "card": 34,
+        "peril": "A very large dog with very sharp teeth, and it decides who it likes.",
+        "challenge": "Win the dog over with the right words and the right hand, then keep it from running off."
       }
     ],
     "rules": [
@@ -103,14 +113,14 @@
       },
       {
         "name": "Sunrise",
-        "text": "The church doors open at sunrise. Only the Runner's Leader may attempt The Appointed Hour, from Turn 5. If it claims it, the game ends and the Runner wins. Otherwise the game ends at the end of Turn 6, or when the Runner's Leader is knocked out. The Hunter league with the most Bounty wins, adding 1 Bounty for each minor plot point it holds. If Hunters tie, the one holding more plot points wins. If still tied, roll off."
+        "text": "The church doors open at sunrise. Only the Runner's Leader may attempt The Appointed Hour, from Turn 5. If it claims it, the game ends and the Runner wins. Otherwise the game ends at the end of Turn 6, or when the Runner's Leader is knocked out. Otherwise the Hunter still hunting with the most Bounty wins, adding 1 Bounty for each minor plot point it holds. If it has less than 6 in total, the game is a draw. If Hunters tie, the one holding more plot points wins. If still tied, roll off."
       },
       {
         "name": "Twist: Change of Heart",
-        "text": "End of Turn 3. The Hunter league with less Bounty changes sides (roll off if tied). From now on its characters and the Runner's are friendly: they cannot attack or rush each other, and plot points may pass between them as if they were colleagues. It gains no more Bounty, and it wins if the Runner wins. The other Hunter now faces both."
+        "text": "End of Turn 3. The Hunter league with less Bounty changes sides (roll off if tied). From now on its characters and the Runner's are friendly: they cannot attack or rush each other, and plot points may pass between them as if they were colleagues. It gains no more Bounty and can win only if the Runner wins. The other Hunter now faces both."
       }
     ],
-    "victory": "See Sunrise: the Runner wins by claiming The Appointed Hour from Turn 5. Otherwise the Hunter with the most Bounty wins. A league that changed sides wins with the Runner.",
+    "victory": "See Sunrise: the Runner wins by claiming The Appointed Hour from Turn 5. Otherwise the Hunter still hunting wins with 6 or more Bounty. A league that changed sides wins with the Runner.",
     "award": "",
     "notes": "Read Open Contract and the twist aloud before deployment. Bounty grows every turn, so a hit on Turn 6 is worth six times a hit on Turn 1, and both Hunters will want to save their big attacks for late in the game. The Runner can reach the top long before sunrise, but then has to hold the open last flight for a turn or two, or hang back on the landings and make a late climb. The Long Stairs turns every knock-down into a fall back toward the start. Change of Heart is the scenario's big moment: the Hunter that falls behind early becomes the Runner's escort, so leading at the end of Turn 3 is a trap as much as a prize. Suggested leagues: Wick's Circle as the Runner with the Bowery King as Sidekick, against the High Table (the Marquis, Caine, Chidi) and the Freelance Assassins (Mr. Nobody, his Malinois and the Bounty Hunters).",
     "playtest": {

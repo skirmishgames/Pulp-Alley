@@ -7,7 +7,7 @@
     "author": "Ivan and Claude",
     "tagline": "Somebody wants the lights off downtown tonight. The switch is right here.",
     "setting": "",
-    "version": "1.2",
+    "version": "1.3",
     "background": "The substation sits behind a chain-link fence in an industrial strip east of downtown Los Angeles, four transformer bays humming around a squat brick control house. It feeds half the financial district. Nobody guards it at night except one operator, a guard shack with a dead phone line and a sign promising high voltage. At 2 a.m. the only light comes from sodium lamps and the blue flicker of a relay that has been arcing for a week.\n\nMerrimen's Crew need the grid down for a job they will not name, and they need it to look like an accident. Bosco knows the panel layout from his years with the power company. The Major Crimes Unit have been sitting on the crew for a month. Big Nick does not know what they want with a substation, but he knows they did not come for the view, and he would rather catch them with their hands on the switch than read about it tomorrow.\n\nA Major Crimes tail car follows a crew van off the freeway and watches it kill its headlights outside the fence. Bolt cutters go through the gate chain. Nick calls the unit in and tells them to come quiet. By the time the first sedan rolls up with its lights off, the crew is already inside the yard and the relay in Bay B has started to buzz louder.",
     "hooks": [
       "You are Merrimen's Crew: throw the master breaker and make it look like an overload.",
@@ -19,7 +19,7 @@
     ],
     "deployment": {
       "preset": "sides",
-      "note": "Merrimen's Crew from the north edge, through the cut gate. Major Crimes from the south edge, where the access road comes in."
+      "note": "Merrimen's Crew within 6\" of the north edge, through the cut gate. Major Crimes within 6\" of the south edge, where the access road comes in."
     },
     "turnLimit": "6",
     "turnNote": "",
@@ -38,52 +38,62 @@
       {
         "kind": "major",
         "name": "The Master Breaker",
-        "text": "The big copper switch that feeds downtown, behind a steel cabinet in the control house. Throw it the wrong way and the whole yard goes up. Throw it the right way and twelve city blocks go dark.\n\n**Peril:** The cabinet is sweating oil and the air smells of hot metal. One loose cable is dancing on the floor, spitting sparks at anything that moves.\n**Challenge:** Rack the breaker out of its cradle and wrench the handle over while the panel shrieks a warning and the clock runs down.",
+        "text": "The big copper switch that feeds downtown, behind a steel cabinet in the control house. Throw it the wrong way and the whole yard goes up. Throw it the right way and twelve city blocks go dark.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 18,
-        "card": 38
+        "card": 38,
+        "peril": "The cabinet is sweating oil and the air smells of hot metal. One loose cable is dancing on the floor, spitting sparks at anything that moves.",
+        "challenge": "Rack the breaker out of its cradle and wrench the handle over while the panel shrieks a warning and the clock runs down."
       },
       {
         "kind": "minor",
         "name": "Switching Orders",
-        "text": "The night shift's clipboard, pinned up in the guard shack: which breakers feed which blocks, in the order they are meant to be thrown. A character holding it gains a +1 bonus on the challenge for the Master Breaker.\n\n**Peril:** The shack door is jammed and the window is the only way in, framed with broken glass from an old break-in.\n**Challenge:** Find tonight's sheet in a month of grease-stained orders and work out which column means what before somebody else reads it over your shoulder.",
+        "text": "The night shift's clipboard, pinned up in the guard shack: which breakers feed which blocks, in the order they are meant to be thrown. A character holding it gains a +1 bonus on the challenge for the Master Breaker.",
         "tags": [],
         "reward": "",
         "x": 7,
         "y": 18,
-        "card": 26
+        "card": 26,
+        "peril": "The shack door is jammed and the window is the only way in, framed with broken glass from an old break-in.",
+        "challenge": "Find tonight's sheet in a month of grease-stained orders and work out which column means what before somebody else reads it over your shoulder."
       },
       {
         "kind": "minor",
         "name": "The Night Operator",
-        "text": "The only employee on site, hiding in the relay room with a flashlight and a fire extinguisher. He knows exactly which bays are about to blow. While the claiming league holds him, Live Yard does not affect its characters: they treat the Transformer Bays as difficult instead of perilous and ignore the overload perils.\n\n**Peril:** He is terrified and swinging the extinguisher at the door, and the relay racks behind him are crackling.\n**Challenge:** Talk him down, or pin him and walk him out, before he hits the alarm that wakes the whole district office.",
+        "text": "The only employee on site, hiding in the relay room with a flashlight and a fire extinguisher. He knows exactly which bays are about to blow. While the claiming league holds him, Live Yard does not affect its characters: they treat the Transformer Bays as difficult instead of perilous and ignore the overload perils.",
         "tags": [],
         "reward": "",
         "x": 29,
         "y": 18,
-        "card": 8
+        "card": 8,
+        "peril": "He is terrified and swinging the extinguisher at the door, and the relay racks behind him are crackling.",
+        "challenge": "Talk him down, or pin him and walk him out, before he hits the alarm that wakes the whole district office."
       },
       {
         "kind": "minor",
         "name": "Thermite Charges",
-        "text": "A canvas bag of thermite the crew stashed in the cable trench the night before, in case the breaker would not cooperate. Worth 2 victory points instead of 1 at the end of the game.\n\n**Peril:** The trench is half full of runoff water, and the cables running through it are live.\n**Challenge:** Ease the bag out from under the cable bundle without letting the charges or the water touch anything they shouldn't.",
+        "text": "A canvas bag of thermite the crew stashed in the cable trench the night before, in case the breaker would not cooperate. Worth 2 victory points to Major Crimes as evidence, or 1 to Merrimen's Crew.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 8,
-        "card": 19
+        "card": 19,
+        "peril": "The trench is half full of runoff water, and the cables running through it are live.",
+        "challenge": "Ease the bag out from under the cable bundle without letting the charges or the water touch anything they shouldn't."
       },
       {
         "kind": "minor",
         "name": "Radio Scanner",
-        "text": "A scanner and a thermos in the cab of a power company van, tuned to the Sheriff's frequency by someone who should not have one. When claimed, every opposing player discards one Fortune card.\n\n**Peril:** The van's alarm is armed and the door is unlocked, which nobody trusts. A dog is barking in the yard next door.\n**Challenge:** Pull the scanner out of the dash with its wiring intact and keep it chattering while you find out who has been listening.",
+        "text": "A scanner and a thermos in the cab of a power company van, tuned to the Sheriff's frequency by someone who should not have one. When claimed, every opposing player discards one Fortune card.",
         "tags": [],
         "reward": "",
         "x": 18,
         "y": 28,
-        "card": 23
+        "card": 23,
+        "peril": "The van's alarm is armed and the door is unlocked, which nobody trusts. A dog is barking in the yard next door.",
+        "challenge": "Pull the scanner out of the dash with its wiring intact and keep it chattering while you find out who has been listening."
       }
     ],
     "rules": [
@@ -93,7 +103,7 @@
       },
       {
         "name": "Who Owns the Night",
-        "text": "At the end of Turn 6, score victory points as normal: 3 for the Master Breaker and 1 for each minor plot point, except the Thermite Charges, which are worth 2. The league with the most victory points wins."
+        "text": "At the end of Turn 6, score victory points as normal: 3 for the Master Breaker and 1 for each minor plot point, except the Thermite Charges, which are worth 2 to Major Crimes. The league with the most victory points wins."
       },
       {
         "name": "Twist: Protection Trip",
@@ -101,12 +111,12 @@
       },
       {
         "name": "Campaign: Part 2 of 4",
-        "text": "Napkin Plans from Part 1: if Merrimen's Crew hold them, one Crew character of their choice starts this game holding the Switching Orders. If Major Crimes hold them, Major Crimes deploy within 12\" of their edge instead of 6\". Carry-over: the league holding the Master Breaker at the end of this game decides whether the depot in Part 3 is dark. Playing standalone, ignore this rule. A tied part is a draw and scores no campaign points."
+        "text": "Napkin Plans from Part 1: if Merrimen's Crew hold them, one Crew character of their choice starts this game holding the Switching Orders. If Major Crimes hold them, Major Crimes deploy within 12\" of their edge instead of 6\". Carry-over: if Merrimen's Crew hold the Master Breaker at the end of this game, the depot in Part 3 is dark. Playing standalone, ignore this rule. A tied part is a draw and scores no campaign points."
       }
     ],
-    "victory": "See Who Owns the Night: victory points as normal, with the Thermite Charges worth 2.",
+    "victory": "See Who Owns the Night: victory points as normal, with the Thermite Charges worth 2 to Major Crimes.",
     "award": "",
-    "notes": "Part 2 of the Den of Thieves campaign, after Last Call and before Count Room. Both leagues want the control house, so the first two turns are a race for the side rooms that make it easier. The Switching Orders buy a bonus on the breaker, the Operator buys safe passage through the bays, and the Scanner costs the other side cards. The Thermite is the consolation prize for whoever loses the centre. Live Yard is what makes the game: from Turn 4 standing near the bays is a gamble, and the Operator becomes worth far more than his single point. When the lamps die on Turn 3, a league that has been hiding behind the control house can close in unseen, but anyone near a bay is lit up like a target. Run the crew as a tight military unit and Major Crimes as a blunt instrument that arrives angry.",
+    "notes": "Part 2 of the Den of Thieves campaign, after Last Call and before Count Room. Both leagues want the control house, so the first two turns are a race for the side rooms that make it easier. The Switching Orders buy a bonus on the breaker, the Operator buys safe passage through the bays, and the Scanner costs the other side cards. The Thermite is evidence, and worth the trip north for Major Crimes. Live Yard is what makes the game: from Turn 4 standing near the bays is a gamble, and the Operator becomes worth far more than his single point. When the lamps die on Turn 3, a league that has been hiding behind the control house can close in unseen, but anyone near a bay is lit up like a target. Run the crew as a tight military unit and Major Crimes as a blunt instrument that arrives angry.",
     "playtest": {
       "status": "needs",
       "feedback": 0,

@@ -11,7 +11,7 @@ Contact: skirmishgames.app@gmail.com
 
 - **Home**: the landing page, with what the site is for, a tile for every page (Cards, League, Scenarios, Rules, Get the game), the latest fan scenarios and a count of what is saved in this browser. The logo in the top bar always comes back here.
 - **Glossary** (`js/glossary.js`, under Rules): Dave's common Pulp Alley terms with Core Rules page references and a search box.
-- **Official scenarios** (`js/officialScenarios.js`, under Scenarios): published scenarios with players, modes and download links.
+- **Official scenarios** (`js/officialScenarios.js`, under Scenarios): a spoiler-free guide to the published scenarios, with filters by book or series, genre, players and mode, and links to get them. Teasers describe story only.
 - **Learn To Play** (`js/learn.js`, `css/learn.css`): an interactive walk through the free Quickstart rules for new players, in eight sections with three reading paths. `#learn/fight` opens a section directly. The text is our own wording, and the practice challenges are made up (not Fortune cards).
 - **Character Cards** (the designer) — enter Name, Level, the six stats (Brawl, Shoot, Dodge,
   Might, Finesse, Cunning as dice pools), any number of Abilities, an optional

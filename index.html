@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="css/fonts.css?v=43a62ee2">
-<link rel="stylesheet" href="css/styles.css?v=faf14871">
+<link rel="stylesheet" href="css/styles.css?v=2fbfc596">
 <link rel="stylesheet" href="css/theme-modern.css?v=1f4480a5">
 <link rel="stylesheet" href="css/learn.css?v=1c35ae13">
 <script>
@@ -838,23 +838,32 @@
 <section id="tab-campaigns" class="tab-panel"><div id="sc-camp"></div></section>
 <section id="tab-official-scenarios" class="tab-panel">
   <div class="panel">
-    <div class="gallery-toolbar">
+    <div class="gallery-toolbar" id="os-top">
       <h2>Official scenarios</h2>
-      <div class="gallery-meta ri-controls">
-        <input type="search" id="os-search" class="ri-search" placeholder="Search scenarios" autocomplete="off" aria-label="Search official scenarios">
-        <select id="os-mode" class="theme-filter-select" aria-label="Filter by mode">
-          <option value="">All modes</option>
-          <option value="V">Versus</option>
-          <option value="C">Co-op</option>
-          <option value="S">Solo</option>
-        </select>
+      <div class="gallery-meta">
+        <button type="button" class="btn-secondary os-view" data-os-view="scenarios" aria-pressed="true">Scenarios</button>
+        <button type="button" class="btn-secondary os-view" data-os-view="sources" aria-pressed="false">Books and series</button>
+        <a class="btn-secondary sc-linkbtn" href="https://www.pulpalley.com/" target="_blank" rel="noopener">Pulp Alley store</a>
       </div>
     </div>
-    <p class="hint">Published Pulp Alley scenarios and where to download them. Most downloads are paid. Based on the consolidated list from Sally 4th, updated with later releases. <a href="https://wargamesbuildings.co.uk/product/pulp-alley-scenarios-the-consolidated-guide/" target="_blank" rel="noopener">Get their free guide</a>.</p>
-    <nav id="os-jump" class="os-jump" tabindex="-1" aria-label="Jump to a book or series"></nav>
+    <p class="hint">A spoiler-free guide to help you choose what to get. Most scenarios are paid downloads. There was no Scenario of the Month series from 2022 to 2024. Thanks to Sally 4th for their <a href="https://wargamesbuildings.co.uk/product/pulp-alley-scenarios-the-consolidated-guide/" target="_blank" rel="noopener">free consolidated guide</a>.</p>
+    <div id="os-filters" class="os-filters">
+      <input type="search" id="os-search" class="ri-search" placeholder="Search title or story" autocomplete="off" aria-label="Search official scenarios">
+      <select id="os-source" class="theme-filter-select" aria-label="Book or series"><option value="">All series</option></select>
+      <select id="os-genre" class="theme-filter-select" aria-label="Genre"><option value="">Any genre</option></select>
+      <select id="os-players" class="theme-filter-select" aria-label="Players"><option value="">Any players</option><option value="1">1 player</option><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option></select>
+      <select id="os-mode" class="theme-filter-select" aria-label="Mode"><option value="">Any mode</option><option value="V">Versus</option><option value="C">Co-op</option><option value="S">Solo</option></select>
+      <button type="button" id="os-clear" class="btn-secondary">Clear</button>
+    </div>
+    <div id="os-shop" class="os-shop" hidden></div>
     <p id="os-count" class="ri-count" aria-live="polite"></p>
-    <div id="os-list"></div>
-    <p id="os-empty" class="hint" style="display:none">No scenarios match. Try a shorter word or clear the mode filter.</p>
+    <div id="os-list" class="os-grid"></div>
+    <p id="os-empty" class="hint" style="display:none">No scenarios match. Clear a filter or try a shorter word.</p>
+    <nav id="os-pager" class="os-pager" aria-label="Pages">
+      <button type="button" id="os-prev" class="btn-secondary">← Previous</button>
+      <span id="os-page" aria-live="polite"></span>
+      <button type="button" id="os-next" class="btn-secondary">Next →</button>
+    </nav>
   </div>
 </section>
 <section id="tab-scenario-gen" class="tab-panel"><div id="sg-root"></div></section>
@@ -1432,7 +1441,7 @@
 <script src="js/rulesIndexQuickstart.js?v=2d570080"></script>
 <script src="js/rulesIndex.js?v=3739e0f7"></script>
 <script src="js/glossary.js?v=75614197"></script>
-<script src="js/officialScenarios.js?v=4975a034"></script>
+<script src="js/officialScenarios.js?v=b1bd21e9"></script>
 <script src="js/app.js?v=7dc4e437"></script>
 <script src="js/quickRef.js?v=3b31cdfb"></script>
 <script src="js/adventureRenderer.js?v=6e5b94c8"></script>

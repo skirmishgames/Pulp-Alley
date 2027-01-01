@@ -1185,8 +1185,8 @@ body.copying-roster-sheet #roster-print-sheet {
 .os-view[aria-pressed="true"] { background: var(--mustard); color: #241b13; }
 .os-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 .os-filters[hidden], .os-shop[hidden], .os-pager[hidden] { display: none; }
-.os-filters > * { width: auto; flex: 0 1 190px; }
-.os-filters .ri-search { flex: 1 1 220px; }
+.os-filters > * { width: auto; flex: 0 1 165px; }
+.os-filters .ri-search { flex: 1 1 190px; }
 .os-filters button { flex: 0 0 auto; }
 #os-top { scroll-margin-top: 110px; }
 .os-shop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; background: var(--panel-2); border: 1px solid var(--border); border-radius: var(--radius); }
@@ -1200,6 +1200,7 @@ body.copying-roster-sheet #roster-print-sheet {
 .os-main .os-tags { margin-top: 8px; }
 .os-side { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
 .os-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.os-play { font-size: 13px; font-weight: 600; }
 .os-buy { color: var(--accent); font-size: 13.5px; font-weight: 600; }
 .os-pager { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 14px; }
 .os-pager button:disabled { opacity: .4; cursor: default; }

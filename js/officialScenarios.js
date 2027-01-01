@@ -21,7 +21,7 @@
       [4, 'The Sign of Four', '1-4', 'VCS', 'M', "A mysterious sign has drawn every league to the same ground. The leads look promising, but not all of them are what they seem, and a false trail can send you the wrong way."],
       [5, 'Dangerous Delivery', '1-2', 'VCS', 'A', "One side has to get across the table with the goods and get out. The other side is determined that they never will. A straight attack-and-escape story for two players."],
       [6, 'The Death Trap', '1-2', 'VCS', 'A', "An old enemy has had enough of your interference. A Leader is cut off and surrounded, and the rest of the league has to fight through before it is too late."]] },
-    { name: 'Perilous Island', url: STORE + '1002-perilous-island-dc', shop: 'Pulp Alley',
+    { name: 'Perilous Island', play: 'c', campaign: "A three-act hunt for the missing Lord Darrow, from a Mexican dig through Casablanca, Athens and Soerabaja to Perilous Island. The players have some say in how it progresses.", url: STORE + '1002-perilous-island-dc', shop: 'Pulp Alley',
       about: 'A linked story: a search for a missing expedition that ends on an island best left alone.', rows: [
       [1, 'Hidalgo Fire', '1-4', 'VS', 'A', "The campaign opens in the Mexican desert, where Lady Elaine Darrow is digging up Toltec ruins. Her father has gone missing on the other side of the world, and persuading her to help you find him is another matter."],
       [2, 'Final Flight', '1-2', 'VS', 'A', "The only lead points to Athens, but you are forced to stop in Casablanca. Rebel attacks have thrown the city into chaos and the airport is packed with people trying to get out."],
@@ -48,7 +48,7 @@
       [10, 'Deadrise', '1-4', 'VS', 'H', "A savage post-apocalyptic world where the dead are rising. There is no treasure and no mission here. The only goal is to stay alive."],
       [11, 'The 11th Guest', '1-4', 'VS', 'MH', "A storm washes out a bridge and stranded holiday travellers spend the night in an old hotel. The guests gather in the bar, and the evening takes a dark turn."],
       [12, 'Arctic Rescue', '1-4', 'VS', 'A', "A plane testing a secret bombsight has come down somewhere north of the Arctic Circle. Lead the rescue and bring back the inventor and the device before others reach them."]] },
-    { name: 'China Station (2019)', short: 'China Station', url: STORE + '002-19dc-china-station', shop: 'Pulp Alley',
+    { name: 'China Station (2019)', play: 'b', campaign: "Twelve episodes played in order. An intercepted message to Commander Hakka mentions Code 3-2-7, and every league wants it: first to learn what it is, then to track it down. The book says each scenario also works on its own.", short: 'China Station', url: STORE + '002-19dc-china-station', shop: 'Pulp Alley',
       about: 'A year in one troubled treaty port: soldiers, smugglers, pirates and something older.', rows: [
       [13, 'Enemy Patrol', '1-4', 'VCS', 'AW', "A foreign warship has sunk your vessel off the coast of China. You swim ashore to find Commander Hakka's patrols rounding up survivors, and your colleagues are out there somewhere."],
       [14, 'Breakout', '1-4', 'VCS', 'A', "One of your people was taken in the night and is being held in Commander Hakka's camp. Break them out before it is too late."],
@@ -76,7 +76,7 @@
       [34, 'The Hollow', '1-4', 'VCS', 'HM', "Near midnight you are stranded in a sleepy little town with a dark secret about a headless Hessian rider. To see morning, you need to solve the mystery and end an old evil."],
       [35, 'Experiment 11-6', '1-4', 'CS', 'SH', "Dr. Park's research into parallel dimensions has broken through inside a top-secret facility, and it has gone badly wrong. Rescue the test subject and close the portal."],
       [36, 'From Another World', '1-4', 'VCS', 'SH', "Something has attacked a remote Arctic outpost, and it is not from Earth. Hold the station and make sure it never reaches the rest of the world."]] },
-    { name: 'Scenario of the Month 2021', short: 'SotM 2021', url: STORE + '2021-dc-scenario-of-the-month-series-2021-pdfs-only', shop: 'Pulp Alley',
+    { name: 'Scenario of the Month 2021', play: 'b', campaign: "The Darrow expedition is shipwrecked on a mysterious island and fights its way inland to a lost city, a mysterious Doctor and, with luck, a way home. Each scenario is also written to stand alone.", short: 'SotM 2021', url: STORE + '2021-dc-scenario-of-the-month-series-2021-pdfs-only', shop: 'Pulp Alley',
       about: 'A year-long lost-island adventure, mostly co-op and solo: lagoons, temples, caverns and a way home.', rows: [
       [37, 'The Lost Lagoon', '1-4', 'CS', 'AH', "The opening chapter of the lost-island story. Lord Darrow's search for proof of a lost civilisation has ended in a sunken steamer, and on the beach of a strange lagoon the locals are launching a canoe for a ritual sacrifice."],
       [38, "The Devil's Bargain", '1-4', 'CS', 'A', "The survivors reach an isolated trading post looking for help. The traders are shifty-eyed and surly, and something suggests they have been out here too long."],
@@ -104,7 +104,7 @@
       [58, 'Orlock in Love', '1-4', 'CS', 'HF', "Paris, 1625. Count Orlok saves Élodie de Varenne from cutthroats on the Pont Neuf, and for once his face does not send someone running. A gothic romance with claws."],
       [59, 'Rocket Ranch', '1-4', 'VS', 'CS', "October 1933. Foreign agents creep up on Robert Goddard's lonely workshop in the New Mexico desert to steal his rocket plans before dawn."],
       [60, "Santa's Rescue", '1-2', 'VS', 'FA', "Kris Kringle takes a prototype powered sleigh on a test run for his last stop of the season, in Enid, Oklahoma. It is not a quiet flight, and young Gauge is along to help."]] },
-    { name: 'Scenario of the Month 2026: The Time Shards', short: 'SotM 2026', url: STORE + '2026-dc-scenario-of-the-month-series-2026-pdf-only-copy', shop: 'Pulp Alley',
+    { name: 'Scenario of the Month 2026: The Time Shards', play: 'b', campaign: "Danger Inc. jumps through history to recover the twelve Velorim stones, with some rewards carrying into the next game. Single episodes can be played with your own leagues.", short: 'SotM 2026', url: STORE + '2026-dc-scenario-of-the-month-series-2026-pdf-only-copy', shop: 'Pulp Alley',
       about: 'A year-long campaign: Danger Inc. is flung through time to recover the twelve Velorim stones.', rows: [
       [61, "One O'Clock", '1-2', 'VCS', 'SM', "The campaign opens as A.J. Danger and company find themselves in a blank white void beside a towering obelisk. A stranger tells them time itself is in danger and only the twelve Velorim stones can mend it."],
       [62, "Two O'Clock", '1-2', 'VS', 'A', "Feudal Japan. A Daimyo who has lost a battle is hosting a sumo tournament to refill his ranks, and the festive crowds at his gate hide an ominous mood."],
@@ -121,7 +121,7 @@
     { name: 'Scenario of the Month 2027', short: 'SotM 2027', url: STORE + '2027-dc-scenario-of-the-month-series-2027-pdfs-only', shop: 'Pulp Alley',
       about: 'The current series. One release so far.', rows: [
       [73, 'Dirty Money', '1-4', 'VCS', 'C', "January 1931. Counterfeit bills are turning up in gambling dens and department stores along the coast. Star reporter Betty Bixler has bought the address of a secret printing operation in Vice Alley."]] },
-    { name: 'The Lost World of Lemuria', short: 'Lemuria', url: STORE + '1007-dc-the-lost-world-of-lemuria-download', shop: 'Pulp Alley',
+    { name: 'The Lost World of Lemuria', play: 'c', campaign: "Your league is stranded in Lemuria, a lost world ruled by Queen Shekhan, and has to make its way there. You can arrive from the eruption of Perilous Island or by other routes, and scenarios are mostly drawn at random.", short: 'Lemuria', url: STORE + '1007-dc-the-lost-world-of-lemuria-download', shop: 'Pulp Alley',
       about: 'Sword-and-sorcery adventure in a lost world of beasts, masked revels and buried machines.', rows: [
       [1, 'Arena of Blood', '1-4', 'VS', 'FA', "The strange surface dwellers are the day's entertainment. Thousands of Lemurians fill the arena to watch you fight ravenous beasts, and it is a chance to prove your worth."],
       [2, 'Beast Hunt', '1-4', 'VS', 'FA', "The wild country holds caves rumoured to be home to a legendary Lemurian dragon. Hunting here is not for the timid."],
@@ -134,7 +134,7 @@
       [9, 'Into the Darkness', '1-4', 'VS', 'FS', "The ancient machinery that holds back the water is failing. Repair it before the city floods."],
       [10, 'Prisoner of Zbata', '1-4', 'VS', 'FA', "A young prince is secretly held in the shadow of Fortress Zbata by soldiers loyal to the Queen. Freeing him could turn other nobles against her."],
       [11, 'Tunnels of Doom', '1-4', 'VS', 'FH', "The search for a missing child leads to an abandoned mine. If the child still lives, you have to find him fast."]] },
-    { name: 'Tomb of the Serpent', url: 'https://www.wargamevault.com/en/product/208833/pulp-alley-tomb-of-the-serpent-expansion', shop: 'Wargame Vault',
+    { name: 'Tomb of the Serpent', play: 'c', campaign: "Three chapters against the Servants of Apophis: gather relics, cross the Burning Desert and reach the Serpent's tomb. Expect 11 to 15 games.", url: 'https://www.wargamevault.com/en/product/208833/pulp-alley-tomb-of-the-serpent-expansion', shop: 'Wargame Vault',
       about: 'A linked relic hunt against the Servants of Apophis, from the marketplace to the tomb.', rows: [
       [0, "The Serpent's Eye", '1-4', 'VS', 'AC', 'A thief has vanished into a crowded market.'],
       [1, 'The Sideshow of Horrors', '1', 'VS', 'H', "A petty thief in Brownwood, Texas has sold some stolen curios to a travelling museum of oddities. The relic is somewhere in the loud, lewd carnival, and the Servants of Apophis want it too."],
@@ -148,7 +148,7 @@
       [9, 'Burning Desert', '1-3', 'VS', 'A', "The broken wastes between you and your goal are a constant fight for survival, some days with more bullets than others."],
       [10, 'Nameless Ruins', '1-3', 'VS', 'AH', "A lost valley of queerly shaped black ruins, ringed by cult camps. At its centre an excavation pit surrounds a squat black pyramid."],
       [11, "Serpent's Tomb", '1-3', 'VS', 'AH', "The finale in the hidden tomb where the gods imprisoned Apophis, the Great Serpent. Bind the ancient enemy before its worshippers can free it."]] },
-    { name: 'Vice Alley', url: STORE + '1104-dc-vice-alley-download', shop: 'Pulp Alley',
+    { name: 'Vice Alley', play: 'c', campaign: "A crime syndicate is choking King City. Syndicate leagues climb the underworld ranks towards the boss, while a vigilante works to unmask the Specter.", url: STORE + '1104-dc-vice-alley-download', shop: 'Pulp Alley',
       about: 'Gangland set-ups for competitive play: heists, hits, raids and investigations.', rows: [
       [1, 'Social Affair', '2-4', 'V', 'C', "A society occasion where everyone is on their best behaviour and listening hard. Charm and sharp ears matter as much as fists."],
       [2, 'Crime Wave', '2-4', 'V', 'C', "The Syndicate is on a rampage and low-level thugs are terrorising the people of King City. The streets belong to whoever can hold them."],
@@ -178,7 +178,8 @@
   const root = document.getElementById('os-list');
   if (!root) return;
   const $ = id => document.getElementById(id);
-  const els = { q: $('os-search'), source: $('os-source'), genre: $('os-genre'), players: $('os-players'), mode: $('os-mode') };
+  const els = { q: $('os-search'), play: $('os-play'), source: $('os-source'), genre: $('os-genre'), players: $('os-players'), mode: $('os-mode') };
+  const PLAY = { s: 'One-shot', c: 'Campaign', b: 'Campaign, plays alone too' };
   const GENRES = { A: 'Adventure', C: 'Crime', F: 'Fantasy', H: 'Horror', M: 'Mystery', S: 'Sci-fi', W: 'War', X: 'Western' };
   const MODES = { V: 'Versus', C: 'Co-op', S: 'Solo' };
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -199,14 +200,15 @@
     const meta = [s.players && s.players + (s.players === '1' ? ' player' : ' players'), [...s.modes].map(m => MODES[m]).join(', ')].filter(Boolean);
     return `<li class="os-row"><div class="os-main"><h3>${esc(s.title)}</h3><p class="os-src">${esc(s.src.short || s.src.name)} · #${s.n}</p>` +
       `<p class="os-text">${esc(s.text)}</p></div>` +
-      `<div class="os-side">${chips(s.genres)}${meta.map(m => `<p class="os-meta">${m}</p>`).join('')}${buy(s.src, s.url)}</div></li>`;
+      `<div class="os-side">${chips(s.genres)}${`<p class="os-play">${PLAY[s.src.play || 's']}</p>` + meta.map(m => `<p class="os-meta">${m}</p>`).join('')}${buy(s.src, s.url)}</div></li>`;
   }
 
   function sourceRow(src, i) {
     const genres = [...new Set(src.rows.flatMap(r => [...r[4]]))].map(g => GENRES[g]);
     return `<li class="os-row"><div class="os-main"><h3>${esc(src.name)}</h3><p class="os-src">${src.rows.length} scenario${src.rows.length === 1 ? '' : 's'} · ${esc(src.shop)}</p>` +
-      `<p class="os-text">${esc(src.about)}</p>${chips(genres)}</div>` +
-      `<div class="os-side"><button type="button" class="btn-secondary" data-source="${i}">See scenarios</button>` +
+      `<p class="os-text">${esc(src.about)}</p>` +
+      (src.campaign ? `<p class="os-text"><strong>Campaign:</strong> ${esc(src.campaign)}</p>` : '') + `${chips(genres)}</div>` +
+      `<div class="os-side"><p class="os-play">${PLAY[src.play || 's']}</p><button type="button" class="btn-secondary" data-source="${i}">See scenarios</button>` +
       (src.url ? ext(src.url, `Get it at ${src.shop}`, 'os-buy') : '<p class="os-meta">Free release</p>') +
       (src.print ? ext(src.print, 'Printed book', 'os-buy') : '') + '</div></li>';
   }
@@ -230,9 +232,10 @@
       $('os-shop').hidden = true; $('os-empty').style.display = 'none';
       return;
     }
-    const q = els.q.value.trim().toLowerCase(), src = els.source.value, genre = els.genre.value, n = +els.players.value, mode = els.mode.value;
+    const q = els.q.value.trim().toLowerCase(), src = els.source.value, genre = els.genre.value, n = +els.players.value, mode = els.mode.value, play = els.play.value;
     const found = ALL.filter(s => (src === '' || s.i === +src) && (!genre || s.genres.includes(genre)) &&
       (!n || plays(s.players, n)) && (!mode || s.modes.includes(mode)) &&
+      (!play || (play === 'alone' ? s.src.play !== 'c' : !!s.src.play)) &&
       (!q || `${s.title} ${s.text} ${s.src.name}`.toLowerCase().includes(q)));
     paginate(found.length, size);
     root.innerHTML = found.slice(page * size, (page + 1) * size).map(row).join('');
@@ -242,14 +245,14 @@
     shop.hidden = src === '';
     if (src !== '') {
       const s = SOURCES[+src];
-      shop.innerHTML = `<p><strong>${esc(s.name)}.</strong> ${esc(s.about)}</p>` + (s.url ? ext(s.url, `Get ${s.get || 'it'} at ${s.shop}`, 'btn-primary sc-linkbtn') : '') +
+      shop.innerHTML = `<p><strong>${esc(s.name)}.</strong> ${esc(s.about)}${s.campaign ? ' <strong>Campaign:</strong> ' + esc(s.campaign) : ''}</p>` + (s.url ? ext(s.url, `Get ${s.get || 'it'} at ${s.shop}`, 'btn-primary sc-linkbtn') : '') +
         (s.print ? ext(s.print, 'Printed book', 'btn-secondary sc-linkbtn') : '');
     }
   }
 
   const reset = () => { page = 0; render(); };
   els.q.addEventListener('input', reset);
-  [els.source, els.genre, els.players, els.mode].forEach(el => el.addEventListener('change', reset));
+  [els.play, els.source, els.genre, els.players, els.mode].forEach(el => el.addEventListener('change', reset));
   $('os-clear').addEventListener('click', () => { Object.values(els).forEach(el => { el.value = ''; }); reset(); });
   document.querySelectorAll('[data-os-view]').forEach(b => b.addEventListener('click', () => { view = b.dataset.osView; reset(); }));
   root.addEventListener('click', e => {

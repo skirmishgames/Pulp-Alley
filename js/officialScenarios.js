@@ -23,17 +23,17 @@
       [6, 'The Death Trap', '1-2', 'VCS', 'A', "An old enemy has had enough of your interference. A Leader is cut off and surrounded, and the rest of the league has to fight through before it is too late."]] },
     { name: 'Perilous Island', url: STORE + '1002-perilous-island-dc', shop: 'Pulp Alley',
       about: 'A linked story: a search for a missing expedition that ends on an island best left alone.', rows: [
-      [1, 'Hidalgo Fire', '1-4', 'VS', 'A', "Darrow's daughter is working a remote desert dig, and she may have answers."],
-      [2, 'Final Flight', '1-2', 'VS', 'A', 'The last flight out of Casablanca, and not everyone wants Elaine Darrow on it.'],
-      [3, "At Death's Door", '1-2', 'VS', 'CM', 'A package is hidden somewhere in a vast warehouse.'],
-      [4, 'Soerabaja Manhunt', '1-4', 'VS', 'AM', 'An old sailor from the Darrow expedition has gone to ground on the docks.'],
-      [5, 'Lagoon of Terror', '1-4', 'VS', 'AH', 'Shipwrecked off a strange coast, with something moving in the water.'],
-      [6, 'Sinister Swamp', '1-4', 'VS', 'H', 'Clues lie in unhallowed ground where the dead do not rest.'],
-      [7, 'Jungle Trail', '1-2', 'VS', 'A', 'A hard road through the jungle, and the locals are watching.'],
-      [8, 'Blood Sacrifice', '1-4', 'VS', 'AH', 'Someone is about to be offered to the Great Gonga.'],
-      [9, 'Forbidden City', '1-3', 'VS', 'AS', 'A lost city guards a huge metal something.'],
-      [10, 'Hell Unleashed', '1-3', 'VS', 'AH', 'The ancient city is coming apart, and the Elder Stone is still inside.'],
-      [11, 'The Escape', '1-3', 'VS', 'AH', 'One last dash to get off the island alive.']] },
+      [1, 'Hidalgo Fire', '1-4', 'VS', 'A', "The campaign opens in the Mexican desert, where Lady Elaine Darrow is digging up Toltec ruins. Her father has gone missing on the other side of the world, and persuading her to help you find him is another matter."],
+      [2, 'Final Flight', '1-2', 'VS', 'A', "The only lead points to Athens, but you are forced to stop in Casablanca. Rebel attacks have thrown the city into chaos and the airport is packed with people trying to get out."],
+      [3, "At Death's Door", '1-2', 'VS', 'CM', "With E.J. Demas unconscious in hospital and Customs refusing to release a mysterious package, you plan a night raid on a government warehouse patrolled by watchmen."],
+      [4, 'Soerabaja Manhunt', '1-4', 'VS', 'AM', "In Soerabaja, you hear that Lord Darrow befriended a half-mad sailor who talked of a lost island of man-eating lizards and cannibals. He is back in town without Darrow. Find him."],
+      [5, 'Lagoon of Terror', '1-4', 'VS', 'AH', "The leagues reach the legendary Perilous Island, rising out of the Indian Ocean behind sharp rocks, sheer cliffs and fog. Getting ashore is the first trial."],
+      [6, 'Sinister Swamp', '1-4', 'VS', 'H', "A stinking swamp of mist, insects and sucking mud. You are looking for any sign the Darrow Expedition passed this way, and the dead here do not stay down."],
+      [7, 'Jungle Trail', '1-2', 'VS', 'A', "Jungle so thick it is night at noon, with grasping vines, hidden traps and hooting calls closing in from every side. Someone is toying with you."],
+      [8, 'Blood Sacrifice', '1-4', 'VS', 'AH', "A strange beast bellows in the night, then a scream. Bare footprints circle the camp, and a young witchdoctor believes a human sacrifice will bring him greater power."],
+      [9, 'Forbidden City', '1-3', 'VS', 'AS', "The walls of the ancient Enochean city loom over the jungle, far too advanced for their age. Darrow's journal describes a ritual that opens the gates, and something inhuman is listening."],
+      [10, 'Hell Unleashed', '1-3', 'VS', 'AH', "Lord Darrow stumbles out of the temple clutching a glowing orb of pure Perilium, horribly changed. The ground is shaking and the sky is darkening with ash."],
+      [11, 'The Escape', '1-3', 'VS', 'AH', "The island is erupting. There is nothing left to find, only a race to the boats, with something large still waiting in the lagoon."]] },
     { name: 'Scenario of the Month 2018', short: 'SotM 2018', url: STORE + '002-18-pulp-alley-scenarios-download', shop: 'Pulp Alley', get: 'Pulp Alley: Scenarios',
       about: 'The first year, collected in one book: murders, rescues, idols and the walking dead.', rows: [
       [1, 'The Lost Cause', '1-4', 'VCS', 'AW', "Years of civil war have torn apart the small nation of San Marcos, and an end to it may finally be close. A councillor carrying that hope is being hunted by the colonel's soldiers across villages and plantations."],
@@ -137,17 +137,17 @@
     { name: 'Tomb of the Serpent', url: 'https://www.wargamevault.com/en/product/208833/pulp-alley-tomb-of-the-serpent-expansion', shop: 'Wargame Vault',
       about: 'A linked relic hunt against the Servants of Apophis, from the marketplace to the tomb.', rows: [
       [0, "The Serpent's Eye", '1-4', 'VS', 'AC', 'A thief has vanished into a crowded market.'],
-      [1, 'The Sideshow of Horrors', '1', 'VS', 'H', 'The carnival hides a relic and worse.'],
-      [2, 'The Thing in the Well', '1', 'VS', 'H', 'A forest, a well and something in it.'],
-      [3, 'The Haunted Hall', '1', 'VS', 'H', 'The relic is somewhere in a haunted house.'],
-      [4, 'The Evil Below', '1', 'VS', 'H', 'Digging for answers in a cemetery.'],
-      [5, 'Cairo Caper', '1', 'VS', 'CA', 'Quietly does it: the cult has eyes all over Cairo.'],
-      [6, 'Dark Truths', '1-2', 'VS', 'M', 'The answers are in the museum collections.'],
-      [7, 'Shady Deals', '1-2', 'VS', 'CM', 'The underworld knows where the artefact went.'],
-      [8, 'Buried Secrets', '1-2', 'VS', 'A', 'A desert dig site with more than one interested party.'],
-      [9, 'Burning Desert', '1-3', 'VS', 'A', 'The sand has its own dangers.'],
-      [10, 'Nameless Ruins', '1-3', 'VS', 'AH', 'The cult holds the ruins before the tomb.'],
-      [11, "Serpent's Tomb", '1-3', 'VS', 'AH', 'Face Apophis in his own house.']] },
+      [1, 'The Sideshow of Horrors', '1', 'VS', 'H', "A petty thief in Brownwood, Texas has sold some stolen curios to a travelling museum of oddities. The relic is somewhere in the loud, lewd carnival, and the Servants of Apophis want it too."],
+      [2, 'The Thing in the Well', '1', 'VS', 'H', "As Napoleon's troops closed in, a fleeing nobleman dropped a small bundle down a stone well in the woods. It is still there, in deep cold water, and you are not the only one looking."],
+      [3, 'The Haunted Hall', '1', 'VS', 'H', "A storm, a restless old dog and a master writing feverishly by night. Your dreams lead you to the Scottish Borders and a house that hides its secret behind more than a door."],
+      [4, 'The Evil Below', '1', 'VS', 'H', "A small, orderly walled cemetery north of Savigliano looks peaceful. Beneath the surface, something is clawing for the relic held by a weeping statue."],
+      [5, 'Cairo Caper', '1', 'VS', 'CA', "The plan is simple: get the relic by any means necessary. Do it cleanly and the cult will never know. Raise the alarm and you may leave with nothing."],
+      [6, 'Dark Truths', '1-2', 'VS', 'M', "Research time. The answers lie in dusty collections across the city, among crates, card files, suspicious guards and curators who may not be honest."],
+      [7, 'Shady Deals', '1-2', 'VS', 'CM', "A local swears that Mad Aziz has the artefact you want and offers to take you to him. Plenty of people will betray the cult for a price. Some will betray you."],
+      [8, 'Buried Secrets', '1-2', 'VS', 'A', "A seemingly trustworthy local offers to lead you to a dig site where Hyksos relics can be found. The desert has given up many secrets and still holds many more."],
+      [9, 'Burning Desert', '1-3', 'VS', 'A', "The broken wastes between you and your goal are a constant fight for survival, some days with more bullets than others."],
+      [10, 'Nameless Ruins', '1-3', 'VS', 'AH', "A lost valley of queerly shaped black ruins, ringed by cult camps. At its centre an excavation pit surrounds a squat black pyramid."],
+      [11, "Serpent's Tomb", '1-3', 'VS', 'AH', "The finale in the hidden tomb where the gods imprisoned Apophis, the Great Serpent. Bind the ancient enemy before its worshippers can free it."]] },
     { name: 'Vice Alley', url: STORE + '1104-dc-vice-alley-download', shop: 'Pulp Alley',
       about: 'Gangland set-ups for competitive play: heists, hits, raids and investigations.', rows: [
       [1, 'Social Affair', '2-4', 'V', 'C', "A society occasion where everyone is on their best behaviour and listening hard. Charm and sharp ears matter as much as fists."],
@@ -167,6 +167,9 @@
       [4, 'The WaterSpire Contract', '1-4', 'VCS', 'FC', "The first WaterSpire episode. A small parcel is meant for Tybalt Capulet and it is due by noon. Each player leads a pair of seasoned characters through the city.", S4 + 'pulp-alley-scenario-waterspire-the-contract-free-pdf-download/'],
       [5, 'The Lair of the Worm', '1-4', 'VCS', 'HF', 'Something haunts a remote abbey.', S4 + 'pulp-alley-scenario-the-lair-of-the-worm-free-pdf-download/'],
       [6, 'The Winter King', '1-4', 'VCS', 'FM', 'The king is dead, but was there another heir?', S4 + 'pulp-alley-scenario-the-winter-king/']] },
+    { name: 'Zeppelin Scenario (2016)', short: 'Zeppelin', url: '', shop: 'Pulp Alley',
+      about: 'A free stand-alone mystery made for the Scholz Zeppelin model by Crossover Miniatures.', rows: [
+      [1, 'The Scholz Zeppelin', '2-4', 'V', 'AM', 'Your league is on the maiden voyage of a new Scholz Zeppelin when a bomb threat starts a game of cat and mouse. Where is the bomb, has it been planted, and who is behind it? Your aims may change as the truth comes out.']] },
     { name: 'Shadow Over Fukagawa', url: STORE + '2026-ks5-dc-scenario-shadow-over-fukagawa-pdf-only', shop: 'Pulp Alley',
       about: 'A single scenario sold on its own.', rows: [
       [1, 'Shadow Over Fukagawa', '', '', '', 'A stand-alone release. See the store page for details.']] }
@@ -188,7 +191,7 @@
   SOURCES.forEach((s, i) => els.source.add(new Option(s.short || s.name, i)));
   Object.values(GENRES).forEach(g => els.genre.add(new Option(g, g)));
 
-  const buy = (src, url) => ext(url || src.url, url ? 'Free PDF' : `Get it at ${src.shop}`, 'os-buy');
+  const buy = (src, url) => url || src.url ? ext(url || src.url, url ? 'Free PDF' : `Get it at ${src.shop}`, 'os-buy') : '<p class="os-meta">Free release</p>';
 
   const chips = list => `<p class="os-tags">${list.map(g => `<span class="sc-chip">${g}</span>`).join('')}</p>`;
 
@@ -204,7 +207,7 @@
     return `<li class="os-row"><div class="os-main"><h3>${esc(src.name)}</h3><p class="os-src">${src.rows.length} scenario${src.rows.length === 1 ? '' : 's'} · ${esc(src.shop)}</p>` +
       `<p class="os-text">${esc(src.about)}</p>${chips(genres)}</div>` +
       `<div class="os-side"><button type="button" class="btn-secondary" data-source="${i}">See scenarios</button>` +
-      ext(src.url, `Get it at ${src.shop}`, 'os-buy') +
+      (src.url ? ext(src.url, `Get it at ${src.shop}`, 'os-buy') : '<p class="os-meta">Free release</p>') +
       (src.print ? ext(src.print, 'Printed book', 'os-buy') : '') + '</div></li>';
   }
 
@@ -239,7 +242,7 @@
     shop.hidden = src === '';
     if (src !== '') {
       const s = SOURCES[+src];
-      shop.innerHTML = `<p><strong>${esc(s.name)}.</strong> ${esc(s.about)}</p>` + ext(s.url, `Get ${s.get || 'it'} at ${s.shop}`, 'btn-primary sc-linkbtn') +
+      shop.innerHTML = `<p><strong>${esc(s.name)}.</strong> ${esc(s.about)}</p>` + (s.url ? ext(s.url, `Get ${s.get || 'it'} at ${s.shop}`, 'btn-primary sc-linkbtn') : '') +
         (s.print ? ext(s.print, 'Printed book', 'btn-secondary sc-linkbtn') : '');
     }
   }
